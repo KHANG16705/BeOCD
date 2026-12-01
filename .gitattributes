@@ -1,0 +1,61 @@
+# ==============================================================================
+# BeOCD — Line endings & Binary file rules (Unity Force Text)
+# ==============================================================================
+
+* text=auto eol=lf
+
+# Unity & Code text files
+*.cs        text diff=csharp
+*.shader    text
+*.cginc     text
+*.hlsl      text
+*.compute   text
+*.json      text
+*.xml       text
+*.yaml      text
+*.yml       text
+*.md        text
+*.txt       text
+*.uss       text
+*.uxml      text
+*.asmdef    text
+*.asmref    text
+
+# Unity YAML serialized assets (Force Text)
+*.meta       text
+*.unity      text
+*.prefab     text
+*.asset      text
+*.mat        text
+*.anim       text
+*.controller text
+*.overrideController text
+*.physicMaterial2D   text
+*.preset     text
+*.mixer      text
+*.lighting   text
+
+# Windows scripts
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary art, audio, fonts & project files
+*.png      binary
+*.jpg      binary
+*.jpeg     binary
+*.gif      binary
+*.webp     binary
+*.ico      binary
+*.ase      binary
+*.aseprite binary
+*.pxo      binary
+*.psd      binary
+*.wav      binary
+*.ogg      binary
+*.mp3      binary
+*.ttf      binary
+*.otf      binary
+*.docx     binary
+*.pdf      binary
+*.zip      binary
