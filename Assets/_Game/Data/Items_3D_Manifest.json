@@ -1,0 +1,1472 @@
+{
+  "version": "BeOCD v6 Layer-2 Items_3D",
+  "style": "Pure Crisp Flat-Shaded 2D Unpacking Pixel Art (Sel-Out, Exact 2:1 Isometric)",
+  "unityImport": {
+    "textureType": "Sprite (2D and UI)",
+    "pixelsPerUnit": 64,
+    "filterMode": "Point",
+    "compression": "None",
+    "generateMipMaps": false,
+    "subGridPx": [
+      32,
+      16
+    ],
+    "heightStepPx": 8
+  },
+  "summary": {
+    "uniqueSprites": 69,
+    "totalPlacedInstancesInHouse": 112,
+    "qaPassed": true
+  },
+  "items": [
+    {
+      "id": "IT_01",
+      "name_vi": "Gối ngủ xanh chàm",
+      "room": "01_Bedroom",
+      "relativePath": "Items_3D/01_Bedroom/IT_01_Pillow_Indigo.png",
+      "countInHouse": 2,
+      "box3D_SubGrid": [
+        2,
+        1,
+        1
+      ],
+      "pixelSize": [
+        44,
+        32
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.125
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_02",
+      "name_vi": "Laptop làm việc",
+      "room": "01_Bedroom",
+      "relativePath": "Items_3D/01_Bedroom/IT_02_Laptop_StickyNote.png",
+      "countInHouse": 1,
+      "box3D_SubGrid": [
+        2,
+        2,
+        1
+      ],
+      "pixelSize": [
+        41,
+        44
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.0909
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_03",
+      "name_vi": "Cây PC & Màn hình",
+      "room": "01_Bedroom",
+      "relativePath": "Items_3D/01_Bedroom/IT_03_RetroPC_Monitor.png",
+      "countInHouse": 1,
+      "box3D_SubGrid": [
+        2,
+        2,
+        2
+      ],
+      "pixelSize": [
+        55,
+        50
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.08
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_04",
+      "name_vi": "Bàn phím cơ & Chuột",
+      "room": "01_Bedroom",
+      "relativePath": "Items_3D/01_Bedroom/IT_04_Keyboard_Mouse.png",
+      "countInHouse": 1,
+      "box3D_SubGrid": [
+        2,
+        1,
+        1
+      ],
+      "pixelSize": [
+        48,
+        27
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.1481
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_05",
+      "name_vi": "Tai nghe phòng thu",
+      "room": "01_Bedroom",
+      "relativePath": "Items_3D/01_Bedroom/IT_05_Headphones_Studio.png",
+      "countInHouse": 1,
+      "box3D_SubGrid": [
+        1,
+        1,
+        1
+      ],
+      "pixelSize": [
+        29,
+        30
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.1333
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_06",
+      "name_vi": "Đèn bàn kẹp kim loại",
+      "room": "01_Bedroom",
+      "relativePath": "Items_3D/01_Bedroom/IT_06_Lamp_ClampMetal.png",
+      "countInHouse": 1,
+      "box3D_SubGrid": [
+        1,
+        1,
+        2
+      ],
+      "pixelSize": [
+        29,
+        44
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.0909
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_07",
+      "name_vi": "Đồng hồ báo thức",
+      "room": "01_Bedroom",
+      "relativePath": "Items_3D/01_Bedroom/IT_07_AlarmClock_TwinBell.png",
+      "countInHouse": 1,
+      "box3D_SubGrid": [
+        1,
+        1,
+        1
+      ],
+      "pixelSize": [
+        20,
+        28
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.1429
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_08",
+      "name_vi": "Gấu bông lợn hồng",
+      "room": "01_Bedroom",
+      "relativePath": "Items_3D/01_Bedroom/IT_08_Plushie_PinkPig.png",
+      "countInHouse": 1,
+      "box3D_SubGrid": [
+        1,
+        1,
+        2
+      ],
+      "pixelSize": [
+        28,
+        36
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.1111
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_09",
+      "name_vi": "Thảm tập Yoga cuộn",
+      "room": "01_Bedroom",
+      "relativePath": "Items_3D/01_Bedroom/IT_09_YogaMat_Purple.png",
+      "countInHouse": 1,
+      "box3D_SubGrid": [
+        2,
+        1,
+        1
+      ],
+      "pixelSize": [
+        48,
+        34
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.1176
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_10",
+      "name_vi": "Cặp tạ tay xanh lá",
+      "room": "01_Bedroom",
+      "relativePath": "Items_3D/01_Bedroom/IT_10_Dumbbells_Green.png",
+      "countInHouse": 1,
+      "box3D_SubGrid": [
+        1,
+        1,
+        1
+      ],
+      "pixelSize": [
+        36,
+        26
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.1538
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_11",
+      "name_vi": "Túi đeo chéo canvas",
+      "room": "01_Bedroom",
+      "relativePath": "Items_3D/01_Bedroom/IT_11_Bag_BlueCanvas.png",
+      "countInHouse": 1,
+      "box3D_SubGrid": [
+        1,
+        1,
+        2
+      ],
+      "pixelSize": [
+        37,
+        40
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.1
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_12",
+      "name_vi": "Bốt da đỏ (1 chiếc)",
+      "room": "01_Bedroom",
+      "relativePath": "Items_3D/01_Bedroom/IT_12_Boot_RedSingle.png",
+      "countInHouse": 2,
+      "box3D_SubGrid": [
+        1,
+        1,
+        1
+      ],
+      "pixelSize": [
+        26,
+        32
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.125
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_13",
+      "name_vi": "Chồng quần áo gấp",
+      "room": "01_Bedroom",
+      "relativePath": "Items_3D/01_Bedroom/IT_13_Clothes_FoldedStack.png",
+      "countInHouse": 3,
+      "box3D_SubGrid": [
+        2,
+        1,
+        1
+      ],
+      "pixelSize": [
+        39,
+        36
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.1111
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_14",
+      "name_vi": "Bằng tốt nghiệp khung",
+      "room": "01_Bedroom",
+      "relativePath": "Items_3D/01_Bedroom/IT_14_Diploma_Framed.png",
+      "countInHouse": 1,
+      "box3D_SubGrid": [
+        2,
+        1,
+        2
+      ],
+      "pixelSize": [
+        37,
+        44
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.0909
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_15",
+      "name_vi": "Ống bút & Kéo",
+      "room": "01_Bedroom",
+      "relativePath": "Items_3D/01_Bedroom/IT_15_PencilCup_Scissors.png",
+      "countInHouse": 1,
+      "box3D_SubGrid": [
+        1,
+        1,
+        1
+      ],
+      "pixelSize": [
+        21,
+        32
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.125
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_16",
+      "name_vi": "Chồng sách vở học tập",
+      "room": "01_Bedroom",
+      "relativePath": "Items_3D/01_Bedroom/IT_16_Notebooks_Stack.png",
+      "countInHouse": 3,
+      "box3D_SubGrid": [
+        1,
+        1,
+        1
+      ],
+      "pixelSize": [
+        38,
+        32
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.125
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_17",
+      "name_vi": "Mũ lưỡi trai & Hộp",
+      "room": "01_Bedroom",
+      "relativePath": "Items_3D/01_Bedroom/IT_17_Cap_TrinketBox.png",
+      "countInHouse": 1,
+      "box3D_SubGrid": [
+        1,
+        1,
+        1
+      ],
+      "pixelSize": [
+        38,
+        21
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.1905
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_18",
+      "name_vi": "Giỏ đựng đồ giặt",
+      "room": "01_Bedroom",
+      "relativePath": "Items_3D/01_Bedroom/IT_18_LaundryHamper_Canvas.png",
+      "countInHouse": 1,
+      "box3D_SubGrid": [
+        2,
+        2,
+        2
+      ],
+      "pixelSize": [
+        39,
+        50
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.08
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_19",
+      "name_vi": "Máy Console & 2 Tay cầm",
+      "room": "02_LivingRoom",
+      "relativePath": "Items_3D/02_LivingRoom/IT_19_Console_2Controllers.png",
+      "countInHouse": 1,
+      "box3D_SubGrid": [
+        2,
+        2,
+        1
+      ],
+      "pixelSize": [
+        38,
+        48
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.0833
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_20",
+      "name_vi": "Chồng hộp đĩa game/DVD",
+      "room": "02_LivingRoom",
+      "relativePath": "Items_3D/02_LivingRoom/IT_20_GameCases_Stack.png",
+      "countInHouse": 2,
+      "box3D_SubGrid": [
+        1,
+        1,
+        2
+      ],
+      "pixelSize": [
+        32,
+        34
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.1176
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_21",
+      "name_vi": "Bộ sách bìa cứng dựng",
+      "room": "02_LivingRoom",
+      "relativePath": "Items_3D/02_LivingRoom/IT_21_Books_UprightSet.png",
+      "countInHouse": 3,
+      "box3D_SubGrid": [
+        2,
+        1,
+        2
+      ],
+      "pixelSize": [
+        40,
+        44
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.0909
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_22",
+      "name_vi": "Sách mở & Sổ lò xo",
+      "room": "02_LivingRoom",
+      "relativePath": "Items_3D/02_LivingRoom/IT_22_OpenBook_SpiralPad.png",
+      "countInHouse": 1,
+      "box3D_SubGrid": [
+        2,
+        1,
+        1
+      ],
+      "pixelSize": [
+        46,
+        30
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.1333
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_23",
+      "name_vi": "Chồng hộp Board Game",
+      "room": "02_LivingRoom",
+      "relativePath": "Items_3D/02_LivingRoom/IT_23_BoardGames_Stack.png",
+      "countInHouse": 2,
+      "box3D_SubGrid": [
+        2,
+        2,
+        2
+      ],
+      "pixelSize": [
+        45,
+        40
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.1
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_24",
+      "name_vi": "Chăn dệt thổ cẩm gấp",
+      "room": "02_LivingRoom",
+      "relativePath": "Items_3D/02_LivingRoom/IT_24_ThrowBlanket_Folded.png",
+      "countInHouse": 1,
+      "box3D_SubGrid": [
+        2,
+        1,
+        1
+      ],
+      "pixelSize": [
+        46,
+        35
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.1143
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_25",
+      "name_vi": "Gối tựa Sofa đất nung",
+      "room": "02_LivingRoom",
+      "relativePath": "Items_3D/02_LivingRoom/IT_25_SofaCushion_Terra.png",
+      "countInHouse": 2,
+      "box3D_SubGrid": [
+        1,
+        1,
+        1
+      ],
+      "pixelSize": [
+        31,
+        34
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.1176
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_26",
+      "name_vi": "Điều khiển TV",
+      "room": "02_LivingRoom",
+      "relativePath": "Items_3D/02_LivingRoom/IT_26_TVRemote_Black.png",
+      "countInHouse": 1,
+      "box3D_SubGrid": [
+        1,
+        1,
+        1
+      ],
+      "pixelSize": [
+        27,
+        22
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.1818
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_27",
+      "name_vi": "Loa Bluetooth xanh-gỗ",
+      "room": "02_LivingRoom",
+      "relativePath": "Items_3D/02_LivingRoom/IT_27_Speaker_Bluetooth.png",
+      "countInHouse": 1,
+      "box3D_SubGrid": [
+        1,
+        1,
+        1
+      ],
+      "pixelSize": [
+        34,
+        28
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.1429
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_28",
+      "name_vi": "Chậu trầu bà rủ",
+      "room": "02_LivingRoom",
+      "relativePath": "Items_3D/02_LivingRoom/IT_28_Plant_TrailingPothos.png",
+      "countInHouse": 3,
+      "box3D_SubGrid": [
+        1,
+        1,
+        2
+      ],
+      "pixelSize": [
+        38,
+        46
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.087
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_29",
+      "name_vi": "Mô hình khủng long",
+      "room": "02_LivingRoom",
+      "relativePath": "Items_3D/02_LivingRoom/IT_29_Figurine_GreenDino.png",
+      "countInHouse": 2,
+      "box3D_SubGrid": [
+        1,
+        1,
+        1
+      ],
+      "pixelSize": [
+        30,
+        31
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.129
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_30",
+      "name_vi": "Tranh nghệ thuật khung",
+      "room": "02_LivingRoom",
+      "relativePath": "Items_3D/02_LivingRoom/IT_30_Poster_MidCenturyArt.png",
+      "countInHouse": 2,
+      "box3D_SubGrid": [
+        2,
+        1,
+        3
+      ],
+      "pixelSize": [
+        31,
+        50
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.08
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_31",
+      "name_vi": "Khung ảnh Minh-Lan",
+      "room": "02_LivingRoom",
+      "relativePath": "Items_3D/02_LivingRoom/IT_31_PhotoFrame_Couple.png",
+      "countInHouse": 1,
+      "box3D_SubGrid": [
+        1,
+        1,
+        2
+      ],
+      "pixelSize": [
+        27,
+        32
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.125
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_32",
+      "name_vi": "Ống mây đựng ô dù",
+      "room": "02_LivingRoom",
+      "relativePath": "Items_3D/02_LivingRoom/IT_32_UmbrellaStand_Wicker.png",
+      "countInHouse": 1,
+      "box3D_SubGrid": [
+        1,
+        1,
+        3
+      ],
+      "pixelSize": [
+        23,
+        54
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.0741
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_33",
+      "name_vi": "Hộp khăn giấy gỗ",
+      "room": "02_LivingRoom",
+      "relativePath": "Items_3D/02_LivingRoom/IT_33_TissueBox_Walnut.png",
+      "countInHouse": 1,
+      "box3D_SubGrid": [
+        1,
+        1,
+        1
+      ],
+      "pixelSize": [
+        31,
+        30
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.1333
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_34",
+      "name_vi": "Bộ bình trà & chén",
+      "room": "02_LivingRoom",
+      "relativePath": "Items_3D/02_LivingRoom/IT_34_Teapot_CoasterSet.png",
+      "countInHouse": 1,
+      "box3D_SubGrid": [
+        1,
+        1,
+        1
+      ],
+      "pixelSize": [
+        36,
+        26
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.1538
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_35",
+      "name_vi": "Đồng hồ treo tường",
+      "room": "02_LivingRoom",
+      "relativePath": "Items_3D/02_LivingRoom/IT_35_WallClock_OakWood.png",
+      "countInHouse": 1,
+      "box3D_SubGrid": [
+        2,
+        1,
+        2
+      ],
+      "pixelSize": [
+        32,
+        38
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.1053
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_00",
+      "name_vi": "Ô dù gập Hành lang",
+      "room": "02_LivingRoom",
+      "relativePath": "Items_3D/02_LivingRoom/IT_00_Umbrella_NavySingle.png",
+      "countInHouse": 1,
+      "box3D_SubGrid": [
+        1,
+        1,
+        2
+      ],
+      "pixelSize": [
+        18,
+        48
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.0833
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_36",
+      "name_vi": "Lò vi sóng đen-inox",
+      "room": "03_Kitchen",
+      "relativePath": "Items_3D/03_Kitchen/IT_36_Microwave_BlackSteel.png",
+      "countInHouse": 1,
+      "box3D_SubGrid": [
+        2,
+        2,
+        2
+      ],
+      "pixelSize": [
+        50,
+        44
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.0909
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_37",
+      "name_vi": "Máy nướng bánh mì",
+      "room": "03_Kitchen",
+      "relativePath": "Items_3D/03_Kitchen/IT_37_Toaster_RetroCream.png",
+      "countInHouse": 1,
+      "box3D_SubGrid": [
+        1,
+        1,
+        1
+      ],
+      "pixelSize": [
+        30,
+        32
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.125
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_38",
+      "name_vi": "Ấm đun siêu tốc inox",
+      "room": "03_Kitchen",
+      "relativePath": "Items_3D/03_Kitchen/IT_38_Kettle_ElectricSteel.png",
+      "countInHouse": 1,
+      "box3D_SubGrid": [
+        1,
+        1,
+        2
+      ],
+      "pixelSize": [
+        28,
+        36
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.1111
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_39",
+      "name_vi": "Cuộn giấy ăn đế gỗ",
+      "room": "03_Kitchen",
+      "relativePath": "Items_3D/03_Kitchen/IT_39_PaperTowel_WoodStand.png",
+      "countInHouse": 1,
+      "box3D_SubGrid": [
+        1,
+        1,
+        2
+      ],
+      "pixelSize": [
+        22,
+        40
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.1
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_40",
+      "name_vi": "Nồi gang đất nung",
+      "room": "03_Kitchen",
+      "relativePath": "Items_3D/03_Kitchen/IT_40_DutchOven_Terracotta.png",
+      "countInHouse": 1,
+      "box3D_SubGrid": [
+        2,
+        2,
+        2
+      ],
+      "pixelSize": [
+        44,
+        31
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.129
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_41",
+      "name_vi": "Chảo chống dính gỗ",
+      "room": "03_Kitchen",
+      "relativePath": "Items_3D/03_Kitchen/IT_41_FryingPan_WoodHandle.png",
+      "countInHouse": 1,
+      "box3D_SubGrid": [
+        2,
+        2,
+        1
+      ],
+      "pixelSize": [
+        48,
+        35
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.1143
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_42",
+      "name_vi": "Chồng đĩa sứ xanh",
+      "room": "03_Kitchen",
+      "relativePath": "Items_3D/03_Kitchen/IT_42_Plates_BlueRimStack.png",
+      "countInHouse": 2,
+      "box3D_SubGrid": [
+        2,
+        2,
+        1
+      ],
+      "pixelSize": [
+        38,
+        30
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.1333
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_43",
+      "name_vi": "Chồng bát men lam",
+      "room": "03_Kitchen",
+      "relativePath": "Items_3D/03_Kitchen/IT_43_Bowls_IndigoStack.png",
+      "countInHouse": 2,
+      "box3D_SubGrid": [
+        1,
+        1,
+        2
+      ],
+      "pixelSize": [
+        29,
+        32
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.125
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_44",
+      "name_vi": "Cốc gốm & Ly nước",
+      "room": "03_Kitchen",
+      "relativePath": "Items_3D/03_Kitchen/IT_44_Mug_And_WaterGlass.png",
+      "countInHouse": 3,
+      "box3D_SubGrid": [
+        1,
+        1,
+        2
+      ],
+      "pixelSize": [
+        34,
+        25
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.16
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_45",
+      "name_vi": "Muối tiêu & Dầu ô-liu",
+      "room": "03_Kitchen",
+      "relativePath": "Items_3D/03_Kitchen/IT_45_Seasoning_SaltOilSet.png",
+      "countInHouse": 1,
+      "box3D_SubGrid": [
+        1,
+        1,
+        2
+      ],
+      "pixelSize": [
+        36,
+        36
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.1111
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_46",
+      "name_vi": "Thớt gỗ & Đế dao",
+      "room": "03_Kitchen",
+      "relativePath": "Items_3D/03_Kitchen/IT_46_CuttingBoard_Knives.png",
+      "countInHouse": 1,
+      "box3D_SubGrid": [
+        2,
+        1,
+        2
+      ],
+      "pixelSize": [
+        38,
+        42
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.0952
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_47",
+      "name_vi": "Nước rửa bát & Bọt",
+      "room": "03_Kitchen",
+      "relativePath": "Items_3D/03_Kitchen/IT_47_DishSoap_Sponge.png",
+      "countInHouse": 1,
+      "box3D_SubGrid": [
+        1,
+        1,
+        1
+      ],
+      "pixelSize": [
+        32,
+        35
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.1143
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_48",
+      "name_vi": "Ngũ cốc, Trà, Cà phê",
+      "room": "03_Kitchen",
+      "relativePath": "Items_3D/03_Kitchen/IT_48_Pantry_CerealTeaJar.png",
+      "countInHouse": 2,
+      "box3D_SubGrid": [
+        1,
+        1,
+        2
+      ],
+      "pixelSize": [
+        40,
+        37
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.1081
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_49",
+      "name_vi": "Thùng rác đạp chân",
+      "room": "03_Kitchen",
+      "relativePath": "Items_3D/03_Kitchen/IT_49_TrashBin_MiniPedal.png",
+      "countInHouse": 1,
+      "box3D_SubGrid": [
+        1,
+        1,
+        2
+      ],
+      "pixelSize": [
+        31,
+        44
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.0909
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_50",
+      "name_vi": "Bát hoa quả tươi",
+      "room": "03_Kitchen",
+      "relativePath": "Items_3D/03_Kitchen/IT_50_FruitBowl_Fresh.png",
+      "countInHouse": 1,
+      "box3D_SubGrid": [
+        2,
+        2,
+        1
+      ],
+      "pixelSize": [
+        37,
+        34
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.1176
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_51",
+      "name_vi": "Cuộn giấy VS đơn",
+      "room": "04_Bathroom",
+      "relativePath": "Items_3D/04_Bathroom/IT_51_ToiletPaper_Single.png",
+      "countInHouse": 2,
+      "box3D_SubGrid": [
+        1,
+        1,
+        1
+      ],
+      "pixelSize": [
+        21,
+        26
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.1538
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_52",
+      "name_vi": "Chồng 3 cuộn giấy VS",
+      "room": "04_Bathroom",
+      "relativePath": "Items_3D/04_Bathroom/IT_52_ToiletPaper_3Stack.png",
+      "countInHouse": 1,
+      "box3D_SubGrid": [
+        1,
+        1,
+        2
+      ],
+      "pixelSize": [
+        31,
+        36
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.1111
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_53",
+      "name_vi": "Khăn tắm xanh treo",
+      "room": "04_Bathroom",
+      "relativePath": "Items_3D/04_Bathroom/IT_53_Towel_HangingBlue.png",
+      "countInHouse": 1,
+      "box3D_SubGrid": [
+        2,
+        1,
+        2
+      ],
+      "pixelSize": [
+        35,
+        38
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.1053
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_54",
+      "name_vi": "Chồng khăn cotton gấp",
+      "room": "04_Bathroom",
+      "relativePath": "Items_3D/04_Bathroom/IT_54_Towels_FoldedStack.png",
+      "countInHouse": 2,
+      "box3D_SubGrid": [
+        2,
+        1,
+        1
+      ],
+      "pixelSize": [
+        33,
+        34
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.1176
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_55",
+      "name_vi": "Cốc bàn chải & Kem",
+      "room": "04_Bathroom",
+      "relativePath": "Items_3D/04_Bathroom/IT_55_ToothbrushCup_Paste.png",
+      "countInHouse": 1,
+      "box3D_SubGrid": [
+        1,
+        1,
+        2
+      ],
+      "pixelSize": [
+        21,
+        36
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.1111
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_56",
+      "name_vi": "Cặp dầu gội & dầu xả",
+      "room": "04_Bathroom",
+      "relativePath": "Items_3D/04_Bathroom/IT_56_Shampoo_CondPair.png",
+      "countInHouse": 1,
+      "box3D_SubGrid": [
+        1,
+        1,
+        2
+      ],
+      "pixelSize": [
+        28,
+        36
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.1111
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_57",
+      "name_vi": "Khay xà phòng & Kem",
+      "room": "04_Bathroom",
+      "relativePath": "Items_3D/04_Bathroom/IT_57_VanityTray_Skincare.png",
+      "countInHouse": 1,
+      "box3D_SubGrid": [
+        1,
+        1,
+        2
+      ],
+      "pixelSize": [
+        38,
+        34
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.1176
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_58",
+      "name_vi": "Tẩy rửa & Nước giặt",
+      "room": "04_Bathroom",
+      "relativePath": "Items_3D/04_Bathroom/IT_58_Detergent_SpraySet.png",
+      "countInHouse": 2,
+      "box3D_SubGrid": [
+        1,
+        1,
+        2
+      ],
+      "pixelSize": [
+        36,
+        40
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.1
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_59",
+      "name_vi": "Thảm chân phòng tắm",
+      "room": "04_Bathroom",
+      "relativePath": "Items_3D/04_Bathroom/IT_59_BathMat_WovenRug.png",
+      "countInHouse": 1,
+      "box3D_SubGrid": [
+        2,
+        1,
+        1
+      ],
+      "pixelSize": [
+        49,
+        32
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.125
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "IT_60",
+      "name_vi": "Máy sấy & Lược tóc",
+      "room": "04_Bathroom",
+      "relativePath": "Items_3D/04_Bathroom/IT_60_HairDryer_Brush.png",
+      "countInHouse": 1,
+      "box3D_SubGrid": [
+        1,
+        1,
+        1
+      ],
+      "pixelSize": [
+        36,
+        30
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.1333
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "SYS_01",
+      "name_vi": "Thùng kraft lớn (Đóng)",
+      "room": "05_Boxes_Trash",
+      "relativePath": "Items_3D/05_Boxes_Trash/SYS_01_Box_Kraft_Closed.png",
+      "countInHouse": 6,
+      "box3D_SubGrid": [
+        2,
+        2,
+        2
+      ],
+      "pixelSize": [
+        52,
+        58
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.069
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "SYS_02",
+      "name_vi": "Thùng kraft lớn (Mở)",
+      "room": "05_Boxes_Trash",
+      "relativePath": "Items_3D/05_Boxes_Trash/SYS_02_Box_Kraft_Open.png",
+      "countInHouse": 6,
+      "box3D_SubGrid": [
+        2,
+        2,
+        2
+      ],
+      "pixelSize": [
+        59,
+        58
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.069
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "SYS_03",
+      "name_vi": "Thùng kraft nhỏ (Mở)",
+      "room": "05_Boxes_Trash",
+      "relativePath": "Items_3D/05_Boxes_Trash/SYS_03_Box_Kraft_SmallOpen.png",
+      "countInHouse": 4,
+      "box3D_SubGrid": [
+        1,
+        1,
+        1
+      ],
+      "pixelSize": [
+        44,
+        40
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.1
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "SYS_04",
+      "name_vi": "Giấy vụn vò nhăn",
+      "room": "05_Boxes_Trash",
+      "relativePath": "Items_3D/05_Boxes_Trash/SYS_04_Trash_CrumpledPaper.png",
+      "countInHouse": 4,
+      "box3D_SubGrid": [
+        1,
+        1,
+        1
+      ],
+      "pixelSize": [
+        23,
+        22
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.1818
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "SYS_05",
+      "name_vi": "Vỏ bim bim & Lon nước",
+      "room": "05_Boxes_Trash",
+      "relativePath": "Items_3D/05_Boxes_Trash/SYS_05_Trash_WrapperCan.png",
+      "countInHouse": 3,
+      "box3D_SubGrid": [
+        1,
+        1,
+        1
+      ],
+      "pixelSize": [
+        32,
+        21
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.1905
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "SYS_06",
+      "name_vi": "Chai nhựa rỗng bóp méo",
+      "room": "05_Boxes_Trash",
+      "relativePath": "Items_3D/05_Boxes_Trash/SYS_06_Trash_CrushedBottle.png",
+      "countInHouse": 2,
+      "box3D_SubGrid": [
+        1,
+        1,
+        1
+      ],
+      "pixelSize": [
+        32,
+        22
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.1818
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "SYS_07",
+      "name_vi": "Cục bụi sàn nhà",
+      "room": "05_Boxes_Trash",
+      "relativePath": "Items_3D/05_Boxes_Trash/SYS_07_Dust_BunnyClump.png",
+      "countInHouse": 2,
+      "box3D_SubGrid": [
+        1,
+        1,
+        1
+      ],
+      "pixelSize": [
+        28,
+        20
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.2
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "SYS_08",
+      "name_vi": "Vết bụi dấu giày cửa",
+      "room": "05_Boxes_Trash",
+      "relativePath": "Items_3D/05_Boxes_Trash/SYS_08_Stain_MudFootprint.png",
+      "countInHouse": 1,
+      "box3D_SubGrid": [
+        1,
+        1,
+        1
+      ],
+      "pixelSize": [
+        31,
+        26
+      ],
+      "pivotNormalized": [
+        0.5,
+        0.1538
+      ],
+      "ppu": 64
+    }
+  ]
+}

@@ -1,0 +1,677 @@
+{
+  "version": "BeOCD v6 Layer-3 CloseUp_OCD",
+  "cabinetCanvasPx": [
+    360,
+    240
+  ],
+  "hangingShirtHeightPx": 148,
+  "sockHeightPx": 64,
+  "sockDirection": "100% bottom-left",
+  "bookHeightsPx": [
+    66,
+    86,
+    106,
+    126
+  ],
+  "bathBottleHeightsPx": [
+    48,
+    64,
+    80,
+    96
+  ],
+  "qa": {
+    "totalPngs": 65,
+    "nonRgba": 0,
+    "semiAlpha": 0,
+    "pureBlack": 0,
+    "passed": true
+  },
+  "cabinets": {
+    "OCD_01": {
+      "title": "Tủ quần áo Phòng Ngủ (Thanh treo ngang)",
+      "file": "CloseUp_OCD/00_Cabinets_360x240/BG_OCD01_Wardrobe.png"
+    },
+    "OCD_02": {
+      "title": "Ngăn kéo Tất 2×2 (Phòng Ngủ)",
+      "file": "CloseUp_OCD/00_Cabinets_360x240/BG_OCD02_SockDrawer.png"
+    },
+    "OCD_03": {
+      "title": "Ngăn kéo Bàn học 3 khu (Phòng Ngủ)",
+      "file": "CloseUp_OCD/00_Cabinets_360x240/BG_OCD03_DeskDrawer.png"
+    },
+    "OCD_04": {
+      "title": "Kệ sách 1 ngăn (Phòng Khách)",
+      "file": "CloseUp_OCD/00_Cabinets_360x240/BG_OCD04_Bookshelf.png"
+    },
+    "OCD_05A": {
+      "title": "Tủ bát đĩa 2 tầng (Nhà Bếp)",
+      "file": "CloseUp_OCD/00_Cabinets_360x240/BG_OCD05A_DishCabinet.png"
+    },
+    "OCD_05B": {
+      "title": "Khay muỗng đũa 4 rãnh (Nhà Bếp)",
+      "file": "CloseUp_OCD/00_Cabinets_360x240/BG_OCD05B_CutleryTray.png"
+    },
+    "OCD_06": {
+      "title": "Tủ gương 2 tầng kính (Phòng Tắm)",
+      "file": "CloseUp_OCD/00_Cabinets_360x240/BG_OCD06_MirrorCabinet.png"
+    }
+  },
+  "items": [
+    {
+      "id": "SH_01",
+      "name_vi": "Áo sơ mi Đỏ đất #1",
+      "cabinet": "OCD_01",
+      "relativePath": "CloseUp_OCD/01_Wardrobe_Shirts/SH_01_Shirt_Terracotta_A.png",
+      "pixelSize": [
+        63,
+        150
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "SH_02",
+      "name_vi": "Áo sơ mi Đỏ đất #2",
+      "cabinet": "OCD_01",
+      "relativePath": "CloseUp_OCD/01_Wardrobe_Shirts/SH_02_Shirt_Terracotta_B.png",
+      "pixelSize": [
+        63,
+        150
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "SH_03",
+      "name_vi": "Áo Vàng mù tạt #1",
+      "cabinet": "OCD_01",
+      "relativePath": "CloseUp_OCD/01_Wardrobe_Shirts/SH_03_Shirt_Mustard_A.png",
+      "pixelSize": [
+        63,
+        150
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "SH_04",
+      "name_vi": "Áo Vàng mù tạt #2",
+      "cabinet": "OCD_01",
+      "relativePath": "CloseUp_OCD/01_Wardrobe_Shirts/SH_04_Shirt_Mustard_B.png",
+      "pixelSize": [
+        63,
+        150
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "SH_05",
+      "name_vi": "Áo sơ mi Xanh rêu #1",
+      "cabinet": "OCD_01",
+      "relativePath": "CloseUp_OCD/01_Wardrobe_Shirts/SH_05_Shirt_Olive_A.png",
+      "pixelSize": [
+        63,
+        150
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "SH_06",
+      "name_vi": "Áo sơ mi Xanh rêu #2",
+      "cabinet": "OCD_01",
+      "relativePath": "CloseUp_OCD/01_Wardrobe_Shirts/SH_06_Shirt_Olive_B.png",
+      "pixelSize": [
+        63,
+        150
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "SH_07",
+      "name_vi": "Áo sơ mi Xanh navy #1",
+      "cabinet": "OCD_01",
+      "relativePath": "CloseUp_OCD/01_Wardrobe_Shirts/SH_07_Shirt_Navy_A.png",
+      "pixelSize": [
+        63,
+        150
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "SH_08",
+      "name_vi": "Áo sơ mi Xanh navy #2",
+      "cabinet": "OCD_01",
+      "relativePath": "CloseUp_OCD/01_Wardrobe_Shirts/SH_08_Shirt_Navy_B.png",
+      "pixelSize": [
+        63,
+        150
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "SK_01",
+      "name_vi": "Tất sọc đỏ đất #1",
+      "cabinet": "OCD_02",
+      "relativePath": "CloseUp_OCD/02_SockDrawer/SK_01_Sock_StripeRed_A.png",
+      "pixelSize": [
+        55,
+        66
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "SK_02",
+      "name_vi": "Tất sọc đỏ đất #2",
+      "cabinet": "OCD_02",
+      "relativePath": "CloseUp_OCD/02_SockDrawer/SK_02_Sock_StripeRed_B.png",
+      "pixelSize": [
+        55,
+        66
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "SK_03",
+      "name_vi": "Tất chấm bi vàng #1",
+      "cabinet": "OCD_02",
+      "relativePath": "CloseUp_OCD/02_SockDrawer/SK_03_Sock_DotMustard_A.png",
+      "pixelSize": [
+        55,
+        66
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "SK_04",
+      "name_vi": "Tất chấm bi vàng #2",
+      "cabinet": "OCD_02",
+      "relativePath": "CloseUp_OCD/02_SockDrawer/SK_04_Sock_DotMustard_B.png",
+      "pixelSize": [
+        55,
+        66
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "SK_05",
+      "name_vi": "Tất gân xanh rêu #1",
+      "cabinet": "OCD_02",
+      "relativePath": "CloseUp_OCD/02_SockDrawer/SK_05_Sock_RibOlive_A.png",
+      "pixelSize": [
+        55,
+        66
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "SK_06",
+      "name_vi": "Tất gân xanh rêu #2",
+      "cabinet": "OCD_02",
+      "relativePath": "CloseUp_OCD/02_SockDrawer/SK_06_Sock_RibOlive_B.png",
+      "pixelSize": [
+        54,
+        66
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "SK_07",
+      "name_vi": "Tất quả trám navy #1",
+      "cabinet": "OCD_02",
+      "relativePath": "CloseUp_OCD/02_SockDrawer/SK_07_Sock_ArgyleNavy_A.png",
+      "pixelSize": [
+        55,
+        66
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "SK_08",
+      "name_vi": "Tất quả trám navy #2",
+      "cabinet": "OCD_02",
+      "relativePath": "CloseUp_OCD/02_SockDrawer/SK_08_Sock_ArgyleNavy_B.png",
+      "pixelSize": [
+        54,
+        66
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "DK_01",
+      "name_vi": "Bút gel đỏ đất",
+      "cabinet": "OCD_03",
+      "relativePath": "CloseUp_OCD/03_DeskDrawer/DK_01_Pen_Terracotta.png",
+      "pixelSize": [
+        15,
+        78
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "DK_02",
+      "name_vi": "Bút chì vàng gỗ",
+      "cabinet": "OCD_03",
+      "relativePath": "CloseUp_OCD/03_DeskDrawer/DK_02_Pencil_Mustard.png",
+      "pixelSize": [
+        11,
+        80
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "DK_03",
+      "name_vi": "Bút dạ xanh rêu",
+      "cabinet": "OCD_03",
+      "relativePath": "CloseUp_OCD/03_DeskDrawer/DK_03_Marker_Olive.png",
+      "pixelSize": [
+        17,
+        78
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "DK_04",
+      "name_vi": "Bút bi xanh navy",
+      "cabinet": "OCD_03",
+      "relativePath": "CloseUp_OCD/03_DeskDrawer/DK_04_Pen_Navy.png",
+      "pixelSize": [
+        14,
+        78
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "DK_05",
+      "name_vi": "Thước gỗ sồi",
+      "cabinet": "OCD_03",
+      "relativePath": "CloseUp_OCD/03_DeskDrawer/DK_05_Ruler_OakWood.png",
+      "pixelSize": [
+        21,
+        88
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "DK_06",
+      "name_vi": "Vở lò xo xanh navy",
+      "cabinet": "OCD_03",
+      "relativePath": "CloseUp_OCD/03_DeskDrawer/DK_06_Notebook_Navy.png",
+      "pixelSize": [
+        74,
+        86
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "DK_07",
+      "name_vi": "Vở khâu bìa kraft",
+      "cabinet": "OCD_03",
+      "relativePath": "CloseUp_OCD/03_DeskDrawer/DK_07_Notebook_Kraft.png",
+      "pixelSize": [
+        67,
+        86
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "DK_08",
+      "name_vi": "Cục tẩy hồng-xanh",
+      "cabinet": "OCD_03",
+      "relativePath": "CloseUp_OCD/03_DeskDrawer/DK_08_Eraser_PinkBlue.png",
+      "pixelSize": [
+        24,
+        46
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "DK_09",
+      "name_vi": "Kéo thủ công đỏ",
+      "cabinet": "OCD_03",
+      "relativePath": "CloseUp_OCD/03_DeskDrawer/DK_09_Scissors_Red.png",
+      "pixelSize": [
+        39,
+        76
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "DK_10",
+      "name_vi": "Dây cáp USB cuộn",
+      "cabinet": "OCD_03",
+      "relativePath": "CloseUp_OCD/03_DeskDrawer/DK_10_USB_CoiledCable.png",
+      "pixelSize": [
+        68,
+        53
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "BK_01",
+      "name_vi": "Sách Đỏ đất (Cỡ S 66px)",
+      "cabinet": "OCD_04",
+      "relativePath": "CloseUp_OCD/04_Bookshelf/BK_01_Book_Terra_H66.png",
+      "pixelSize": [
+        24,
+        68
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "BK_02",
+      "name_vi": "Sách Đỏ đất (Cỡ XL 126px)",
+      "cabinet": "OCD_04",
+      "relativePath": "CloseUp_OCD/04_Bookshelf/BK_02_Book_Terra_H126.png",
+      "pixelSize": [
+        38,
+        128
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "BK_03",
+      "name_vi": "Sách Vàng (Cỡ S 66px)",
+      "cabinet": "OCD_04",
+      "relativePath": "CloseUp_OCD/04_Bookshelf/BK_03_Book_Mustard_H66.png",
+      "pixelSize": [
+        25,
+        68
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "BK_04",
+      "name_vi": "Sách Vàng (Cỡ M 86px)",
+      "cabinet": "OCD_04",
+      "relativePath": "CloseUp_OCD/04_Bookshelf/BK_04_Book_Mustard_H86.png",
+      "pixelSize": [
+        30,
+        88
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "BK_05",
+      "name_vi": "Sách Rêu (Cỡ M 86px)",
+      "cabinet": "OCD_04",
+      "relativePath": "CloseUp_OCD/04_Bookshelf/BK_05_Book_Olive_H86.png",
+      "pixelSize": [
+        31,
+        88
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "BK_06",
+      "name_vi": "Sách Rêu (Cỡ L 106px)",
+      "cabinet": "OCD_04",
+      "relativePath": "CloseUp_OCD/04_Bookshelf/BK_06_Book_Olive_H106.png",
+      "pixelSize": [
+        32,
+        108
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "BK_07",
+      "name_vi": "Sách Navy (Cỡ L 106px)",
+      "cabinet": "OCD_04",
+      "relativePath": "CloseUp_OCD/04_Bookshelf/BK_07_Book_Navy_H106.png",
+      "pixelSize": [
+        34,
+        108
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "BK_08",
+      "name_vi": "Sách Navy (XL 126px)",
+      "cabinet": "OCD_04",
+      "relativePath": "CloseUp_OCD/04_Bookshelf/BK_08_Book_Navy_H126.png",
+      "pixelSize": [
+        46,
+        128
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "DS_01",
+      "name_vi": "Đĩa sứ lớn #1 (74px)",
+      "cabinet": "OCD_05A",
+      "relativePath": "CloseUp_OCD/05_Kitchen_OCD/DS_01_Plate_Large_A.png",
+      "pixelSize": [
+        75,
+        76
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "DS_02",
+      "name_vi": "Đĩa sứ lớn #2 (74px)",
+      "cabinet": "OCD_05A",
+      "relativePath": "CloseUp_OCD/05_Kitchen_OCD/DS_02_Plate_Large_B.png",
+      "pixelSize": [
+        75,
+        76
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "DS_03",
+      "name_vi": "Đĩa sứ nhỏ #1 (56px)",
+      "cabinet": "OCD_05A",
+      "relativePath": "CloseUp_OCD/05_Kitchen_OCD/DS_03_Plate_Small_A.png",
+      "pixelSize": [
+        59,
+        58
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "DS_04",
+      "name_vi": "Đĩa sứ nhỏ #2 (56px)",
+      "cabinet": "OCD_05A",
+      "relativePath": "CloseUp_OCD/05_Kitchen_OCD/DS_04_Plate_Small_B.png",
+      "pixelSize": [
+        59,
+        58
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "DS_05",
+      "name_vi": "Bát men lam #1 (58px)",
+      "cabinet": "OCD_05A",
+      "relativePath": "CloseUp_OCD/05_Kitchen_OCD/DS_05_Bowl_Indigo_A.png",
+      "pixelSize": [
+        58,
+        44
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "DS_06",
+      "name_vi": "Bát men lam #2 (58px)",
+      "cabinet": "OCD_05A",
+      "relativePath": "CloseUp_OCD/05_Kitchen_OCD/DS_06_Bowl_Indigo_B.png",
+      "pixelSize": [
+        59,
+        44
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "DS_07",
+      "name_vi": "Cốc mèo kem (54px)",
+      "cabinet": "OCD_05A",
+      "relativePath": "CloseUp_OCD/05_Kitchen_OCD/DS_07_Mug_CatCream.png",
+      "pixelSize": [
+        57,
+        54
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "DS_08",
+      "name_vi": "Cốc mèo xanh rêu (54px)",
+      "cabinet": "OCD_05A",
+      "relativePath": "CloseUp_OCD/05_Kitchen_OCD/DS_08_Mug_CatSage.png",
+      "pixelSize": [
+        57,
+        54
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "CT_01",
+      "name_vi": "Muỗng inox #1",
+      "cabinet": "OCD_05B",
+      "relativePath": "CloseUp_OCD/05_Kitchen_OCD/CT_01_Spoon_Steel_A.png",
+      "pixelSize": [
+        32,
+        126
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "CT_02",
+      "name_vi": "Muỗng inox #2",
+      "cabinet": "OCD_05B",
+      "relativePath": "CloseUp_OCD/05_Kitchen_OCD/CT_02_Spoon_Steel_B.png",
+      "pixelSize": [
+        33,
+        126
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "CT_03",
+      "name_vi": "Nĩa inox #1",
+      "cabinet": "OCD_05B",
+      "relativePath": "CloseUp_OCD/05_Kitchen_OCD/CT_03_Fork_Steel_A.png",
+      "pixelSize": [
+        24,
+        126
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "CT_04",
+      "name_vi": "Nĩa inox #2",
+      "cabinet": "OCD_05B",
+      "relativePath": "CloseUp_OCD/05_Kitchen_OCD/CT_04_Fork_Steel_B.png",
+      "pixelSize": [
+        25,
+        126
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "CT_05",
+      "name_vi": "Đôi đũa tre sáng",
+      "cabinet": "OCD_05B",
+      "relativePath": "CloseUp_OCD/05_Kitchen_OCD/CT_05_Chopsticks_Bamboo.png",
+      "pixelSize": [
+        21,
+        140
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "CT_06",
+      "name_vi": "Đôi đũa gỗ óc chó",
+      "cabinet": "OCD_05B",
+      "relativePath": "CloseUp_OCD/05_Kitchen_OCD/CT_06_Chopsticks_Walnut.png",
+      "pixelSize": [
+        21,
+        140
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "CT_07",
+      "name_vi": "Dao bếp inox cán gỗ",
+      "cabinet": "OCD_05B",
+      "relativePath": "CloseUp_OCD/05_Kitchen_OCD/CT_07_ChefKnife_Steel.png",
+      "pixelSize": [
+        28,
+        144
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "CT_08",
+      "name_vi": "Vá gỗ nấu ăn",
+      "cabinet": "OCD_05B",
+      "relativePath": "CloseUp_OCD/05_Kitchen_OCD/CT_08_Ladle_OakWood.png",
+      "pixelSize": [
+        40,
+        130
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "BT_01",
+      "name_vi": "Lọ Serum nhỏ (48px)",
+      "cabinet": "OCD_06",
+      "relativePath": "CloseUp_OCD/06_Bathroom_Mirror/BT_01_Bottle_XS_48px.png",
+      "pixelSize": [
+        21,
+        50
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "BT_02",
+      "name_vi": "Chai Sữa rửa mặt (64px)",
+      "cabinet": "OCD_06",
+      "relativePath": "CloseUp_OCD/06_Bathroom_Mirror/BT_02_Bottle_S_64px.png",
+      "pixelSize": [
+        25,
+        66
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "BT_03",
+      "name_vi": "Chai Toner xanh (80px)",
+      "cabinet": "OCD_06",
+      "relativePath": "CloseUp_OCD/06_Bathroom_Mirror/BT_03_Bottle_M_80px.png",
+      "pixelSize": [
+        25,
+        82
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "BT_04",
+      "name_vi": "Chai Dầu gội lớn (96px)",
+      "cabinet": "OCD_06",
+      "relativePath": "CloseUp_OCD/06_Bathroom_Mirror/BT_04_Bottle_L_96px.png",
+      "pixelSize": [
+        33,
+        98
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "BT_05",
+      "name_vi": "Cốc bàn chải (60px)",
+      "cabinet": "OCD_06",
+      "relativePath": "CloseUp_OCD/06_Bathroom_Mirror/BT_05_ToothbrushCup_60px.png",
+      "pixelSize": [
+        33,
+        60
+      ],
+      "ppu": 64
+    },
+    {
+      "id": "BT_06",
+      "name_vi": "Hộp & Tuýp kem ĐR",
+      "cabinet": "OCD_06",
+      "relativePath": "CloseUp_OCD/06_Bathroom_Mirror/BT_06_ToothpasteBox_78px.png",
+      "pixelSize": [
+        80,
+        40
+      ],
+      "ppu": 64
+    }
+  ]
+}

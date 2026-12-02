@@ -1,46 +1,48 @@
-# TÀI LIỆU THIẾT KẾ GAME (GDD v2.1 — CHUẨN 12 PHẦN)
+# TÀI LIỆU THIẾT KẾ GAME (GDD v3.1 — CHUẨN 12 PHẦN)
 # TÊN GAME: BeOCD
 
 | Thông tin tài liệu | Chi tiết |
 |---|---|
 | **Tên dự án** | **BeOCD** *(Trò chơi dọn dẹp & giải đố sắp xếp ngăn nắp 2.5D Isometric)* |
-| **Phiên bản tài liệu** | `v2.1` — Tài liệu sống (*Living Document — cập nhật xuyên suốt quá trình làm game*) |
+| **Phiên bản tài liệu** | `v3.1` — **Khôi phục trọn vẹn bố cục Ngôi nhà liền khối + Lối chơi 3 Tầng gốc của BeOCD**, kết hợp **Mỹ thuật chân thực (*Grounded Unpacking Pixel Art*)** và **Mật độ đồ vật dày đặc chuẩn *Unpacking* (~150 vật thể tương tác)** |
 | **Bối cảnh phát triển** | Đồ án môn học — Nhóm **4 thành viên** |
-| **Nền tảng & Công cụ** | PC (Windows) — **Unity 2D (URP)** *(Unity `6000.6.0f1` — bộ dựng hình 2D có ánh sáng ấm cúng)* |
+| **Nền tảng & Công cụ** | PC (Windows) — **Unity 2D (URP)** *(Unity `6000.6.0f1` — Pixel Perfect Camera + URP 2D Light)* |
 | **Ngôn ngữ trong game** | **Tiếng Việt 100%** |
-| **Phạm vi bản đầu (MVP)** | **MVP** *(phiên bản hoàn chỉnh gọn nhẹ đầu tiên)*: **Ngôi nhà #1 hoàn chỉnh** (1 Hành lang + 4 Phòng + ~28 đồ Isometric ngoài phòng + **6 Hộc tủ/Ngăn kéo OCD cận cảnh** với ~48 món đồ chi tiết) |
+| **Phạm vi bản đầu (MVP)** | **Ngôi nhà #1 liền 1 khối hoàn chỉnh** (1 Hành lang trung tâm `8×2` nối liền 4 Phòng + **60 mã / 88 món đồ đời thực Isometric ở Tầng 2** + **10 Thùng các-tông kraft nhồi giấy** + **12 Rác/Bụi/Đồ bẩn** + **6 Hộc tủ/Ngăn kéo OCD cận cảnh 2D với 56 món to rõ ở Tầng 3**) |
 
 ### Lịch sử phiên bản (*Version History*)
 | Phiên bản | Ngày | Nội dung thay đổi chính |
 |---|---|---|
-| `v1.0` | 30/11/2026 | Chuyển đổi sang ý tưởng **BeOCD** — Toàn bộ Isometric 2.5D (`2:1`), chủ đề Dịch vụ dọn nhà thuê, Khối hộp va chạm 3D. |
-| `v2.0` | 01/12/2026 | Nâng cấp GDD chuẩn 12 phần cho nhóm 4 người; chốt 4 phòng (thêm Phòng Tắm), 2 nhân vật Nam/Nữ mặc tạp dề, đồ nội thất to cố định, Camera 2 nấc (`960×540` ↔ `640×360`). |
-| `v2.1` | 02/12/2026 | **Nâng cấp Hệ thống 3 Tầng Zoom** (Nhà Isometric → Phòng Isometric 3D → **Cận cảnh 6 Tủ/Ngăn kéo OCD** xếp màu, ghép đôi tất, xếp cỡ bát đĩa & bút vở), bổ sung **Đồng bộ màu trực tiếp (*Dynamic Mini-Color Sync*)** khi thoát tủ, chèn 3 ảnh Concept & Bảng màu Hex chuẩn. |
-
-> **Quy ước đọc tài liệu:** Mọi thuật ngữ chuyên ngành làm game đều có giải thích ngắn bằng tiếng Việt đời thường ngay bên cạnh trong dấu ngoặc đơn `(...)`.
+| `v1.0` | 30/11/2026 | Khởi tạo ý tưởng **BeOCD** — Toàn bộ Isometric 2.5D (`2:1`), Dịch vụ dọn nhà thuê, Khối hộp va chạm 3D. |
+| `v2.0` | 01/12/2026 | Chốt 4 phòng + Hành lang liền khối, 2 nhân vật An/Nhi mặc tạp dề, Camera 2 nấc (`960×540` ↔ `640×360`). |
+| `v2.1` | 02/12/2026 | Hệ thống 3 Tầng Zoom + 6 Hộc tủ OCD Tầng 3 + Đồng bộ màu trực tiếp (*Dynamic Mini-Color Sync*). |
+| `v3.0` | 02/12/2026 | Chuyển định hướng mỹ thuật sang phong cách chân thực kiểu ***Unpacking*** (*Sel-Out*, chất liệu đời thực), thêm áo treo góc 3/4, tất cùng chiều và nhân vật đủ 4 hướng. |
+| **`v3.1`** | **02/12/2026** | **Chuẩn hóa hoàn chỉnh sau nghiên cứu sâu *Unpacking (Witch Beam)*:** (1) **Khôi phục 100% bố cục Ngôi nhà #1 liền 1 khối quanh Hành lang trung tâm** (KHÔNG tách rời 4 phòng); chỉ ẩn tường lửng mặt trước (*Cutaway Fade*) khi Zoom Focus Tầng 2 để đạt tầm nhìn thoáng sạch như *Unpacking*; (2) **Tăng mạnh mật độ đồ vật Tầng 2 từ thưa thớt lên 60 mã / 88 món đời thực + 10 thùng kraft (2–3 thùng/phòng) + 12 rác/bụi + 10 món nhầm phòng**, buộc người chơi thực sự phải dọn dẹp, phân loại, xếp chồng và quy hoạch không gian; (3) **Bổ sung cơ chế viền đỏ kiểm lỗi (*Unpacking Red Outline*)** & đồ thất lạc cặp đôi liên phòng (1 chiếc giày/bốt ở phòng này, chiếc kia ở phòng khác!); (4) **Khóa cứng tỷ lệ Tầng 3:** Áo treo góc nghiêng 3/4 cao **`136–144 px`** (chiếm `~75%` lòng tủ `360×240`, to rõ ôm kín thanh treo), 8 chiếc tất đơn lẻ **cùng 1 chiều xuống-trái** (`56–64 px`). |
 
 ---
 
 ## PHẦN 1: TÓM TẮT ĐIỀU HÀNH (*EXECUTIVE SUMMARY*)
 
 ### 1.1. Câu giới thiệu cốt lõi (*Elevator Pitch*)
-**BeOCD** là trò chơi mô phỏng dọn dẹp và giải đố sắp xếp 2.5D phong cách **Pixel Art Isometric** *(tranh điểm ảnh góc chiếu xiên 2:1)* mang tính thư giãn. Người chơi vào vai nhân viên dịch vụ dọn nhà thuê **BeOCD**, lái nhân vật đi mở cửa từng phòng đang bừa bộn, khui thùng giấy, mang đồ bị để nhầm về đúng phòng, xếp đồ ngoài phòng bằng **Khối hộp va chạm 3D** *(3D Bounding Box)*, và đặc biệt **mở cận cảnh từng tủ quần áo, ngăn kéo tất, ngăn kéo bàn học, tủ bếp, tủ phòng tắm** để sắp xếp chi tiết theo màu sắc, kích cỡ và cặp đôi chuẩn "OCD" — rồi bước ra ngoài thấy toàn bộ căn nhà và cả dải màu trong tủ bừng sáng ngăn nắp ngay trước mắt.
+**BeOCD** là trò chơi mô phỏng dọn dẹp và giải đố sắp xếp 2.5D phong cách **Grounded Realistic Pixel Art Isometric** *(điểm ảnh chân thực ấm cúng kiểu Unpacking)*. Người chơi vào vai nhân viên dịch vụ dọn nhà thuê **BeOCD** (An hoặc Nhi), lái nhân vật đi lại tự do dọc **Hành lang trung tâm của một Ngôi nhà liền khối 4 phòng**, mở cửa từng căn phòng đang ngập trong **10 thùng các-tông kraft chưa khui**, rác bụi và hàng chục món đồ đời thực vương vãi. Người chơi vừa phải **dọn rác, khui thùng, mở ngăn kéo/cánh tủ, trả 10 món nhầm phòng qua Khay mang đi**, sắp xếp dày đặc và gọn gàng **88 món đồ 3D** lên bàn, kệ nhiều tầng, hộc tủ và tường — vừa mở cận cảnh **6 Hộc tủ/Ngăn kéo OCD 2D** để xếp áo treo góc nghiêng 3/4 theo màu, ghép đôi tất cùng chiều, xếp sách/bút/bát đĩa/chai lọ chuẩn mực — rồi bước ra Hành lang ngắm toàn bộ căn nhà bừng sáng ngăn nắp.
 
 ### 1.2. Ba Trụ cột Thiết kế (*Design Pillars*)
-1. **Ngăn nắp chuẩn OCD cực đã tay (*OCD Tactile Satisfaction*):** Vừa đã tay khi xếp đồ 3D ngoài phòng, vừa thỏa mãn tột độ khi mở tủ xếp áo *đỏ ra đỏ – xanh ra xanh*, ghép đôi tất, xếp đĩa to dưới – đĩa nhỏ trên, kèm âm thanh **ASMR** *(âm thanh đặt đồ chân thực nghe thư giãn)*.
-2. **Thuần thư giãn, không áp lực (*Zero-Stress Cozy*):** Không đếm giờ, không phạt tiền, không thua cuộc (*Game Over*).
-3. **Đồng nhất & Kể chuyện qua đồ vật (*Consistency & Environmental Storytelling*):** Mọi món đồ ngoài phòng giữ nguyên 100% vị trí khi thu nhỏ Camera; màu sắc bạn xếp trong tủ quần áo / kệ sách **tự động hiện đúng thứ tự màu đó** ngay khi thoát ra ngoài phòng!
+1. **Giàu đồ đạc & Dọn dẹp thật sự đã tay (*Dense Unpacking Tactile Satisfaction*):** Không bao giờ để phòng trống trải lưa thưa. Mỗi phòng có **2–3 thùng giấy + 15–25 món đồ đời thực + đồ bày bừa sẵn**, tạo cảm giác biến một bãi chiến trường ngổn ngang thành không gian sống đầy đặn, ấm cúng, có hồn.
+2. **Thư giãn nhưng có chiều sâu quy hoạch (*Zero-Stress Spatial Puzzle*):** Không đếm giờ, không Game Over; dùng **viền đỏ nhẹ (*Red Outline*)** khi món đồ đặt sai phòng hoặc vô lý (để máy nướng bánh trong phòng tắm, vứt bằng tốt nghiệp dưới sàn, để đồ nặng đè lên cốc thủy tinh) để khơi gợi người chơi tự sắp xếp lại hợp lý.
+3. **Liên kết liền mạch 3 Tầng & Kể chuyện qua vật dụng (*3-Tier Connected House & Storytelling*):** Toàn bộ 4 phòng kết nối vật lý quanh 1 Hành lang chung; mọi vị trí đồ ngoài phòng và dải màu bạn xếp trong Tủ quần áo / Kệ sách Tầng 3 đều **đồng bộ 100%** khi thu nhỏ Camera ra toàn nhà!
 
-### 1.3. Điểm khác biệt (*USP — Unique Selling Proposition*) & Tham chiếu (*Reference*)
-- **Tham chiếu:** Lấy cảm hứng từ độ sâu xếp đồ 3D của ***Unpacking*** và sự thỏa mãn sắp xếp theo màu/cỡ/cặp của ***A Little to the Left***.
-- **3 Điểm khác biệt riêng của BeOCD:**
-  1. **Hệ thống 3 Tầng Zoom liền mạch:** Toàn cảnh Nhà Isometric (`WASD + E`) → Phóng to Phòng Isometric (Khối hộp 3D) → Mở cận cảnh Ngăn kéo/Tủ OCD (2D sắc nét, dễ nhìn từng cây bút, chiếc tất, màu áo).
-  2. **Đồng bộ màu trực tiếp (*Dynamic Mini-Color Sync*):** Thoát khỏi cận cảnh Tủ quần áo hay Kệ sách, hình ảnh cái tủ ngoài phòng Isometric lập tức **tô đúng dải màu theo thứ tự người chơi vừa xếp**!
-  3. **Cơ chế nhân vật chuyển đồ liên phòng & Dịch vụ dọn nhà đa khách hàng:** Ôm **Khay mang đi** *(Carry Tray)* chạy qua hành lang trả đồ bị vứt nhầm phòng cho từng gia đình khách hàng khác nhau.
+### 1.3. Học hỏi chuyên sâu từ ***Unpacking (Witch Beam)*** & Điểm khác biệt của **BeOCD**
+Qua nghiên cứu kỹ thiết kế của ***Unpacking***, **BeOCD** kế thừa **5 tinh hoa cốt lõi**:
+1. **Nhịp khui thùng (*Box-by-Box Pacing*):** Mỗi phòng có `2–3` thùng các-tông kraft (thùng to & thùng nhỏ nhồi giấy vò nhăn), rút từng món ra xếp; thùng chỉ tự gấp gọn biến mất khi đã rút món cuối cùng → tạo cột mốc tiến độ cực sướng tay.
+2. **Bề mặt đa tầng & Kho chứa mở được (*Multi-Tier Surfaces & Openable Storage*):** Mọi khoảng không gian đều dùng được — mặt bàn, **2 tầng kệ hutch phía trên bàn học**, **hộc dưới kệ TV**, **kệ gầm bàn trà**, **4 tầng kệ sách**, **tủ bếp trên & ngăn kéo rút ra**, **khoang gầm dưới tủ Lavabo mở cánh được**, **thành bồn tắm**, **nóc máy giặt** và **tường treo tranh/poster/đồng hồ/gương**.
+3. **Mật độ sinh hoạt dày dặn kể chuyện (*Lived-in Clutter Storytelling*):** Thay vì vài món đại diện, mỗi căn phòng chứa trọn vẹn thói quen của chủ nhà — từ cây PC cũ, bàn phím cơ, console + 2 tay cầm + đĩa game, board game, gấu bông lợn hồng, thảm yoga, tạ tay, đôi bốt da bị thất lạc mỗi chiếc một phòng, đến lò vi sóng, máy nướng bánh, hộp trà/ngũ cốc, cuộn giấy vệ sinh dự phòng.
+4. **Kiểm tra hợp lệ mềm kèm Viền Đỏ (*Soft Semantic Zoning + Red Outline*):** Cho phép người chơi tự do sáng tạo cách bày trí miễn đúng logic phòng & bề mặt; chỉ báo viền đỏ ở những món thật sự bất hợp lý khi kiểm tra hoàn thành phòng.
+5. **Mỹ thuật chân thực (*Sel-Out* & Chất liệu thật):** Màu sắc trầm ấm tự nhiên, nét viền mảnh cùng họ màu chất liệu (*Sel-Out*), không nét viền hoạt hình đen dày.
 
-### 1.4. Đối tượng người chơi (*Target Audience*)
-- Người chơi PC phổ thông, học sinh/sinh viên, dân văn phòng (15–35 tuổi) thích game nhẹ nhàng (*Cozy Game*) và giải đố ngăn nắp.
-- Thời lượng chơi dự kiến cho Ngôi nhà #1 (MVP): **20–30 phút**.
+**Và giữ nguyên 3 Điểm khác biệt độc quyền của BeOCD:**
+1. **Ngôi nhà liền khối có Nhân vật đi lại (`WASD + E`):** An / Nhi đi bộ dọc Hành lang trung tâm, ôm Khay mang đi chuyển đồ nhầm phòng giữa 4 phòng thực sự.
+2. **Tầng 3 Cận cảnh 6 Hộc tủ / Ngăn kéo OCD 2D:** Giải đố chuyên sâu theo màu sắc (áo góc 3/4), ghép đôi (tất cùng chiều), kích cỡ (sách, bát đĩa, chai lọ) và chia ngăn (bút vở, muỗng đũa).
+3. **Đồng bộ màu trực tiếp (*Dynamic Mini-Color Sync*):** Đóng Tầng 3 xong, dải màu áo 3/4 trong Tủ quần áo & gáy sách trên Kệ sách ngoài phòng Isometric lập tức cập nhật khớp 100%!
 
 ---
 
@@ -48,345 +50,228 @@
 
 ### 2.1. Sơ đồ luồng màn hình (*Screen Flow Diagram*)
 ```text
-[Mở Game]
-   │
-   ▼
-[Màn hình Chính (Main Menu)] ──▶ [Cài đặt (Âm lượng, Màn hình)]
-   │
+[Mở Game — Main Menu] ──▶ [Cài đặt (Âm lượng, Màn hình)]
    ├──▶ [Chơi Tiếp (Continue)] ──────────────────────┐
-   │                                                 │
    └──▶ [Chơi Mới (New Game)]                        │
-           │                                         │
            ▼                                         ▼
-   [Chọn Nhân vật: Nam / Nữ mặc tạp dề] ──▶ [Bảng Đơn Hàng: Nhà #1]
+   [Chọn Nhân vật: An (Nam) / Nhi (Nữ)] ──▶ [Bảng Đơn Hàng: Nhà #1]
                                                      │
                                                      ▼
-                                     [TẦNG 1: Đi lại toàn nhà (Explore)]
+                                     [TẦNG 1: Đi lại Toàn nhà liền khối (960×540)]
                                          │        ▲               │
-                             (Bấm E ở cửa)│       │(Esc)          │(Xong 4/4 phòng)
-                                         ▼        │               ▼
-                                 [TẦNG 2: Phòng Isometric]   [Màn Tổng Kết:
-                                   (Khối hộp 3D ngoài)        Trước & Sau]
+                             (Bấm E ở cửa│       │(Esc)           │(Xong 4/4 phòng)
+                              phòng)     ▼       │                ▼
+                                 [TẦNG 2: Zoom Focus 1 Phòng   [Màn Tổng Kết:
+                                  (Ẩn tường trước + 3D Box      So sánh Ảnh
+                                   chuẩn Unpacking 640×360)]    Trước & Sau]
                                          │        ▲
-                          (Click mở tủ / │        │(Esc / Đóng tủ
+                          (Click hộc tủ /│        │(Esc / Đóng tủ
                            ngăn kéo hé)  ▼        │ + Đồng bộ màu!)
                                  [TẦNG 3: Cận cảnh Tủ /
                                    Ngăn kéo OCD 2D]
 ```
 
-### 2.2. Ba tầng Vòng lặp chơi (*Micro / Core / Meta Loop*)
-- **Vòng lặp Vi mô (*Micro Loop* — 2–5 giây):** Kéo món đồ → Xoay (ở Tầng 2) hoặc xếp đúng màu/cặp/ô (ở Tầng 3) → Thả xuống nghe tiếng *cộc/sột soạt* + hiệu ứng nhún nhẹ.
-- **Vòng lặp Chính (*Core Loop* — 5–8 phút/phòng):** Lái nhân vật tới cửa bấm `E` → Dọn rác, khui thùng, xếp đồ ngoài phòng 3D, bỏ đồ nhầm phòng vào Khay mang đi → Click mở từng Tủ/Ngăn kéo đang hé bừa bộn để xếp chi tiết chuẩn OCD → Đóng tủ thấy tủ ngoài phòng gọn đẹp đúng dải màu → Hoàn thành phòng → Thoát ra hành lang thấy phòng bừng sáng.
-- **Vòng lặp Dài hạn (*Meta Loop*):** Hoàn thành 4/4 phòng của khách hàng #1 → Xem ảnh so sánh **Trước & Sau khi dọn** + Lời cảm ơn → Mở khóa khách hàng tiếp theo (sau MVP).
+### 2.2. Ba tầng Vòng lặp chơi
+- **Vòng lặp Vi mô (2–5 giây):** Dọn rác / Mở thùng kraft rút đồ / Mở cánh tủ & ngăn kéo → Xoay 4 hướng (`Phải/R`) → Đặt lên bàn/kệ/tường nghe tiếng ASMR theo chất liệu thật (gỗ, sứ, nhựa, vải, giấy kraft, kim loại) + hiệu ứng nhún nhẹ.
+- **Vòng lặp Chính (8–12 phút/phòng):** Lái An/Nhi tới cửa phòng bấm `E` → Camera zoom sát & ẩn tường cắt mặt trước → Dọn rác/bụi, gom đồ nhầm phòng bỏ vào Khay mang đi (tối đa 6 món/lượt), khui hết `2–3` thùng kraft, sắp xếp ~20–25 món đồ vào đúng bề mặt đa tầng (sửa các món báo viền đỏ nếu có) → Click mở các hộc tủ OCD Tầng 3 xếp chuẩn → Đóng tủ thấy dải màu đồng bộ & phòng sáng bừng ✓ xanh → Ra hành lang mang đồ trong Khay trả phòng kế tiếp.
+- **Vòng lặp Dài hạn:** Hoàn thành 4/4 phòng Nhà #1 (cả Tầng 2 lẫn Tầng 3) → Xem màn so sánh **Trước & Sau khi dọn** + Lời cảm ơn của Minh & Lan → Mở khóa khách hàng tiếp theo (sau MVP).
 
 ---
 
 ## PHẦN 3: CƠ CHẾ CHƠI CHI TIẾT (*GAMEPLAY MECHANICS & SYSTEMS*)
 
 ### 3.1. Bảng Điều khiển (*Input Mapping*)
-
 | Tầng / Chế độ | Phím / Chuột | Hành động |
 |---|---|---|
-| **Tầng 1 — Đi lại (*Explore*)** | `W / A / S / D` hoặc Mũi tên | Di chuyển nhân vật dọc theo hành lang Isometric |
-| **Tầng 1 — Đi lại (*Explore*)** | `E` | Mở cửa vào phòng (khi đứng trong vùng cửa) / Đọc tờ giấy yêu cầu |
-| **Tầng 1 — Đi lại (*Explore*)** | `Tab` | Bật/Tắt nhanh Tờ giấy yêu cầu & Tiến độ 4 phòng |
-| **Tầng 2 — Phòng 3D (*Room*)** | `Chuột trái` | Khui thùng giấy / Nhặt–thả đồ 3D / Dọn rác nhanh / **Click tủ–ngăn kéo để mở Tầng 3** |
-| **Tầng 2 — Phòng 3D (*Room*)** | `Chuột phải` hoặc `R` | Xoay món đồ đang cầm theo **4 hướng** *(90° mỗi lần)* |
-| **Tầng 3 — Cận cảnh Tủ (*OCD*)** | `Chuột trái` | Kéo–thả xếp áo theo màu, ghép đôi tất, xếp bút/vở/bát/đĩa/muỗng/chai lọ vào đúng ô |
-| **Tầng 3 — Cận cảnh Tủ (*OCD*)** | `Chuột phải` hoặc `R` | Xoay ngang/dọc đồ trong ngăn kéo (như vở, thước, khăn gấp nếu cần) |
-| **Tầng 2 & Tầng 3** | `Esc` hoặc nút `[Đóng / Ra ngoài]` | Từ Tầng 3 → Đóng tủ về Tầng 2 (đồng bộ màu/trạng thái); Từ Tầng 2 → Thu nhỏ Camera về Tầng 1 |
-| **Mọi lúc** | `P` | Mở menu Tạm dừng (*Pause*) |
+| **Tầng 1 — Đi lại Toàn nhà** | `W / A / S / D` hoặc Mũi tên | Di chuyển nhân vật An/Nhi dọc Hành lang liền khối (**đủ 4 hướng Isometric**) |
+| **Tầng 1 — Đi lại Toàn nhà** | `E` | Mở cửa & Zoom Focus vào phòng / Đọc bảng ghi chú đơn hàng ở Hành lang |
+| **Tầng 1 & 2** | `Tab` | Bật/Tắt nhanh Tờ giấy yêu cầu & Bảng tiến độ 4 phòng (số thùng còn, số rác còn, số tủ OCD còn) |
+| **Tầng 2 — Focus 1 Phòng 3D** | `Chuột trái` | Khui thùng kraft / Nhặt–thả đồ 3D / Dọn rác nhanh / **Click mở–đóng cánh tủ Lavabo & ngăn kéo Bếp** / **Click hộc tủ OCD mở Tầng 3** |
+| **Tầng 2 — Focus 1 Phòng 3D** | `Chuột phải` hoặc `R` | Xoay món đồ đang cầm theo **4 hướng** (`90°`) |
+| **Tầng 3 — Cận cảnh OCD 2D** | `Chuột trái` / `Phải (R)` | Kéo–thả xếp áo treo 3/4 theo màu, ghép đôi tất cùng chiều, xếp sách/bút/bát đĩa/chai lọ |
+| **Tầng 2 & Tầng 3** | `Esc` hoặc nút `[Đóng / Ra ngoài]` | Tầng 3 → Tầng 2 (chấm OCD + đồng bộ màu); Tầng 2 → Tầng 1 (thu nhỏ ra Toàn nhà liền khối) |
 
-### 3.2. Máy Trạng thái Trò chơi (*Game State Machine*)
-1. `EXPLORE` *(Tầng 1)*: Nhận `WASD`, `E`, `Tab`. Camera ở mức rộng `960×540`.
-2. `TRANSITION_ZOOM`: Khóa phím `0.4 giây` khi Camera zoom mượt giữa Tầng 1 và Tầng 2.
-3. `ROOM_3D_IDLE` & `ROOM_3D_HOLDING` *(Tầng 2)*: Dùng chuột xếp đồ Khối hộp 3D ngoài phòng, mở thùng, dọn rác, thả đồ nhầm phòng vào Khay, hoặc click vào Tủ/Ngăn kéo để mở Tầng 3.
-4. `CLOSEUP_OCD_IDLE` & `CLOSEUP_OCD_HOLDING` *(Tầng 3)*: Mở bảng cận cảnh 2D của 1 hộc tủ/ngăn kéo cụ thể; tạm khóa tương tác bên ngoài phòng; khi đóng lại sẽ chạy kiểm tra luật OCD + cập nhật hình ảnh tủ ở Tầng 2.
-5. `HOUSE_COMPLETE`: Kích hoạt khi cả 4/4 phòng hoàn thành → hiện màn tổng kết Trước & Sau.
+### 3.2. Hệ thống Khối hộp va chạm 3D (`RoomGrid3D`) & Kiểm tra Viền Đỏ (*Unpacking Validation*)
+- **Lưới 2 tầng (`PPU = 64`):** Ô sàn lớn `64 × 32 px`; Ô con đặt đồ `32 × 16 px`; bước cao `H = 1` bằng `8 px`.
+  - `worldX = (x - z) * 0.25`, `worldY = (x + z) * 0.125 + y * 0.125`.
+- **Hệ thống Bề mặt đa tầng (*Multi-Tier Placement Zones*):**
+  - Mỗi món đồ nội thất cố định định nghĩa nhiều vùng đặt hợp lệ theo độ cao `y` & loại bề mặt (`Floor`, `Bed`, `DeskTop`, `UpperShelf`, `UnderDesk`, `TVTop`, `TVCubbie`, `CoffeeTableTop`, `CoffeeTableLower`, `SofaSeat`, `KitchenCounter`, `StoveBurner`, `UpperDishShelf`, `UnderSinkCabinet`, `BathtubRim`, `VanityTop`, `ToiletTank`, `WasherTop`, `Wall`).
+  - Cho phép **xếp chồng hợp lý** (sách chồng sách, đĩa chồng đĩa, hộp board game chồng nhau, cốc đặt trên đế lót ly) và **chặn xếp vô lý** (đồ nặng đè lên cốc/chậu cây, chặn lối mở cửa `2×2`).
+- **Phản hồi Viền Đỏ (*Red Outline Check*):** Khi đã khui hết thùng và dọn hết rác trong phòng, nếu còn bất kỳ món nào đặt sai phòng hoặc sai loại bề mặt (ví dụ để giày trên giường, để nồi dưới sàn, để đồ nhà tắm ở phòng khách), hệ thống làm **nhấp nháy viền đỏ nhẹ** quanh các món đó kèm thanh nhắc ở đáy màn hình.
+- **6 Tình huống biên (*Edge Cases*):**
+  1. Nhấc đồ đang bị đồ khác đè lên trên → Chặn nhấc + rung nhẹ.
+  2. Bấm `Esc` khi tay đang cầm đồ → Tự trả món đồ về đúng vị trí cũ (không bao giờ mất đồ).
+  3. Khay mang đi đầy (`6/6`) → Chặn thêm + nhắc mang sang phòng khác đặt bớt.
+  4. Đặt đồ vào vùng mở cửa (`2×2` trước cửa) → Bóng đỏ chặn đặt.
+  5. Click vào hộc tủ Tầng 3 khi tay đang cầm đồ Tầng 2 → Bỏ qua cú mở tủ để tránh mất thao tác.
+  6. Xếp áo màu hoặc sách ngược chiều ở Tầng 3 → **Vẫn hợp lệ 100%** miễn đúng cụm cùng màu liền kề hoặc đúng thứ tự chiều cao tăng/giảm dần.
 
-### 3.3. Hệ thống Khối hộp va chạm 3D ở Tầng 2 (*3D Bounding Box Grid*)
-- **Lưới 2 tầng (độ mịn `2×2`):**
-  - **Ô sàn lớn (*Macro Tile*):** `64 × 32 pixel` (lát sàn, dựng tường, cửa, đường đi nhân vật).
-  - **Ô con đặt đồ (*Sub-grid*):** `32 × 16 pixel` (chia mỗi ô lớn thành `2×2`).
-  - **Bước chiều cao (*Height Step*):** `8 pixel` mỗi tầng `y`.
-- **Công thức đổi tọa độ 3D `(x, y, z)` sang màn hình 2D** *(với Unity `PPU = 64`)*:
-  - `worldX = (x - z) * 0.25`
-  - `worldY = (x + z) * 0.125 + y * 0.125`
-- **Quy tắc đồ cố định & đồ di chuyển:**
-  - **Đồ nội thất to cố định (*Fixed Furniture*):** Giường, Sofa, Tủ quần áo, Bàn làm việc, Kệ sách, Tủ lạnh, Bếp, Tủ bếp, Bàn ăn, Lavabo, Bồn tắm, Máy giặt — đặt cố định sẵn, người chơi **không nhấc đi**, dùng bề mặt trên của chúng để xếp đồ 3D (Tầng 2) và click vào ngăn kéo/cánh tủ để mở cận cảnh (Tầng 3).
-
-### 3.4. Hệ thống Cận cảnh Tủ/Ngăn kéo & Đồng bộ màu ở Tầng 3 (*Close-Up OCD & Visual Sync*)
-Mỗi Ngôi nhà #1 có **6 Hộc tủ / Ngăn kéo OCD** chi tiết. Khi người chơi xếp xong và bấm đóng cận cảnh:
-- **Với Tủ mở / Kệ hở (Tủ quần áo & Kệ sách) — Kỹ thuật *Dynamic Mini-Color Sync*:**
-  - Trên tủ quần áo Isometric ở Tầng 2 gắn sẵn **8 miếng áo mini màu trắng**; trên Kệ sách Isometric gắn sẵn **8 gáy sách mini màu trắng**.
-  - Khi đóng Tầng 3, code đọc chính xác danh sách màu người chơi vừa xếp (ví dụ `[Đỏ, Đỏ, Vàng, Vàng, Xanh, Xanh, Trắng, Trắng]`) rồi **tô lại màu (`SpriteRenderer.color`) lên đúng 8 ô mini ngoài phòng**!
-  - 👉 Dù người chơi thích xếp *Đỏ trước – Xanh sau* hay *Xanh trước – Đỏ sau*, thoát ra ngoài **tủ Isometric hiện đúng y hệt thứ tự màu họ vừa xếp!**
-- **Với Ngăn kéo kín / Tủ bếp & Tủ tắm — Kỹ thuật *State Sprite Swap*:**
-  - *Chưa dọn:* Ngăn kéo bị **kéo hé lửng ra** thấy đồ (tất, bút, muỗng đũa) thò lộn xộn ra ngoài + có dấu chấm tròn vàng nhỏ gợi ý bấm vào.
-  - *Đã dọn chuẩn OCD:* Thoát Tầng 3 ra, ngăn kéo **khép kín phẳng phiu** (hoặc tủ kính lộ chồng bát đĩa thẳng tắp) + lóe tia lấp lánh ✓ xanh!
-
-### 3.5. Quy tắc xử lý các Tình huống biên (*Edge Cases*)
-| Tình huống biên (*Edge Case*) | Quy tắc xử lý chính thức của BeOCD |
-|---|---|
-| **1. Nhấc món đồ đang có đồ khác đè lên trên** *(ở Tầng 2)* | **CHẶN KHÔNG CHO NHẤC.** Đồ rung nhẹ + hiện nhắc *"Hãy lấy đồ phía trên ra trước nhé!"*. |
-| **2. Đang cầm đồ trên chuột mà bấm `Esc` thoát phòng / đóng tủ** | Món đồ **TỰ QUAY VỀ VỊ TRÍ CŨ** (trong phòng, trong thùng, hoặc trong hộc tủ) — không bao giờ bị mất đồ. |
-| **3. Khay mang đi (*Carry Tray*) đầy** *(tối đa **6 món**)* | Chặn thêm đồ, báo *"Khay đang đầy (6/6), hãy mang sang phòng khác đặt bớt nhé!"*. |
-| **4. Đặt đồ Tầng 2 vào vùng mở cửa phòng (`2×2` ô con trước cửa)** | Bóng đổ chuyển đỏ, không cho đặt để nhân vật luôn mở cửa đi qua được. |
-| **5. Mở Tủ/Ngăn kéo Tầng 3 khi tay đang cầm đồ ở Tầng 2** | Tạm không cho mở tủ bằng cú click đó (phải thả món đang cầm xuống hoặc bỏ vào Khay trước rồi mới click mở tủ). |
-| **6. Xếp áo màu ngược chiều (Xanh trước – Đỏ sau thay vì Đỏ trước – Xanh sau)** | **VẪN HỢP LỆ 100%!** Luật nhóm màu chỉ kiểm tra *"tất cả áo cùng màu có đứng liền kề thành 1 cụm không bị xen kẽ không"* — tôn trọng sáng tạo của người chơi! |
-
-### 3.6. Luật Kiểm tra Hoàn thành Phòng (*Room Validation Rules*)
-Một phòng chuyển sang **Hoàn thành (✓ Xanh)** khi thỏa đủ **5 điều kiện**:
-1. Đã khui hết **Thùng giấy** trong phòng.
-2. Đã dọn sạch **Rác / Vết bẩn** trong phòng.
-3. **100% đồ ngoài phòng (Tầng 2)** nằm đúng phòng hợp lệ, đúng bề mặt (cốc không vứt dưới sàn, tranh dính tường) và đạt yêu cầu riêng của khách.
-4. **100% Hộc tủ / Ngăn kéo OCD (Tầng 3)** trong phòng đạt chuẩn ngăn nắp (đúng nhóm màu / đúng cặp đôi / đúng cỡ / đúng khay).
-5. Không còn đồ nào của phòng đó nằm kẹt trong Khay mang đi.
+### 3.3. Luật Kiểm tra Hoàn thành Phòng (5 điều kiện)
+Một phòng bật **✓ Xanh hoàn thành** trên cửa Hành lang khi thỏa đủ:
+1. Đã khui hết **100% Thùng giấy kraft** trong phòng (`2–3` thùng/phòng).
+2. Đã dọn sạch **100% Rác / Bụi / Vết bẩn** trong phòng.
+3. **100% đồ ngoài phòng (Tầng 2)** không còn viền đỏ (nằm đúng phòng hợp lệ, đúng loại bề mặt, đạt yêu cầu riêng của khách hàng).
+4. **100% Hộc tủ / Ngăn kéo OCD (Tầng 3)** trong phòng đạt chuẩn ngăn nắp.
+5. Không còn món đồ thuộc phòng đó nằm kẹt trong Khay mang đi.
 
 ---
 
 ## PHẦN 4: CỐT TRUYỆN, THẾ GIỚI & NHÂN VẬT (*NARRATIVE & CHARACTERS*)
 
-### 4.1. Hai Nhân vật người chơi (*Playable Characters*)
-Người chơi chọn 1 trong 2 nhân viên dịch vụ **BeOCD** mặc đồng phục **áo sơ mi kem + tạp dề xanh rêu có túi trước**:
-- **An (Nam):** Tóc nâu cắt gọn, nhanh nhẹn.
-- **Nhi (Nữ):** Tóc nâu búi cao gọn gàng, dịu dàng.
+### 4.1. Hai Nhân vật người chơi (*Grounded Cozy Proportions — Đủ 4 Hướng*)
+- Tỷ lệ **~2.5 đầu gọn gàng chân thực** hòa hợp 100% với nội thất thật kiểu *Unpacking* (viền *Sel-Out* mềm, màu sắc trầm ấm tự nhiên).
+- Đồng phục **BeOCD**: Áo sơ mi trắng ngà xắn tay, tạp dề canvas xanh rêu trầm (`#54624C`) có túi trước và dây chéo thắt nơ sau lưng, quần jean than chì (`#3A3C42`), giày sneaker nâu đậm.
+  - **An (Nam):** Tóc nâu hạt dẻ cắt gọn (`Player_Male_Sheet.png` `4×6` + `Player_Male_4Dir_Sheet.png` **đủ 4 hướng** `4×12` + 48 frame lẻ trong `Male/Frames/`).
+  - **Nhi (Nữ):** Tóc nâu hạt dẻ búi cao buộc dây cam đất trầm (`Player_Female_Sheet.png` `4×6` + `Player_Female_4Dir_Sheet.png` **đủ 4 hướng** `4×12` + 48 frame lẻ trong `Female/Frames/`).
 
-![Minh họa Concept 2 nhân vật Nam và Nữ mặc tạp dề đồng phục BeOCD](Images/Concept_03_Characters_Uniform.jpg)
-*(Ảnh minh họa Concept — sẽ chuẩn hóa thành Sprite Sheet Pixel Art ở Tuần 2)*
-
-### 4.2. Hồ sơ Khách hàng #1 (Bản MVP — Ngôi nhà #1)
-- **Khách hàng:** **Vợ chồng anh Minh & chị Lan** (27–28 tuổi, dân văn phòng bận rộn, cả tuần tăng ca nên phòng bày bừa đồ cá nhân, tủ quần áo rối tung màu sắc, ngăn kéo tất/bút/bếp lộn xộn và còn 4 thùng đồ mới mua chưa kịp khui).
-- **Tờ giấy nhắn dán ở Hành lang:**
-  1. *"Cảm ơn tiệm BeOCD! Tụi mình bận quá nên nhà cửa thành bãi chiến trường, cả mấy cái tủ và ngăn kéo cũng rối tung hết rồi."*
-  2. *"Nhờ bạn dọn giúp cả 4 phòng: xếp gọn đồ bên ngoài, mang mấy món tụi mình bỏ nhầm phòng về đúng chỗ, và **mở từng tủ/ngăn kéo đang hé ra xếp lại chuẩn OCD** giúp tụi mình nhé!"*
-  3. *"Nhắn nhỏ: Đặt giúp **Khung ảnh cưới** lên Kệ TV (hoặc Tủ đầu giường) và **Laptop** lên Bàn làm việc nhé!"*
-
-### 4.3. Khách hàng mở rộng (Sau MVP)
-- **Ngôi nhà #2 — Cô gái trẻ độc thân (Thảo, họa sĩ minh họa):** Phong cách Pastel sáng, nhiều ngăn kéo màu vẽ, cọ theo cỡ, tranh treo tường.
-- **Ngôi nhà #3 — Ông bà lớn tuổi (Ông Tâm & Bà Hoa):** Phong cách Vintage gỗ trầm cổ điển, tủ ấm chén trà, hộp thuốc chia ngăn, đồ chơi của chú mèo già.
+### 4.2. Hồ sơ Khách hàng #1 (MVP — Căn hộ của vợ chồng Minh & Lan)
+- **Bối cảnh:** Minh (lập trình viên, mê game console & board game) và Lan (họa sĩ thiết kế, thích yoga, đọc sách, trồng cây và sưu tầm đồ gốm) vừa dọn về căn hộ 4 phòng mới nhưng bận chạy dự án nên **10 thùng giấy còn chất đống**, quần áo giày dép lẫn lộn giữa các phòng (thậm chí **1 chiếc bốt da vứt ở Phòng Ngủ, chiếc còn lại lạc sang Phòng Khách!**), rác bụi chưa quét và cả **6 tủ/ngăn kéo đều đang hé bừa bộn**.
+- **Tờ giấy nhắn dán ở Bảng ghi chú Hành lang:**
+  1. *"Cảm ơn dịch vụ BeOCD! Tụi mình mới chuyển nhà mà tăng ca cả tuần nên đồ đạc vẫn còn trong **10 thùng giấy** và vứt lung tung hết cả 4 phòng."*
+  2. *"Nhờ bạn dọn sạch rác, khui hết thùng, gom mấy món bị vứt nhầm phòng (hình như chiếc bốt của mình và bộ skincare của Lan cũng bị thất lạc phòng khác!) về đúng chỗ, và **mở cả 6 tủ/ngăn kéo đang hé** xếp lại chuẩn OCD nhé!"*
+  3. *"Nhắn riêng: Xếp giúp **Laptop & Bàn phím** lên Bàn làm việc, **Bằng đại học** treo tường Phòng Ngủ, **Máy chơi game + 2 Tay cầm** vào Kệ TV Phòng Khách, và đặt **Khung ảnh cưới** ở vị trí dễ nhìn nhất nhé!"*
 
 ---
 
-## PHẦN 5: THIẾT KẾ MÀN CHƠI (*LEVEL DESIGN — NGÔI NHÀ #1*)
+## PHẦN 5: THIẾT KẾ MÀN CHƠI & MẶT BẰNG NGÔI NHÀ LIỀN KHỐI (*LEVEL DESIGN*)
 
-### 5.1. Tổng quan Mặt bằng Ngôi nhà #1 (1 Hành lang + 4 Phòng)
+### 5.1. Mặt bằng Tổng thể Ngôi nhà #1 (LIỀN 1 KHỐI QUANH HÀNH LANG TRUNG TÂM!)
+Khôi phục 100% bố cục **Ngôi nhà liền 1 khối** (giống `Concept_01_House01_Overview.jpg`), KHÔNG tách rời thành 4 phòng rời rạc:
 
-![Minh họa Concept Toàn cảnh Ngôi nhà #1 Isometric 4 phòng và Hành lang](Images/Concept_01_House01_Overview.jpg)
-*(Ảnh minh họa Concept — Tầng 1: Toàn cảnh Ngôi nhà #1 với 4 phòng phân biệt rõ qua màu sàn/tường, nối bởi Hành lang trung tâm có 4 cánh cửa gỗ)*
+```text
+                ┌─────────────────────────┬────────────────────────┐
+                │   1. PHÒNG NGỦ (6×6)    │    3. NHÀ BẾP (6×5)    │
+                │  (Tường sau 96px + Cửa  │  (Tường sau 96px gạch  │
+                │   sổ rèm + Tủ âm tường) │   thẻ + Cửa sổ bếp)    │
+                └──────┬────[Cửa Ngủ]─────┴───[Cửa Bếp]────┬───────┘
+                       │     HÀNH LANG TRUNG TÂM (8×2)     │  ◀── An / Nhi đi WASD
+                ┌──────┴────[Cửa Khách]───┬───[Cửa Tắm]────┴───────┐
+                │  2. PHÒNG KHÁCH (7×5)   │   4. PHÒNG TẮM (4×5)   │
+                │  (Tường trái 96px gạch  │  (Vách kính tắm + Sàn  │
+                │   trần + Cửa sổ rèm)    │   đá đen mờ)           │
+                └─────────────────────────┴────────────────────────┘
+```
 
-![Minh họa Concept Góc nhìn Zoom Phòng Ngủ chế độ Unpacking](Images/Concept_02_Bedroom_UnpackingZoom.jpg)
-*(Ảnh minh họa Concept — Tầng 2: Camera phóng to sát vào Phòng Ngủ, các phòng khác làm tối mờ, thùng giấy đóng/mở và đồ xếp trên mặt bàn/giường/tường)*
+### 5.2. Cơ chế Kiến trúc Chống Che Khuất (Khi ở Tầng 1 & Khi Focus Tầng 2)
+1. **Ở Tầng 1 (Toàn nhà liền khối `960×540`):**
+   - Chỉ **2 mặt tường bao phía sau của toàn ngôi nhà** dựng tường cao `96 px` có cửa sổ, rèm, tranh treo, ổ điện.
+   - **Toàn bộ vách ngăn giữa các phòng với Hành lang** và **mép ngoài mặt trước** dùng **tường cắt lửng thấp gọn (`16–20 px`)** kèm **ô cửa thấp gọn đặt phẳng sát lối đi** + **phần đế sàn *diorama* dày `8 px`** chạy liên tục bao quanh cả ngôi nhà → nhìn cả 4 phòng lẫn Hành lang trung tâm đều rõ ràng, không bị vách tường cao chém ngang che mất phòng sau!
+   - Toàn bộ đồ nội thất cao (Tủ áo âm tường, Bàn học có kệ hutch, Kệ sách 4 tầng, Tủ lạnh, Kệ bếp + tủ bát trên, Kệ TV, Tủ gương, Vách kính tắm) kê sát **2 vách sau của từng phòng**.
+2. **Ở Tầng 2 (Khi bấm `E` Zoom Focus vào 1 phòng `640×360`):**
+   - Camera phóng to vừa khít căn phòng đó; 3 phòng ngoài và Hành lang tối mờ đi (`dim 25%`).
+   - **Tự động ẩn hoàn toàn 2 tường cắt lửng mặt trước (*Cutaway Auto-Hide*)** của phòng đang Focus → căn phòng mở toang 100% đúng chuẩn cấu trúc **2-Tường Mở** của ***Unpacking***, thao tác kéo–thả hàng chục món đồ nhỏ cực kỳ thoáng và chính xác!
 
-### 5.2. Cách phân biệt trực quan 4 Phòng & Thùng giấy chưa khui
-| Phòng | Kích thước (Ô sàn lớn `64×32`) | Gạch sàn & Tường | Đồ cố định nhận diện (*Landmark*) | Biểu tượng cửa | Hộc tủ / Ngăn kéo OCD (Tầng 3) |
+### 5.3. Bảng tổng hợp 5 Khu vực Ngôi nhà #1 (Mật độ cao chuẩn *Unpacking*)
+| Khu vực | Kích thước (`64×32`) | Sàn & Tường (Grounded Palette) | Đồ cố định (*Fixed Furniture*) | Thùng kraft & Mật độ đồ Tầng 2 | Hộc tủ OCD (Tầng 3) |
 |---|---|---|---|---|---|
-| **Hành lang** | `8 × 2` ô | Gỗ sồi sáng + tường kem | Thảm cửa + Bảng ghi chú | Cửa chính | Không |
-| **1. Phòng Ngủ** | `6 × 6` ô | Gỗ mật ong + tường kem ấm | Giường, Tủ quần áo, Bàn học | Icon **Giường** | **Tủ #1:** Tủ quần áo (xếp màu)<br>**Tủ #2:** Ngăn kéo tất (ghép đôi)<br>**Tủ #3:** Ngăn kéo Bàn học |
-| **2. Phòng Khách** | `7 × 5` ô | Gỗ nâu trầm + thảm kem + tường xanh xô thơm | Sofa, Bàn trà, Kệ TV, Kệ sách | Icon **Sofa** | **Tủ #4:** Kệ sách (xếp màu / chiều cao) |
-| **3. Nhà Bếp** | `6 × 5` ô | Gạch ca-rô trắng–kem + tường gạch thẻ trắng | Tủ lạnh, Bếp, Kệ bếp, Bàn ăn | Icon **Dao nĩa** | **Tủ #5:** Tủ bát đĩa & Ngăn kéo muỗng đũa |
-| **4. Phòng Tắm** | `4 × 5` ô | Gạch men xanh pastel + tường gạch sứ trắng | Bồn tắm, Lavabo, Máy giặt, Tủ gương | Icon **Giọt nước** | **Tủ #6:** Tủ gương Phòng Tắm (xếp chiều cao) |
-
-**Thùng giấy chưa khui (*Carton Boxes* — 4 thùng, 1 thùng/phòng):**
-- Có **nhãn dán icon phòng** / **dải băng keo màu** bên hông để gợi ý đồ bên trong.
-- Có **3 trạng thái**: `Box_Closed` *(đóng kín băng keo)* → `Box_Open` *(mở 4 cánh thấy đồ lấp ló)* → tự gấp gọn biến mất khi rút món cuối.
+| **Hành lang** | `8 × 2` ô | Sàn gỗ sồi ấm (`#926948`) · Tường taupe (`#C6B69E`) | Cửa chính, Thảm chùi chân, Bảng ghi chú đơn hàng, Kệ giày nhỏ | 1 Ô dù + 1 Vết bụi cửa | Không |
+| **1. Phòng Ngủ** | `6 × 6` ô | Thảm than chì ấm (`#4C4A4E`) · Tường taupe + Cửa sổ rèm lá + Tủ cửa trượt âm tường | Giường gỗ óc chó chăn chàm, Tủ đầu giường, Bàn học có kệ hutch 2 tầng, Ghế xoay xanh, Tủ quần áo âm | **3 Thùng kraft** (2 to, 1 nhỏ) · **26 món đồ** + 3 Rác/Bụi | **`OCD_01`:** Tủ áo (8 áo góc 3/4 to)<br>**`OCD_02`:** Ngăn tất (8 chiếc cùng chiều)<br>**`OCD_03`:** Ngăn bàn học (10 món) |
+| **2. Phòng Khách** | `7 × 5` ô | Sàn thảm than chì / gỗ óc chó (`#624A38`) · Tường taupe (vòm cửa) + Tường gạch trần (`#A86246`) có cửa sổ rèm cuộn | Kệ TV gỗ óc chó + TV (có hộc dưới), Sofa vải denim xanh (`#527294`), Bàn trà 2 tầng gỗ sồi, Kệ sách 4 tầng, Bàn góc cạnh sofa | **3 Thùng kraft** (2 to, 1 nhỏ) · **24 món đồ** + 3 Rác/Bụi | **`OCD_04`:** Kệ sách (8 cuốn 4 cỡ × 4 màu) |
+| **3. Nhà Bếp** | `6 × 5` ô | Sàn gỗ sồi mật ong (`#B68C62`) · Tường trắng ngà (`#EAECEE`) + Gạch ốp đá đen (`#3E4044`) | Hệ tủ bếp gỗ–đá (bếp từ 4 vùng, bồn rửa inox, máy rửa bát, ngăn kéo rút), Tủ bát đĩa trên 2 tầng, Tủ lạnh inox, Bàn ăn + 2 Ghế | **2 Thùng kraft** (1 to, 1 nhỏ) · **22 món đồ** + 3 Rác/Bụi | **`OCD_05`:** Tủ bát đĩa & Khay muỗng đũa bếp (16 món) |
+| **4. Phòng Tắm** | `4 × 5` ô | Sàn gạch vuông đá đen mờ (`#3E4044`) · Tường gạch men xanh xám (`#CBD6DF`) + Vách kính tắm (`#7EA49A`) | Bồn tắm sứ + Vòi sen & Vách kính, Bồn cầu sứ + Giá giấy VS, Tủ Lavabo mở cánh dưới, Máy giặt cửa trước, Tủ gương viền đen | **2 Thùng kraft** (1 to, 1 nhỏ) · **16 món đồ** + 2 Rác/Bụi | **`OCD_06`:** Tủ gương Phòng Tắm (4 chai 4 cỡ + bàn chải + kem đánh răng) |
 
 ---
 
-## PHẦN 6: BẢNG DỮ LIỆU ĐỐI TƯỢNG (*MASTER ITEM DATA TABLE — NGÔI NHÀ #1*)
+## PHẦN 6: BẢNG DỮ LIỆU ĐỐI TƯỢNG ĐẦY ĐẶN (*MASTER ITEM DATA TABLE v3.1 — ~150 VẬT THỂ*)
 
-*(Tổng cộng **~76 món đồ**: **28 món Isometric ngoài phòng ở Tầng 2** + **48 món chi tiết bên trong 6 Tủ/Ngăn kéo OCD ở Tầng 3** + 4 Thùng giấy + 8 Rác)*
+*(Tổng cộng **~156 vật thể tương tác**: **60 mã / 88 món Isometric Tầng 2** + **10 Thùng kraft** + **12 Rác/Bụi** + **56 món chi tiết trong 6 Tủ OCD Tầng 3** — đảm bảo 100% các mặt bàn, kệ, tủ và tường đều đầy đặn, có chiều sâu dọn dẹp chuẩn Unpacking!)*
 
-### 6.1. Nhóm A — 28 Món đồ Isometric ngoài phòng (Tầng 2 — Khối hộp 3D)
-*(Kích thước hộp 3D tính theo ô con `32×16 px` và tầng cao `8 px`)*:
+### 6.1. Nhóm A — 60 Mã / 88 Món Đồ Đời Thực Tầng 2 (`Items_3D/` — Khối hộp 3D)
 
-| Mã ID | Tên món đồ | Hộp 3D `(W×D×H)` | Loại đặt | Phòng hợp lệ | Vị trí ban đầu (Bừa / Thùng) | Ghi chú câu chuyện |
-|---|---|---|---|---|---|---|
-| `IT_01` | Gối ngủ (×2) | `2×1×1` | Trên Giường | Ngủ | 1 sàn Ngủ, 1 nhầm ở **Khách** | *"Gối bông êm của chị Lan"* |
-| `IT_02` | Laptop làm việc | `2×2×1` | Trên Bàn LV | Ngủ | Thùng Ngủ | *"Dán đầy giấy nhớ deadline"* *(Yêu cầu khách)* |
-| `IT_03` | Tai nghe chụp tai | `1×1×1` | Bàn / Kệ | Ngủ, Khách | Nhầm trên bàn **Bếp** | *"Anh Minh đeo cày game khuya"* |
-| `IT_04` | Đèn ngủ đầu giường | `1×1×2` | Tủ đầu giường | Ngủ | Thùng Ngủ | *"Ánh đèn vàng dịu mắt"* |
-| `IT_05` | Đồng hồ báo thức | `1×1×1` | Bàn / Tủ đầu giường | Ngủ | Sàn Ngủ | *"Đặt báo thức 6:30, 6:35, 6:40"* |
-| `IT_06` | Tranh phong cảnh | `2×1×3` | Treo tường | Ngủ, Khách | Thùng Ngủ | *"Kỷ niệm chuyến đi Đà Lạt"* |
-| `IT_07` | Chậu cây mini (×2) | `1×1×2` | Bàn / Kệ / Sàn | Ngủ, Khách, Bếp | Thùng Khách & Bếp | *"Sen đá dễ sống, ít cần tưới"* |
-| `IT_08` | Khung ảnh cưới | `1×1×2` | Kệ TV / Tủ đầu giường | Khách, Ngủ | Thùng Khách | *"Ảnh cưới Minh & Lan"* *(Yêu cầu khách)* |
-| `IT_09` | Gối tựa Sofa (×2) | `1×1×1` | Trên Sofa | Khách | 1 sàn Khách, 1 nhầm ở **Ngủ** | *"Gối màu xanh rêu hợp tường"* |
-| `IT_10` | Điều khiển TV | `1×1×1` | Bàn trà / Kệ TV | Khách | Sàn Khách | *"Luôn trốn mất khi cần tìm"* |
-| `IT_11` | Loa Bluetooth | `1×1×1` | Bàn / Kệ TV | Khách, Ngủ | Thùng Khách | *"Mở nhạc Lofi cuối tuần"* |
-| `IT_12` | Đồng hồ treo tường | `2×1×2` | Treo tường | Khách, Bếp | Thùng Khách | *"Tiếng tích tắc êm tai"* |
-| `IT_13` | Bình hoa thủy tinh | `1×1×2` | Bàn trà / Bàn ăn | Khách, Bếp | Thùng Khách | *"Vừa mới mua hôm qua"* |
-| `IT_14` | Hộp khăn giấy | `1×1×1` | Bàn trà / Bàn ăn | Khách, Bếp | Sàn Khách | *"Hộp gỗ bọc giấy ăn"* |
-| `IT_15` | Nồi nấu canh | `2×2×2` | Bếp / Kệ bếp | Bếp | Thùng Bếp | *"Nồi gang nấu canh chua"* |
-| `IT_16` | Chảo chống dính | `2×2×1` | Bếp / Kệ bếp | Bếp | Sàn Bếp | *"Làm trứng ốp la buổi sáng"* |
-| `IT_17` | Ấm đun siêu tốc | `1×1×2` | Kệ bếp | Bếp | Sàn Bếp | *"Cứu tinh buổi sáng vội"* |
-| `IT_18` | Bộ hũ gia vị | `1×1×1` | Kệ bếp / Bàn ăn | Bếp | Thùng Bếp | *"Muối, tiêu, đường phèn"* |
-| `IT_19` | Thớt gỗ | `2×1×1` | Kệ bếp | Bếp | Thùng Bếp | *"Thớt gỗ nghiến chắc tay"* |
-| `IT_20` | Cốc đôi mèo béo (×2) | `1×1×2` | Bàn / Kệ bếp | Bếp | 1 ở Bếp, 1 nhầm ở **Ngủ** | *"Cốc đôi in hình mèo béo"* |
-| `IT_21` | Khăn tắm gấp (×2) | `2×1×1` | Kệ tắm / Máy giặt | Tắm | 1 thùng Tắm, 1 nhầm ở **Ngủ** | *"Khăn cotton mới giặt thơm"* |
-| `IT_22` | Chai nước giặt | `1×1×2` | Cạnh Máy giặt | Tắm | Sàn Tắm | *"Mùi nắng mai dịu nhẹ"* |
-| `IT_23` | Bộ hộp Skincare | `1×1×2` | Lavabo / Bàn Ngủ | Tắm, Ngủ | Nhầm trên bàn **Khách** | *"Bộ dưỡng da tối của chị Lan"* |
-| `IT_24` | Gương tròn treo tường | `2×1×2` | Treo tường | Tắm | Thùng Tắm | *"Treo phía trên Lavabo"* |
-
-*(5 món bỏ **nhầm phòng** được tô đậm để kích thích di chuyển nhân vật bằng Khay mang đi!)*
-
-### 6.2. Nhóm B — 6 Hộc tủ & Ngăn kéo OCD chi tiết (Tầng 3 — Tổng 48 món đồ nhỏ 2D)
-
-| Mã Tủ | Vị trí | Nội dung bên trong (48 món) | Luật kiểm tra "Chuẩn BeOCD" | Đồng bộ khi thoát ra Tầng 2 |
+#### A1. Phòng Ngủ (`IT_01` – `IT_18` · 18 mã / 26 món)
+| Mã ID | Tên món đồ (SL) | Hộp 3D `(W×D×H)` | Vị trí đặt chuẩn | Trạng thái Bừa ban đầu (Bắt buộc dọn!) |
 |---|---|---|---|---|
-| **`OCD_01`** | **Tủ quần áo** *(Phòng Ngủ)* | **8 chiếc áo** treo trên thanh (2 Đỏ đất, 2 Vàng bơ, 2 Xanh rêu, 2 Xanh navy) đang treo xen kẽ rối tung. | Các áo **cùng màu phải đứng liền kề nhau** thành từng cụm (thứ tự các cụm màu tùy người chơi chọn!). | **Dynamic Mini-Color Sync:** 8 vệt áo mini trên tủ Isometric ngoài phòng tự tô **đúng thứ tự màu** vừa xếp! |
-| **`OCD_02`** | **Ngăn kéo Tất** *(Phòng Ngủ)* | **8 chiếc tất (4 đôi)** khác màu/họa tiết nằm vương vãi trong 4 ô khay. | **Ghép đúng 2 chiếc cùng đôi** nằm chung vào cùng 1 ô chia ngăn (`4/4 đôi khớp`). | Ngăn kéo đang hé lửng → tự **khép phẳng phiu gọn gàng** + dấu ✓. |
-| **`OCD_03`** | **Ngăn kéo Bàn học** *(Phòng Ngủ)* | **10 món:** 4 cây bút màu, 2 quyển vở, 1 thước kẻ, 1 cục tẩy, 1 kéo, 1 dây sạc cuộn. | Xếp hết vào **đúng khu khay chia ngăn** (ngăn bút thẳng hàng, ngăn vở, ngăn phụ kiện nhỏ), không nằm đè chồng lên nhau. | Ngăn kéo bàn học đang kéo hé → **khép kín gọn gàng** + dấu ✓. |
-| **`OCD_04`** | **Kệ sách** *(Phòng Khách)* | **8 cuốn sách** (4 cỡ cao–thấp & 4 tông màu bìa) đang xếp lộn xộn nghiêng ngả. | Xếp thẳng đứng theo **1 trong 2 kiểu đều hợp lệ**: (a) **Thứ tự chiều cao** (cao → thấp hoặc thấp → cao), HOẶC (b) **Gom cùng màu bìa** cạnh nhau! | **Dynamic Mini-Color Sync:** 8 gáy sách mini trên Kệ Isometric tự cập nhật **đúng màu & độ cao** vừa xếp! |
-| **`OCD_05`** | **Tủ bát đĩa & Ngăn kéo Bếp** *(Nhà Bếp)* | **Tủ trên (8 món):** 2 đĩa to, 2 đĩa nhỏ, 2 bát con, 2 cốc.<br>**Ngăn kéo dưới (8 món):** 2 muỗng, 2 nĩa, 2 đôi đũa, 2 dao/vá. | **Tủ trên:** Đĩa to dưới – đĩa nhỏ trên, tách riêng chồng đĩa / chồng bát / hàng cốc.<br>**Ngăn dưới:** Xếp đúng nhóm vào 4 rãnh chia muỗng – nĩa – đũa – dao. | Cửa tủ bếp & ngăn kéo đang hé → khép gọn / tủ kính hiện **bát đĩa xếp thẳng tắp** + dấu ✓. |
-| **`OCD_06`** | **Tủ gương** *(Phòng Tắm)* | **6 món:** 4 chai lọ (Sữa tắm, Dầu gội, Sữa rửa mặt, Kem dưỡng — 4 chiều cao khác nhau) + 1 cốc bàn chải + 1 hộp kem đánh răng. | 4 chai lọ xếp thẳng hàng theo **thứ tự chiều cao** (cao → thấp hoặc thấp → cao) + cốc bàn chải & kem đánh răng đặt gọn ngăn dưới. | Cánh tủ gương hé mở → **khép gọn sáng bóng** + dấu ✓. |
+| `IT_01` | Gối ngủ xanh chàm (**×2**) | `2×1×1` | Đầu Giường (2 gối song song ngay ngắn) | 1 vứt sàn Ngủ, 1 **nhầm ở Phòng Khách** |
+| `IT_02` | Laptop làm việc (dán sticky note) | `2×2×1` | Mặt Bàn học *(Yêu cầu khách)* | Thùng Ngủ #1 |
+| `IT_03` | Cây PC cổ điển & Màn hình | `2×2×2` | Góc Bàn / Hốc tủ âm tường | Sàn trước tủ Ngủ |
+| `IT_04` | Bàn phím cơ + Chuột không dây | `2×1×1` | Mặt Bàn học (trước Laptop/Màn hình) | Thùng Ngủ #1 |
+| `IT_05` | Tai nghe chụp tai phòng thu | `1×1×1` | Bàn học / Kệ TV | **Nhầm trên Bàn ăn Nhà Bếp** |
+| `IT_06` | Đèn bàn kẹp kim loại | `1×1×2` | Góc trái Bàn học / Tủ đầu giường | Thùng Ngủ #1 |
+| `IT_07` | Đồng hồ báo thức hai chuông | `1×1×1` | Tủ đầu giường | Vứt sàn cạnh giường |
+| `IT_08` | Gấu bông lợn hồng (linh vật) | `1×1×2` | Trên Giường / Kệ hutch trên | Vứt trên sàn gần cửa |
+| `IT_09` | Thảm tập Yoga cuộn tím | `2×1×1` | Kệ hutch trên / Góc sàn Ngủ | Vứt ngang giữa sàn |
+| `IT_10` | Cặp tạ tay xanh lá | `1×1×1` | Dưới gầm bàn học / Góc sàn | Thùng Ngủ #2 |
+| `IT_11` | Túi đeo chéo vải canvas xanh | `1×1×2` | Cạnh bàn học / Móc tường | Vứt sàn Ngủ |
+| `IT_12` | Bốt da đỏ buộc dây (**×2 chiếc tách rời!**) | `1×1×1` | Xếp đôi ngay ngắn trước tủ quần áo | 1 chiếc ở Ngủ, **1 chiếc nhầm ở Phòng Khách!** |
+| `IT_13` | Chồng quần áo gấp gọn (**×3**) | `2×1×1` | Kệ hutch / Trong hốc tủ âm | 2 trong Thùng Ngủ #2, 1 vứt sàn |
+| `IT_14` | Bằng tốt nghiệp đóng khung | `2×1×2` | Treo tường Ngủ *(Yêu cầu khách)* | Thùng Ngủ #3 |
+| `IT_15` | Ống cắm bút & Kéo bàn học | `1×1×1` | Góc Bàn học | Thùng Ngủ #1 |
+| `IT_16` | Chồng sách vở học tập (**×3**) | `1×1×1` | Kệ hutch bàn học / Tủ đầu giường | 2 trong Thùng Ngủ #3, 1 vứt sàn |
+| `IT_17` | Mũ lưỡi trai & Hộp phụ kiện | `1×1×1` | Kệ hutch trên / Trong tủ | Thùng Ngủ #2 |
+| `IT_18` | Giỏ đựng đồ giặt bẩn vải bố | `2×2×2` | Góc phòng cạnh tủ quần áo | Sàn Ngủ (chất bừa cạnh giường) |
+
+#### A2. Phòng Khách (`IT_19` – `IT_35` · 17 mã / 24 món)
+| Mã ID | Tên món đồ (SL) | Hộp 3D `(W×D×H)` | Vị trí đặt chuẩn | Trạng thái Bừa ban đầu |
+|---|---|---|---|---|
+| `IT_19` | Máy chơi game Console & 2 Tay cầm | `2×2×1` | Hộc dưới Kệ TV *(Yêu cầu khách)* | Thùng Khách #1 |
+| `IT_20` | Chồng hộp đĩa game / DVD (**×2**) | `1×1×2` | Hộc Kệ TV / Tầng dưới Kệ sách | Thùng Khách #1 |
+| `IT_21` | Bộ sách bìa cứng dựng đứng (**×3**) | `2×1×2` | Kệ sách 4 tầng / Bàn góc | 2 Thùng Khách #2, 1 vứt sàn |
+| `IT_22` | Sách mở & Sổ lò xo ghi chép | `2×1×1` | Mặt Bàn trà | Vứt chéo trên Bàn trà |
+| `IT_23` | Chồng hộp Board Game (**×2**) | `2×2×2` | Kệ gầm Bàn trà / Kệ dưới Bàn góc | 1 sàn Khách, 1 Thùng Khách #2 |
+| `IT_24` | Chăn dệt thổ cẩm gấp gọn | `2×1×1` | Gấp gọn góc Sofa | Vứt sàn trước Sofa |
+| `IT_25` | Gối tựa Sofa đất nung (**×2**) | `1×1×1` | Cân xứng 2 đầu Sofa denim | 1 sàn Khách, 1 **nhầm ở Phòng Ngủ** |
+| `IT_26` | Điều khiển TV | `1×1×1` | Mặt Bàn trà / Kệ TV | Vứt dưới sàn cạnh Sofa |
+| `IT_27` | Loa Bluetooth vải xanh–gỗ | `1×1×1` | Mặt Kệ TV / Bàn góc | Thùng Khách #1 |
+| `IT_28` | Chậu sen đá & Trầu bà rủ (**×3**) | `1×1×2` | Nóc Kệ sách, Bệ cửa sổ, Bàn góc | Thùng Khách #3 & Thùng Bếp #2 |
+| `IT_29` | Mô hình khủng long & tượng sưu tầm (**×2**) | `1×1×1` | Mặt Kệ TV / Kệ sách | Thùng Khách #3 |
+| `IT_30` | Tranh nghệ thuật & Poster đóng khung (**×2**) | `2×1×3` | Treo tường gạch trần / Tường taupe | Thùng Khách #3 |
+| `IT_31` | Khung ảnh cưới Minh & Lan | `1×1×2` | Kệ TV / Kệ sách *(Yêu cầu khách)* | Thùng Khách #1 |
+| `IT_32` | Ống mây đựng ô dù | `1×1×3` | Góc vòm cửa Khách / Hành lang | Sàn Khách |
+| `IT_33` | Hộp khăn giấy gỗ óc chó | `1×1×1` | Mặt Bàn trà / Bàn ăn | Sàn Khách |
+| `IT_34` | Bộ đế lót ly & Bình trà nhỏ | `1×1×1` | Mặt Bàn trà | Thùng Khách #2 |
+| `IT_35` | Đồng hồ treo tường khung gỗ | `2×1×2` | Treo tường Khách / Bếp | Thùng Khách #3 |
+
+#### A3. Nhà Bếp (`IT_36` – `IT_50` · 15 mã / 22 món)
+| Mã ID | Tên món đồ (SL) | Hộp 3D `(W×D×H)` | Vị trí đặt chuẩn | Trạng thái Bừa ban đầu |
+|---|---|---|---|---|
+| `IT_36` | Lò vi sóng mặt đen–inox | `2×2×2` | Kệ bếp trên / Mặt kệ bếp | Thùng Bếp #1 |
+| `IT_37` | Máy nướng bánh mì retro kem | `1×1×1` | Mặt Kệ bếp | Thùng Bếp #1 |
+| `IT_38` | Ấm đun siêu tốc inox | `1×1×2` | Mặt Kệ bếp | Vứt dưới sàn Bếp |
+| `IT_39` | Cuộn giấy ăn đứng đế gỗ | `1×1×2` | Mặt Kệ bếp / Bàn ăn | Thùng Bếp #1 |
+| `IT_40` | Nồi gang nấu canh đất nung | `2×2×2` | Bếp từ / Mặt Kệ bếp | Thùng Bếp #1 |
+| `IT_41` | Chảo chống dính tay gỗ | `2×2×1` | Bếp từ / Mặt Kệ bếp | Vứt dưới sàn Bếp |
+| `IT_42` | Chồng đĩa sứ viền xanh (**×2**) | `2×2×1` | Tủ kệ bát trên | Thùng Bếp #2 |
+| `IT_43` | Chồng bát ăn cơm men lam (**×2**) | `1×1×2` | Tủ kệ bát trên | Thùng Bếp #2 |
+| `IT_44` | Cốc gốm & Ly thủy tinh (**×3**) | `1×1×2` | Tủ kệ bát trên / Bàn ăn | 1 ở Bếp, **1 nhầm ở Ngủ**, **1 nhầm ở Khách** |
+| `IT_45` | Giá lọ muối–tiêu & Chai dầu ô-liu | `1×1×2` | Mặt Kệ bếp (cạnh bếp từ) | Thùng Bếp #2 |
+| `IT_46` | Thớt gỗ & Đế cắm dao bếp | `2×1×2` | Mặt Kệ bếp | Thùng Bếp #1 |
+| `IT_47` | Nước rửa bát & Miếng bọt biển | `1×1×1` | Cạnh Bồn rửa inox | Sàn Bếp |
+| `IT_48` | Hộp ngũ cốc, Hũ trà & Lọ cà phê (**×2**) | `1×1×2` | Kệ bếp trên / Nóc tủ lạnh | Thùng Bếp #2 |
+| `IT_49` | Thùng rác mini đạp chân | `1×1×2` | Gầm / Cạnh Kệ bếp | Sàn giữa Bếp |
+| `IT_50` | Bát hoa quả tươi | `2×2×1` | Giữa Bàn ăn | Bàn ăn Bếp |
+
+#### A4. Phòng Tắm (`IT_51` – `IT_60` · 10 mã / 16 món) + 10 Thùng Kraft + 12 Rác/Bụi
+| Mã ID | Tên món đồ (SL) | Hộp 3D `(W×D×H)` | Vị trí đặt chuẩn | Trạng thái Bừa ban đầu |
+|---|---|---|---|---|
+| `IT_51` | Cuộn giấy vệ sinh đơn (**×2**) | `1×1×1` | Giá giấy VS / Nóc két bồn cầu | Thùng Tắm #1 |
+| `IT_52` | Chồng 3 cuộn giấy vệ sinh dự phòng | `1×1×2` | **Bên trong tủ dưới Lavabo** / Cạnh bồn cầu | Thùng Tắm #1 |
+| `IT_53` | Khăn tắm xanh treo thanh inox | `2×1×2` | Treo tường cạnh Lavabo | Thùng Tắm #2 |
+| `IT_54` | Chồng khăn tắm cotton gấp (**×2**) | `2×1×1` | Nóc Máy giặt / Kệ tắm | 1 Thùng Tắm #2, **1 nhầm ở Phòng Ngủ** |
+| `IT_55` | Cốc bàn chải & Tuýp kem đánh răng | `1×1×2` | Mặt Lavabo | Sàn Tắm |
+| `IT_56` | Cặp dầu gội & dầu xả | `1×1×2` | Thành Bồn tắm | Sàn Tắm |
+| `IT_57` | Khay sữa tắm, Xà phòng & Skincare (**×2**) | `1×1×2` | Mặt Lavabo / Thành bồn tắm | 1 sàn Tắm, **1 nhầm trên Bàn trà Khách** |
+| `IT_58` | Chai xịt tẩy rửa & Can nước giặt (**×2**) | `1×1×2` | **Trong tủ gầm Lavabo** / Cạnh Máy giặt | Sàn Tắm |
+| `IT_59` | Gương treo tường viền đen & Thảm chân tắm | `2×1×3` | Treo trên Lavabo & trải trước Bồn tắm | Thùng Tắm #2 |
+| `IT_60` | Lược chải tóc & Máy sấy tóc | `1×1×1` | Mặt Lavabo / Trong tủ Lavabo | **Nhầm trên Bàn học Phòng Ngủ** |
+| *(Hệ thống)* | **10 Thùng kraft** (`Box_Closed`, `Box_Open`, `Box_Small_Open`) + **12 Rác & Bụi** | `2×2×2` / `1×1×1` | Khui hết & dọn sạch 100% | Rải đều 4 phòng & cửa Hành lang |
+
+> **Tổng cộng 10 Món NHẦM PHÒNG** (buộc người chơi dùng Khay mang đi chạy liên phòng ít nhất 2 lượt): Gối ngủ #2 *(Khách)*, Bốt da chiếc #2 *(Khách)*, Tai nghe *(Bếp)*, Gối Sofa #2 *(Ngủ)*, Cốc #2 *(Ngủ)*, Cốc #3 *(Khách)*, Khăn tắm #2 *(Ngủ)*, Khay Skincare *(Khách)*, Máy sấy tóc *(Ngủ)*, Chậu cây bếp *(Khách)*.
+
+### 6.2. Nhóm B — 6 Hộc tủ & Ngăn kéo OCD Cận cảnh 2D (Tầng 3 — Tổng 56 món to rõ)
+| Mã Tủ | Vị trí | Nội dung (56 món) & **Quy chuẩn kích thước khóa cứng trong khung `360×240`** | Luật kiểm tra OCD & Đồng bộ |
+|---|---|---|---|
+| **`OCD_01`** | **Tủ quần áo** *(Ngủ)* | **8 chiếc áo sơ mi treo góc nghiêng 3/4** (2 Đỏ đất, 2 Vàng mù tạt, 2 Xanh rêu, 2 Xanh navy) — **CAO `136–144 px`, RỘNG `~60 px`** (chiếm `~75%` chiều cao lòng tủ, treo gối lớp đầy đặn kín thanh ngang!) | Gom áo cùng màu đứng liền kề → **Dynamic Mini-Color Sync** tô đúng 8 áo 3/4 mini trong tủ âm tường ngoài phòng! |
+| **`OCD_02`** | **Ngăn kéo Tất** *(Ngủ)* | **8 chiếc tất đơn lẻ 100% QUAY CÙNG 1 CHIỀU** (mũi tất hướng xuống-trái, **CAO `58–64 px`** vừa đầy 4 ô khay `2×2`: 2 sọc đỏ, 2 chấm bi vàng, 2 gân rêu, 2 quả trám navy) | Ghép đúng 2 chiếc cùng mẫu vào cùng 1 ô (`4/4` đôi) → ngăn kéo tất đóng kín gọn gàng! |
+| **`OCD_03`** | **Ngăn kéo Bàn học** *(Ngủ)* | **10 món đầy đặn:** 4 bút màu (`76 px`), 2 quyển vở (`84 px`), 1 thước gỗ (`92 px`), 1 cục tẩy (`42 px`), 1 kéo (`72 px`), 1 dây cáp cuộn (`56 px`) | Xếp đúng 3 khu khay chia ngăn (bút/thước, vở, phụ kiện), không đè chồng |
+| **`OCD_04`** | **Kệ sách** *(Khách)* | **8 cuốn sách** (**4 cỡ cao `64 / 82 / 100 / 118 px`** × 4 tông màu gáy thực tế, đứng đầy đặn trên mặt kệ `360×240`) | Xếp thẳng theo **chiều cao** HOẶC **cùng màu** → đồng bộ màu & độ cao ra kệ sách Isometric! |
+| **`OCD_05`** | **Tủ bát đĩa & Khay bếp** *(Bếp)* | **Tủ trên (8 món):** 2 đĩa to (`76 px`), 2 đĩa nhỏ (`56 px`), 2 bát con (`58 px`), 2 cốc mèo (`54 px`).<br>**Khay dưới (8 món):** 2 muỗng, 2 nĩa, 2 đôi đũa, 1 dao bếp, 1 vá gỗ (`88–104 px` dài dọc 4 rãnh khay) | Đĩa to dưới – đĩa nhỏ trên, tách riêng đĩa/bát/cốc; 4 rãnh muỗng–nĩa–đũa–dao; đóng ngăn kéo bếp ngoài phòng! |
+| **`OCD_06`** | **Tủ gương** *(Tắm)* | **6 món đầy đặn:** 4 chai lọ (**4 chiều cao rõ rệt `48 / 64 / 80 / 96 px`**) + 1 cốc bàn chải (`62 px`) + 1 hộp kem đánh răng (`76×32 px`) | 4 chai xếp đúng thứ tự chiều cao + cốc bàn chải & kem đánh răng ngăn dưới; đóng cánh tủ gương! |
 
 ---
 
-## PHẦN 7: GIAO DIỆN NGƯỜI DÙNG & TRẢI NGHIỆM (*UI / UX & WIREFRAMES*)
+## PHẦN 7 – 12: GIAO DIỆN, MỸ THUẬT *SEL-OUT*, ÂM THANH ASMR, UNITY & QA (`TC01–TC16`)
 
-### 7.1. Phác thảo bố cục 3 Tầng màn hình (*Wireframes*)
-
-**Tầng 1 (Đi lại toàn nhà `960×540`):**
-```text
-┌──────────────────────────────────────────────────────────────────────┐
-│ [Nhà #1: Minh & Lan]                                   [Cài đặt ⚙]  │
-│ [Tiến độ: 1/4 Phòng ✓]                                               │
-│                      (Toàn cảnh 4 Phòng Isometric                    │
-│                       + Nhân vật + Cửa có Icon)                      │
-│ [Tab: Giấy yêu cầu 📋]                    [Khay mang đi: 2/6 🧺]     │
-└──────────────────────────────────────────────────────────────────────┘
-```
-
-**Tầng 2 (Phóng to 1 Phòng `640×360`):**
-```text
-┌──────────────────────────────────────────────────────────────────────┐
-│ [← Ra ngoài (Esc)]  [PHÒNG NGỦ — 1 thùng · 2 rác · 3 tủ cần dọn]     │
-│                                                       ┌────────────┐ │
-│             (Camera Zoom sát Phòng Ngủ,               │ KHAY MANG  │ │
-│              tủ cần dọn có chấm vàng nhỏ)             │  ĐI (2/6)  │ │
-│                                                       │ [Nồi] [Cốc]│ │
-│                                                       └────────────┘ │
-│  [Tên món đồ + 1 câu ghi chú] | Trái: Lấy/Đặt · Phải/R: Xoay         │
-└──────────────────────────────────────────────────────────────────────┘
-```
-
-**Tầng 3 (Cận cảnh Tủ / Ngăn kéo OCD — ví dụ Tủ Quần Áo):**
-```text
-┌──────────────────────────────────────────────────────────────────────┐
-│                   ┌──────────────────────────────────────┐           │
-│                   │ [TỦ QUẦN ÁO]         [Đóng tủ (Esc)] │           │
-│                   │  Gợi ý: Xếp áo cùng màu đứng cạnh nhau│          │
-│                   │  ══════════════════════════════════  │           │
-│                   │  [Đỏ][Đỏ][Vàng][Vàng][Xanh][Xanh]... │           │
-│                   │                                      │           │
-│                   │          [Trạng thái: ✓ Đạt chuẩn!]  │           │
-│                   └──────────────────────────────────────┘           │
-└──────────────────────────────────────────────────────────────────────┘
-```
-
-### 7.2. Phản hồi trực quan (*Visual Feedback*)
-- **Tủ/Ngăn kéo chưa dọn ở Tầng 2:** Hơi hé mở + hiện chấm tròn vàng nhỏ nhấp nháy nhẹ (*indicator*) để người chơi biết có thể click mở Tầng 3.
-- **Tầng 2 cầm đồ:** Bóng đổ **Xanh lá nhạt** (đặt được) / **Đỏ nhạt** (bị chặn); thả xuống nhún nhẹ `0.15 giây`.
-- **Tầng 3 đạt chuẩn OCD:** Thanh tiêu đề tủ bật sáng ✓ xanh + phát tiếng chuông gió *ting!* cực sướng tai.
-
----
-
-## PHẦN 8: ĐỊNH HƯỚNG MỸ THUẬT (*ART DIRECTION*)
-
-*(Chi tiết kỹ thuật vẽ, Prompt AI & cách chỉnh bằng Photopea/Aseprite xem tại [02_HuongDan_ThietKe_Asset_Isometric.md](file:///d:/LT%20Game/BeOCD/Docs/02_HuongDan_ThietKe_Asset_Isometric.md))*
-
-- **Phong cách:** **Modern Cozy Pixel Art Isometric `2:1`** *(tối giản ấm cúng kiểu IKEA/MUJI)*.
-- **Viền nét & Ánh sáng:** Viền `1 px` nâu gỗ đậm **`#3B2D26`** (cấm đen tuyền); ánh nắng chiếu cố định từ **Trên-Trái → Dưới-Phải** (mặt trên sáng nhất, mặt trái sáng vừa, mặt phải tối 1 tông).
-- **Phân cấp thị giác (*Visual Hierarchy*):** Sàn, tường & đồ cố định dùng tông dịu/nhạt; 28 đồ tương tác + thùng + rác dùng màu tươi & độ tương phản cao hơn để dễ nhận diện ngay.
-- **Bảng màu chuẩn Ngôi nhà #1 (Mã Hex):**
-  - *Hành lang:* Sàn gỗ sồi `#D8B384` · Tường kem `#F3EAD8`
-  - *Phòng Ngủ:* Sàn mật ong `#C99A6B` · Tường kem ấm `#F6EFE2` · Chăn olive `#7F9A78`
-  - *Phòng Khách:* Sàn nâu ấm `#A97B56` · Tường xanh xô thơm `#C8D6C5` · Sofa kem `#EAE2D3`
-  - *Nhà Bếp:* Gạch ca-rô `#EFE7D8` / `#FAF6EE` · Tủ bếp xanh rêu `#6D8A73`
-  - *Phòng Tắm:* Gạch men xanh pastel `#BBD9E2` · Tường gạch sứ trắng `#EEF6F8`
-  - *Điểm nhấn đồ vật:* Cam đất `#D97A54`, Vàng bơ `#E8BE5D`, Đỏ đất `#C95B5B`, Xanh navy `#4A6685`, Thùng giấy `#C4935E`.
-
----
-
-## PHẦN 9: ĐỊNH HƯỚNG ÂM THANH (*AUDIO DIRECTION*)
-
-| Nhóm | Sự kiện | Mô tả âm thanh (*ASMR*) |
-|---|---|---|
-| **Nhạc nền (*BGM*)** | Xuyên suốt game | Acoustic / Piano Lofi ấm dịu (`HomeLoop.ogg`), giảm nhẹ âm lượng `-20%` khi mở cận cảnh Tầng 3 để nghe rõ tiếng ASMR. |
-| **Di chuyển & Cửa** | Bước chân, Mở cửa gỗ | Tiếng bước chân êm, tiếng mở tay nắm cửa. |
-| **Xếp đồ Tầng 2** | Đặt gỗ / sứ / vải, Khui thùng, Xoay | Tiếng *cộc*, *cạch*, *bụp êm*, rọc băng keo — tự đổi cao độ (`Pitch 0.95–1.05`). |
-| **Xếp tủ Tầng 3 (OCD)** | Trượt ngăn kéo, Móc áo trượt trên thanh, Bát đĩa chạm nhau, Bút đặt vào khay | Âm thanh kéo ngăn kéo gỗ *rẹt*, móc áo *leng keng* nhẹ, tiếng *ting!* giòn tan khi xếp đúng chuẩn OCD. |
-
----
-
-## PHẦN 10: YÊU CẦU KỸ THUẬT & HỆ THỐNG LƯU GAME (*TECHNICAL SPECS & SAVE*)
-
-- **Engine:** Unity `6000.6.0f1` (2D URP), mục tiêu **60 FPS**.
-- **2 Nấc Camera Pixel Perfect (`PPU = 64`):**
-  - *Tầng 1 (Toàn nhà):* `960 × 540` (phóng `2×` trên 1080p).
-  - *Tầng 2 (Trong phòng):* `640 × 360` (phóng `3×` trên 1080p).
-  - *Tầng 3 (Cận cảnh Tủ/Ngăn kéo):* Hiển thị bằng **UI Overlay Canvas sắc nét** ngay trên màn hình Tầng 2 (không cần đổi Scene!).
-- **Cấu trúc file Lưu game (`save_house01.json`):**
-  ```json
-  {
-    "selectedCharacter": "Female",
-    "completedRooms": ["Bathroom"],
-    "carryTrayItemIds": ["IT_03"],
-    "placedItems3D": [
-      { "itemId": "IT_02", "roomId": "Bedroom", "pos": [4, 4, 2], "rotation": 0 }
-    ],
-    "closeUpContainers": {
-      "OCD_01": { "isCompleted": true, "slotItemIds": ["SHIRT_R1","SHIRT_R2","SHIRT_Y1","SHIRT_Y2","SHIRT_G1","SHIRT_G2","SHIRT_B1","SHIRT_B2"] }
-    },
-    "remainingTrashIds": ["TRASH_01"],
-    "unpackedBoxCounts": { "BOX_BED": 2 }
-  }
-  ```
-
----
-
-## PHẦN 11: TRẢI NGHIỆM NGƯỜI CHƠI MỚI (*ONBOARDING / TUTORIAL*)
-
-Hướng dẫn trực quan trong **2 phút đầu tiên** (không dùng hộp thoại dài):
-1. **Hành lang:** Hiện 4 phím mờ `[W A S D]` bên nhân vật; đi 2 bước tự tắt. Cửa **Phòng Tắm** sáng nhẹ kèm `[E] Vào Phòng Tắm`.
-2. **Phòng Tắm (Tầng 2):** Mũi tên chỉ vào Túi rác (click dọn) → chỉ vào Thùng giấy (click rút đồ + nhắc `Chuột phải / R` xoay).
-3. **Mở Tủ đầu tiên (Tầng 3):** Chấm vàng nhấp nháy trên **Tủ gương Phòng Tắm** kèm chữ nhỏ *"Bấm để mở tủ xếp gọn"* → vào Tầng 3 hiện 1 dòng gợi ý ngắn *"Xếp 4 chai theo chiều cao"*.
-4. **Dạy Khay mang đi:** Khi gặp món nhầm phòng đầu tiên (*Khăn tắm ở Phòng Ngủ*), mũi tên chỉ sang Khay mang đi góc phải.
-
----
-
-## PHẦN 12: PHẠM VI, PHÂN CÔNG NHÓM 4 NGƯỜI, KIỂM THỬ & NHẬT KÝ (*SCOPE, TEAM & QA*)
-
-### 12.1. Phân chia Phạm vi (*In-Scope* vs *Out-of-Scope*)
-- **CÓ LÀM (MVP Đồ án):** Ngôi nhà #1 (4 phòng + Hành lang), 2 nhân vật Nam/Nữ mặc tạp dề, Hệ thống 3 Tầng Zoom (28 đồ Isometric 3D + 6 Hộc tủ/Ngăn kéo OCD 48 món), Đồng bộ màu trực tiếp (*Dynamic Mini-Color Sync*) trên Tủ quần áo & Kệ sách, Khay mang đi, Trước & Sau, Lưu JSON, Âm thanh ASMR.
-- **CHƯA LÀM (Mở rộng sau đồ án):** Di chuyển nội thất to, Ngôi nhà #2 & #3, Click chuột tự đi (*Click-to-Move*), thú cưng chạy tự do.
-
-### 12.2. Phân công cân đối cho Nhóm 4 người (4 tuần)
-- **Thành viên 1 — Lập trình Lõi 3D & Luật OCD (*Core Logic Dev*):** Lưới 3D Tầng 2 (`RoomGrid3D`), khối hộp va chạm, xoay 4 hướng, sắp xếp đè hình (*Depth Sorting*), kiểm tra đúng/sai phòng + bộ luật kiểm tra OCD Tầng 3 (`OCDSortValidator`: nhóm màu, ghép đôi, chiều cao, đúng ngăn).
-- **Thành viên 2 — Lập trình Hệ thống, Camera & Tầng 3 (*Systems Dev*):** Nhân vật `WASD`, Cánh cửa + Zoom Camera 2 nấc, Thùng giấy, Khay mang đi, hệ thống mở/kéo–thả khung Cận cảnh Tầng 3 (`CloseUpContainer`), **Đồng bộ màu mini (`MiniColorSyncVisual`)**, Lưu/Tải JSON và chụp ảnh Trước & Sau.
-- **Thành viên 3 — Mỹ thuật Môi trường & Đồ Isometric (*Environment & Iso Artist*):** Gạch sàn/tường 4 phòng, đồ nội thất cố định 1 hướng (kèm 2 trạng thái ngăn kéo hé/đóng + vệt áo/sách mini màu trắng), 28 món đồ Tầng 2, 4 thùng giấy, 8 rác, lắp bản đồ `Isometric Tilemap`.
-- **Thành viên 4 — Mỹ thuật Nhân vật, Đồ Cận cảnh Tầng 3, UI, Âm thanh & QA (*2D Art/UI/Audio & QA*):** 2 nhân vật Nam/Nữ mặc tạp dề, vẽ/tạo **48 món đồ 2D phẳng trong 6 Tủ/Ngăn kéo Tầng 3** (áo, tất, bút, vở, sách, bát đĩa, muỗng đũa, chai lọ — góc nhìn thẳng rất nhanh!), giao diện UI, âm thanh ASMR và chạy 16 kịch bản kiểm thử (`TC01–TC16`).
-
-### 12.3. Bộ Kịch bản Kiểm thử Nghiệm thu (*QA Test Cases*)
-| Mã | Kịch bản kiểm thử | Kết quả bắt buộc đạt |
-|---|---|---|
-| `TC01` | Chọn nhân vật Nam / Nữ ở New Game | Đúng nhân vật mặc tạp dề BeOCD xuất hiện tại Hành lang |
-| `TC02` | Lái `WASD` đâm vào tường & góc cửa | Dừng mượt, không xuyên tường, không kẹt góc |
-| `TC03` | Bấm `E` ở 4 cửa phòng và bấm `Esc` thoát | Camera zoom mượt `960×540` ↔ `640×360` |
-| `TC04` | Xếp đồ Tầng 2 rồi bấm `Esc` ra ngoài | Toàn bộ đồ giữ nguyên 100% vị trí & hướng xoay trên Bản đồ to |
-| `TC05` | Đặt Cốc lên Bàn, Sách chồng Sách (Tầng 2) | Tự nâng đúng độ cao, Depth Sorting đúng không xuyên hình |
-| `TC06` | Nhấc đồ đang bị đè ở trên / Bấm `Esc` khi đang cầm đồ | Bị chặn nhấc; bấm `Esc` đồ tự về chỗ cũ không mất |
-| `TC07` | Thả đồ nhầm phòng vào Khay (max 6) → sang phòng khác đặt | Chuyển đồ mượt, nhân vật đổi dáng ôm Khay khi Khay > 0 |
-| `TC08` | Mở **Tủ quần áo (`OCD_01`)** xếp áo `[Xanh, Xanh, Đỏ, Đỏ, Vàng, Vàng, Trắng, Trắng]` rồi đóng tủ | Báo ✓ đạt chuẩn OCD **VÀ** tủ quần áo Isometric ngoài phòng hiện **đúng dải màu Xanh → Đỏ → Vàng → Trắng**! |
-| `TC09` | Mở **Tủ quần áo (`OCD_01`)** xếp xen kẽ `[Đỏ, Xanh, Đỏ]` | Không đạt chuẩn OCD, hiện gợi ý gom áo cùng màu cạnh nhau |
-| `TC10` | Mở **Ngăn kéo Tất (`OCD_02`)** ghép đúng 4 đôi tất | Đạt chuẩn ✓, đóng lại thấy ngăn kéo ngoài phòng khép phẳng phiu |
-| `TC11` | Mở **Ngăn kéo Bàn học (`OCD_03`)** xếp đủ 10 món đúng ngăn | Đạt chuẩn ✓, ngăn kéo bàn học ngoài phòng khép gọn |
-| `TC12` | Mở **Kệ sách (`OCD_04`)** xếp theo chiều cao HOẶC theo màu | Cả 2 kiểu đều đạt ✓, gáy sách mini ngoài phòng đồng bộ đúng thứ tự |
-| `TC13` | Mở **Tủ & Ngăn kéo Bếp (`OCD_05`)** xếp đĩa to dưới–nhỏ trên & đúng khay muỗng đũa | Đạt chuẩn ✓ (đặt đĩa to lên trên đĩa nhỏ bị báo sai!) |
-| `TC14` | Mở **Tủ gương Tắm (`OCD_06`)** xếp 4 chai theo chiều cao + bàn chải | Đạt chuẩn ✓, cánh tủ gương khép gọn |
-| `TC15` | Thoát game rồi mở lại bằng *Chơi Tiếp (Continue)* | Khôi phục nguyên vẹn cả đồ 3D Tầng 2, trạng thái & thứ tự màu 6 tủ Tầng 3, và đồ trong Khay |
-| `TC16` | Hoàn thành 4/4 phòng (cả Tầng 2 lẫn Tầng 3) | Hiện màn hình tổng kết **Trước & Sau khi dọn** + lời cảm ơn |
-
-### 12.4. Nhật ký Lỗi & Ý tưởng tương lai (*Known Bugs & Future Ideas — cập nhật khi code*)
-- **Bugs đang theo dõi *(sẽ điền khi bắt đầu Tuần 1)*:** *(Chưa có)*
-- **Ý tưởng mở rộng sau đồ án:** Ngôi nhà #2 (Họa sĩ Thảo), Ngôi nhà #3 (Ông bà Tâm & Hoa có mèo chạy quanh nhà), Chế độ chụp ảnh tự do *Photo Mode*, Chế độ *Click-to-Move*.
+- **UI tối giản kiểu *Unpacking*:** Thanh góc trên-trái gồm **Checklist**, **Camera Trước–Sau**, **Bản đồ mặt bằng (*Floorplan*)**; góc trên-phải gồm **Zoom**, **Cài đặt ⚙**; góc phải trong phòng gồm **Khay mang đi 6 ô bằng gỗ óc chó** + nút Xoay (`R`) / Ra ngoài (`Esc`).
+- **Mỹ thuật chuẩn Pure Crisp Flat-Shaded 2D *Unpacking* Pixel Art (*Sel-Out*):** Sử dụng bảng màu Ngôi nhà #1 (Mục 1.4 trong [02_HuongDan_ThietKe_Asset_Isometric.md](02_HuongDan_ThietKe_Asset_Isometric.md)) — tuyệt đối không dùng đen tuyền `#000000`, không viền hoạt hình dày, không nền bán trong suốt mờ.
+- **Kỹ thuật Unity `6000.6.0f1` (2D URP):** `PPU = 64`, `Filter Mode = Point`, `Compression = None`, 2 nấc Camera `960×540` (Toàn nhà liền khối) ↔ `640×360` (Focus 1 phòng tự ẩn tường trước), nạp đủ 60 mã đồ + 6 tủ OCD từ [AssetManifest_BeOCD.json](../Assets/_Game/Data/AssetManifest_BeOCD.json).
+- **Kiểm thử nghiệm thu (`TC01–TC16`):** Kiểm đủ di chuyển 4 hướng dọc Hành lang nhà liền khối, zoom ẩn tường trước khi vào phòng, khui hết 10 thùng kraft, nhặt/trả đủ 10 món nhầm phòng (kể cả ghép lại chiếc bốt thất lạc!), cảnh báo viền đỏ khi đặt sai, mở/đóng cánh tủ Lavabo & ngăn kéo Bếp, xếp 6 tủ OCD Tầng 3 với đồng bộ màu áo 3/4 & sách, lưu/tải JSON và chụp ảnh Trước–Sau.

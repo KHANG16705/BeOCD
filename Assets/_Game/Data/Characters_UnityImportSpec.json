@@ -1,0 +1,91 @@
+{
+  "style": "Pure Flat-Shaded Unpacking 2D Pixel Art (Sel-Out)",
+  "unityImport": {
+    "textureType": "Sprite (2D and UI)",
+    "pixelsPerUnit": 64,
+    "filterMode": "Point",
+    "compression": "None",
+    "generateMipMaps": false,
+    "cellSizePx": [
+      48,
+      64
+    ],
+    "standingHeightPx": {
+      "maleAn": 57,
+      "femaleNhiInclBun": 58
+    },
+    "pivotPixelsFromBottomLeft": [
+      24,
+      4
+    ],
+    "pivotNormalized": [
+      0.5,
+      0.0625
+    ],
+    "recommendedAnimatorFps": 8
+  },
+  "isometricGridReference": {
+    "macroTilePx": [
+      64,
+      32
+    ],
+    "subTilePx": [
+      32,
+      16
+    ],
+    "heightStepPx": 8,
+    "backWallHeightPx": 96,
+    "cutawayWallHeightPx": 20,
+    "cameraHouseOverviewPx": [
+      960,
+      540
+    ],
+    "cameraRoomFocusPx": [
+      640,
+      360
+    ]
+  },
+  "sheets": {
+    "2Dir_4x6": {
+      "size": [
+        192,
+        384
+      ],
+      "rowsTopToBottom": [
+        "Idle_DownRight",
+        "Idle_UpRight",
+        "Walk_DownRight",
+        "Walk_UpRight",
+        "CarryWalk_DownRight",
+        "CarryWalk_UpRight"
+      ]
+    },
+    "4Dir_4x12": {
+      "size": [
+        192,
+        768
+      ],
+      "rowsTopToBottom": [
+        "Idle_DownRight",
+        "Idle_DownLeft",
+        "Idle_UpRight",
+        "Idle_UpLeft",
+        "Walk_DownRight",
+        "Walk_DownLeft",
+        "Walk_UpRight",
+        "Walk_UpLeft",
+        "CarryWalk_DownRight",
+        "CarryWalk_DownLeft",
+        "CarryWalk_UpRight",
+        "CarryWalk_UpLeft"
+      ]
+    }
+  },
+  "qa": {
+    "totalPngs": 100,
+    "nonRgba": 0,
+    "semiTransparentPixels": 0,
+    "pureBlackPixels": 0,
+    "passed": true
+  }
+}
