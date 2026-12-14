@@ -1,0 +1,339 @@
+{
+  "roomTiles": [
+    4,
+    5
+  ],
+  "tilePx": [
+    128,
+    64
+  ],
+  "floorOrigin": [
+    672,
+    318
+  ],
+  "wallHeight": 216,
+  "canvas": [
+    1280,
+    720
+  ],
+  "floorCorners": [
+    [
+      672,
+      318
+    ],
+    [
+      928,
+      446
+    ],
+    [
+      608,
+      606
+    ],
+    [
+      352,
+      478
+    ]
+  ],
+  "sprites": [
+    {
+      "name": "Door",
+      "atlas": 0,
+      "clip": [
+        1140,
+        515,
+        1500,
+        1016
+      ],
+      "anchorPx": [
+        422,
+        443
+      ],
+      "screenBounds": [
+        414,
+        213,
+        501,
+        445
+      ]
+    },
+    {
+      "name": "Vent",
+      "atlas": 1,
+      "clip": [
+        845,
+        0,
+        1250,
+        413
+      ],
+      "anchorPx": [
+        910,
+        292
+      ],
+      "screenBounds": [
+        872,
+        226,
+        916,
+        292
+      ]
+    },
+    {
+      "name": "Mirror",
+      "atlas": 0,
+      "clip": [
+        640,
+        528,
+        1096,
+        1015
+      ],
+      "anchorPx": [
+        834,
+        285
+      ],
+      "screenBounds": [
+        750,
+        173,
+        846,
+        286
+      ]
+    },
+    {
+      "name": "Towels",
+      "atlas": 1,
+      "clip": [
+        0,
+        842,
+        416,
+        1254
+      ],
+      "anchorPx": [
+        382,
+        387
+      ],
+      "screenBounds": [
+        363,
+        325,
+        411,
+        386
+      ]
+    },
+    {
+      "name": "LinenShelf",
+      "atlas": 1,
+      "clip": [
+        0,
+        0,
+        410,
+        416
+      ],
+      "anchorPx": [
+        542,
+        236
+      ],
+      "screenBounds": [
+        525,
+        172,
+        612,
+        235
+      ]
+    },
+    {
+      "name": "BathShelf",
+      "atlas": 1,
+      "clip": [
+        418,
+        836,
+        842,
+        1253
+      ],
+      "anchorPx": [
+        613,
+        254.5
+      ],
+      "screenBounds": [
+        599,
+        207,
+        663,
+        254
+      ]
+    },
+    {
+      "name": "Washer",
+      "atlas": 0,
+      "clip": [
+        618,
+        25,
+        1050,
+        496
+      ],
+      "anchorPx": [
+        603,
+        412.5
+      ],
+      "screenBounds": [
+        546,
+        282,
+        665,
+        414
+      ]
+    },
+    {
+      "name": "Vanity",
+      "atlas": 0,
+      "clip": [
+        27,
+        25,
+        587,
+        518
+      ],
+      "anchorPx": [
+        790,
+        429
+      ],
+      "screenBounds": [
+        684,
+        256,
+        841,
+        430
+      ]
+    },
+    {
+      "name": "Paper",
+      "atlas": 1,
+      "clip": [
+        851,
+        854,
+        1250,
+        1253
+      ],
+      "anchorPx": [
+        863,
+        352.5
+      ],
+      "screenBounds": [
+        850,
+        326,
+        877,
+        353
+      ]
+    },
+    {
+      "name": "Toilet",
+      "atlas": 0,
+      "clip": [
+        1063,
+        0,
+        1536,
+        513
+      ],
+      "anchorPx": [
+        849,
+        468.5
+      ],
+      "screenBounds": [
+        817,
+        364,
+        901,
+        470
+      ]
+    },
+    {
+      "name": "Plant",
+      "atlas": 1,
+      "clip": [
+        419,
+        0,
+        828,
+        411
+      ],
+      "anchorPx": [
+        406,
+        475
+      ],
+      "screenBounds": [
+        374,
+        418,
+        433,
+        480
+      ]
+    },
+    {
+      "name": "Hamper",
+      "atlas": 1,
+      "clip": [
+        0,
+        420,
+        417,
+        829
+      ],
+      "anchorPx": [
+        558,
+        425
+      ],
+      "screenBounds": [
+        530,
+        361,
+        585,
+        424
+      ]
+    },
+    {
+      "name": "Bin",
+      "atlas": 1,
+      "clip": [
+        836,
+        418,
+        1254,
+        824
+      ],
+      "anchorPx": [
+        797,
+        493.5
+      ],
+      "screenBounds": [
+        784,
+        449,
+        810,
+        493
+      ]
+    },
+    {
+      "name": "Stool",
+      "atlas": 1,
+      "clip": [
+        418,
+        420,
+        831,
+        831
+      ],
+      "anchorPx": [
+        721,
+        522.5
+      ],
+      "screenBounds": [
+        694,
+        476,
+        748,
+        522
+      ]
+    },
+    {
+      "name": "Bathtub",
+      "atlas": 0,
+      "clip": [
+        10,
+        535,
+        595,
+        990
+      ],
+      "anchorPx": [
+        589,
+        576.5
+      ],
+      "screenBounds": [
+        429,
+        391,
+        678,
+        578
+      ]
+    }
+  ]
+}
