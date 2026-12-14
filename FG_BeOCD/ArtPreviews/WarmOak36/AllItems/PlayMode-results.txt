@@ -1,0 +1,324 @@
+WarmOak PASS 2500 pairwise pixel checks, 72 contact checks
+WarmOak PASS scene bindings
+WarmOak PASS IT_02 pickup
+WarmOak PASS IT_02 reject
+WarmOak PASS IT_02 Escape
+WarmOak PASS IT_02 exact placement
+WarmOak PASS IT_02 regrab
+WarmOak PASS IT_02 restore
+WarmOak PASS IT_03 pickup
+WarmOak PASS IT_03 reject
+WarmOak PASS IT_03 Escape
+WarmOak PASS IT_03 exact placement
+WarmOak PASS IT_03 regrab
+WarmOak PASS IT_03 restore
+WarmOak PASS IT_04 pickup
+WarmOak PASS IT_04 reject
+WarmOak PASS IT_04 Escape
+WarmOak PASS IT_04 exact placement
+WarmOak PASS IT_04 regrab
+WarmOak PASS IT_04 restore
+WarmOak PASS IT_05 pickup
+WarmOak PASS IT_05 reject
+WarmOak PASS IT_05 Escape
+WarmOak PASS IT_05 exact placement
+WarmOak PASS IT_05 regrab
+WarmOak PASS IT_05 restore
+WarmOak PASS IT_06 pickup
+WarmOak PASS IT_06 reject
+WarmOak PASS IT_06 Escape
+WarmOak PASS IT_06 exact placement
+WarmOak PASS IT_06 regrab
+WarmOak PASS IT_06 restore
+WarmOak PASS IT_15 pickup
+WarmOak PASS IT_15 reject
+WarmOak PASS IT_15 Escape
+WarmOak PASS IT_15 exact placement
+WarmOak PASS IT_15 regrab
+WarmOak PASS IT_15 restore
+WarmOak PASS BR_02 pickup
+WarmOak PASS BR_02 reject
+WarmOak PASS BR_02 Escape
+WarmOak PASS BR_02 exact placement
+WarmOak PASS BR_02 regrab
+WarmOak PASS BR_02 restore
+WarmOak PASS BR_03 pickup
+WarmOak PASS BR_03 reject
+WarmOak PASS BR_03 Escape
+WarmOak PASS BR_03 auto open
+WarmOak PASS BR_03 exact placement
+WarmOak PASS BR_03 regrab
+WarmOak PASS BR_03 restore
+WarmOak PASS BR_04 pickup
+WarmOak PASS BR_04 reject
+WarmOak PASS BR_04 Escape
+WarmOak PASS BR_04 auto open
+WarmOak PASS BR_04 exact placement
+WarmOak PASS BR_04 regrab
+WarmOak PASS BR_04 restore
+WarmOak PASS BR_05 pickup
+WarmOak PASS BR_05 reject
+WarmOak PASS BR_05 Escape
+WarmOak PASS BR_05 auto open
+WarmOak PASS BR_05 exact placement
+WarmOak PASS BR_05 regrab
+WarmOak PASS BR_05 restore
+WarmOak PASS IT_07 pickup
+WarmOak PASS IT_07 reject
+WarmOak PASS IT_07 Escape
+WarmOak PASS IT_07 exact placement
+WarmOak PASS IT_07 regrab
+WarmOak PASS IT_07 restore
+WarmOak PASS IT_13_BLUE pickup
+WarmOak PASS IT_13_BLUE reject
+WarmOak PASS IT_13_BLUE Escape
+WarmOak PASS IT_13_BLUE exact placement
+WarmOak PASS IT_13_BLUE regrab
+WarmOak PASS IT_13_BLUE restore
+WarmOak PASS IT_13_JEANS pickup
+WarmOak PASS IT_13_JEANS reject
+WarmOak PASS IT_13_JEANS Escape
+WarmOak PASS IT_13_JEANS exact placement
+WarmOak PASS IT_13_JEANS regrab
+WarmOak PASS IT_13_JEANS restore
+WarmOak PASS IT_13_SAGE pickup
+WarmOak PASS IT_13_SAGE reject
+WarmOak PASS IT_13_SAGE Escape
+WarmOak PASS IT_13_SAGE exact placement
+WarmOak PASS IT_13_SAGE regrab
+WarmOak PASS IT_13_SAGE restore
+WarmOak PASS IT_17 pickup
+WarmOak PASS IT_17 reject
+WarmOak PASS IT_17 Escape
+WarmOak PASS IT_17 auto open
+WarmOak PASS IT_17 exact placement
+WarmOak PASS IT_17 regrab
+WarmOak PASS IT_17 restore
+WarmOak PASS IT_11 pickup
+WarmOak PASS IT_11 reject
+WarmOak PASS IT_11 Escape
+WarmOak PASS IT_11 exact placement
+WarmOak PASS IT_11 regrab
+WarmOak PASS IT_11 restore
+WarmOak PASS BOOT_LOCAL pickup
+WarmOak PASS BOOT_LOCAL reject
+WarmOak PASS BOOT_LOCAL Escape
+WarmOak PASS BOOT_LOCAL exact placement
+WarmOak PASS BOOT_LOCAL regrab
+WarmOak PASS BOOT_LOCAL restore
+WarmOak PASS BOOT_RETURN pickup
+WarmOak PASS BOOT_RETURN reject
+WarmOak PASS BOOT_RETURN Escape
+WarmOak PASS BOOT_RETURN exact placement
+WarmOak PASS BOOT_RETURN regrab
+WarmOak PASS BOOT_RETURN restore
+WarmOak PASS IT_18 pickup
+WarmOak PASS IT_18 reject
+WarmOak PASS IT_18 Escape
+WarmOak PASS IT_18 exact placement
+WarmOak PASS IT_18 regrab
+WarmOak PASS IT_18 restore
+WarmOak PASS BR_07 pickup
+WarmOak PASS BR_07 reject
+WarmOak PASS BR_07 Escape
+WarmOak PASS BR_07 auto open
+WarmOak PASS BR_07 exact placement
+WarmOak PASS BR_07 regrab
+WarmOak PASS BR_07 restore
+WarmOak PASS BR_01 pickup
+WarmOak PASS BR_01 reject
+WarmOak PASS BR_01 Escape
+WarmOak PASS BR_01 exact placement
+WarmOak PASS BR_01 regrab
+WarmOak PASS BR_01 restore
+WarmOak PASS BR_09 pickup
+WarmOak PASS BR_09 reject
+WarmOak PASS BR_09 Escape
+WarmOak PASS BR_09 auto open
+WarmOak PASS BR_09 exact placement
+WarmOak PASS BR_09 regrab
+WarmOak PASS BR_09 restore
+WarmOak PASS PILLOW_LOCAL pickup
+WarmOak PASS PILLOW_LOCAL reject
+WarmOak PASS PILLOW_LOCAL Escape
+WarmOak PASS PILLOW_LOCAL exact placement
+WarmOak PASS PILLOW_LOCAL regrab
+WarmOak PASS PILLOW_LOCAL restore
+WarmOak PASS PILLOW_RETURN pickup
+WarmOak PASS PILLOW_RETURN reject
+WarmOak PASS PILLOW_RETURN Escape
+WarmOak PASS PILLOW_RETURN exact placement
+WarmOak PASS PILLOW_RETURN regrab
+WarmOak PASS PILLOW_RETURN restore
+WarmOak PASS IT_08 pickup
+WarmOak PASS IT_08 reject
+WarmOak PASS IT_08 Escape
+WarmOak PASS IT_08 exact placement
+WarmOak PASS IT_08 regrab
+WarmOak PASS IT_08 restore
+WarmOak PASS IT_16_SLATE pickup
+WarmOak PASS IT_16_SLATE reject
+WarmOak PASS IT_16_SLATE Escape
+WarmOak PASS IT_16_SLATE exact placement
+WarmOak PASS IT_16_SLATE regrab
+WarmOak PASS IT_16_SLATE restore
+WarmOak PASS IT_16_CREAM pickup
+WarmOak PASS IT_16_CREAM reject
+WarmOak PASS IT_16_CREAM Escape
+WarmOak PASS IT_16_CREAM exact placement
+WarmOak PASS IT_16_CREAM regrab
+WarmOak PASS IT_16_CREAM restore
+WarmOak PASS IT_16_OCHRE pickup
+WarmOak PASS IT_16_OCHRE reject
+WarmOak PASS IT_16_OCHRE Escape
+WarmOak PASS IT_16_OCHRE exact placement
+WarmOak PASS IT_16_OCHRE regrab
+WarmOak PASS IT_16_OCHRE restore
+WarmOak PASS BR_06 pickup
+WarmOak PASS BR_06 reject
+WarmOak PASS BR_06 Escape
+WarmOak PASS BR_06 auto open
+WarmOak PASS BR_06 exact placement
+WarmOak PASS BR_06 regrab
+WarmOak PASS BR_06 restore
+WarmOak PASS IT_14 pickup
+WarmOak PASS IT_14 reject
+WarmOak PASS IT_14 Escape
+WarmOak PASS IT_14 exact placement
+WarmOak PASS IT_14 regrab
+WarmOak PASS IT_14 restore
+WarmOak PASS BR_12 pickup
+WarmOak PASS BR_12 reject
+WarmOak PASS BR_12 Escape
+WarmOak PASS BR_12 exact placement
+WarmOak PASS BR_12 regrab
+WarmOak PASS BR_12 restore
+WarmOak PASS IT_09 pickup
+WarmOak PASS IT_09 reject
+WarmOak PASS IT_09 Escape
+WarmOak PASS IT_09 exact placement
+WarmOak PASS IT_09 regrab
+WarmOak PASS IT_09 restore
+WarmOak PASS BR_08 pickup
+WarmOak PASS BR_08 reject
+WarmOak PASS BR_08 Escape
+WarmOak PASS BR_08 exact placement
+WarmOak PASS BR_08 regrab
+WarmOak PASS BR_08 restore
+WarmOak PASS IT_10 pickup
+WarmOak PASS IT_10 reject
+WarmOak PASS IT_10 Escape
+WarmOak PASS IT_10 exact placement
+WarmOak PASS IT_10 regrab
+WarmOak PASS IT_10 restore
+WarmOak PASS BR_11 pickup
+WarmOak PASS BR_11 reject
+WarmOak PASS BR_11 Escape
+WarmOak PASS BR_11 exact placement
+WarmOak PASS BR_11 regrab
+WarmOak PASS BR_11 restore
+WarmOak PASS BR_10 pickup
+WarmOak PASS BR_10 reject
+WarmOak PASS BR_10 Escape
+WarmOak PASS BR_10 exact placement
+WarmOak PASS BR_10 regrab
+WarmOak PASS BR_10 restore
+WarmOak PASS all 36 placed
+WarmOak PASS contents hidden
+WarmOak PASS WardrobeTop manual open and contents
+WarmOak PASS WardrobeTop close
+WarmOak PASS WardrobeBottom manual open and contents
+WarmOak PASS WardrobeBottom close
+WarmOak PASS Desk1 manual open and contents
+WarmOak PASS Desk1 close
+WarmOak PASS Desk2 manual open and contents
+WarmOak PASS Desk2 close
+WarmOak PASS Desk3 manual open and contents
+WarmOak PASS Desk3 close
+WarmOak PASS Desk4 manual open and contents
+WarmOak PASS Desk4 close
+WarmOak PASS half open
+WarmOak PASS closed
+WarmOak PASS no grabbing through door
+WarmOak PASS tap reopen with shirt intact
+WarmOak PASS wardrobe drawer ready
+WarmOak PASS drawer retracts before wardrobe door
+WarmOak PASS reset
+WarmOak PASS tap close
+WarmOak PASS reject behind closed door
+WarmOak PASS T opens door
+WarmOak PASS cancel partial slide
+WarmOak PASS BR_10 reverse pickup
+WarmOak PASS BR_10 reverse placement
+WarmOak PASS BR_11 reverse pickup
+WarmOak PASS BR_11 reverse placement
+WarmOak PASS IT_10 reverse pickup
+WarmOak PASS IT_10 reverse placement
+WarmOak PASS BR_08 reverse pickup
+WarmOak PASS BR_08 reverse placement
+WarmOak PASS IT_09 reverse pickup
+WarmOak PASS IT_09 reverse placement
+WarmOak PASS BR_12 reverse pickup
+WarmOak PASS BR_12 reverse placement
+WarmOak PASS IT_14 reverse pickup
+WarmOak PASS IT_14 reverse placement
+WarmOak PASS BR_06 reverse pickup
+WarmOak PASS BR_06 reverse placement
+WarmOak PASS IT_16_OCHRE reverse pickup
+WarmOak PASS IT_16_OCHRE reverse placement
+WarmOak PASS IT_16_CREAM reverse pickup
+WarmOak PASS IT_16_CREAM reverse placement
+WarmOak PASS IT_16_SLATE reverse pickup
+WarmOak PASS IT_16_SLATE reverse placement
+WarmOak PASS IT_08 reverse pickup
+WarmOak PASS IT_08 reverse placement
+WarmOak PASS PILLOW_RETURN reverse pickup
+WarmOak PASS PILLOW_RETURN reverse placement
+WarmOak PASS PILLOW_LOCAL reverse pickup
+WarmOak PASS PILLOW_LOCAL reverse placement
+WarmOak PASS BR_09 reverse pickup
+WarmOak PASS BR_09 reverse placement
+WarmOak PASS BR_01 reverse pickup
+WarmOak PASS BR_01 reverse placement
+WarmOak PASS BR_07 reverse pickup
+WarmOak PASS BR_07 reverse placement
+WarmOak PASS IT_18 reverse pickup
+WarmOak PASS IT_18 reverse placement
+WarmOak PASS BOOT_RETURN reverse pickup
+WarmOak PASS BOOT_RETURN reverse placement
+WarmOak PASS BOOT_LOCAL reverse pickup
+WarmOak PASS BOOT_LOCAL reverse placement
+WarmOak PASS IT_11 reverse pickup
+WarmOak PASS IT_11 reverse placement
+WarmOak PASS IT_17 reverse pickup
+WarmOak PASS IT_17 reverse placement
+WarmOak PASS IT_13_SAGE reverse pickup
+WarmOak PASS IT_13_SAGE reverse placement
+WarmOak PASS IT_13_JEANS reverse pickup
+WarmOak PASS IT_13_JEANS reverse placement
+WarmOak PASS IT_13_BLUE reverse pickup
+WarmOak PASS IT_13_BLUE reverse placement
+WarmOak PASS IT_07 reverse pickup
+WarmOak PASS IT_07 reverse placement
+WarmOak PASS BR_05 reverse pickup
+WarmOak PASS BR_05 reverse placement
+WarmOak PASS BR_04 reverse pickup
+WarmOak PASS BR_04 reverse placement
+WarmOak PASS BR_03 reverse pickup
+WarmOak PASS BR_03 reverse placement
+WarmOak PASS BR_02 reverse pickup
+WarmOak PASS BR_02 reverse placement
+WarmOak PASS IT_15 reverse pickup
+WarmOak PASS IT_15 reverse placement
+WarmOak PASS IT_06 reverse pickup
+WarmOak PASS IT_06 reverse placement
+WarmOak PASS IT_05 reverse pickup
+WarmOak PASS IT_05 reverse placement
+WarmOak PASS IT_04 reverse pickup
+WarmOak PASS IT_04 reverse placement
+WarmOak PASS IT_03 reverse pickup
+WarmOak PASS IT_03 reverse placement
+WarmOak PASS IT_02 reverse pickup
+WarmOak PASS IT_02 reverse placement
+WarmOak PASS all 36 reverse order
+WarmOak PASS identical final render in reverse order

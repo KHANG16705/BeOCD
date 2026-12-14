@@ -1,0 +1,30 @@
+﻿{
+  "version": "BeOCD Bedroom V4 - Grid-Snapped Pixel-Perfect Layout Spec",
+  "gridSpec": {
+    "ppu": 64, "macroTilePx": [64, 32], "subGridPx": [32, 16], "heightStepPx": 8,
+    "roomSizeMacroTiles": [16, 14], "roomSizeSubGrid": [32, 28],
+    "canvasPx": [1280, 720], "originPx": [608, 208], "backWallHeightPx": 192, "dioramaSkirtPx": 16
+  },
+  "rugZones": {
+    "bedRestRugMacroTiles": { "u0": 1.5, "v0": 7.5, "u1": 6.5, "v1": 13.0 },
+    "cozyRoundMatMacroTiles": { "centerU": 12.0, "centerV": 9.0, "radiusTiles": 2.25 }
+  },
+  "colliderOverlapsCount": 0,
+  "objects": [
+    { "id": "OBJ_DESK_L", "name": "L-Desk (Left Wing Collider)", "category": "WorkZone", "macroTiles": [0, 0, 2, 5], "subGrid": [0, 0, 4, 10], "anchorPx": [560, 264], "sortingOrder": 70, "blocksWalk": true, "asset": "Bedroom_HD/Furniture/FF_Desk_LShapeOak_Empty.png" },
+    { "id": "OBJ_DESK_R", "name": "L-Desk (Right Wing Collider)", "category": "WorkZone", "macroTiles": [2, 0, 5, 2], "subGrid": [4, 0, 10, 4], "anchorPx": [688, 280], "sortingOrder": 70, "blocksWalk": true, "asset": "Bedroom_HD/Furniture/FF_Desk_LShapeOak_Empty.png" },
+    { "id": "OBJ_CHAIR", "name": "Mesh Swivel Chair", "category": "WorkZone", "macroTiles": [2.5, 3, 4.5, 5], "subGrid": [5, 6, 9, 10], "anchorPx": [592, 328], "sortingOrder": 95, "blocksWalk": true, "asset": "Bedroom_HD/Furniture/FF_Chair_MeshSwivel.png" },
+    { "id": "OBJ_CLOSET", "name": "Walk-In Closet (3 Drawers)", "category": "StorageZone", "macroTiles": [7.5, 0, 12.5, 2.5], "subGrid": [15, 0, 25, 5], "anchorPx": [888, 388], "sortingOrder": 150, "blocksWalk": true, "asset": "Bedroom_HD/Furniture/FF_Closet_AllClosed.png" },
+    { "id": "ZONE_DRAWER", "name": "Closet Drawer Open Zone", "category": "StorageZone", "macroTiles": [8, 2.5, 11, 4.5], "subGrid": [16, 5, 22, 9], "anchorPx": [800, 416], "sortingOrder": 155, "blocksWalk": false, "asset": "" },
+    { "id": "OBJ_BOOKSHELF", "name": "3-Tier Sortable Bookshelf", "category": "ReadingZone", "macroTiles": [13.5, 0, 16, 1.5], "subGrid": [27, 0, 32, 3], "anchorPx": [1056, 456], "sortingOrder": 175, "blocksWalk": true, "asset": "Bedroom_HD/Furniture/FF_Bookshelf_3Tier_Empty.png" },
+    { "id": "OBJ_BASKET", "name": "Purple Storage Basket", "category": "ReadingZone", "macroTiles": [14, 3.5, 15.5, 5], "subGrid": [28, 7, 31, 10], "anchorPx": [944, 512], "sortingOrder": 205, "blocksWalk": true, "asset": "Bedroom_HD/Desk_And_Wall/DK_12_Basket_PurpleWoven.png" },
+    { "id": "OBJ_NIGHTSTAND", "name": "Walnut Nightstand", "category": "RestZone", "macroTiles": [0, 6, 1.5, 7.5], "subGrid": [0, 12, 3, 15], "anchorPx": [416, 328], "sortingOrder": 90, "blocksWalk": true, "asset": "Bedroom_HD/Furniture/FF_Nightstand_Closed.png" },
+    { "id": "OBJ_BED", "name": "Cozy Chevron Double Bed", "category": "RestZone", "macroTiles": [0, 8, 5.5, 12.5], "subGrid": [0, 16, 11, 25], "anchorPx": [368, 416], "sortingOrder": 180, "blocksWalk": true, "asset": "Bedroom_HD/Furniture/FF_Bed_CozyChevron.png" },
+    { "id": "ZONE_DOOR", "name": "Doorway 2x2 Clear Zone", "category": "Circulation", "macroTiles": [7, 12, 9, 14], "subGrid": [14, 24, 18, 28], "anchorPx": [448, 544], "sortingOrder": 230, "blocksWalk": false, "asset": "" },
+    { "id": "OBJ_BOX1", "name": "Kraft Box (Existing SYS_01)", "category": "Gameplay", "macroTiles": [8.5, 7, 10, 8.5], "subGrid": [17, 14, 20, 17], "anchorPx": [656, 480], "sortingOrder": 185, "blocksWalk": true, "asset": "Items_3D/05_Boxes_Trash/SYS_01_Box_Kraft_Closed.png" },
+    { "id": "OBJ_YOGAMAT", "name": "Yoga Mat (Existing IT_09)", "category": "CozyNook", "macroTiles": [10.5, 8.5, 12.5, 9.5], "subGrid": [21, 17, 25, 19], "anchorPx": [688, 536], "sortingOrder": 220, "blocksWalk": false, "asset": "Items_3D/01_Bedroom/IT_09_YogaMat_Purple.png" },
+    { "id": "OBJ_DUMBBELLS", "name": "Dumbbells (Existing IT_10)", "category": "CozyNook", "macroTiles": [11.5, 10, 12.5, 11], "subGrid": [23, 20, 25, 22], "anchorPx": [656, 568], "sortingOrder": 235, "blocksWalk": false, "asset": "Items_3D/01_Bedroom/IT_10_Dumbbells_Green.png" },
+    { "id": "OBJ_HAMPER", "name": "Laundry Hamper (Existing IT_18)", "category": "CozyNook", "macroTiles": [13.5, 7.5, 15, 9], "subGrid": [27, 15, 30, 18], "anchorPx": [800, 568], "sortingOrder": 240, "blocksWalk": true, "asset": "Items_3D/01_Bedroom/IT_18_LaundryHamper_Canvas.png" },
+    { "id": "OBJ_PLANT", "name": "Potted Pothos (Existing IT_28)", "category": "CozyNook", "macroTiles": [14, 10, 15, 11], "subGrid": [28, 20, 30, 22], "anchorPx": [736, 608], "sortingOrder": 260, "blocksWalk": true, "asset": "Items_3D/02_LivingRoom/IT_28_Plant_TrailingPothos.png" }
+  ]
+}

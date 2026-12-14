@@ -30,12 +30,23 @@ BeOCD_Unity/[Ll]ogs/
 BeOCD_Unity/[Uu]ser[Ss]ettings/
 BeOCD_Unity/[Mm]emory[Cc]aptures/
 BeOCD_Unity/[Rr]ecordings/
+FG_BeOCD/[Ll]ibrary/
+FG_BeOCD/[Tt]emp/
+FG_BeOCD/[Oo]bj/
+FG_BeOCD/[Bb]uild/
+FG_BeOCD/[Bb]uilds/
+FG_BeOCD/[Ll]ogs/
+FG_BeOCD/[Uu]ser[Ss]ettings/
+FG_BeOCD/[Mm]emory[Cc]aptures/
+FG_BeOCD/[Rr]ecordings/
 
 # Asset meta data should NEVER be ignored, except for ignored folders above
 UnityProject/Assets/AssetStoreTools*
 UnityProject/Assets/Plugins/Editor/JetBrains*
 BeOCD_Unity/Assets/AssetStoreTools*
 BeOCD_Unity/Assets/Plugins/Editor/JetBrains*
+FG_BeOCD/Assets/AssetStoreTools*
+FG_BeOCD/Assets/Plugins/Editor/JetBrains*
 
 # Visual Studio / Rider / VS Code / IDE caches
 .vs/

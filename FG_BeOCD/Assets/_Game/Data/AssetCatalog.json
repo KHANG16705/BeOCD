@@ -1,0 +1,1630 @@
+{
+  "schemaVersion": 1,
+  "grid": {
+    "pixelsPerUnit": 64,
+    "macroTilePx": [
+      64,
+      32
+    ],
+    "subGridPx": [
+      32,
+      16
+    ],
+    "heightStepPx": 8
+  },
+  "sprites": [
+    {
+      "id": "TL_BED",
+      "relativePath": "Bedroom/Sprites/Architecture/Floor_Carpet.png",
+      "sizePx": [
+        64,
+        32
+      ],
+      "pivotPx": [
+        32,
+        16
+      ]
+    },
+    {
+      "id": "TL_HALL",
+      "relativePath": "Bedroom/Sprites/Architecture/Floor_Hall_Oak.png",
+      "sizePx": [
+        64,
+        32
+      ],
+      "pivotPx": [
+        32,
+        16
+      ]
+    },
+    {
+      "id": "WALL_X",
+      "relativePath": "Bedroom/Sprites/Architecture/Wall_X.png",
+      "sizePx": [
+        37,
+        117
+      ],
+      "pivotPx": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "SKIRT_X",
+      "relativePath": "Bedroom/Sprites/Architecture/Skirt_X.png",
+      "sizePx": [
+        37,
+        29
+      ],
+      "pivotPx": [
+        2,
+        11
+      ]
+    },
+    {
+      "id": "CUT_X",
+      "relativePath": "Bedroom/Sprites/Architecture/Cutaway_X.png",
+      "sizePx": [
+        40,
+        42
+      ],
+      "pivotPx": [
+        5,
+        3
+      ]
+    },
+    {
+      "id": "WALL_Z",
+      "relativePath": "Bedroom/Sprites/Architecture/Wall_Z.png",
+      "sizePx": [
+        37,
+        117
+      ],
+      "pivotPx": [
+        34,
+        3
+      ]
+    },
+    {
+      "id": "SKIRT_Z",
+      "relativePath": "Bedroom/Sprites/Architecture/Skirt_Z.png",
+      "sizePx": [
+        37,
+        29
+      ],
+      "pivotPx": [
+        34,
+        11
+      ]
+    },
+    {
+      "id": "CUT_Z",
+      "relativePath": "Bedroom/Sprites/Architecture/Cutaway_Z.png",
+      "sizePx": [
+        40,
+        42
+      ],
+      "pivotPx": [
+        34,
+        3
+      ]
+    },
+    {
+      "id": "PR_WINDOW",
+      "relativePath": "Bedroom/Sprites/Architecture/Window_Roller_Blind.png",
+      "sizePx": [
+        78,
+        84
+      ],
+      "pivotPx": [
+        75,
+        6
+      ]
+    },
+    {
+      "id": "PR_DOOR_CLOSED",
+      "relativePath": "Bedroom/Sprites/Architecture/Door_Closed.png",
+      "sizePx": [
+        41,
+        97
+      ],
+      "pivotPx": [
+        35,
+        4
+      ]
+    },
+    {
+      "id": "PR_DOOR_OPEN",
+      "relativePath": "Bedroom/Sprites/Architecture/Door_Open.png",
+      "sizePx": [
+        41,
+        97
+      ],
+      "pivotPx": [
+        35,
+        4
+      ]
+    },
+    {
+      "id": "FF_DESK",
+      "relativePath": "Bedroom/Sprites/Furniture/Desk_Hutch_3_Shelves.png",
+      "sizePx": [
+        133,
+        168
+      ],
+      "pivotPx": [
+        34,
+        3
+      ]
+    },
+    {
+      "id": "FF_CHAIR",
+      "relativePath": "Bedroom/Sprites/Furniture/Task_Chair.png",
+      "sizePx": [
+        44,
+        61
+      ],
+      "pivotPx": [
+        19,
+        3
+      ]
+    },
+    {
+      "id": "FF_BED",
+      "relativePath": "Bedroom/Sprites/Furniture/Bed_Walnut_Indigo.png",
+      "sizePx": [
+        165,
+        132
+      ],
+      "pivotPx": [
+        66,
+        3
+      ]
+    },
+    {
+      "id": "FF_NIGHT",
+      "relativePath": "Bedroom/Sprites/Furniture/Nightstand_Walnut.png",
+      "sizePx": [
+        57,
+        62
+      ],
+      "pivotPx": [
+        28,
+        3
+      ]
+    },
+    {
+      "id": "FF_WARDROBE",
+      "relativePath": "Bedroom/Sprites/Furniture/Wardrobe_Closed.png",
+      "sizePx": [
+        135,
+        159
+      ],
+      "pivotPx": [
+        34,
+        5
+      ]
+    },
+    {
+      "id": "FF_WARDROBE_SOCKS",
+      "relativePath": "Bedroom/Sprites/Furniture/Wardrobe_Socks_Open.png",
+      "sizePx": [
+        135,
+        159
+      ],
+      "pivotPx": [
+        34,
+        5
+      ]
+    },
+    {
+      "id": "FF_WARDROBE_BRIEFS",
+      "relativePath": "Bedroom/Sprites/Furniture/Wardrobe_Briefs_Open.png",
+      "sizePx": [
+        135,
+        159
+      ],
+      "pivotPx": [
+        34,
+        5
+      ]
+    },
+    {
+      "id": "SYS_BOX_BIG",
+      "relativePath": "Bedroom/Sprites/Items/Boxes/Kraft_Large_Closed.png",
+      "sizePx": [
+        59,
+        53
+      ],
+      "pivotPx": [
+        27,
+        3
+      ]
+    },
+    {
+      "id": "SYS_BOX_BIG_OPEN",
+      "relativePath": "Bedroom/Sprites/Items/Boxes/Kraft_Large_Open.png",
+      "sizePx": [
+        75,
+        63
+      ],
+      "pivotPx": [
+        35,
+        3
+      ]
+    },
+    {
+      "id": "SYS_BOX_SMALL",
+      "relativePath": "Bedroom/Sprites/Items/Boxes/Kraft_Small_Closed.png",
+      "sizePx": [
+        35,
+        32
+      ],
+      "pivotPx": [
+        17,
+        3
+      ]
+    },
+    {
+      "id": "SYS_BOX_SMALL_OPEN",
+      "relativePath": "Bedroom/Sprites/Items/Boxes/Kraft_Small_Open.png",
+      "sizePx": [
+        51,
+        42
+      ],
+      "pivotPx": [
+        25,
+        3
+      ]
+    },
+    {
+      "id": "IT_02",
+      "relativePath": "Bedroom/Sprites/Items/Movable/Laptop.png",
+      "sizePx": [
+        44,
+        37
+      ],
+      "pivotPx": [
+        22,
+        3
+      ],
+      "boxSubGrid": [
+        2,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "IT_04",
+      "relativePath": "Bedroom/Sprites/Items/Movable/Keyboard_Mouse.png",
+      "sizePx": [
+        50,
+        19
+      ],
+      "pivotPx": [
+        25,
+        3
+      ],
+      "boxSubGrid": [
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "IT_06",
+      "relativePath": "Bedroom/Sprites/Items/Movable/Clamp_Lamp.png",
+      "sizePx": [
+        30,
+        34
+      ],
+      "pivotPx": [
+        15,
+        3
+      ],
+      "boxSubGrid": [
+        1,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "IT_15",
+      "relativePath": "Bedroom/Sprites/Items/Movable/Pen_Cup.png",
+      "sizePx": [
+        17,
+        21
+      ],
+      "pivotPx": [
+        8,
+        3
+      ],
+      "boxSubGrid": [
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "BR_02",
+      "relativePath": "Bedroom/Sprites/Items/Movable/Drawing_Tablet.png",
+      "sizePx": [
+        32,
+        26
+      ],
+      "pivotPx": [
+        16,
+        3
+      ],
+      "boxSubGrid": [
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "BR_03",
+      "relativePath": "Bedroom/Sprites/Items/Movable/External_SSD.png",
+      "sizePx": [
+        17,
+        12
+      ],
+      "pivotPx": [
+        8,
+        3
+      ],
+      "boxSubGrid": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "BR_04",
+      "relativePath": "Bedroom/Sprites/Items/Movable/Color_Swatches.png",
+      "sizePx": [
+        19,
+        17
+      ],
+      "pivotPx": [
+        9,
+        3
+      ],
+      "boxSubGrid": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "BR_05",
+      "relativePath": "Bedroom/Sprites/Items/Movable/Laptop_Charger.png",
+      "sizePx": [
+        21,
+        15
+      ],
+      "pivotPx": [
+        10,
+        3
+      ],
+      "boxSubGrid": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "BR_01",
+      "relativePath": "Bedroom/Sprites/Items/Movable/Throw_Folded.png",
+      "sizePx": [
+        46,
+        23
+      ],
+      "pivotPx": [
+        23,
+        3
+      ],
+      "boxSubGrid": [
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "IT_10",
+      "relativePath": "Bedroom/Sprites/Items/Movable/Pair_Dumbbells.png",
+      "sizePx": [
+        26,
+        19
+      ],
+      "pivotPx": [
+        13,
+        3
+      ],
+      "boxSubGrid": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "IT_13_BLUE",
+      "relativePath": "Bedroom/Sprites/Items/Movable/Folded_Shirts_Blue.png",
+      "sizePx": [
+        23,
+        18
+      ],
+      "pivotPx": [
+        11,
+        3
+      ],
+      "boxSubGrid": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "IT_13_RUST",
+      "relativePath": "Bedroom/Sprites/Items/Movable/Folded_Shirts_Rust.png",
+      "sizePx": [
+        23,
+        18
+      ],
+      "pivotPx": [
+        11,
+        3
+      ],
+      "boxSubGrid": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "IT_17",
+      "relativePath": "Bedroom/Sprites/Items/Movable/Cap_And_Box.png",
+      "sizePx": [
+        29,
+        18
+      ],
+      "pivotPx": [
+        14,
+        3
+      ],
+      "boxSubGrid": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "BR_07",
+      "relativePath": "Bedroom/Sprites/Items/Movable/Rolled_Belt.png",
+      "sizePx": [
+        18,
+        14
+      ],
+      "pivotPx": [
+        9,
+        3
+      ],
+      "boxSubGrid": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "BR_09",
+      "relativePath": "Bedroom/Sprites/Items/Movable/Folded_Scarf.png",
+      "sizePx": [
+        21,
+        17
+      ],
+      "pivotPx": [
+        10,
+        3
+      ],
+      "boxSubGrid": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "BR_10",
+      "relativePath": "Bedroom/Sprites/Items/Movable/Yoga_Block.png",
+      "sizePx": [
+        22,
+        15
+      ],
+      "pivotPx": [
+        11,
+        3
+      ],
+      "boxSubGrid": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "BR_11",
+      "relativePath": "Bedroom/Sprites/Items/Movable/Resistance_Band.png",
+      "sizePx": [
+        22,
+        14
+      ],
+      "pivotPx": [
+        11,
+        3
+      ],
+      "boxSubGrid": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "IT_16_OCHRE",
+      "relativePath": "Bedroom/Sprites/Items/Movable/Stack_Notebooks_Ochre.png",
+      "sizePx": [
+        27,
+        18
+      ],
+      "pivotPx": [
+        13,
+        3
+      ],
+      "boxSubGrid": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "IT_16_CREAM",
+      "relativePath": "Bedroom/Sprites/Items/Movable/Stack_Notebooks_Cream.png",
+      "sizePx": [
+        27,
+        14
+      ],
+      "pivotPx": [
+        13,
+        3
+      ],
+      "boxSubGrid": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "BR_06",
+      "relativePath": "Bedroom/Sprites/Items/Movable/Reading_Journal.png",
+      "sizePx": [
+        23,
+        16
+      ],
+      "pivotPx": [
+        11,
+        3
+      ],
+      "boxSubGrid": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "IT_08",
+      "relativePath": "Bedroom/Sprites/Items/Movable/Patchwork_Pig.png",
+      "sizePx": [
+        30,
+        22
+      ],
+      "pivotPx": [
+        15,
+        3
+      ],
+      "boxSubGrid": [
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "IT_09",
+      "relativePath": "Bedroom/Sprites/Items/Movable/Yoga_Mat_Rolled.png",
+      "sizePx": [
+        32,
+        23
+      ],
+      "pivotPx": [
+        16,
+        3
+      ],
+      "boxSubGrid": [
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "IT_03",
+      "relativePath": "Bedroom/Sprites/Items/Movable/CRT_Monitor.png",
+      "sizePx": [
+        31,
+        32
+      ],
+      "pivotPx": [
+        15,
+        3
+      ],
+      "boxSubGrid": [
+        2,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "BR_PC_TOWER",
+      "relativePath": "Bedroom/Sprites/Items/Movable/PC_Tower_Companion.png",
+      "sizePx": [
+        21,
+        35
+      ],
+      "pivotPx": [
+        10,
+        3
+      ],
+      "boxSubGrid": [
+        1,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "IT_13_SAGE",
+      "relativePath": "Bedroom/Sprites/Items/Movable/Folded_Shirts_Sage.png",
+      "sizePx": [
+        23,
+        18
+      ],
+      "pivotPx": [
+        11,
+        3
+      ],
+      "boxSubGrid": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "IT_16_SLATE",
+      "relativePath": "Bedroom/Sprites/Items/Movable/Stack_Notebooks_Slate.png",
+      "sizePx": [
+        27,
+        18
+      ],
+      "pivotPx": [
+        13,
+        3
+      ],
+      "boxSubGrid": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "IT_01",
+      "relativePath": "Bedroom/Sprites/Items/Movable/Pillow_Indigo.png",
+      "sizePx": [
+        32,
+        25
+      ],
+      "pivotPx": [
+        10,
+        3
+      ],
+      "boxSubGrid": [
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "IT_07",
+      "relativePath": "Bedroom/Sprites/Items/Movable/Alarm_Clock.png",
+      "sizePx": [
+        23,
+        22
+      ],
+      "pivotPx": [
+        9,
+        3
+      ],
+      "boxSubGrid": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "IT_11",
+      "relativePath": "Bedroom/Sprites/Items/Movable/Canvas_Bag.png",
+      "sizePx": [
+        23,
+        33
+      ],
+      "pivotPx": [
+        2,
+        3
+      ],
+      "boxSubGrid": [
+        1,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "IT_12",
+      "relativePath": "Bedroom/Sprites/Items/Movable/Boot_Terracotta.png",
+      "sizePx": [
+        24,
+        25
+      ],
+      "pivotPx": [
+        9,
+        3
+      ],
+      "boxSubGrid": [
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "IT_18",
+      "relativePath": "Bedroom/Sprites/Items/Movable/Laundry_Hamper.png",
+      "sizePx": [
+        51,
+        51
+      ],
+      "pivotPx": [
+        24,
+        3
+      ],
+      "boxSubGrid": [
+        2,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "IT_05",
+      "relativePath": "Bedroom/Sprites/Items/Movable/Studio_Headphones.png",
+      "sizePx": [
+        18,
+        27
+      ],
+      "pivotPx": [
+        3,
+        3
+      ],
+      "boxSubGrid": [
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "BR_08",
+      "relativePath": "Bedroom/Sprites/Items/Movable/Accessory_Case.png",
+      "sizePx": [
+        29,
+        25
+      ],
+      "pivotPx": [
+        12,
+        3
+      ],
+      "boxSubGrid": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "IT_14",
+      "relativePath": "Bedroom/Sprites/Items/Movable/Diploma_Frame.png",
+      "sizePx": [
+        36,
+        40
+      ],
+      "pivotPx": [
+        31,
+        3
+      ],
+      "boxSubGrid": [
+        1,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "BR_12",
+      "relativePath": "Bedroom/Sprites/Items/Movable/Botanical_Print.png",
+      "sizePx": [
+        36,
+        40
+      ],
+      "pivotPx": [
+        31,
+        3
+      ],
+      "boxSubGrid": [
+        1,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "SYS_RAG",
+      "relativePath": "Bedroom/Sprites/Items/Trash/Paper_Crumple.png",
+      "sizePx": [
+        18,
+        15
+      ],
+      "pivotPx": [
+        5,
+        3
+      ],
+      "boxSubGrid": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "SYS_WRAP",
+      "relativePath": "Bedroom/Sprites/Items/Trash/Wrapper_Rust.png",
+      "sizePx": [
+        18,
+        15
+      ],
+      "pivotPx": [
+        5,
+        3
+      ],
+      "boxSubGrid": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "SYS_DUST",
+      "relativePath": "Bedroom/Sprites/Items/Trash/Dust_Clump.png",
+      "sizePx": [
+        18,
+        15
+      ],
+      "pivotPx": [
+        5,
+        3
+      ],
+      "boxSubGrid": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "OCD01_BG",
+      "relativePath": "Bedroom/Sprites/CloseUp/Trays/Shirts_360x240.png",
+      "sizePx": [
+        360,
+        240
+      ],
+      "pivotPx": [
+        180,
+        120
+      ]
+    },
+    {
+      "id": "OCD02_BG",
+      "relativePath": "Bedroom/Sprites/CloseUp/Trays/Socks_360x240.png",
+      "sizePx": [
+        360,
+        240
+      ],
+      "pivotPx": [
+        180,
+        120
+      ]
+    },
+    {
+      "id": "OCD03_BG",
+      "relativePath": "Bedroom/Sprites/CloseUp/Trays/Desk_360x240.png",
+      "sizePx": [
+        360,
+        240
+      ],
+      "pivotPx": [
+        180,
+        120
+      ]
+    },
+    {
+      "id": "SH_01",
+      "relativePath": "Bedroom/Sprites/CloseUp/Shirts/Shirt_01.png",
+      "sizePx": [
+        64,
+        152
+      ],
+      "pivotPx": [
+        33,
+        146
+      ]
+    },
+    {
+      "id": "SH_02",
+      "relativePath": "Bedroom/Sprites/CloseUp/Shirts/Shirt_02.png",
+      "sizePx": [
+        64,
+        152
+      ],
+      "pivotPx": [
+        33,
+        146
+      ]
+    },
+    {
+      "id": "SH_03",
+      "relativePath": "Bedroom/Sprites/CloseUp/Shirts/Shirt_03.png",
+      "sizePx": [
+        64,
+        152
+      ],
+      "pivotPx": [
+        33,
+        146
+      ]
+    },
+    {
+      "id": "SH_04",
+      "relativePath": "Bedroom/Sprites/CloseUp/Shirts/Shirt_04.png",
+      "sizePx": [
+        64,
+        152
+      ],
+      "pivotPx": [
+        33,
+        146
+      ]
+    },
+    {
+      "id": "SH_05",
+      "relativePath": "Bedroom/Sprites/CloseUp/Shirts/Shirt_05.png",
+      "sizePx": [
+        64,
+        152
+      ],
+      "pivotPx": [
+        33,
+        146
+      ]
+    },
+    {
+      "id": "SH_06",
+      "relativePath": "Bedroom/Sprites/CloseUp/Shirts/Shirt_06.png",
+      "sizePx": [
+        64,
+        152
+      ],
+      "pivotPx": [
+        33,
+        146
+      ]
+    },
+    {
+      "id": "SH_07",
+      "relativePath": "Bedroom/Sprites/CloseUp/Shirts/Shirt_07.png",
+      "sizePx": [
+        64,
+        152
+      ],
+      "pivotPx": [
+        33,
+        146
+      ]
+    },
+    {
+      "id": "SH_08",
+      "relativePath": "Bedroom/Sprites/CloseUp/Shirts/Shirt_08.png",
+      "sizePx": [
+        64,
+        152
+      ],
+      "pivotPx": [
+        33,
+        146
+      ]
+    },
+    {
+      "id": "SK_01",
+      "relativePath": "Bedroom/Sprites/CloseUp/Socks/Sock_01.png",
+      "sizePx": [
+        52,
+        68
+      ],
+      "pivotPx": [
+        26,
+        3
+      ]
+    },
+    {
+      "id": "SK_02",
+      "relativePath": "Bedroom/Sprites/CloseUp/Socks/Sock_02.png",
+      "sizePx": [
+        52,
+        68
+      ],
+      "pivotPx": [
+        26,
+        3
+      ]
+    },
+    {
+      "id": "SK_03",
+      "relativePath": "Bedroom/Sprites/CloseUp/Socks/Sock_03.png",
+      "sizePx": [
+        52,
+        68
+      ],
+      "pivotPx": [
+        26,
+        3
+      ]
+    },
+    {
+      "id": "SK_04",
+      "relativePath": "Bedroom/Sprites/CloseUp/Socks/Sock_04.png",
+      "sizePx": [
+        52,
+        68
+      ],
+      "pivotPx": [
+        26,
+        3
+      ]
+    },
+    {
+      "id": "SK_05",
+      "relativePath": "Bedroom/Sprites/CloseUp/Socks/Sock_05.png",
+      "sizePx": [
+        52,
+        68
+      ],
+      "pivotPx": [
+        26,
+        3
+      ]
+    },
+    {
+      "id": "SK_06",
+      "relativePath": "Bedroom/Sprites/CloseUp/Socks/Sock_06.png",
+      "sizePx": [
+        52,
+        68
+      ],
+      "pivotPx": [
+        26,
+        3
+      ]
+    },
+    {
+      "id": "SK_07",
+      "relativePath": "Bedroom/Sprites/CloseUp/Socks/Sock_07.png",
+      "sizePx": [
+        52,
+        68
+      ],
+      "pivotPx": [
+        26,
+        3
+      ]
+    },
+    {
+      "id": "SK_08",
+      "relativePath": "Bedroom/Sprites/CloseUp/Socks/Sock_08.png",
+      "sizePx": [
+        52,
+        68
+      ],
+      "pivotPx": [
+        26,
+        3
+      ]
+    },
+    {
+      "id": "DK_01",
+      "relativePath": "Bedroom/Sprites/CloseUp/Desk/Ballpoint.png",
+      "sizePx": [
+        20,
+        83
+      ],
+      "pivotPx": [
+        10,
+        3
+      ]
+    },
+    {
+      "id": "DK_02",
+      "relativePath": "Bedroom/Sprites/CloseUp/Desk/Pencil.png",
+      "sizePx": [
+        20,
+        83
+      ],
+      "pivotPx": [
+        10,
+        3
+      ]
+    },
+    {
+      "id": "DK_03",
+      "relativePath": "Bedroom/Sprites/CloseUp/Desk/Marker.png",
+      "sizePx": [
+        20,
+        83
+      ],
+      "pivotPx": [
+        10,
+        3
+      ]
+    },
+    {
+      "id": "DK_04",
+      "relativePath": "Bedroom/Sprites/CloseUp/Desk/Fountain_Pen.png",
+      "sizePx": [
+        20,
+        83
+      ],
+      "pivotPx": [
+        10,
+        3
+      ]
+    },
+    {
+      "id": "DK_05",
+      "relativePath": "Bedroom/Sprites/CloseUp/Desk/Wood_Ruler.png",
+      "sizePx": [
+        26,
+        89
+      ],
+      "pivotPx": [
+        13,
+        3
+      ]
+    },
+    {
+      "id": "DK_06",
+      "relativePath": "Bedroom/Sprites/CloseUp/Desk/Notebook_Blue.png",
+      "sizePx": [
+        58,
+        73
+      ],
+      "pivotPx": [
+        29,
+        3
+      ]
+    },
+    {
+      "id": "DK_07",
+      "relativePath": "Bedroom/Sprites/CloseUp/Desk/Notebook_Kraft.png",
+      "sizePx": [
+        58,
+        73
+      ],
+      "pivotPx": [
+        29,
+        3
+      ]
+    },
+    {
+      "id": "DK_08",
+      "relativePath": "Bedroom/Sprites/CloseUp/Desk/Eraser.png",
+      "sizePx": [
+        28,
+        44
+      ],
+      "pivotPx": [
+        14,
+        3
+      ]
+    },
+    {
+      "id": "DK_09",
+      "relativePath": "Bedroom/Sprites/CloseUp/Desk/Scissors.png",
+      "sizePx": [
+        44,
+        57
+      ],
+      "pivotPx": [
+        22,
+        3
+      ]
+    },
+    {
+      "id": "DK_10",
+      "relativePath": "Bedroom/Sprites/CloseUp/Desk/USB_Cable.png",
+      "sizePx": [
+        44,
+        57
+      ],
+      "pivotPx": [
+        22,
+        3
+      ]
+    },
+    {
+      "id": "SUBGRID",
+      "relativePath": "Bedroom/Sprites/Architecture/Subgrid_12x12.png",
+      "sizePx": [
+        389,
+        197
+      ],
+      "pivotPx": [
+        194,
+        3
+      ]
+    }
+  ],
+  "rooms": [
+    {
+      "id": "BEDROOM",
+      "roomRect": [
+        0,
+        0,
+        12,
+        12
+      ],
+      "hallRect": [
+        -4,
+        0,
+        4,
+        8
+      ],
+      "architecture": {
+        "floor": "TL_BED",
+        "hallFloor": "TL_HALL",
+        "window": "PR_WINDOW",
+        "wallX": "WALL_X",
+        "wallZ": "WALL_Z",
+        "previewGrid": "SUBGRID"
+      },
+      "door": {
+        "edge": "minX",
+        "clearRect": [
+          0,
+          2,
+          2,
+          2
+        ],
+        "closedSpriteId": "PR_DOOR_CLOSED",
+        "openSpriteId": "PR_DOOR_OPEN"
+      },
+      "placements": [
+        {
+          "id": "WARDROBE",
+          "spriteId": "FF_WARDROBE",
+          "footprint": [
+            0,
+            10,
+            5,
+            2
+          ],
+          "surfaces": [
+            {
+              "tag": "FoldedLower",
+              "rect": [
+                2,
+                10,
+                3,
+                1
+              ],
+              "height": 3
+            },
+            {
+              "tag": "FoldedMiddle",
+              "rect": [
+                2,
+                10,
+                3,
+                1
+              ],
+              "height": 5
+            },
+            {
+              "tag": "FoldedUpper",
+              "rect": [
+                2,
+                10,
+                3,
+                1
+              ],
+              "height": 7
+            }
+          ]
+        },
+        {
+          "id": "DESK",
+          "spriteId": "FF_DESK",
+          "footprint": [
+            6,
+            10,
+            6,
+            2
+          ],
+          "surfaces": [
+            {
+              "tag": "DeskTop",
+              "rect": [
+                6,
+                10,
+                6,
+                2
+              ],
+              "height": 5
+            },
+            {
+              "tag": "HutchLower",
+              "rect": [
+                6,
+                11,
+                6,
+                1
+              ],
+              "height": 8
+            },
+            {
+              "tag": "HutchMiddle",
+              "rect": [
+                6,
+                11,
+                6,
+                1
+              ],
+              "height": 10
+            },
+            {
+              "tag": "HutchTop",
+              "rect": [
+                6,
+                11,
+                6,
+                1
+              ],
+              "height": 12
+            }
+          ]
+        },
+        {
+          "id": "CHAIR",
+          "spriteId": "FF_CHAIR",
+          "footprint": [
+            7,
+            8,
+            2,
+            2
+          ],
+          "surfaces": []
+        },
+        {
+          "id": "BED",
+          "spriteId": "FF_BED",
+          "footprint": [
+            6,
+            3,
+            6,
+            4
+          ],
+          "surfaces": [
+            {
+              "tag": "Bed",
+              "rect": [
+                6,
+                3,
+                6,
+                4
+              ],
+              "height": 3
+            }
+          ]
+        },
+        {
+          "id": "NIGHTSTAND",
+          "spriteId": "FF_NIGHT",
+          "footprint": [
+            10,
+            7,
+            2,
+            2
+          ],
+          "surfaces": [
+            {
+              "tag": "Nightstand",
+              "rect": [
+                10,
+                7,
+                2,
+                2
+              ],
+              "height": 4
+            }
+          ]
+        }
+      ],
+      "closeUps": [
+        {
+          "id": "OCD_01",
+          "placementId": "WARDROBE",
+          "backgroundSpriteId": "OCD01_BG",
+          "slotsPx": [
+            [
+              30,
+              52,
+              38,
+              163
+            ],
+            [
+              68,
+              52,
+              38,
+              163
+            ],
+            [
+              106,
+              52,
+              38,
+              163
+            ],
+            [
+              144,
+              52,
+              38,
+              163
+            ],
+            [
+              182,
+              52,
+              38,
+              163
+            ],
+            [
+              220,
+              52,
+              38,
+              163
+            ],
+            [
+              258,
+              52,
+              38,
+              163
+            ],
+            [
+              296,
+              52,
+              38,
+              163
+            ]
+          ],
+          "pairs": [
+            [
+              "SH_01",
+              "SH_02"
+            ],
+            [
+              "SH_03",
+              "SH_04"
+            ],
+            [
+              "SH_05",
+              "SH_06"
+            ],
+            [
+              "SH_07",
+              "SH_08"
+            ]
+          ]
+        },
+        {
+          "id": "OCD_02",
+          "placementId": "NIGHTSTAND",
+          "backgroundSpriteId": "OCD02_BG",
+          "slotsPx": [
+            [
+              27,
+              26,
+              151,
+              93
+            ],
+            [
+              183,
+              26,
+              149,
+              93
+            ],
+            [
+              27,
+              124,
+              151,
+              88
+            ],
+            [
+              183,
+              124,
+              149,
+              88
+            ]
+          ],
+          "pairs": [
+            [
+              "SK_01",
+              "SK_02"
+            ],
+            [
+              "SK_03",
+              "SK_04"
+            ],
+            [
+              "SK_05",
+              "SK_06"
+            ],
+            [
+              "SK_07",
+              "SK_08"
+            ]
+          ]
+        },
+        {
+          "id": "OCD_03",
+          "placementId": "DESK",
+          "backgroundSpriteId": "OCD03_BG",
+          "slotsPx": [
+            [
+              26,
+              28,
+              104,
+              50
+            ],
+            [
+              26,
+              83,
+              104,
+              130
+            ],
+            [
+              135,
+              28,
+              96,
+              185
+            ],
+            [
+              236,
+              28,
+              97,
+              185
+            ]
+          ],
+          "pairs": []
+        }
+      ]
+    }
+  ]
+}

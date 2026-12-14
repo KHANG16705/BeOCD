@@ -1,0 +1,1537 @@
+{
+  "approvedFurniture": "../Bedroom_128/Layout_128.json",
+  "approvedArchitecture": "../Bedroom_128_Room/Layout_128.json",
+  "grid": {
+    "pixelsPerUnit": 128,
+    "macroTilePx": [
+      128,
+      64
+    ],
+    "subgridTilePx": [
+      64,
+      32
+    ],
+    "heightStepPx": 16,
+    "originFromTopLeftPx": [
+      640,
+      610
+    ]
+  },
+  "views": {
+    "Unpacked": [
+      {
+        "file": "Bedroom_128_Unpacked_1x.png",
+        "sizePx": [
+          1280,
+          720
+        ],
+        "scale": 1
+      },
+      {
+        "file": "Bedroom_128_Unpacked_1080p.png",
+        "sizePx": [
+          1920,
+          1080
+        ],
+        "scale": 1.5
+      }
+    ],
+    "Sorted": [
+      {
+        "file": "Bedroom_128_Sorted_1x.png",
+        "sizePx": [
+          1280,
+          720
+        ],
+        "scale": 1
+      },
+      {
+        "file": "Bedroom_128_Sorted_1080p.png",
+        "sizePx": [
+          1920,
+          1080
+        ],
+        "scale": 1.5
+      }
+    ]
+  },
+  "sprites": [
+    {
+      "id": "SYS_BOX_SMALL_OPEN",
+      "file": "Sprites/Items/Boxes/Kraft_Small_Open_128.png",
+      "sizePx": [
+        102,
+        84
+      ],
+      "pivotFromBottomLeftPx": [
+        50,
+        6
+      ],
+      "boxSubgrid": null
+    },
+    {
+      "id": "IT_13_RUST",
+      "file": "Sprites/Items/Movable/Folded_Shirts_Rust_128.png",
+      "sizePx": [
+        46,
+        36
+      ],
+      "pivotFromBottomLeftPx": [
+        22,
+        6
+      ],
+      "boxSubgrid": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "IT_01",
+      "file": "Sprites/Items/Movable/Pillow_Indigo_128.png",
+      "sizePx": [
+        64,
+        50
+      ],
+      "pivotFromBottomLeftPx": [
+        20,
+        6
+      ],
+      "boxSubgrid": [
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "IT_10",
+      "file": "Sprites/Items/Movable/Pair_Dumbbells_128.png",
+      "sizePx": [
+        52,
+        38
+      ],
+      "pivotFromBottomLeftPx": [
+        26,
+        6
+      ],
+      "boxSubgrid": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "SYS_BOX_BIG_OPEN",
+      "file": "Sprites/Items/Boxes/Kraft_Large_Open_128.png",
+      "sizePx": [
+        150,
+        126
+      ],
+      "pivotFromBottomLeftPx": [
+        70,
+        6
+      ],
+      "boxSubgrid": null
+    },
+    {
+      "id": "IT_16_OCHRE",
+      "file": "Sprites/Items/Movable/Stack_Notebooks_Ochre_128.png",
+      "sizePx": [
+        54,
+        36
+      ],
+      "pivotFromBottomLeftPx": [
+        26,
+        6
+      ],
+      "boxSubgrid": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "BR_06",
+      "file": "Sprites/Items/Movable/Reading_Journal_128.png",
+      "sizePx": [
+        46,
+        32
+      ],
+      "pivotFromBottomLeftPx": [
+        22,
+        6
+      ],
+      "boxSubgrid": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "IT_18",
+      "file": "Sprites/Items/Movable/Laundry_Hamper_128.png",
+      "sizePx": [
+        102,
+        102
+      ],
+      "pivotFromBottomLeftPx": [
+        48,
+        6
+      ],
+      "boxSubgrid": [
+        2,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "IT_02",
+      "file": "Sprites/Items/Movable/Laptop_128.png",
+      "sizePx": [
+        88,
+        74
+      ],
+      "pivotFromBottomLeftPx": [
+        44,
+        6
+      ],
+      "boxSubgrid": [
+        2,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "BR_03",
+      "file": "Sprites/Items/Movable/External_SSD_128.png",
+      "sizePx": [
+        34,
+        24
+      ],
+      "pivotFromBottomLeftPx": [
+        16,
+        6
+      ],
+      "boxSubgrid": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "BR_08",
+      "file": "Sprites/Items/Movable/Accessory_Case_128.png",
+      "sizePx": [
+        58,
+        50
+      ],
+      "pivotFromBottomLeftPx": [
+        24,
+        6
+      ],
+      "boxSubgrid": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "BR_09",
+      "file": "Sprites/Items/Movable/Folded_Scarf_128.png",
+      "sizePx": [
+        42,
+        34
+      ],
+      "pivotFromBottomLeftPx": [
+        20,
+        6
+      ],
+      "boxSubgrid": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "IT_15",
+      "file": "Sprites/Items/Movable/Pen_Cup_128.png",
+      "sizePx": [
+        34,
+        42
+      ],
+      "pivotFromBottomLeftPx": [
+        16,
+        6
+      ],
+      "boxSubgrid": [
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "IT_16_CREAM",
+      "file": "Sprites/Items/Movable/Stack_Notebooks_Cream_128.png",
+      "sizePx": [
+        54,
+        28
+      ],
+      "pivotFromBottomLeftPx": [
+        26,
+        6
+      ],
+      "boxSubgrid": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "BR_11",
+      "file": "Sprites/Items/Movable/Resistance_Band_128.png",
+      "sizePx": [
+        44,
+        28
+      ],
+      "pivotFromBottomLeftPx": [
+        22,
+        6
+      ],
+      "boxSubgrid": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "SYS_WRAP",
+      "file": "Sprites/Items/Trash/Wrapper_Rust_128.png",
+      "sizePx": [
+        36,
+        30
+      ],
+      "pivotFromBottomLeftPx": [
+        10,
+        6
+      ],
+      "boxSubgrid": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "IT_05",
+      "file": "Sprites/Items/Movable/Studio_Headphones_128.png",
+      "sizePx": [
+        36,
+        54
+      ],
+      "pivotFromBottomLeftPx": [
+        6,
+        6
+      ],
+      "boxSubgrid": [
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "IT_06",
+      "file": "Sprites/Items/Movable/Clamp_Lamp_128.png",
+      "sizePx": [
+        60,
+        68
+      ],
+      "pivotFromBottomLeftPx": [
+        30,
+        6
+      ],
+      "boxSubgrid": [
+        1,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "IT_03",
+      "file": "Sprites/Items/Movable/CRT_Monitor_128.png",
+      "sizePx": [
+        62,
+        64
+      ],
+      "pivotFromBottomLeftPx": [
+        30,
+        6
+      ],
+      "boxSubgrid": [
+        2,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "IT_13_BLUE",
+      "file": "Sprites/Items/Movable/Folded_Shirts_Blue_128.png",
+      "sizePx": [
+        46,
+        36
+      ],
+      "pivotFromBottomLeftPx": [
+        22,
+        6
+      ],
+      "boxSubgrid": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "IT_11",
+      "file": "Sprites/Items/Movable/Canvas_Bag_128.png",
+      "sizePx": [
+        46,
+        66
+      ],
+      "pivotFromBottomLeftPx": [
+        4,
+        6
+      ],
+      "boxSubgrid": [
+        1,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "IT_04",
+      "file": "Sprites/Items/Movable/Keyboard_Mouse_128.png",
+      "sizePx": [
+        100,
+        38
+      ],
+      "pivotFromBottomLeftPx": [
+        50,
+        6
+      ],
+      "boxSubgrid": [
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "IT_12",
+      "file": "Sprites/Items/Movable/Boot_Terracotta_128.png",
+      "sizePx": [
+        48,
+        50
+      ],
+      "pivotFromBottomLeftPx": [
+        18,
+        6
+      ],
+      "boxSubgrid": [
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "BR_12",
+      "file": "Sprites/Items/Movable/Botanical_Print_128.png",
+      "sizePx": [
+        72,
+        80
+      ],
+      "pivotFromBottomLeftPx": [
+        62,
+        6
+      ],
+      "boxSubgrid": [
+        1,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "SYS_DUST",
+      "file": "Sprites/Items/Trash/Dust_Clump_128.png",
+      "sizePx": [
+        36,
+        30
+      ],
+      "pivotFromBottomLeftPx": [
+        10,
+        6
+      ],
+      "boxSubgrid": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "IT_07",
+      "file": "Sprites/Items/Movable/Alarm_Clock_128.png",
+      "sizePx": [
+        46,
+        44
+      ],
+      "pivotFromBottomLeftPx": [
+        18,
+        6
+      ],
+      "boxSubgrid": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "BR_01",
+      "file": "Sprites/Items/Movable/Throw_Folded_128.png",
+      "sizePx": [
+        92,
+        46
+      ],
+      "pivotFromBottomLeftPx": [
+        46,
+        6
+      ],
+      "boxSubgrid": [
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "SYS_RAG",
+      "file": "Sprites/Items/Trash/Paper_Crumple_128.png",
+      "sizePx": [
+        36,
+        30
+      ],
+      "pivotFromBottomLeftPx": [
+        10,
+        6
+      ],
+      "boxSubgrid": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "IT_13_SAGE",
+      "file": "Sprites/Items/Movable/Folded_Shirts_Sage_128.png",
+      "sizePx": [
+        46,
+        36
+      ],
+      "pivotFromBottomLeftPx": [
+        22,
+        6
+      ],
+      "boxSubgrid": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "IT_09",
+      "file": "Sprites/Items/Movable/Yoga_Mat_Rolled_128.png",
+      "sizePx": [
+        64,
+        46
+      ],
+      "pivotFromBottomLeftPx": [
+        32,
+        6
+      ],
+      "boxSubgrid": [
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "BR_10",
+      "file": "Sprites/Items/Movable/Yoga_Block_128.png",
+      "sizePx": [
+        44,
+        30
+      ],
+      "pivotFromBottomLeftPx": [
+        22,
+        6
+      ],
+      "boxSubgrid": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "PR_WINDOW",
+      "file": "Sprites/Architecture/Window_Roller_Blind_128.png",
+      "sizePx": [
+        156,
+        168
+      ],
+      "pivotFromBottomLeftPx": [
+        150,
+        12
+      ],
+      "boxSubgrid": null
+    },
+    {
+      "id": "SYS_BOX_BIG",
+      "file": "Sprites/Items/Boxes/Kraft_Large_Closed_128.png",
+      "sizePx": [
+        118,
+        106
+      ],
+      "pivotFromBottomLeftPx": [
+        54,
+        6
+      ],
+      "boxSubgrid": null
+    },
+    {
+      "id": "BR_PC_TOWER",
+      "file": "Sprites/Items/Movable/PC_Tower_Companion_128.png",
+      "sizePx": [
+        42,
+        70
+      ],
+      "pivotFromBottomLeftPx": [
+        20,
+        6
+      ],
+      "boxSubgrid": [
+        1,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "BR_04",
+      "file": "Sprites/Items/Movable/Color_Swatches_128.png",
+      "sizePx": [
+        38,
+        34
+      ],
+      "pivotFromBottomLeftPx": [
+        18,
+        6
+      ],
+      "boxSubgrid": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "IT_16_SLATE",
+      "file": "Sprites/Items/Movable/Stack_Notebooks_Slate_128.png",
+      "sizePx": [
+        54,
+        36
+      ],
+      "pivotFromBottomLeftPx": [
+        26,
+        6
+      ],
+      "boxSubgrid": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "BR_02",
+      "file": "Sprites/Items/Movable/Drawing_Tablet_128.png",
+      "sizePx": [
+        64,
+        52
+      ],
+      "pivotFromBottomLeftPx": [
+        32,
+        6
+      ],
+      "boxSubgrid": [
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "BR_05",
+      "file": "Sprites/Items/Movable/Laptop_Charger_128.png",
+      "sizePx": [
+        42,
+        30
+      ],
+      "pivotFromBottomLeftPx": [
+        20,
+        6
+      ],
+      "boxSubgrid": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "IT_14",
+      "file": "Sprites/Items/Movable/Diploma_Frame_128.png",
+      "sizePx": [
+        72,
+        80
+      ],
+      "pivotFromBottomLeftPx": [
+        62,
+        6
+      ],
+      "boxSubgrid": [
+        1,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "BR_07",
+      "file": "Sprites/Items/Movable/Rolled_Belt_128.png",
+      "sizePx": [
+        36,
+        28
+      ],
+      "pivotFromBottomLeftPx": [
+        18,
+        6
+      ],
+      "boxSubgrid": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "IT_17",
+      "file": "Sprites/Items/Movable/Cap_And_Box_128.png",
+      "sizePx": [
+        58,
+        36
+      ],
+      "pivotFromBottomLeftPx": [
+        28,
+        6
+      ],
+      "boxSubgrid": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "IT_08",
+      "file": "Sprites/Items/Movable/Patchwork_Pig_128.png",
+      "sizePx": [
+        60,
+        44
+      ],
+      "pivotFromBottomLeftPx": [
+        30,
+        6
+      ],
+      "boxSubgrid": [
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "SYS_BOX_SMALL",
+      "file": "Sprites/Items/Boxes/Kraft_Small_Closed_128.png",
+      "sizePx": [
+        70,
+        64
+      ],
+      "pivotFromBottomLeftPx": [
+        34,
+        6
+      ],
+      "boxSubgrid": null
+    }
+  ],
+  "placements": {
+    "Unpacked": [
+      {
+        "instance": "PR_WINDOW",
+        "spriteId": "PR_WINDOW",
+        "pivotFromTopLeftOfPreviewPx": [
+          784,
+          218
+        ],
+        "scale": 1,
+        "order": -785
+      },
+      {
+        "instance": "PC under desk",
+        "spriteId": "BR_PC_TOWER",
+        "pivotFromTopLeftOfPreviewPx": [
+          572,
+          321
+        ],
+        "scale": 1,
+        "order": 154
+      },
+      {
+        "instance": "IT_03",
+        "spriteId": "IT_03",
+        "pivotFromTopLeftOfPreviewPx": [
+          510,
+          250
+        ],
+        "scale": 1,
+        "order": 189
+      },
+      {
+        "instance": "IT_16_SLATE",
+        "spriteId": "IT_16_SLATE",
+        "pivotFromTopLeftOfPreviewPx": [
+          560,
+          92
+        ],
+        "scale": 1,
+        "order": 189
+      },
+      {
+        "instance": "PILLOW_LOCAL",
+        "spriteId": "IT_01",
+        "pivotFromTopLeftOfPreviewPx": [
+          852,
+          328
+        ],
+        "scale": 1,
+        "order": 209
+      },
+      {
+        "instance": "IT_08",
+        "spriteId": "IT_08",
+        "pivotFromTopLeftOfPreviewPx": [
+          732,
+          334
+        ],
+        "scale": 1,
+        "order": 210
+      },
+      {
+        "instance": "IT_07",
+        "spriteId": "IT_07",
+        "pivotFromTopLeftOfPreviewPx": [
+          736,
+          258
+        ],
+        "scale": 1,
+        "order": 211
+      },
+      {
+        "instance": "IT_13_SAGE",
+        "spriteId": "IT_13_SAGE",
+        "pivotFromTopLeftOfPreviewPx": [
+          421,
+          340
+        ],
+        "scale": 1,
+        "order": 220
+      },
+      {
+        "instance": "BR_08",
+        "spriteId": "BR_08",
+        "pivotFromTopLeftOfPreviewPx": [
+          624,
+          211
+        ],
+        "scale": 1,
+        "order": 222
+      },
+      {
+        "instance": "IT_18",
+        "spriteId": "IT_18",
+        "pivotFromTopLeftOfPreviewPx": [
+          384,
+          482
+        ],
+        "scale": 1,
+        "order": 229
+      },
+      {
+        "instance": "IT_09",
+        "spriteId": "IT_09",
+        "pivotFromTopLeftOfPreviewPx": [
+          890,
+          466
+        ],
+        "scale": 1,
+        "order": 230
+      },
+      {
+        "instance": "IT_11",
+        "spriteId": "IT_11",
+        "pivotFromTopLeftOfPreviewPx": [
+          582,
+          406
+        ],
+        "scale": 1,
+        "order": 237
+      },
+      {
+        "instance": "BOOT_LOCAL",
+        "spriteId": "IT_12",
+        "pivotFromTopLeftOfPreviewPx": [
+          520,
+          502
+        ],
+        "scale": 1,
+        "order": 240
+      },
+      {
+        "instance": "BR_12",
+        "spriteId": "BR_12",
+        "pivotFromTopLeftOfPreviewPx": [
+          896,
+          466
+        ],
+        "scale": 1,
+        "order": 320
+      },
+      {
+        "instance": "SYS_RAG",
+        "spriteId": "SYS_RAG",
+        "pivotFromTopLeftOfPreviewPx": [
+          832,
+          466
+        ],
+        "scale": 1,
+        "order": 320
+      },
+      {
+        "instance": "SYS_WRAP",
+        "spriteId": "SYS_WRAP",
+        "pivotFromTopLeftOfPreviewPx": [
+          576,
+          466
+        ],
+        "scale": 1,
+        "order": 320
+      },
+      {
+        "instance": "SYS_DUST",
+        "spriteId": "SYS_DUST",
+        "pivotFromTopLeftOfPreviewPx": [
+          512,
+          466
+        ],
+        "scale": 1,
+        "order": 320
+      },
+      {
+        "instance": "BR_10",
+        "spriteId": "BR_10",
+        "pivotFromTopLeftOfPreviewPx": [
+          864,
+          482
+        ],
+        "scale": 1,
+        "order": 330
+      },
+      {
+        "instance": "BR_11",
+        "spriteId": "BR_11",
+        "pivotFromTopLeftOfPreviewPx": [
+          800,
+          482
+        ],
+        "scale": 1,
+        "order": 330
+      },
+      {
+        "instance": "IT_16_OCHRE",
+        "spriteId": "IT_16_OCHRE",
+        "pivotFromTopLeftOfPreviewPx": [
+          608,
+          482
+        ],
+        "scale": 1,
+        "order": 330
+      },
+      {
+        "instance": "IT_16_CREAM",
+        "spriteId": "IT_16_CREAM",
+        "pivotFromTopLeftOfPreviewPx": [
+          544,
+          482
+        ],
+        "scale": 1,
+        "order": 330
+      },
+      {
+        "instance": "IT_14",
+        "spriteId": "IT_14",
+        "pivotFromTopLeftOfPreviewPx": [
+          480,
+          482
+        ],
+        "scale": 1,
+        "order": 330
+      },
+      {
+        "instance": "BR_06",
+        "spriteId": "BR_06",
+        "pivotFromTopLeftOfPreviewPx": [
+          416,
+          482
+        ],
+        "scale": 1,
+        "order": 330
+      },
+      {
+        "instance": "IT_13_BLUE",
+        "spriteId": "IT_13_BLUE",
+        "pivotFromTopLeftOfPreviewPx": [
+          832,
+          498
+        ],
+        "scale": 1,
+        "order": 340
+      },
+      {
+        "instance": "IT_13_RUST",
+        "spriteId": "IT_13_RUST",
+        "pivotFromTopLeftOfPreviewPx": [
+          768,
+          498
+        ],
+        "scale": 1,
+        "order": 340
+      },
+      {
+        "instance": "IT_17",
+        "spriteId": "IT_17",
+        "pivotFromTopLeftOfPreviewPx": [
+          576,
+          498
+        ],
+        "scale": 1,
+        "order": 340
+      },
+      {
+        "instance": "BR_07",
+        "spriteId": "BR_07",
+        "pivotFromTopLeftOfPreviewPx": [
+          512,
+          498
+        ],
+        "scale": 1,
+        "order": 340
+      },
+      {
+        "instance": "BR_09",
+        "spriteId": "BR_09",
+        "pivotFromTopLeftOfPreviewPx": [
+          448,
+          498
+        ],
+        "scale": 1,
+        "order": 340
+      },
+      {
+        "instance": "BR_03",
+        "spriteId": "BR_03",
+        "pivotFromTopLeftOfPreviewPx": [
+          800,
+          514
+        ],
+        "scale": 1,
+        "order": 350
+      },
+      {
+        "instance": "BR_04",
+        "spriteId": "BR_04",
+        "pivotFromTopLeftOfPreviewPx": [
+          736,
+          514
+        ],
+        "scale": 1,
+        "order": 350
+      },
+      {
+        "instance": "BR_05",
+        "spriteId": "BR_05",
+        "pivotFromTopLeftOfPreviewPx": [
+          544,
+          514
+        ],
+        "scale": 1,
+        "order": 350
+      },
+      {
+        "instance": "IT_10",
+        "spriteId": "IT_10",
+        "pivotFromTopLeftOfPreviewPx": [
+          480,
+          514
+        ],
+        "scale": 1,
+        "order": 350
+      },
+      {
+        "instance": "IT_06",
+        "spriteId": "IT_06",
+        "pivotFromTopLeftOfPreviewPx": [
+          768,
+          530
+        ],
+        "scale": 1,
+        "order": 360
+      },
+      {
+        "instance": "IT_15",
+        "spriteId": "IT_15",
+        "pivotFromTopLeftOfPreviewPx": [
+          512,
+          530
+        ],
+        "scale": 1,
+        "order": 360
+      },
+      {
+        "instance": "BR_01",
+        "spriteId": "BR_01",
+        "pivotFromTopLeftOfPreviewPx": [
+          688,
+          538
+        ],
+        "scale": 1,
+        "order": 370
+      },
+      {
+        "instance": "BR_02",
+        "spriteId": "BR_02",
+        "pivotFromTopLeftOfPreviewPx": [
+          720,
+          554
+        ],
+        "scale": 1,
+        "order": 380
+      },
+      {
+        "instance": "IT_04",
+        "spriteId": "IT_04",
+        "pivotFromTopLeftOfPreviewPx": [
+          624,
+          570
+        ],
+        "scale": 1,
+        "order": 390
+      },
+      {
+        "instance": "IT_02",
+        "spriteId": "IT_02",
+        "pivotFromTopLeftOfPreviewPx": [
+          656,
+          586
+        ],
+        "scale": 1,
+        "order": 400
+      }
+    ],
+    "Sorted": [
+      {
+        "instance": "PR_WINDOW",
+        "spriteId": "PR_WINDOW",
+        "pivotFromTopLeftOfPreviewPx": [
+          784,
+          218
+        ],
+        "scale": 1,
+        "order": -785
+      },
+      {
+        "instance": "IT_14",
+        "spriteId": "IT_14",
+        "pivotFromTopLeftOfPreviewPx": [
+          1010,
+          298
+        ],
+        "scale": 1,
+        "order": -778
+      },
+      {
+        "instance": "BR_12",
+        "spriteId": "BR_12",
+        "pivotFromTopLeftOfPreviewPx": [
+          934,
+          262
+        ],
+        "scale": 1,
+        "order": -777
+      },
+      {
+        "instance": "PC under desk",
+        "spriteId": "BR_PC_TOWER",
+        "pivotFromTopLeftOfPreviewPx": [
+          572,
+          321
+        ],
+        "scale": 1,
+        "order": 154
+      },
+      {
+        "instance": "IT_17",
+        "spriteId": "IT_17",
+        "pivotFromTopLeftOfPreviewPx": [
+          592,
+          106
+        ],
+        "scale": 1,
+        "order": 189
+      },
+      {
+        "instance": "IT_16_OCHRE",
+        "spriteId": "IT_16_OCHRE",
+        "pivotFromTopLeftOfPreviewPx": [
+          496,
+          154
+        ],
+        "scale": 1,
+        "order": 189
+      },
+      {
+        "instance": "IT_03",
+        "spriteId": "IT_03",
+        "pivotFromTopLeftOfPreviewPx": [
+          510,
+          250
+        ],
+        "scale": 1,
+        "order": 189
+      },
+      {
+        "instance": "IT_16_SLATE",
+        "spriteId": "IT_16_SLATE",
+        "pivotFromTopLeftOfPreviewPx": [
+          560,
+          92
+        ],
+        "scale": 1,
+        "order": 189
+      },
+      {
+        "instance": "IT_02",
+        "spriteId": "IT_02",
+        "pivotFromTopLeftOfPreviewPx": [
+          572,
+          224
+        ],
+        "scale": 1,
+        "order": 190
+      },
+      {
+        "instance": "IT_04",
+        "spriteId": "IT_04",
+        "pivotFromTopLeftOfPreviewPx": [
+          626,
+          206
+        ],
+        "scale": 1,
+        "order": 192
+      },
+      {
+        "instance": "IT_06",
+        "spriteId": "IT_06",
+        "pivotFromTopLeftOfPreviewPx": [
+          665,
+          170
+        ],
+        "scale": 1,
+        "order": 192
+      },
+      {
+        "instance": "IT_15",
+        "spriteId": "IT_15",
+        "pivotFromTopLeftOfPreviewPx": [
+          686,
+          176
+        ],
+        "scale": 1,
+        "order": 193
+      },
+      {
+        "instance": "BR_02",
+        "spriteId": "BR_02",
+        "pivotFromTopLeftOfPreviewPx": [
+          515,
+          179
+        ],
+        "scale": 1,
+        "order": 199
+      },
+      {
+        "instance": "BR_03",
+        "spriteId": "BR_03",
+        "pivotFromTopLeftOfPreviewPx": [
+          599,
+          142
+        ],
+        "scale": 1,
+        "order": 200
+      },
+      {
+        "instance": "BR_04",
+        "spriteId": "BR_04",
+        "pivotFromTopLeftOfPreviewPx": [
+          565,
+          160
+        ],
+        "scale": 1,
+        "order": 200
+      },
+      {
+        "instance": "BR_05",
+        "spriteId": "BR_05",
+        "pivotFromTopLeftOfPreviewPx": [
+          629,
+          127
+        ],
+        "scale": 1,
+        "order": 200
+      },
+      {
+        "instance": "IT_16_CREAM",
+        "spriteId": "IT_16_CREAM",
+        "pivotFromTopLeftOfPreviewPx": [
+          652,
+          61
+        ],
+        "scale": 1,
+        "order": 207
+      },
+      {
+        "instance": "IT_05",
+        "spriteId": "IT_05",
+        "pivotFromTopLeftOfPreviewPx": [
+          600,
+          80
+        ],
+        "scale": 1,
+        "order": 207
+      },
+      {
+        "instance": "BR_06",
+        "spriteId": "BR_06",
+        "pivotFromTopLeftOfPreviewPx": [
+          740,
+          230
+        ],
+        "scale": 1,
+        "order": 210
+      },
+      {
+        "instance": "IT_07",
+        "spriteId": "IT_07",
+        "pivotFromTopLeftOfPreviewPx": [
+          736,
+          258
+        ],
+        "scale": 1,
+        "order": 211
+      },
+      {
+        "instance": "BR_09",
+        "spriteId": "BR_09",
+        "pivotFromTopLeftOfPreviewPx": [
+          766,
+          247
+        ],
+        "scale": 1,
+        "order": 212
+      },
+      {
+        "instance": "PILLOW_LOCAL",
+        "spriteId": "IT_01",
+        "pivotFromTopLeftOfPreviewPx": [
+          798,
+          316
+        ],
+        "scale": 1,
+        "order": 222
+      },
+      {
+        "instance": "PILLOW_RETURN",
+        "spriteId": "IT_01",
+        "pivotFromTopLeftOfPreviewPx": [
+          834,
+          332
+        ],
+        "scale": 1,
+        "order": 223
+      },
+      {
+        "instance": "IT_13_BLUE",
+        "spriteId": "IT_13_BLUE",
+        "pivotFromTopLeftOfPreviewPx": [
+          412,
+          346
+        ],
+        "scale": 1,
+        "order": 224
+      },
+      {
+        "instance": "IT_13_RUST",
+        "spriteId": "IT_13_RUST",
+        "pivotFromTopLeftOfPreviewPx": [
+          449,
+          330
+        ],
+        "scale": 1,
+        "order": 224
+      },
+      {
+        "instance": "BR_07",
+        "spriteId": "BR_07",
+        "pivotFromTopLeftOfPreviewPx": [
+          453,
+          297
+        ],
+        "scale": 1,
+        "order": 224
+      },
+      {
+        "instance": "IT_13_SAGE",
+        "spriteId": "IT_13_SAGE",
+        "pivotFromTopLeftOfPreviewPx": [
+          425,
+          310
+        ],
+        "scale": 1,
+        "order": 224
+      },
+      {
+        "instance": "IT_08",
+        "spriteId": "IT_08",
+        "pivotFromTopLeftOfPreviewPx": [
+          758,
+          358
+        ],
+        "scale": 1,
+        "order": 225
+      },
+      {
+        "instance": "BR_01",
+        "spriteId": "BR_01",
+        "pivotFromTopLeftOfPreviewPx": [
+          682,
+          385
+        ],
+        "scale": 1,
+        "order": 226
+      },
+      {
+        "instance": "BR_08",
+        "spriteId": "BR_08",
+        "pivotFromTopLeftOfPreviewPx": [
+          800,
+          380
+        ],
+        "scale": 1,
+        "order": 227
+      },
+      {
+        "instance": "IT_18",
+        "spriteId": "IT_18",
+        "pivotFromTopLeftOfPreviewPx": [
+          384,
+          482
+        ],
+        "scale": 1,
+        "order": 229
+      },
+      {
+        "instance": "IT_10",
+        "spriteId": "IT_10",
+        "pivotFromTopLeftOfPreviewPx": [
+          932,
+          420
+        ],
+        "scale": 1,
+        "order": 230
+      },
+      {
+        "instance": "BR_10",
+        "spriteId": "BR_10",
+        "pivotFromTopLeftOfPreviewPx": [
+          872,
+          438
+        ],
+        "scale": 1,
+        "order": 230
+      },
+      {
+        "instance": "BR_11",
+        "spriteId": "BR_11",
+        "pivotFromTopLeftOfPreviewPx": [
+          960,
+          402
+        ],
+        "scale": 1,
+        "order": 230
+      },
+      {
+        "instance": "IT_09",
+        "spriteId": "IT_09",
+        "pivotFromTopLeftOfPreviewPx": [
+          890,
+          466
+        ],
+        "scale": 1,
+        "order": 230
+      },
+      {
+        "instance": "IT_11",
+        "spriteId": "IT_11",
+        "pivotFromTopLeftOfPreviewPx": [
+          438,
+          430
+        ],
+        "scale": 1,
+        "order": 236
+      },
+      {
+        "instance": "BOOT_LOCAL",
+        "spriteId": "IT_12",
+        "pivotFromTopLeftOfPreviewPx": [
+          520,
+          502
+        ],
+        "scale": 1,
+        "order": 240
+      },
+      {
+        "instance": "BOOT_RETURN",
+        "spriteId": "IT_12",
+        "pivotFromTopLeftOfPreviewPx": [
+          550,
+          486
+        ],
+        "scale": 1,
+        "order": 240
+      }
+    ]
+  }
+}

@@ -1,0 +1,339 @@
+{
+  "schemaVersion": 1,
+  "grid": {
+    "pixelsPerUnit": 64,
+    "macroTilePx": [
+      64,
+      32
+    ],
+    "subGridPx": [
+      32,
+      16
+    ],
+    "heightStepPx": 8
+  },
+  "sprites": [
+    {"id": "TL_FL_HALL","relativePath": "Tiles/Tile_Floor_Hallway_Oak.png","sizePx": [64,32],"pivotPx": [32,16]},
+    {"id": "TL_FL_BED","relativePath": "Tiles/Tile_Floor_Bedroom_Carpet.png","sizePx": [64,32],"pivotPx": [32,16]},
+    {"id": "TL_FL_THRESH","relativePath": "Tiles/Tile_Floor_Threshold_Wood.png","sizePx": [64,32],"pivotPx": [32,16]},
+    {"id": "TL_EDGE_FL","relativePath": "Tiles/Tile_Edge_Diorama_FrontLeft.png","sizePx": [64,40],"pivotPx": [32,24]},
+    {"id": "TL_EDGE_FR","relativePath": "Tiles/Tile_Edge_Diorama_FrontRight.png","sizePx": [64,40],"pivotPx": [32,24]},
+    {"id": "TL_WB_TAUPE_L","relativePath": "Tiles/Tile_WallBack_Taupe_Left.png","sizePx": [80,136],"pivotPx": [40,16]},
+    {"id": "TL_WB_TAUPE_R","relativePath": "Tiles/Tile_WallBack_Taupe_Right.png","sizePx": [80,136],"pivotPx": [40,16]},
+    {"id": "TL_WB_CORNER_TAUPE","relativePath": "Tiles/Tile_WallBack_Corner_Taupe.png","sizePx": [80,136],"pivotPx": [40,16]},
+    {"id": "TL_WC_L","relativePath": "Tiles/Tile_WallCutaway_Left.png","sizePx": [64,64],"pivotPx": [32,16]},
+    {"id": "TL_WC_R","relativePath": "Tiles/Tile_WallCutaway_Right.png","sizePx": [64,64],"pivotPx": [32,16]},
+    {"id": "TL_WC_END_L","relativePath": "Tiles/Tile_WallCutaway_DoorEnd_Left.png","sizePx": [64,64],"pivotPx": [32,16]},
+    {"id": "TL_WC_END_R","relativePath": "Tiles/Tile_WallCutaway_DoorEnd_Right.png","sizePx": [64,64],"pivotPx": [32,16]},
+    {"id": "PR_WIN_BED","relativePath": "Tiles/Prop_Window_Bedroom_Blinds.png","sizePx": [79,79],"pivotPx": [40,40]},
+    {"id": "PR_DOOR_CLOSED","relativePath": "Tiles/Prop_Door_Room_Closed.png","sizePx": [37,102],"pivotPx": [5,27]},
+    {"id": "PR_DOOR_OPEN","relativePath": "Tiles/Prop_Door_Room_Open.png","sizePx": [37,102],"pivotPx": [5,27]},
+    {"id": "IC_DOOR_OK","relativePath": "Tiles/Icon_Door_CheckComplete.png","sizePx": [20,20],"pivotPx": [10,10]},
+    {"id": "FF_BED_DBL","relativePath": "FixedFurniture/01_Bedroom/FF_Bed_Double.png","sizePx": [159,118],"pivotPx": [74,2]},
+    {"id": "FF_NIGHT_NEAT","relativePath": "FixedFurniture/01_Bedroom/FF_Nightstand_Neat.png","sizePx": [68,57],"pivotPx": [38,1]},
+    {"id": "FF_NIGHT_MESSY","relativePath": "FixedFurniture/01_Bedroom/FF_Nightstand_Messy.png","sizePx": [68,57],"pivotPx": [38,1]},
+    {"id": "FF_DESK_NEAT","relativePath": "FixedFurniture/01_Bedroom/FF_DeskHutch_Neat.png","sizePx": [105,108],"pivotPx": [35,1]},
+    {"id": "FF_DESK_MESSY","relativePath": "FixedFurniture/01_Bedroom/FF_DeskHutch_Messy.png","sizePx": [105,108],"pivotPx": [35,1]},
+    {"id": "FF_CHAIR_BLUE","relativePath": "FixedFurniture/01_Bedroom/FF_DeskChair_Blue.png","sizePx": [36,48],"pivotPx": [17,8]},
+    {"id": "FF_WARDROBE","relativePath": "FixedFurniture/01_Bedroom/FF_Wardrobe_Sliding.png","sizePx": [112,139],"pivotPx": [33,2]},
+    {"id": "IT_01","relativePath": "Items_3D/01_Bedroom/IT_01_Pillow_Indigo.png","sizePx": [44,32],"pivotPx": [22,4],"boxSubGrid": [2,1,1]},
+    {"id": "IT_02","relativePath": "Items_3D/01_Bedroom/IT_02_Laptop_StickyNote.png","sizePx": [41,44],"pivotPx": [21,4],"boxSubGrid": [2,2,2]},
+    {"id": "IT_04","relativePath": "Items_3D/01_Bedroom/IT_04_Keyboard_Mouse.png","sizePx": [48,27],"pivotPx": [24,4],"boxSubGrid": [2,1,1]},
+    {"id": "SYS_01","relativePath": "Items_3D/05_Boxes_Trash/SYS_01_Box_Kraft_Closed.png","sizePx": [52,58],"pivotPx": [30,2],"boxSubGrid": [2,2,3]},
+    {"id": "SYS_02","relativePath": "Items_3D/05_Boxes_Trash/SYS_02_Box_Kraft_Open.png","sizePx": [59,58],"pivotPx": [30,2],"boxSubGrid": [2,2,3]},
+    {"id": "Player_Male_CarryWalk_DownLeft_01","relativePath": "Characters/Male/Frames/Player_Male_CarryWalk_DownLeft_01.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Male_CarryWalk_DownLeft_02","relativePath": "Characters/Male/Frames/Player_Male_CarryWalk_DownLeft_02.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Male_CarryWalk_DownLeft_03","relativePath": "Characters/Male/Frames/Player_Male_CarryWalk_DownLeft_03.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Male_CarryWalk_DownLeft_04","relativePath": "Characters/Male/Frames/Player_Male_CarryWalk_DownLeft_04.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Male_CarryWalk_DownRight_01","relativePath": "Characters/Male/Frames/Player_Male_CarryWalk_DownRight_01.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Male_CarryWalk_DownRight_02","relativePath": "Characters/Male/Frames/Player_Male_CarryWalk_DownRight_02.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Male_CarryWalk_DownRight_03","relativePath": "Characters/Male/Frames/Player_Male_CarryWalk_DownRight_03.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Male_CarryWalk_DownRight_04","relativePath": "Characters/Male/Frames/Player_Male_CarryWalk_DownRight_04.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Male_CarryWalk_UpLeft_01","relativePath": "Characters/Male/Frames/Player_Male_CarryWalk_UpLeft_01.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Male_CarryWalk_UpLeft_02","relativePath": "Characters/Male/Frames/Player_Male_CarryWalk_UpLeft_02.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Male_CarryWalk_UpLeft_03","relativePath": "Characters/Male/Frames/Player_Male_CarryWalk_UpLeft_03.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Male_CarryWalk_UpLeft_04","relativePath": "Characters/Male/Frames/Player_Male_CarryWalk_UpLeft_04.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Male_CarryWalk_UpRight_01","relativePath": "Characters/Male/Frames/Player_Male_CarryWalk_UpRight_01.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Male_CarryWalk_UpRight_02","relativePath": "Characters/Male/Frames/Player_Male_CarryWalk_UpRight_02.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Male_CarryWalk_UpRight_03","relativePath": "Characters/Male/Frames/Player_Male_CarryWalk_UpRight_03.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Male_CarryWalk_UpRight_04","relativePath": "Characters/Male/Frames/Player_Male_CarryWalk_UpRight_04.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Male_Idle_DownLeft_01","relativePath": "Characters/Male/Frames/Player_Male_Idle_DownLeft_01.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Male_Idle_DownLeft_02","relativePath": "Characters/Male/Frames/Player_Male_Idle_DownLeft_02.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Male_Idle_DownLeft_03","relativePath": "Characters/Male/Frames/Player_Male_Idle_DownLeft_03.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Male_Idle_DownLeft_04","relativePath": "Characters/Male/Frames/Player_Male_Idle_DownLeft_04.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Male_Idle_DownRight_01","relativePath": "Characters/Male/Frames/Player_Male_Idle_DownRight_01.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Male_Idle_DownRight_02","relativePath": "Characters/Male/Frames/Player_Male_Idle_DownRight_02.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Male_Idle_DownRight_03","relativePath": "Characters/Male/Frames/Player_Male_Idle_DownRight_03.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Male_Idle_DownRight_04","relativePath": "Characters/Male/Frames/Player_Male_Idle_DownRight_04.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Male_Idle_UpLeft_01","relativePath": "Characters/Male/Frames/Player_Male_Idle_UpLeft_01.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Male_Idle_UpLeft_02","relativePath": "Characters/Male/Frames/Player_Male_Idle_UpLeft_02.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Male_Idle_UpLeft_03","relativePath": "Characters/Male/Frames/Player_Male_Idle_UpLeft_03.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Male_Idle_UpLeft_04","relativePath": "Characters/Male/Frames/Player_Male_Idle_UpLeft_04.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Male_Idle_UpRight_01","relativePath": "Characters/Male/Frames/Player_Male_Idle_UpRight_01.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Male_Idle_UpRight_02","relativePath": "Characters/Male/Frames/Player_Male_Idle_UpRight_02.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Male_Idle_UpRight_03","relativePath": "Characters/Male/Frames/Player_Male_Idle_UpRight_03.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Male_Idle_UpRight_04","relativePath": "Characters/Male/Frames/Player_Male_Idle_UpRight_04.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Male_Walk_DownLeft_01","relativePath": "Characters/Male/Frames/Player_Male_Walk_DownLeft_01.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Male_Walk_DownLeft_02","relativePath": "Characters/Male/Frames/Player_Male_Walk_DownLeft_02.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Male_Walk_DownLeft_03","relativePath": "Characters/Male/Frames/Player_Male_Walk_DownLeft_03.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Male_Walk_DownLeft_04","relativePath": "Characters/Male/Frames/Player_Male_Walk_DownLeft_04.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Male_Walk_DownRight_01","relativePath": "Characters/Male/Frames/Player_Male_Walk_DownRight_01.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Male_Walk_DownRight_02","relativePath": "Characters/Male/Frames/Player_Male_Walk_DownRight_02.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Male_Walk_DownRight_03","relativePath": "Characters/Male/Frames/Player_Male_Walk_DownRight_03.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Male_Walk_DownRight_04","relativePath": "Characters/Male/Frames/Player_Male_Walk_DownRight_04.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Male_Walk_UpLeft_01","relativePath": "Characters/Male/Frames/Player_Male_Walk_UpLeft_01.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Male_Walk_UpLeft_02","relativePath": "Characters/Male/Frames/Player_Male_Walk_UpLeft_02.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Male_Walk_UpLeft_03","relativePath": "Characters/Male/Frames/Player_Male_Walk_UpLeft_03.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Male_Walk_UpLeft_04","relativePath": "Characters/Male/Frames/Player_Male_Walk_UpLeft_04.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Male_Walk_UpRight_01","relativePath": "Characters/Male/Frames/Player_Male_Walk_UpRight_01.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Male_Walk_UpRight_02","relativePath": "Characters/Male/Frames/Player_Male_Walk_UpRight_02.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Male_Walk_UpRight_03","relativePath": "Characters/Male/Frames/Player_Male_Walk_UpRight_03.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Male_Walk_UpRight_04","relativePath": "Characters/Male/Frames/Player_Male_Walk_UpRight_04.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Female_CarryWalk_DownLeft_01","relativePath": "Characters/Female/Frames/Player_Female_CarryWalk_DownLeft_01.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Female_CarryWalk_DownLeft_02","relativePath": "Characters/Female/Frames/Player_Female_CarryWalk_DownLeft_02.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Female_CarryWalk_DownLeft_03","relativePath": "Characters/Female/Frames/Player_Female_CarryWalk_DownLeft_03.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Female_CarryWalk_DownLeft_04","relativePath": "Characters/Female/Frames/Player_Female_CarryWalk_DownLeft_04.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Female_CarryWalk_DownRight_01","relativePath": "Characters/Female/Frames/Player_Female_CarryWalk_DownRight_01.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Female_CarryWalk_DownRight_02","relativePath": "Characters/Female/Frames/Player_Female_CarryWalk_DownRight_02.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Female_CarryWalk_DownRight_03","relativePath": "Characters/Female/Frames/Player_Female_CarryWalk_DownRight_03.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Female_CarryWalk_DownRight_04","relativePath": "Characters/Female/Frames/Player_Female_CarryWalk_DownRight_04.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Female_CarryWalk_UpLeft_01","relativePath": "Characters/Female/Frames/Player_Female_CarryWalk_UpLeft_01.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Female_CarryWalk_UpLeft_02","relativePath": "Characters/Female/Frames/Player_Female_CarryWalk_UpLeft_02.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Female_CarryWalk_UpLeft_03","relativePath": "Characters/Female/Frames/Player_Female_CarryWalk_UpLeft_03.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Female_CarryWalk_UpLeft_04","relativePath": "Characters/Female/Frames/Player_Female_CarryWalk_UpLeft_04.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Female_CarryWalk_UpRight_01","relativePath": "Characters/Female/Frames/Player_Female_CarryWalk_UpRight_01.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Female_CarryWalk_UpRight_02","relativePath": "Characters/Female/Frames/Player_Female_CarryWalk_UpRight_02.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Female_CarryWalk_UpRight_03","relativePath": "Characters/Female/Frames/Player_Female_CarryWalk_UpRight_03.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Female_CarryWalk_UpRight_04","relativePath": "Characters/Female/Frames/Player_Female_CarryWalk_UpRight_04.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Female_Idle_DownLeft_01","relativePath": "Characters/Female/Frames/Player_Female_Idle_DownLeft_01.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Female_Idle_DownLeft_02","relativePath": "Characters/Female/Frames/Player_Female_Idle_DownLeft_02.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Female_Idle_DownLeft_03","relativePath": "Characters/Female/Frames/Player_Female_Idle_DownLeft_03.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Female_Idle_DownLeft_04","relativePath": "Characters/Female/Frames/Player_Female_Idle_DownLeft_04.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Female_Idle_DownRight_01","relativePath": "Characters/Female/Frames/Player_Female_Idle_DownRight_01.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Female_Idle_DownRight_02","relativePath": "Characters/Female/Frames/Player_Female_Idle_DownRight_02.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Female_Idle_DownRight_03","relativePath": "Characters/Female/Frames/Player_Female_Idle_DownRight_03.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Female_Idle_DownRight_04","relativePath": "Characters/Female/Frames/Player_Female_Idle_DownRight_04.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Female_Idle_UpLeft_01","relativePath": "Characters/Female/Frames/Player_Female_Idle_UpLeft_01.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Female_Idle_UpLeft_02","relativePath": "Characters/Female/Frames/Player_Female_Idle_UpLeft_02.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Female_Idle_UpLeft_03","relativePath": "Characters/Female/Frames/Player_Female_Idle_UpLeft_03.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Female_Idle_UpLeft_04","relativePath": "Characters/Female/Frames/Player_Female_Idle_UpLeft_04.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Female_Idle_UpRight_01","relativePath": "Characters/Female/Frames/Player_Female_Idle_UpRight_01.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Female_Idle_UpRight_02","relativePath": "Characters/Female/Frames/Player_Female_Idle_UpRight_02.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Female_Idle_UpRight_03","relativePath": "Characters/Female/Frames/Player_Female_Idle_UpRight_03.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Female_Idle_UpRight_04","relativePath": "Characters/Female/Frames/Player_Female_Idle_UpRight_04.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Female_Walk_DownLeft_01","relativePath": "Characters/Female/Frames/Player_Female_Walk_DownLeft_01.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Female_Walk_DownLeft_02","relativePath": "Characters/Female/Frames/Player_Female_Walk_DownLeft_02.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Female_Walk_DownLeft_03","relativePath": "Characters/Female/Frames/Player_Female_Walk_DownLeft_03.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Female_Walk_DownLeft_04","relativePath": "Characters/Female/Frames/Player_Female_Walk_DownLeft_04.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Female_Walk_DownRight_01","relativePath": "Characters/Female/Frames/Player_Female_Walk_DownRight_01.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Female_Walk_DownRight_02","relativePath": "Characters/Female/Frames/Player_Female_Walk_DownRight_02.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Female_Walk_DownRight_03","relativePath": "Characters/Female/Frames/Player_Female_Walk_DownRight_03.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Female_Walk_DownRight_04","relativePath": "Characters/Female/Frames/Player_Female_Walk_DownRight_04.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Female_Walk_UpLeft_01","relativePath": "Characters/Female/Frames/Player_Female_Walk_UpLeft_01.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Female_Walk_UpLeft_02","relativePath": "Characters/Female/Frames/Player_Female_Walk_UpLeft_02.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Female_Walk_UpLeft_03","relativePath": "Characters/Female/Frames/Player_Female_Walk_UpLeft_03.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Female_Walk_UpLeft_04","relativePath": "Characters/Female/Frames/Player_Female_Walk_UpLeft_04.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Female_Walk_UpRight_01","relativePath": "Characters/Female/Frames/Player_Female_Walk_UpRight_01.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Female_Walk_UpRight_02","relativePath": "Characters/Female/Frames/Player_Female_Walk_UpRight_02.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Female_Walk_UpRight_03","relativePath": "Characters/Female/Frames/Player_Female_Walk_UpRight_03.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "Player_Female_Walk_UpRight_04","relativePath": "Characters/Female/Frames/Player_Female_Walk_UpRight_04.png","sizePx": [48,64],"pivotPx": [24,4]},
+    {"id": "BG_OCD02","relativePath": "CloseUp_OCD/00_Cabinets_360x240/BG_OCD02_SockDrawer.png","sizePx": [360,240],"pivotPx": [180,120]},
+    {"id": "SK_01","relativePath": "CloseUp_OCD/02_SockDrawer/SK_01_Sock_StripeRed_A.png","sizePx": [55,66],"pivotPx": [27.5,33.0]},
+    {"id": "SK_02","relativePath": "CloseUp_OCD/02_SockDrawer/SK_02_Sock_StripeRed_B.png","sizePx": [55,66],"pivotPx": [27.5,33.0]},
+    {"id": "SK_03","relativePath": "CloseUp_OCD/02_SockDrawer/SK_03_Sock_DotMustard_A.png","sizePx": [55,66],"pivotPx": [27.5,33.0]},
+    {"id": "SK_04","relativePath": "CloseUp_OCD/02_SockDrawer/SK_04_Sock_DotMustard_B.png","sizePx": [55,66],"pivotPx": [27.5,33.0]},
+    {"id": "SK_05","relativePath": "CloseUp_OCD/02_SockDrawer/SK_05_Sock_RibOlive_A.png","sizePx": [55,66],"pivotPx": [27.5,33.0]},
+    {"id": "SK_06","relativePath": "CloseUp_OCD/02_SockDrawer/SK_06_Sock_RibOlive_B.png","sizePx": [54,66],"pivotPx": [27.0,33.0]},
+    {"id": "SK_07","relativePath": "CloseUp_OCD/02_SockDrawer/SK_07_Sock_ArgyleNavy_A.png","sizePx": [55,66],"pivotPx": [27.5,33.0]},
+    {"id": "SK_08","relativePath": "CloseUp_OCD/02_SockDrawer/SK_08_Sock_ArgyleNavy_B.png","sizePx": [54,66],"pivotPx": [27.0,33.0]}
+  ],
+  "rooms": [
+    {
+      "id": "BEDROOM_SAMPLE",
+      "roomRect": [
+        0,
+        0,
+        12,
+        12
+      ],
+      "hallRect": [
+        0,
+        -4,
+        12,
+        4
+      ],
+      "architecture": {
+        "floor": "TL_FL_BED",
+        "hallFloor": "TL_FL_HALL",
+        "threshold": "TL_FL_THRESH",
+        "skirtLeft": "TL_EDGE_FL",
+        "skirtRight": "TL_EDGE_FR",
+        "backWallLeft": "TL_WB_TAUPE_L",
+        "backWallRight": "TL_WB_TAUPE_R",
+        "backCorner": "TL_WB_CORNER_TAUPE",
+        "cutawayLeft": "TL_WC_L",
+        "cutawayRight": "TL_WC_R",
+        "cutawayDoorEndLeft": "TL_WC_END_L",
+        "cutawayDoorEndRight": "TL_WC_END_R",
+        "window": "PR_WIN_BED",
+        "completionIcon": "IC_DOOR_OK"
+      },
+      "door": {
+        "edge": "minZ",
+        "clearRect": [
+          6,
+          0,
+          2,
+          2
+        ],
+        "closedSpriteId": "PR_DOOR_CLOSED",
+        "openSpriteId": "PR_DOOR_OPEN"
+      },
+      "placements": [
+        {
+          "id": "BED",
+          "spriteId": "FF_BED_DBL",
+          "footprint": [
+            0,
+            7,
+            6,
+            4
+          ],
+          "surfaces": [
+            {
+              "tag": "Bed",
+              "rect": [
+                1,
+                7,
+                4,
+                4
+              ],
+              "height": 4
+            }
+          ]
+        },
+        {
+          "id": "NIGHTSTAND",
+          "spriteId": "FF_NIGHT_MESSY",
+          "alternateSpriteId": "FF_NIGHT_NEAT",
+          "footprint": [
+            0,
+            4,
+            2,
+            2
+          ]
+        },
+        {
+          "id": "DESK",
+          "spriteId": "FF_DESK_NEAT",
+          "alternateSpriteId": "FF_DESK_MESSY",
+          "footprint": [
+            7,
+            10,
+            4,
+            2
+          ],
+          "surfaces": [
+            {
+              "tag": "DeskTop",
+              "rect": [
+                7,
+                10,
+                4,
+                2
+              ],
+              "height": 6
+            }
+          ]
+        },
+        {
+          "id": "CHAIR",
+          "spriteId": "FF_CHAIR_BLUE",
+          "footprint": [
+            8,
+            7,
+            2,
+            2
+          ]
+        },
+        {
+          "id": "WARDROBE",
+          "spriteId": "FF_WARDROBE",
+          "footprint": [
+            9,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "id": "BOX",
+          "spriteId": "SYS_01",
+          "alternateSpriteId": "SYS_02",
+          "footprint": [
+            3,
+            3,
+            2,
+            2
+          ],
+          "contents": [
+            "IT_01",
+            "IT_02",
+            "IT_04"
+          ]
+        }
+      ],
+      "closeUps": [
+        {
+          "id": "OCD_02",
+          "placementId": "NIGHTSTAND",
+          "backgroundSpriteId": "BG_OCD02",
+          "slotsPx": [
+            [
+              24,
+              32,
+              144,
+              76
+            ],
+            [
+              192,
+              32,
+              144,
+              76
+            ],
+            [
+              24,
+              141,
+              144,
+              76
+            ],
+            [
+              192,
+              141,
+              144,
+              76
+            ]
+          ],
+          "pairs": [
+            [
+              "SK_01",
+              "SK_02"
+            ],
+            [
+              "SK_03",
+              "SK_04"
+            ],
+            [
+              "SK_05",
+              "SK_06"
+            ],
+            [
+              "SK_07",
+              "SK_08"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # QUY TRÌNH TRIỂN KHAI GAME BeOCD TỪ SỐ 0 (v3.1 — NHÀ LIỀN KHỐI · MẬT ĐỘ UNPACKING · 4 TUẦN)
 
+> **Dự án FG_BeOCD hiện tại** đã có [phòng ngủ Warm Oak](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/Scenes/Bedroom_36_WarmOak_Demo.unity). Dùng [chuẩn asset mới](02_HuongDan_ThietKe_Asset_Isometric.md) với ô 128×64 và 128 PPU. Các bước 64 PPU và số lượng dưới đây thuộc lộ trình v3.1.
+
 > **Cập nhật v3.1:** Giữ nguyên kiến trúc **Ngôi nhà #1 liền 1 khối quanh Hành lang trung tâm** và **Hệ thống 3 Tầng Zoom gốc của BeOCD**, kết hợp phong cách mỹ thuật chân thực *Grounded Unpacking Pixel Art*, cơ chế **ẩn tường trước khi Focus (`Cutaway Fade`)**, **viền đỏ báo đặt sai (*Red Outline*)**, kho **60 mã / 88 món Tầng 2 + 10 thùng kraft + 12 rác/bụi** và **56 món Tầng 3 cỡ lớn chuẩn tỷ lệ**.
 
 ---

@@ -1,0 +1,1081 @@
+fileFormatVersion: 2
+guid: 10826c99dcf038c479b5c0a950314987
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4054464535220519091
+    second: FixedContact_0
+  - first:
+      213: 6084889119424793829
+    second: FixedContact_1
+  - first:
+      213: 7920687346761023475
+    second: FixedContact_2
+  - first:
+      213: -8796848375195260542
+    second: FixedContact_3
+  - first:
+      213: 6898687794618265219
+    second: FixedContact_4
+  - first:
+      213: 7689110600060745190
+    second: FixedContact_5
+  - first:
+      213: 1738063462603365308
+    second: FixedContact_6
+  - first:
+      213: 8144283695086652010
+    second: FixedContact_7
+  - first:
+      213: 6032258514689866507
+    second: FixedContact_8
+  - first:
+      213: 63382239225597131
+    second: FixedContact_9
+  - first:
+      213: -8656838676374318116
+    second: FixedContact_10
+  - first:
+      213: -2544598477826912524
+    second: FixedContact_11
+  - first:
+      213: 489412838551117057
+    second: FixedContact_12
+  - first:
+      213: 5718298156606826960
+    second: FixedContact_13
+  - first:
+      213: -6943182881498353170
+    second: FixedContact_14
+  - first:
+      213: 7924055739599689465
+    second: FixedContact_15
+  - first:
+      213: -3067566971332823506
+    second: FixedContact_16
+  - first:
+      213: 622660645507381380
+    second: FixedContact_17
+  - first:
+      213: -3892734639097434885
+    second: FixedContact_18
+  - first:
+      213: 2356212835858097383
+    second: FixedContact_19
+  - first:
+      213: 1248628320053043881
+    second: FixedContact_20
+  - first:
+      213: 7197966057004698118
+    second: FixedContact_21
+  - first:
+      213: -8674901615623113185
+    second: FixedContact_22
+  - first:
+      213: 7608837577817677948
+    second: FixedContact_23
+  - first:
+      213: -2720130710808971431
+    second: FixedContact_24
+  - first:
+      213: 1770575386308689936
+    second: FixedContact_25
+  - first:
+      213: 1747837144344813605
+    second: FixedContact_26
+  - first:
+      213: 1019305763015800991
+    second: FixedContact_27
+  - first:
+      213: -4797463564830198469
+    second: FixedContact_28
+  - first:
+      213: -4187144879605359601
+    second: FixedContact_29
+  - first:
+      213: -4972367592869083384
+    second: FixedContact_30
+  - first:
+      213: -5066956769089223407
+    second: FixedContact_31
+  - first:
+      213: 4623250113006990552
+    second: FixedContact_32
+  - first:
+      213: 194816769389616644
+    second: FixedContact_33
+  - first:
+      213: -6188148506919630667
+    second: FixedContact_34
+  - first:
+      213: 5576204403091403560
+    second: FixedContact_35
+  - first:
+      213: -144987715053376708
+    second: FixedContact_36
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0, y: 0}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FixedContact_0
+      rect:
+        serializedVersion: 2
+        x: 315
+        y: 422
+        width: 10
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4ff2c79cf5abb7c0800000000000000
+      internalID: -4054464535220519091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixedContact_1
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 392
+        width: 29
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ec44fc3a6ed17450800000000000000
+      internalID: 6084889119424793829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixedContact_2
+      rect:
+        serializedVersion: 2
+        x: 519
+        y: 319
+        width: 66
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ff3f902d2febed60800000000000000
+      internalID: 7920687346761023475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixedContact_3
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 372
+        width: 24
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 289a38da2015be580800000000000000
+      internalID: -8796848375195260542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixedContact_4
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 319
+        width: 53
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38e6b869fff0dbf50800000000000000
+      internalID: 6898687794618265219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixedContact_5
+      rect:
+        serializedVersion: 2
+        x: 379
+        y: 311
+        width: 41
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e5bf432a5535ba60800000000000000
+      internalID: 7689110600060745190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixedContact_6
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 282
+        width: 65
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbb1f85b287de1810800000000000000
+      internalID: 1738063462603365308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixedContact_7
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 259
+        width: 42
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6a45a3dede460170800000000000000
+      internalID: 8144283695086652010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixedContact_8
+      rect:
+        serializedVersion: 2
+        x: 377
+        y: 218
+        width: 54
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0b3a69a823e6b350800000000000000
+      internalID: 6032258514689866507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixedContact_9
+      rect:
+        serializedVersion: 2
+        x: 437
+        y: 187
+        width: 53
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcc4c1e8fcd21e000800000000000000
+      internalID: 63382239225597131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixedContact_10
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 169
+        width: 30
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd398d8f61bbcd780800000000000000
+      internalID: -8656838676374318116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixedContact_11
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 160
+        width: 52
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fe80219a25cfacd0800000000000000
+      internalID: -2544598477826912524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixedContact_12
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 162
+        width: 38
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10dda56326ebac600800000000000000
+      internalID: 489412838551117057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixedContact_13
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 135
+        width: 39
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d9225860e97b5f40800000000000000
+      internalID: 5718298156606826960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixedContact_14
+      rect:
+        serializedVersion: 2
+        x: 604
+        y: 145
+        width: 38
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee1b7b1b4fbd4af90800000000000000
+      internalID: -6943182881498353170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixedContact_15
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 122
+        width: 36
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f61c3336b6e7fd60800000000000000
+      internalID: 7924055739599689465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixedContact_16
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 110
+        width: 48
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e267cfc9710dd65d0800000000000000
+      internalID: -3067566971332823506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixedContact_17
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 123
+        width: 51
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 488351fde8224a800800000000000000
+      internalID: 622660645507381380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixedContact_18
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 119
+        width: 54
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfc2db7687a3af9c0800000000000000
+      internalID: -3892734639097434885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixedContact_19
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 87
+        width: 92
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e4a9882713f2b020800000000000000
+      internalID: 2356212835858097383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixedContact_20
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 92
+        width: 42
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a2214177d4045110800000000000000
+      internalID: 1248628320053043881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixedContact_21
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 100
+        width: 51
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60a851d0eff44e360800000000000000
+      internalID: 7197966057004698118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixedContact_22
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 93
+        width: 16
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f16725331fe8c9780800000000000000
+      internalID: -8674901615623113185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixedContact_23
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 86
+        width: 32
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c706773b675089960800000000000000
+      internalID: 7608837577817677948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixedContact_24
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 95
+        width: 38
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 957b997c787204ad0800000000000000
+      internalID: -2720130710808971431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixedContact_25
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 77
+        width: 42
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 010caf4dee8529810800000000000000
+      internalID: 1770575386308689936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixedContact_26
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 84
+        width: 48
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 520e7e15f90914810800000000000000
+      internalID: 1747837144344813605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixedContact_27
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 72
+        width: 48
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f98b012e03d452e00800000000000000
+      internalID: 1019305763015800991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixedContact_28
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 71
+        width: 32
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b35ba6b4e4cfb6db0800000000000000
+      internalID: -4797463564830198469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixedContact_29
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 58
+        width: 18
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0cd60c9ae544e5c0800000000000000
+      internalID: -4187144879605359601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixedContact_30
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 67
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 807cf5ed40a9efab0800000000000000
+      internalID: -4972367592869083384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixedContact_31
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 49
+        width: 39
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1150d261aad8ea9b0800000000000000
+      internalID: -5066956769089223407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixedContact_32
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 37
+        width: 33
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d4f0959b75192040800000000000000
+      internalID: 4623250113006990552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixedContact_33
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 48
+        width: 28
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40ed1cfc1d024b200800000000000000
+      internalID: 194816769389616644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixedContact_34
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 29
+        width: 58
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b801bb18b74f1aa0800000000000000
+      internalID: -6188148506919630667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixedContact_35
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 0
+        width: 75
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8237b315c58a26d40800000000000000
+      internalID: 5576204403091403560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FixedContact_36
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 10
+        width: 17
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3ba27bf076ecfdf0800000000000000
+      internalID: -144987715053376708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      FixedContact_0: -4054464535220519091
+      FixedContact_1: 6084889119424793829
+      FixedContact_10: -8656838676374318116
+      FixedContact_11: -2544598477826912524
+      FixedContact_12: 489412838551117057
+      FixedContact_13: 5718298156606826960
+      FixedContact_14: -6943182881498353170
+      FixedContact_15: 7924055739599689465
+      FixedContact_16: -3067566971332823506
+      FixedContact_17: 622660645507381380
+      FixedContact_18: -3892734639097434885
+      FixedContact_19: 2356212835858097383
+      FixedContact_2: 7920687346761023475
+      FixedContact_20: 1248628320053043881
+      FixedContact_21: 7197966057004698118
+      FixedContact_22: -8674901615623113185
+      FixedContact_23: 7608837577817677948
+      FixedContact_24: -2720130710808971431
+      FixedContact_25: 1770575386308689936
+      FixedContact_26: 1747837144344813605
+      FixedContact_27: 1019305763015800991
+      FixedContact_28: -4797463564830198469
+      FixedContact_29: -4187144879605359601
+      FixedContact_3: -8796848375195260542
+      FixedContact_30: -4972367592869083384
+      FixedContact_31: -5066956769089223407
+      FixedContact_32: 4623250113006990552
+      FixedContact_33: 194816769389616644
+      FixedContact_34: -6188148506919630667
+      FixedContact_35: 5576204403091403560
+      FixedContact_36: -144987715053376708
+      FixedContact_4: 6898687794618265219
+      FixedContact_5: 7689110600060745190
+      FixedContact_6: 1738063462603365308
+      FixedContact_7: 8144283695086652010
+      FixedContact_8: 6032258514689866507
+      FixedContact_9: 63382239225597131
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

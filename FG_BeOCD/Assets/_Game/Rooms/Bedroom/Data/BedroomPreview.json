@@ -1,0 +1,2012 @@
+{
+  "shell": [
+    {
+      "spriteId": "TL_BED",
+      "positionPx": [
+        0,
+        16
+      ],
+      "order": -1000,
+      "group": "Floor",
+      "name": "Bedroom 0,0",
+      "enabled": true
+    },
+    {
+      "spriteId": "TL_BED",
+      "positionPx": [
+        -32,
+        32
+      ],
+      "order": -1000,
+      "group": "Floor",
+      "name": "Bedroom 0,1",
+      "enabled": true
+    },
+    {
+      "spriteId": "TL_BED",
+      "positionPx": [
+        -64,
+        48
+      ],
+      "order": -1000,
+      "group": "Floor",
+      "name": "Bedroom 0,2",
+      "enabled": true
+    },
+    {
+      "spriteId": "TL_BED",
+      "positionPx": [
+        -96,
+        64
+      ],
+      "order": -1000,
+      "group": "Floor",
+      "name": "Bedroom 0,3",
+      "enabled": true
+    },
+    {
+      "spriteId": "TL_BED",
+      "positionPx": [
+        -128,
+        80
+      ],
+      "order": -1000,
+      "group": "Floor",
+      "name": "Bedroom 0,4",
+      "enabled": true
+    },
+    {
+      "spriteId": "TL_BED",
+      "positionPx": [
+        -160,
+        96
+      ],
+      "order": -1000,
+      "group": "Floor",
+      "name": "Bedroom 0,5",
+      "enabled": true
+    },
+    {
+      "spriteId": "TL_BED",
+      "positionPx": [
+        32,
+        32
+      ],
+      "order": -1000,
+      "group": "Floor",
+      "name": "Bedroom 1,0",
+      "enabled": true
+    },
+    {
+      "spriteId": "TL_BED",
+      "positionPx": [
+        0,
+        48
+      ],
+      "order": -1000,
+      "group": "Floor",
+      "name": "Bedroom 1,1",
+      "enabled": true
+    },
+    {
+      "spriteId": "TL_BED",
+      "positionPx": [
+        -32,
+        64
+      ],
+      "order": -1000,
+      "group": "Floor",
+      "name": "Bedroom 1,2",
+      "enabled": true
+    },
+    {
+      "spriteId": "TL_BED",
+      "positionPx": [
+        -64,
+        80
+      ],
+      "order": -1000,
+      "group": "Floor",
+      "name": "Bedroom 1,3",
+      "enabled": true
+    },
+    {
+      "spriteId": "TL_BED",
+      "positionPx": [
+        -96,
+        96
+      ],
+      "order": -1000,
+      "group": "Floor",
+      "name": "Bedroom 1,4",
+      "enabled": true
+    },
+    {
+      "spriteId": "TL_BED",
+      "positionPx": [
+        -128,
+        112
+      ],
+      "order": -1000,
+      "group": "Floor",
+      "name": "Bedroom 1,5",
+      "enabled": true
+    },
+    {
+      "spriteId": "TL_BED",
+      "positionPx": [
+        64,
+        48
+      ],
+      "order": -1000,
+      "group": "Floor",
+      "name": "Bedroom 2,0",
+      "enabled": true
+    },
+    {
+      "spriteId": "TL_BED",
+      "positionPx": [
+        32,
+        64
+      ],
+      "order": -1000,
+      "group": "Floor",
+      "name": "Bedroom 2,1",
+      "enabled": true
+    },
+    {
+      "spriteId": "TL_BED",
+      "positionPx": [
+        0,
+        80
+      ],
+      "order": -1000,
+      "group": "Floor",
+      "name": "Bedroom 2,2",
+      "enabled": true
+    },
+    {
+      "spriteId": "TL_BED",
+      "positionPx": [
+        -32,
+        96
+      ],
+      "order": -1000,
+      "group": "Floor",
+      "name": "Bedroom 2,3",
+      "enabled": true
+    },
+    {
+      "spriteId": "TL_BED",
+      "positionPx": [
+        -64,
+        112
+      ],
+      "order": -1000,
+      "group": "Floor",
+      "name": "Bedroom 2,4",
+      "enabled": true
+    },
+    {
+      "spriteId": "TL_BED",
+      "positionPx": [
+        -96,
+        128
+      ],
+      "order": -1000,
+      "group": "Floor",
+      "name": "Bedroom 2,5",
+      "enabled": true
+    },
+    {
+      "spriteId": "TL_BED",
+      "positionPx": [
+        96,
+        64
+      ],
+      "order": -1000,
+      "group": "Floor",
+      "name": "Bedroom 3,0",
+      "enabled": true
+    },
+    {
+      "spriteId": "TL_BED",
+      "positionPx": [
+        64,
+        80
+      ],
+      "order": -1000,
+      "group": "Floor",
+      "name": "Bedroom 3,1",
+      "enabled": true
+    },
+    {
+      "spriteId": "TL_BED",
+      "positionPx": [
+        32,
+        96
+      ],
+      "order": -1000,
+      "group": "Floor",
+      "name": "Bedroom 3,2",
+      "enabled": true
+    },
+    {
+      "spriteId": "TL_BED",
+      "positionPx": [
+        0,
+        112
+      ],
+      "order": -1000,
+      "group": "Floor",
+      "name": "Bedroom 3,3",
+      "enabled": true
+    },
+    {
+      "spriteId": "TL_BED",
+      "positionPx": [
+        -32,
+        128
+      ],
+      "order": -1000,
+      "group": "Floor",
+      "name": "Bedroom 3,4",
+      "enabled": true
+    },
+    {
+      "spriteId": "TL_BED",
+      "positionPx": [
+        -64,
+        144
+      ],
+      "order": -1000,
+      "group": "Floor",
+      "name": "Bedroom 3,5",
+      "enabled": true
+    },
+    {
+      "spriteId": "TL_BED",
+      "positionPx": [
+        128,
+        80
+      ],
+      "order": -1000,
+      "group": "Floor",
+      "name": "Bedroom 4,0",
+      "enabled": true
+    },
+    {
+      "spriteId": "TL_BED",
+      "positionPx": [
+        96,
+        96
+      ],
+      "order": -1000,
+      "group": "Floor",
+      "name": "Bedroom 4,1",
+      "enabled": true
+    },
+    {
+      "spriteId": "TL_BED",
+      "positionPx": [
+        64,
+        112
+      ],
+      "order": -1000,
+      "group": "Floor",
+      "name": "Bedroom 4,2",
+      "enabled": true
+    },
+    {
+      "spriteId": "TL_BED",
+      "positionPx": [
+        32,
+        128
+      ],
+      "order": -1000,
+      "group": "Floor",
+      "name": "Bedroom 4,3",
+      "enabled": true
+    },
+    {
+      "spriteId": "TL_BED",
+      "positionPx": [
+        0,
+        144
+      ],
+      "order": -1000,
+      "group": "Floor",
+      "name": "Bedroom 4,4",
+      "enabled": true
+    },
+    {
+      "spriteId": "TL_BED",
+      "positionPx": [
+        -32,
+        160
+      ],
+      "order": -1000,
+      "group": "Floor",
+      "name": "Bedroom 4,5",
+      "enabled": true
+    },
+    {
+      "spriteId": "TL_BED",
+      "positionPx": [
+        160,
+        96
+      ],
+      "order": -1000,
+      "group": "Floor",
+      "name": "Bedroom 5,0",
+      "enabled": true
+    },
+    {
+      "spriteId": "TL_BED",
+      "positionPx": [
+        128,
+        112
+      ],
+      "order": -1000,
+      "group": "Floor",
+      "name": "Bedroom 5,1",
+      "enabled": true
+    },
+    {
+      "spriteId": "TL_BED",
+      "positionPx": [
+        96,
+        128
+      ],
+      "order": -1000,
+      "group": "Floor",
+      "name": "Bedroom 5,2",
+      "enabled": true
+    },
+    {
+      "spriteId": "TL_BED",
+      "positionPx": [
+        64,
+        144
+      ],
+      "order": -1000,
+      "group": "Floor",
+      "name": "Bedroom 5,3",
+      "enabled": true
+    },
+    {
+      "spriteId": "TL_BED",
+      "positionPx": [
+        32,
+        160
+      ],
+      "order": -1000,
+      "group": "Floor",
+      "name": "Bedroom 5,4",
+      "enabled": true
+    },
+    {
+      "spriteId": "TL_BED",
+      "positionPx": [
+        0,
+        176
+      ],
+      "order": -1000,
+      "group": "Floor",
+      "name": "Bedroom 5,5",
+      "enabled": true
+    },
+    {
+      "spriteId": "TL_HALL",
+      "positionPx": [
+        -64,
+        -16
+      ],
+      "order": -1000,
+      "group": "Floor",
+      "name": "Hall -2,0",
+      "enabled": true
+    },
+    {
+      "spriteId": "TL_HALL",
+      "positionPx": [
+        -96,
+        0
+      ],
+      "order": -1000,
+      "group": "Floor",
+      "name": "Hall -2,1",
+      "enabled": true
+    },
+    {
+      "spriteId": "TL_HALL",
+      "positionPx": [
+        -128,
+        16
+      ],
+      "order": -1000,
+      "group": "Floor",
+      "name": "Hall -2,2",
+      "enabled": true
+    },
+    {
+      "spriteId": "TL_HALL",
+      "positionPx": [
+        -160,
+        32
+      ],
+      "order": -1000,
+      "group": "Floor",
+      "name": "Hall -2,3",
+      "enabled": true
+    },
+    {
+      "spriteId": "TL_HALL",
+      "positionPx": [
+        -32,
+        0
+      ],
+      "order": -1000,
+      "group": "Floor",
+      "name": "Hall -1,0",
+      "enabled": true
+    },
+    {
+      "spriteId": "TL_HALL",
+      "positionPx": [
+        -64,
+        16
+      ],
+      "order": -1000,
+      "group": "Floor",
+      "name": "Hall -1,1",
+      "enabled": true
+    },
+    {
+      "spriteId": "TL_HALL",
+      "positionPx": [
+        -96,
+        32
+      ],
+      "order": -1000,
+      "group": "Floor",
+      "name": "Hall -1,2",
+      "enabled": true
+    },
+    {
+      "spriteId": "TL_HALL",
+      "positionPx": [
+        -128,
+        48
+      ],
+      "order": -1000,
+      "group": "Floor",
+      "name": "Hall -1,3",
+      "enabled": true
+    },
+    {
+      "spriteId": "SKIRT_X",
+      "positionPx": [
+        -64,
+        -32
+      ],
+      "order": -999,
+      "group": "Floor",
+      "name": "SKIRT_X",
+      "enabled": true
+    },
+    {
+      "spriteId": "SKIRT_X",
+      "positionPx": [
+        -32,
+        -16
+      ],
+      "order": -999,
+      "group": "Floor",
+      "name": "SKIRT_X",
+      "enabled": true
+    },
+    {
+      "spriteId": "SKIRT_X",
+      "positionPx": [
+        0,
+        0
+      ],
+      "order": -999,
+      "group": "Floor",
+      "name": "SKIRT_X",
+      "enabled": true
+    },
+    {
+      "spriteId": "SKIRT_X",
+      "positionPx": [
+        32,
+        16
+      ],
+      "order": -999,
+      "group": "Floor",
+      "name": "SKIRT_X",
+      "enabled": true
+    },
+    {
+      "spriteId": "SKIRT_X",
+      "positionPx": [
+        64,
+        32
+      ],
+      "order": -999,
+      "group": "Floor",
+      "name": "SKIRT_X",
+      "enabled": true
+    },
+    {
+      "spriteId": "SKIRT_X",
+      "positionPx": [
+        96,
+        48
+      ],
+      "order": -999,
+      "group": "Floor",
+      "name": "SKIRT_X",
+      "enabled": true
+    },
+    {
+      "spriteId": "SKIRT_X",
+      "positionPx": [
+        128,
+        64
+      ],
+      "order": -999,
+      "group": "Floor",
+      "name": "SKIRT_X",
+      "enabled": true
+    },
+    {
+      "spriteId": "SKIRT_X",
+      "positionPx": [
+        160,
+        80
+      ],
+      "order": -999,
+      "group": "Floor",
+      "name": "SKIRT_X",
+      "enabled": true
+    },
+    {
+      "spriteId": "SKIRT_Z",
+      "positionPx": [
+        -64,
+        -32
+      ],
+      "order": -999,
+      "group": "Floor",
+      "name": "SKIRT_Z",
+      "enabled": true
+    },
+    {
+      "spriteId": "SKIRT_Z",
+      "positionPx": [
+        -96,
+        -16
+      ],
+      "order": -999,
+      "group": "Floor",
+      "name": "SKIRT_Z",
+      "enabled": true
+    },
+    {
+      "spriteId": "SKIRT_Z",
+      "positionPx": [
+        -128,
+        0
+      ],
+      "order": -999,
+      "group": "Floor",
+      "name": "SKIRT_Z",
+      "enabled": true
+    },
+    {
+      "spriteId": "SKIRT_Z",
+      "positionPx": [
+        -160,
+        16
+      ],
+      "order": -999,
+      "group": "Floor",
+      "name": "SKIRT_Z",
+      "enabled": true
+    },
+    {
+      "spriteId": "SKIRT_Z",
+      "positionPx": [
+        -128,
+        64
+      ],
+      "order": -999,
+      "group": "Floor",
+      "name": "SKIRT_Z",
+      "enabled": true
+    },
+    {
+      "spriteId": "SKIRT_Z",
+      "positionPx": [
+        -160,
+        80
+      ],
+      "order": -999,
+      "group": "Floor",
+      "name": "SKIRT_Z",
+      "enabled": true
+    },
+    {
+      "spriteId": "SKIRT_X",
+      "positionPx": [
+        -192,
+        32
+      ],
+      "order": -998,
+      "group": "Floor",
+      "name": "SKIRT_X",
+      "enabled": true
+    },
+    {
+      "spriteId": "SKIRT_X",
+      "positionPx": [
+        -160,
+        48
+      ],
+      "order": -998,
+      "group": "Floor",
+      "name": "SKIRT_X",
+      "enabled": true
+    },
+    {
+      "spriteId": "WALL_X",
+      "positionPx": [
+        -192,
+        96
+      ],
+      "order": -790,
+      "group": "Walls",
+      "name": "WALL_X",
+      "enabled": true
+    },
+    {
+      "spriteId": "WALL_Z",
+      "positionPx": [
+        192,
+        96
+      ],
+      "order": -789,
+      "group": "Walls",
+      "name": "WALL_Z",
+      "enabled": true
+    },
+    {
+      "spriteId": "WALL_X",
+      "positionPx": [
+        -160,
+        112
+      ],
+      "order": -790,
+      "group": "Walls",
+      "name": "WALL_X",
+      "enabled": true
+    },
+    {
+      "spriteId": "WALL_Z",
+      "positionPx": [
+        160,
+        112
+      ],
+      "order": -789,
+      "group": "Walls",
+      "name": "WALL_Z",
+      "enabled": true
+    },
+    {
+      "spriteId": "WALL_X",
+      "positionPx": [
+        -128,
+        128
+      ],
+      "order": -790,
+      "group": "Walls",
+      "name": "WALL_X",
+      "enabled": true
+    },
+    {
+      "spriteId": "WALL_Z",
+      "positionPx": [
+        128,
+        128
+      ],
+      "order": -789,
+      "group": "Walls",
+      "name": "WALL_Z",
+      "enabled": true
+    },
+    {
+      "spriteId": "WALL_X",
+      "positionPx": [
+        -96,
+        144
+      ],
+      "order": -790,
+      "group": "Walls",
+      "name": "WALL_X",
+      "enabled": true
+    },
+    {
+      "spriteId": "WALL_Z",
+      "positionPx": [
+        96,
+        144
+      ],
+      "order": -789,
+      "group": "Walls",
+      "name": "WALL_Z",
+      "enabled": true
+    },
+    {
+      "spriteId": "WALL_X",
+      "positionPx": [
+        -64,
+        160
+      ],
+      "order": -790,
+      "group": "Walls",
+      "name": "WALL_X",
+      "enabled": true
+    },
+    {
+      "spriteId": "WALL_Z",
+      "positionPx": [
+        64,
+        160
+      ],
+      "order": -789,
+      "group": "Walls",
+      "name": "WALL_Z",
+      "enabled": true
+    },
+    {
+      "spriteId": "WALL_X",
+      "positionPx": [
+        -32,
+        176
+      ],
+      "order": -790,
+      "group": "Walls",
+      "name": "WALL_X",
+      "enabled": true
+    },
+    {
+      "spriteId": "WALL_Z",
+      "positionPx": [
+        32,
+        176
+      ],
+      "order": -789,
+      "group": "Walls",
+      "name": "WALL_Z",
+      "enabled": true
+    },
+    {
+      "spriteId": "PR_WINDOW",
+      "positionPx": [
+        72,
+        196
+      ],
+      "order": -785,
+      "group": "Walls",
+      "name": "PR_WINDOW",
+      "enabled": true
+    },
+    {
+      "spriteId": "CUT_X",
+      "positionPx": [
+        0,
+        0
+      ],
+      "order": 972,
+      "group": "Cutaway",
+      "name": "Front X 0",
+      "enabled": false
+    },
+    {
+      "spriteId": "CUT_X",
+      "positionPx": [
+        32,
+        16
+      ],
+      "order": 972,
+      "group": "Cutaway",
+      "name": "Front X 1",
+      "enabled": false
+    },
+    {
+      "spriteId": "CUT_X",
+      "positionPx": [
+        64,
+        32
+      ],
+      "order": 972,
+      "group": "Cutaway",
+      "name": "Front X 2",
+      "enabled": false
+    },
+    {
+      "spriteId": "CUT_X",
+      "positionPx": [
+        96,
+        48
+      ],
+      "order": 972,
+      "group": "Cutaway",
+      "name": "Front X 3",
+      "enabled": false
+    },
+    {
+      "spriteId": "CUT_X",
+      "positionPx": [
+        128,
+        64
+      ],
+      "order": 972,
+      "group": "Cutaway",
+      "name": "Front X 4",
+      "enabled": false
+    },
+    {
+      "spriteId": "CUT_X",
+      "positionPx": [
+        160,
+        80
+      ],
+      "order": 972,
+      "group": "Cutaway",
+      "name": "Front X 5",
+      "enabled": false
+    },
+    {
+      "spriteId": "CUT_Z",
+      "positionPx": [
+        0,
+        0
+      ],
+      "order": 974,
+      "group": "Cutaway",
+      "name": "Front Z 0",
+      "enabled": false
+    },
+    {
+      "spriteId": "CUT_Z",
+      "positionPx": [
+        -64,
+        32
+      ],
+      "order": 974,
+      "group": "Cutaway",
+      "name": "Front Z 2",
+      "enabled": false
+    },
+    {
+      "spriteId": "CUT_Z",
+      "positionPx": [
+        -96,
+        48
+      ],
+      "order": 974,
+      "group": "Cutaway",
+      "name": "Front Z 3",
+      "enabled": false
+    },
+    {
+      "spriteId": "CUT_Z",
+      "positionPx": [
+        -128,
+        64
+      ],
+      "order": 974,
+      "group": "Cutaway",
+      "name": "Front Z 4",
+      "enabled": false
+    },
+    {
+      "spriteId": "CUT_Z",
+      "positionPx": [
+        -160,
+        80
+      ],
+      "order": 974,
+      "group": "Cutaway",
+      "name": "Front Z 5",
+      "enabled": false
+    },
+    {
+      "spriteId": "PR_DOOR_CLOSED",
+      "positionPx": [
+        -32,
+        16
+      ],
+      "order": 980,
+      "group": "Cutaway",
+      "name": "Door closed",
+      "enabled": false
+    },
+    {
+      "spriteId": "PR_DOOR_OPEN",
+      "positionPx": [
+        -32,
+        16
+      ],
+      "order": 980,
+      "group": "Cutaway",
+      "name": "Door open",
+      "enabled": false
+    },
+    {
+      "spriteId": "SUBGRID",
+      "positionPx": [
+        0,
+        0
+      ],
+      "order": -990,
+      "group": "Grid",
+      "name": "Grid 12x12 (off by default)",
+      "enabled": false
+    },
+    {
+      "spriteId": "FF_WARDROBE",
+      "positionPx": [
+        -160,
+        80
+      ],
+      "order": 210,
+      "group": "Furniture",
+      "name": "WARDROBE",
+      "enabled": true
+    },
+    {
+      "spriteId": "FF_DESK",
+      "positionPx": [
+        -64,
+        128
+      ],
+      "order": 156,
+      "group": "Furniture",
+      "name": "DESK",
+      "enabled": true
+    },
+    {
+      "spriteId": "FF_CHAIR",
+      "positionPx": [
+        -16,
+        120
+      ],
+      "order": 165,
+      "group": "Furniture",
+      "name": "CHAIR",
+      "enabled": true
+    },
+    {
+      "spriteId": "FF_BED",
+      "positionPx": [
+        48,
+        72
+      ],
+      "order": 219,
+      "group": "Furniture",
+      "name": "BED",
+      "enabled": true
+    },
+    {
+      "spriteId": "FF_NIGHT",
+      "positionPx": [
+        48,
+        136
+      ],
+      "order": 147,
+      "group": "Furniture",
+      "name": "NIGHTSTAND",
+      "enabled": true
+    },
+    {
+      "spriteId": "BR_PC_TOWER",
+      "positionPx": [
+        -32,
+        156
+      ],
+      "order": 154,
+      "group": "Details",
+      "name": "PC under desk",
+      "enabled": true
+    }
+  ],
+  "sortedItems": [
+    {
+      "spriteId": "IT_02",
+      "positionPx": [
+        -34,
+        193
+      ],
+      "order": 190,
+      "group": "Placed Items",
+      "name": "IT_02",
+      "enabled": true
+    },
+    {
+      "spriteId": "IT_04",
+      "positionPx": [
+        -7,
+        202
+      ],
+      "order": 192,
+      "group": "Placed Items",
+      "name": "IT_04",
+      "enabled": true
+    },
+    {
+      "spriteId": "IT_06",
+      "positionPx": [
+        0,
+        223
+      ],
+      "order": 191,
+      "group": "Placed Items",
+      "name": "IT_06",
+      "enabled": true
+    },
+    {
+      "spriteId": "IT_15",
+      "positionPx": [
+        16,
+        215
+      ],
+      "order": 193,
+      "group": "Placed Items",
+      "name": "IT_15",
+      "enabled": true
+    },
+    {
+      "spriteId": "BR_02",
+      "positionPx": [
+        -76,
+        210
+      ],
+      "order": 189,
+      "group": "Placed Items",
+      "name": "BR_02",
+      "enabled": true
+    },
+    {
+      "spriteId": "BR_03",
+      "positionPx": [
+        -38,
+        229
+      ],
+      "order": 189,
+      "group": "Placed Items",
+      "name": "BR_03",
+      "enabled": true
+    },
+    {
+      "spriteId": "BR_04",
+      "positionPx": [
+        -56,
+        220
+      ],
+      "order": 189,
+      "group": "Placed Items",
+      "name": "BR_04",
+      "enabled": true
+    },
+    {
+      "spriteId": "BR_05",
+      "positionPx": [
+        -19,
+        238
+      ],
+      "order": 189,
+      "group": "Placed Items",
+      "name": "BR_05",
+      "enabled": true
+    },
+    {
+      "spriteId": "BR_01",
+      "positionPx": [
+        23,
+        124
+      ],
+      "order": 209,
+      "group": "Placed Items",
+      "name": "BR_01",
+      "enabled": true
+    },
+    {
+      "spriteId": "IT_10",
+      "positionPx": [
+        146,
+        95
+      ],
+      "order": 230,
+      "group": "Placed Items",
+      "name": "IT_10",
+      "enabled": true
+    },
+    {
+      "spriteId": "IT_13_BLUE",
+      "positionPx": [
+        -127,
+        128
+      ],
+      "order": 219,
+      "group": "Placed Items",
+      "name": "IT_13_BLUE",
+      "enabled": true
+    },
+    {
+      "spriteId": "IT_13_RUST",
+      "positionPx": [
+        -110,
+        136
+      ],
+      "order": 219,
+      "group": "Placed Items",
+      "name": "IT_13_RUST",
+      "enabled": true
+    },
+    {
+      "spriteId": "IT_17",
+      "positionPx": [
+        -24,
+        252
+      ],
+      "order": 189,
+      "group": "Placed Items",
+      "name": "IT_17",
+      "enabled": true
+    },
+    {
+      "spriteId": "BR_07",
+      "positionPx": [
+        -99,
+        158
+      ],
+      "order": 219,
+      "group": "Placed Items",
+      "name": "BR_07",
+      "enabled": true
+    },
+    {
+      "spriteId": "BR_09",
+      "positionPx": [
+        -115,
+        151
+      ],
+      "order": 219,
+      "group": "Placed Items",
+      "name": "BR_09",
+      "enabled": true
+    },
+    {
+      "spriteId": "BR_10",
+      "positionPx": [
+        116,
+        86
+      ],
+      "order": 230,
+      "group": "Placed Items",
+      "name": "BR_10",
+      "enabled": true
+    },
+    {
+      "spriteId": "BR_11",
+      "positionPx": [
+        160,
+        104
+      ],
+      "order": 230,
+      "group": "Placed Items",
+      "name": "BR_11",
+      "enabled": true
+    },
+    {
+      "spriteId": "IT_16_OCHRE",
+      "positionPx": [
+        -72,
+        228
+      ],
+      "order": 189,
+      "group": "Placed Items",
+      "name": "IT_16_OCHRE",
+      "enabled": true
+    },
+    {
+      "spriteId": "IT_16_CREAM",
+      "positionPx": [
+        -5,
+        261
+      ],
+      "order": 189,
+      "group": "Placed Items",
+      "name": "IT_16_CREAM",
+      "enabled": true
+    },
+    {
+      "spriteId": "IT_14",
+      "positionPx": [
+        185,
+        156
+      ],
+      "order": -778,
+      "group": "Placed Items",
+      "name": "IT_14",
+      "enabled": true
+    },
+    {
+      "spriteId": "BR_06",
+      "positionPx": [
+        50,
+        190
+      ],
+      "order": 210,
+      "group": "Placed Items",
+      "name": "BR_06",
+      "enabled": true
+    },
+    {
+      "spriteId": "BR_12",
+      "positionPx": [
+        147,
+        174
+      ],
+      "order": -777,
+      "group": "Placed Items",
+      "name": "BR_12",
+      "enabled": true
+    },
+    {
+      "spriteId": "IT_01",
+      "positionPx": [
+        106,
+        141
+      ],
+      "order": 209,
+      "group": "Placed Items",
+      "name": "PILLOW_LOCAL",
+      "enabled": true
+    },
+    {
+      "spriteId": "IT_03",
+      "positionPx": [
+        -65,
+        180
+      ],
+      "order": 189,
+      "group": "Placed Items",
+      "name": "IT_03",
+      "enabled": true
+    },
+    {
+      "spriteId": "IT_07",
+      "positionPx": [
+        48,
+        176
+      ],
+      "order": 211,
+      "group": "Placed Items",
+      "name": "IT_07",
+      "enabled": true
+    },
+    {
+      "spriteId": "IT_08",
+      "positionPx": [
+        46,
+        138
+      ],
+      "order": 210,
+      "group": "Placed Items",
+      "name": "IT_08",
+      "enabled": true
+    },
+    {
+      "spriteId": "IT_09",
+      "positionPx": [
+        125,
+        72
+      ],
+      "order": 230,
+      "group": "Placed Items",
+      "name": "IT_09",
+      "enabled": true
+    },
+    {
+      "spriteId": "IT_11",
+      "positionPx": [
+        -29,
+        102
+      ],
+      "order": 237,
+      "group": "Placed Items",
+      "name": "IT_11",
+      "enabled": true
+    },
+    {
+      "spriteId": "IT_12",
+      "positionPx": [
+        -60,
+        54
+      ],
+      "order": 240,
+      "group": "Placed Items",
+      "name": "BOOT_LOCAL",
+      "enabled": true
+    },
+    {
+      "spriteId": "IT_13_SAGE",
+      "positionPx": [
+        -129,
+        144
+      ],
+      "order": 220,
+      "group": "Placed Items",
+      "name": "IT_13_SAGE",
+      "enabled": true
+    },
+    {
+      "spriteId": "IT_16_SLATE",
+      "positionPx": [
+        -40,
+        259
+      ],
+      "order": 189,
+      "group": "Placed Items",
+      "name": "IT_16_SLATE",
+      "enabled": true
+    },
+    {
+      "spriteId": "IT_18",
+      "positionPx": [
+        -128,
+        64
+      ],
+      "order": 229,
+      "group": "Placed Items",
+      "name": "IT_18",
+      "enabled": true
+    },
+    {
+      "spriteId": "BR_08",
+      "positionPx": [
+        -102,
+        173
+      ],
+      "order": 222,
+      "group": "Placed Items",
+      "name": "BR_08",
+      "enabled": true
+    },
+    {
+      "spriteId": "IT_01",
+      "positionPx": [
+        74,
+        157
+      ],
+      "order": 209,
+      "group": "Placed Items",
+      "name": "PILLOW_RETURN",
+      "enabled": true
+    },
+    {
+      "spriteId": "IT_05",
+      "positionPx": [
+        -48,
+        256
+      ],
+      "order": 189,
+      "group": "Placed Items",
+      "name": "IT_05",
+      "enabled": true
+    },
+    {
+      "spriteId": "IT_12",
+      "positionPx": [
+        -45,
+        62
+      ],
+      "order": 240,
+      "group": "Placed Items",
+      "name": "BOOT_RETURN",
+      "enabled": true
+    }
+  ],
+  "unpackedItems": [
+    {
+      "spriteId": "IT_02",
+      "positionPx": [
+        8,
+        12
+      ],
+      "order": 400,
+      "group": "On Floor",
+      "name": "IT_02",
+      "enabled": true
+    },
+    {
+      "spriteId": "IT_04",
+      "positionPx": [
+        -8,
+        20
+      ],
+      "order": 390,
+      "group": "On Floor",
+      "name": "IT_04",
+      "enabled": true
+    },
+    {
+      "spriteId": "BR_02",
+      "positionPx": [
+        40,
+        28
+      ],
+      "order": 380,
+      "group": "On Floor",
+      "name": "BR_02",
+      "enabled": true
+    },
+    {
+      "spriteId": "BR_01",
+      "positionPx": [
+        24,
+        36
+      ],
+      "order": 370,
+      "group": "On Floor",
+      "name": "BR_01",
+      "enabled": true
+    },
+    {
+      "spriteId": "IT_06",
+      "positionPx": [
+        64,
+        40
+      ],
+      "order": 360,
+      "group": "On Floor",
+      "name": "IT_06",
+      "enabled": true
+    },
+    {
+      "spriteId": "IT_15",
+      "positionPx": [
+        -64,
+        40
+      ],
+      "order": 360,
+      "group": "On Floor",
+      "name": "IT_15",
+      "enabled": true
+    },
+    {
+      "spriteId": "BR_03",
+      "positionPx": [
+        80,
+        48
+      ],
+      "order": 350,
+      "group": "On Floor",
+      "name": "BR_03",
+      "enabled": true
+    },
+    {
+      "spriteId": "BR_04",
+      "positionPx": [
+        48,
+        48
+      ],
+      "order": 350,
+      "group": "On Floor",
+      "name": "BR_04",
+      "enabled": true
+    },
+    {
+      "spriteId": "BR_05",
+      "positionPx": [
+        -48,
+        48
+      ],
+      "order": 350,
+      "group": "On Floor",
+      "name": "BR_05",
+      "enabled": true
+    },
+    {
+      "spriteId": "IT_10",
+      "positionPx": [
+        -80,
+        48
+      ],
+      "order": 350,
+      "group": "On Floor",
+      "name": "IT_10",
+      "enabled": true
+    },
+    {
+      "spriteId": "IT_13_BLUE",
+      "positionPx": [
+        96,
+        56
+      ],
+      "order": 340,
+      "group": "On Floor",
+      "name": "IT_13_BLUE",
+      "enabled": true
+    },
+    {
+      "spriteId": "IT_13_RUST",
+      "positionPx": [
+        64,
+        56
+      ],
+      "order": 340,
+      "group": "On Floor",
+      "name": "IT_13_RUST",
+      "enabled": true
+    },
+    {
+      "spriteId": "IT_17",
+      "positionPx": [
+        -32,
+        56
+      ],
+      "order": 340,
+      "group": "On Floor",
+      "name": "IT_17",
+      "enabled": true
+    },
+    {
+      "spriteId": "BR_07",
+      "positionPx": [
+        -64,
+        56
+      ],
+      "order": 340,
+      "group": "On Floor",
+      "name": "BR_07",
+      "enabled": true
+    },
+    {
+      "spriteId": "BR_09",
+      "positionPx": [
+        -96,
+        56
+      ],
+      "order": 340,
+      "group": "On Floor",
+      "name": "BR_09",
+      "enabled": true
+    },
+    {
+      "spriteId": "BR_10",
+      "positionPx": [
+        112,
+        64
+      ],
+      "order": 330,
+      "group": "On Floor",
+      "name": "BR_10",
+      "enabled": true
+    },
+    {
+      "spriteId": "BR_11",
+      "positionPx": [
+        80,
+        64
+      ],
+      "order": 330,
+      "group": "On Floor",
+      "name": "BR_11",
+      "enabled": true
+    },
+    {
+      "spriteId": "IT_16_OCHRE",
+      "positionPx": [
+        -16,
+        64
+      ],
+      "order": 330,
+      "group": "On Floor",
+      "name": "IT_16_OCHRE",
+      "enabled": true
+    },
+    {
+      "spriteId": "IT_16_CREAM",
+      "positionPx": [
+        -48,
+        64
+      ],
+      "order": 330,
+      "group": "On Floor",
+      "name": "IT_16_CREAM",
+      "enabled": true
+    },
+    {
+      "spriteId": "IT_14",
+      "positionPx": [
+        -80,
+        64
+      ],
+      "order": 330,
+      "group": "On Floor",
+      "name": "IT_14",
+      "enabled": true
+    },
+    {
+      "spriteId": "BR_06",
+      "positionPx": [
+        -112,
+        64
+      ],
+      "order": 330,
+      "group": "On Floor",
+      "name": "BR_06",
+      "enabled": true
+    },
+    {
+      "spriteId": "BR_12",
+      "positionPx": [
+        128,
+        72
+      ],
+      "order": 320,
+      "group": "On Floor",
+      "name": "BR_12",
+      "enabled": true
+    },
+    {
+      "spriteId": "SYS_RAG",
+      "positionPx": [
+        96,
+        72
+      ],
+      "order": 320,
+      "group": "On Floor",
+      "name": "SYS_RAG",
+      "enabled": true
+    },
+    {
+      "spriteId": "SYS_WRAP",
+      "positionPx": [
+        -32,
+        72
+      ],
+      "order": 320,
+      "group": "On Floor",
+      "name": "SYS_WRAP",
+      "enabled": true
+    },
+    {
+      "spriteId": "SYS_DUST",
+      "positionPx": [
+        -64,
+        72
+      ],
+      "order": 320,
+      "group": "On Floor",
+      "name": "SYS_DUST",
+      "enabled": true
+    },
+    {
+      "spriteId": "IT_01",
+      "positionPx": [
+        106,
+        141
+      ],
+      "order": 209,
+      "group": "Already In Room",
+      "name": "PILLOW_LOCAL",
+      "enabled": true
+    },
+    {
+      "spriteId": "IT_03",
+      "positionPx": [
+        -65,
+        180
+      ],
+      "order": 189,
+      "group": "Already In Room",
+      "name": "IT_03",
+      "enabled": true
+    },
+    {
+      "spriteId": "IT_07",
+      "positionPx": [
+        48,
+        176
+      ],
+      "order": 211,
+      "group": "Already In Room",
+      "name": "IT_07",
+      "enabled": true
+    },
+    {
+      "spriteId": "IT_08",
+      "positionPx": [
+        46,
+        138
+      ],
+      "order": 210,
+      "group": "Already In Room",
+      "name": "IT_08",
+      "enabled": true
+    },
+    {
+      "spriteId": "IT_09",
+      "positionPx": [
+        125,
+        72
+      ],
+      "order": 230,
+      "group": "Already In Room",
+      "name": "IT_09",
+      "enabled": true
+    },
+    {
+      "spriteId": "IT_11",
+      "positionPx": [
+        -29,
+        102
+      ],
+      "order": 237,
+      "group": "Already In Room",
+      "name": "IT_11",
+      "enabled": true
+    },
+    {
+      "spriteId": "IT_12",
+      "positionPx": [
+        -60,
+        54
+      ],
+      "order": 240,
+      "group": "Already In Room",
+      "name": "BOOT_LOCAL",
+      "enabled": true
+    },
+    {
+      "spriteId": "IT_13_SAGE",
+      "positionPx": [
+        -129,
+        144
+      ],
+      "order": 220,
+      "group": "Already In Room",
+      "name": "IT_13_SAGE",
+      "enabled": true
+    },
+    {
+      "spriteId": "IT_16_SLATE",
+      "positionPx": [
+        -40,
+        259
+      ],
+      "order": 189,
+      "group": "Already In Room",
+      "name": "IT_16_SLATE",
+      "enabled": true
+    },
+    {
+      "spriteId": "IT_18",
+      "positionPx": [
+        -128,
+        64
+      ],
+      "order": 229,
+      "group": "Already In Room",
+      "name": "IT_18",
+      "enabled": true
+    },
+    {
+      "spriteId": "BR_08",
+      "positionPx": [
+        -102,
+        173
+      ],
+      "order": 222,
+      "group": "Already In Room",
+      "name": "BR_08",
+      "enabled": true
+    }
+  ],
+  "wardrobeSocks": "FF_WARDROBE_SOCKS",
+  "wardrobeBriefs": "FF_WARDROBE_BRIEFS",
+  "inventory": [
+    {
+      "source": "box-1",
+      "instances": [
+        {
+          "instanceId": "IT_02",
+          "spriteId": "IT_02"
+        },
+        {
+          "instanceId": "IT_04",
+          "spriteId": "IT_04"
+        },
+        {
+          "instanceId": "IT_06",
+          "spriteId": "IT_06"
+        },
+        {
+          "instanceId": "IT_15",
+          "spriteId": "IT_15"
+        },
+        {
+          "instanceId": "BR_02",
+          "spriteId": "BR_02"
+        },
+        {
+          "instanceId": "BR_03",
+          "spriteId": "BR_03"
+        },
+        {
+          "instanceId": "BR_04",
+          "spriteId": "BR_04"
+        },
+        {
+          "instanceId": "BR_05",
+          "spriteId": "BR_05"
+        },
+        {
+          "instanceId": "BR_01",
+          "spriteId": "BR_01"
+        }
+      ]
+    },
+    {
+      "source": "box-2",
+      "instances": [
+        {
+          "instanceId": "IT_10",
+          "spriteId": "IT_10"
+        },
+        {
+          "instanceId": "IT_13_BLUE",
+          "spriteId": "IT_13_BLUE"
+        },
+        {
+          "instanceId": "IT_13_RUST",
+          "spriteId": "IT_13_RUST"
+        },
+        {
+          "instanceId": "IT_17",
+          "spriteId": "IT_17"
+        },
+        {
+          "instanceId": "BR_07",
+          "spriteId": "BR_07"
+        },
+        {
+          "instanceId": "BR_09",
+          "spriteId": "BR_09"
+        },
+        {
+          "instanceId": "BR_10",
+          "spriteId": "BR_10"
+        },
+        {
+          "instanceId": "BR_11",
+          "spriteId": "BR_11"
+        }
+      ]
+    },
+    {
+      "source": "box-3",
+      "instances": [
+        {
+          "instanceId": "IT_16_OCHRE",
+          "spriteId": "IT_16_OCHRE"
+        },
+        {
+          "instanceId": "IT_16_CREAM",
+          "spriteId": "IT_16_CREAM"
+        },
+        {
+          "instanceId": "IT_14",
+          "spriteId": "IT_14"
+        },
+        {
+          "instanceId": "BR_06",
+          "spriteId": "BR_06"
+        },
+        {
+          "instanceId": "BR_12",
+          "spriteId": "BR_12"
+        }
+      ]
+    },
+    {
+      "source": "in-room",
+      "instances": [
+        {
+          "instanceId": "PILLOW_LOCAL",
+          "spriteId": "IT_01"
+        },
+        {
+          "instanceId": "IT_03",
+          "spriteId": "IT_03"
+        },
+        {
+          "instanceId": "IT_07",
+          "spriteId": "IT_07"
+        },
+        {
+          "instanceId": "IT_08",
+          "spriteId": "IT_08"
+        },
+        {
+          "instanceId": "IT_09",
+          "spriteId": "IT_09"
+        },
+        {
+          "instanceId": "IT_11",
+          "spriteId": "IT_11"
+        },
+        {
+          "instanceId": "BOOT_LOCAL",
+          "spriteId": "IT_12"
+        },
+        {
+          "instanceId": "IT_13_SAGE",
+          "spriteId": "IT_13_SAGE"
+        },
+        {
+          "instanceId": "IT_16_SLATE",
+          "spriteId": "IT_16_SLATE"
+        },
+        {
+          "instanceId": "IT_18",
+          "spriteId": "IT_18"
+        },
+        {
+          "instanceId": "BR_08",
+          "spriteId": "BR_08"
+        }
+      ]
+    },
+    {
+      "source": "incoming",
+      "instances": [
+        {
+          "instanceId": "PILLOW_RETURN",
+          "spriteId": "IT_01"
+        },
+        {
+          "instanceId": "IT_05",
+          "spriteId": "IT_05"
+        },
+        {
+          "instanceId": "BOOT_RETURN",
+          "spriteId": "IT_12"
+        }
+      ]
+    }
+  ],
+  "closeUpDeskItems": [
+    "DK_01",
+    "DK_02",
+    "DK_03",
+    "DK_04",
+    "DK_05",
+    "DK_06",
+    "DK_07",
+    "DK_08",
+    "DK_09",
+    "DK_10"
+  ],
+  "cameraCenterPx": [
+    0,
+    125
+  ]
+}

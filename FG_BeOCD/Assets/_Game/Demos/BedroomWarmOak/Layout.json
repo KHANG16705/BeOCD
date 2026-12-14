@@ -1,0 +1,1212 @@
+{
+  "canvas": [1280, 720],
+  "grid": {
+    "pixelsPerUnit": 128,
+    "macroTilePx": [128, 64],
+    "subgridTilePx": [64, 32],
+    "heightStepPx": 16,
+    "originFromTopLeftPx": [640, 610],
+    "snapTilePx": [8, 4]
+  },
+  "pivotOrigin": "bottom left of sprite",
+  "positionOrigin": "top left of 1x render",
+  "room": [
+    {
+      "id": "FLOOR_EDGES",
+      "file": "Sprites/Room/FLOOR_EDGES.png",
+      "sizePx": [768, 272],
+      "pivotPx": [0, 0],
+      "positionPx": [256, 690],
+      "order": -2000
+    },
+    {
+      "id": "FLOOR_CARPET",
+      "file": "Sprites/Room/FLOOR_CARPET.png",
+      "sizePx": [766, 384],
+      "pivotPx": [0, 0],
+      "positionPx": [257, 610],
+      "order": -1999
+    },
+    {
+      "id": "FLOOR_HALL",
+      "file": "Sprites/Room/FLOOR_HALL.png",
+      "sizePx": [382, 192],
+      "pivotPx": [0, 0],
+      "positionPx": [257, 674],
+      "order": -1998
+    },
+    {
+      "id": "WALL_X",
+      "file": "Sprites/Room/WALL_X.png",
+      "sizePx": [768, 387],
+      "pivotPx": [0, 0],
+      "positionPx": [256, 417],
+      "order": -1997
+    },
+    {
+      "id": "PR_WINDOW",
+      "file": "Sprites/Room/PR_WINDOW.png",
+      "sizePx": [152, 157],
+      "pivotPx": [0, 0],
+      "positionPx": [638, 227],
+      "order": -1996
+    },
+    {
+      "id": "FF_NIGHT",
+      "file": "Sprites/Room/FF_NIGHT.png",
+      "sizePx": [116, 126],
+      "pivotPx": [0, 0],
+      "positionPx": [705, 350],
+      "order": -1995
+    },
+    {
+      "id": "PC_under_desk",
+      "file": "Sprites/Room/PC_under_desk.png",
+      "sizePx": [34, 62],
+      "pivotPx": [0, 0],
+      "positionPx": [556, 323],
+      "order": -1994
+    },
+    {
+      "id": "FF_DESK",
+      "file": "Sprites/Room/FF_DESK.png",
+      "sizePx": [258, 315],
+      "pivotPx": [0, 0],
+      "positionPx": [453, 361],
+      "order": -1993
+    },
+    {
+      "id": "FF_CHAIR",
+      "file": "Sprites/Room/FF_CHAIR.png",
+      "sizePx": [89, 119],
+      "pivotPx": [0, 0],
+      "positionPx": [589, 389],
+      "order": -1992,
+      "label": "Ghế xoay",
+      "anchorPx": [43, -27],
+      "support": [-26, 15, -69, -28],
+      "heightPx": 94,
+      "allowed": [
+        "Floor"
+      ]
+    },
+    {
+      "id": "FF_WARDROBE",
+      "file": "Sprites/Room/FF_WARDROBE.png",
+      "sizePx": [226, 310],
+      "pivotPx": [0, 0],
+      "positionPx": [254, 451],
+      "order": -1991
+    },
+    {
+      "id": "FF_BED",
+      "file": "Sprites/Room/FF_BED.png",
+      "sizePx": [323, 264],
+      "pivotPx": [0, 0],
+      "positionPx": [637, 481],
+      "order": -1990
+    },
+    {
+      "id": "ShelfLip",
+      "file": "Sprites/Room/ShelfLip.png",
+      "sizePx": [86, 43],
+      "pivotPx": [0, 0],
+      "positionPx": [381, 335],
+      "order": -1989
+    }
+  ],
+  "doors": [
+    {
+      "id": "Track0",
+      "sizePx": [48, 206],
+      "pivotPx": [0, 206],
+      "positionPx": [331, 233],
+      "file": "Sprites/Door/Track0.png",
+      "order": 225
+    },
+    {
+      "id": "Track1",
+      "sizePx": [48, 206],
+      "pivotPx": [0, 206],
+      "positionPx": [331, 233],
+      "file": "Sprites/Door/Track1.png",
+      "order": 226
+    },
+    {
+      "id": "Track2",
+      "sizePx": [48, 206],
+      "pivotPx": [0, 206],
+      "positionPx": [331, 233],
+      "file": "Sprites/Door/Track2.png",
+      "order": 227
+    }
+  ],
+  "items": [
+    {
+      "instanceId": "IT_02",
+      "spriteId": "IT_02",
+      "source": "box-1",
+      "sizePx": [88, 74],
+      "pivotPx": [44, 6],
+      "label": "Laptop",
+      "bounds": [4, 4, 80, 66],
+      "file": "Sprites/Items/IT_02.png",
+      "startPx": [455, 593],
+      "support": [-30, 9, -32, 9],
+      "anchorPx": [1, -11],
+      "allowed": [
+        "Desk",
+        "Bed",
+        "Floor"
+      ],
+      "example": {
+        "surface": "Desk",
+        "pivotPx": [571, 215]
+      },
+      "heightPx": 47
+    },
+    {
+      "instanceId": "IT_03",
+      "spriteId": "IT_03",
+      "source": "in-room",
+      "sizePx": [62, 64],
+      "pivotPx": [30, 6],
+      "label": "Màn hình CRT",
+      "bounds": [4, 4, 54, 56],
+      "file": "Sprites/Items/IT_03.png",
+      "startPx": [600, 494],
+      "support": [-22, 5, -22, 6],
+      "anchorPx": [0, -8],
+      "allowed": [
+        "Desk",
+        "Floor"
+      ],
+      "example": {
+        "surface": "Desk",
+        "pivotPx": [508, 248]
+      },
+      "heightPx": 46
+    },
+    {
+      "instanceId": "IT_04",
+      "spriteId": "IT_04",
+      "source": "box-1",
+      "sizePx": [100, 38],
+      "pivotPx": [50, 6],
+      "label": "Bàn phím và chuột",
+      "bounds": [4, 4, 92, 30],
+      "file": "Sprites/Items/IT_04.png",
+      "startPx": [525, 564],
+      "support": [-37, 11, -40, 17],
+      "anchorPx": [-1, -12],
+      "allowed": [
+        "Desk",
+        "Tray",
+        "Bed",
+        "Floor"
+      ],
+      "example": {
+        "surface": "Tray",
+        "pivotPx": [613, 260]
+      },
+      "heightPx": 9
+    },
+    {
+      "instanceId": "IT_05",
+      "spriteId": "IT_05",
+      "source": "incoming",
+      "sizePx": [36, 54],
+      "pivotPx": [6, 6],
+      "label": "Tai nghe",
+      "bounds": [4, 4, 28, 42],
+      "file": "Sprites/Items/IT_05.png",
+      "startPx": [654, 574],
+      "support": [-15, 1, -29, -4],
+      "anchorPx": [10, -12],
+      "allowed": [
+        "Desk",
+        "Nightstand",
+        "Bed",
+        "Hook",
+        "Floor"
+      ],
+      "example": {
+        "surface": "Hook",
+        "pivotPx": [670, 234]
+      },
+      "heightPx": 32
+    },
+    {
+      "instanceId": "IT_06",
+      "spriteId": "IT_06",
+      "source": "box-1",
+      "sizePx": [60, 68],
+      "pivotPx": [30, 6],
+      "label": "Đèn bàn",
+      "bounds": [4, 4, 52, 60],
+      "file": "Sprites/Items/IT_06.png",
+      "startPx": [596, 614],
+      "support": [-7, 10, -14, 1],
+      "anchorPx": [8, -2],
+      "allowed": [
+        "Desk",
+        "Nightstand",
+        "Floor"
+      ],
+      "example": {
+        "surface": "Desk",
+        "pivotPx": [672, 176]
+      },
+      "heightPx": 52
+    },
+    {
+      "instanceId": "IT_15",
+      "spriteId": "IT_15",
+      "source": "box-1",
+      "sizePx": [34, 42],
+      "pivotPx": [16, 6],
+      "label": "Ống đựng bút",
+      "bounds": [4, 4, 24, 34],
+      "file": "Sprites/Items/IT_15.png",
+      "startPx": [593, 404],
+      "support": [-10, 4, -9, 5],
+      "anchorPx": [-1, -2],
+      "allowed": [
+        "Desk",
+        "Nightstand",
+        "Hutch",
+        "WardrobeTopBoard",
+        "Floor"
+      ],
+      "example": {
+        "surface": "Desk",
+        "pivotPx": [549, 246]
+      },
+      "heightPx": 26
+    },
+    {
+      "instanceId": "BR_02",
+      "spriteId": "BR_02",
+      "source": "box-1",
+      "sizePx": [64, 52],
+      "pivotPx": [32, 6],
+      "label": "Bảng vẽ điện tử",
+      "bounds": [4, 4, 56, 44],
+      "file": "Sprites/Items/BR_02.png",
+      "startPx": [545, 521],
+      "support": [-21, 5, -24, 10],
+      "anchorPx": [-1, -7],
+      "allowed": [
+        "Desk",
+        "Bed",
+        "Nightstand",
+        "Floor"
+      ],
+      "example": {
+        "surface": "Desk",
+        "pivotPx": [637, 199]
+      },
+      "heightPx": 30
+    },
+    {
+      "instanceId": "BR_03",
+      "spriteId": "BR_03",
+      "source": "box-1",
+      "sizePx": [34, 24],
+      "pivotPx": [16, 6],
+      "label": "Ổ SSD",
+      "bounds": [4, 4, 26, 16],
+      "file": "Sprites/Items/BR_03.png",
+      "startPx": [628, 508],
+      "support": [-13, 5, -11, 3],
+      "anchorPx": [0, -4],
+      "allowed": [
+        "Desk",
+        "Nightstand",
+        "Tray",
+        "Bed",
+        "WardrobeTopBoard",
+        "Hutch",
+        "UpperShelf",
+        "LowerShelf",
+        "Desk1",
+        "Desk2",
+        "Desk3",
+        "Desk4",
+        "Floor"
+      ],
+      "example": {
+        "surface": "Desk1",
+        "pivotPx": [560, 282]
+      },
+      "heightPx": 7
+    },
+    {
+      "instanceId": "BR_04",
+      "spriteId": "BR_04",
+      "source": "box-1",
+      "sizePx": [38, 34],
+      "pivotPx": [18, 6],
+      "label": "Thẻ màu",
+      "bounds": [4, 4, 30, 26],
+      "file": "Sprites/Items/BR_04.png",
+      "startPx": [776, 505],
+      "support": [-12, 5, -12, 5],
+      "anchorPx": [0, -3],
+      "allowed": [
+        "Desk",
+        "Nightstand",
+        "Bed",
+        "WardrobeTopBoard",
+        "Hutch",
+        "Desk1",
+        "Desk2",
+        "Desk3",
+        "Desk4",
+        "Floor"
+      ],
+      "example": {
+        "surface": "Desk3",
+        "pivotPx": [560, 317]
+      },
+      "heightPx": 17
+    },
+    {
+      "instanceId": "BR_05",
+      "spriteId": "BR_05",
+      "source": "box-1",
+      "sizePx": [42, 30],
+      "pivotPx": [20, 6],
+      "label": "Sạc laptop",
+      "bounds": [6, 4, 32, 22],
+      "file": "Sprites/Items/BR_05.png",
+      "startPx": [285, 550],
+      "support": [-15, 6, -21, 6],
+      "anchorPx": [3, -8],
+      "allowed": [
+        "Desk",
+        "Nightstand",
+        "Tray",
+        "Bed",
+        "WardrobeTopBoard",
+        "Hutch",
+        "UpperShelf",
+        "LowerShelf",
+        "Desk1",
+        "Desk2",
+        "Desk3",
+        "Desk4",
+        "Floor"
+      ],
+      "example": {
+        "surface": "Desk2",
+        "pivotPx": [557, 298]
+      },
+      "heightPx": 10
+    },
+    {
+      "instanceId": "IT_07",
+      "spriteId": "IT_07",
+      "source": "in-room",
+      "sizePx": [46, 44],
+      "pivotPx": [18, 6],
+      "label": "Đồng hồ báo thức",
+      "bounds": [4, 4, 38, 34],
+      "file": "Sprites/Items/IT_07.png",
+      "startPx": [872, 474],
+      "support": [-18, 2, -25, 1],
+      "anchorPx": [4, -10],
+      "allowed": [
+        "Desk",
+        "Nightstand",
+        "Hutch",
+        "WardrobeTopBoard",
+        "Floor"
+      ],
+      "example": {
+        "surface": "Nightstand",
+        "pivotPx": [760, 270]
+      },
+      "heightPx": 23
+    },
+    {
+      "instanceId": "IT_13_BLUE",
+      "spriteId": "IT_13_BLUE",
+      "source": "box-2",
+      "sizePx": [46, 36],
+      "pivotPx": [22, 6],
+      "label": "Áo gấp xanh lam",
+      "bounds": [8, 0, 37, 31],
+      "file": "Sprites/Items/IT_13_BLUE.png",
+      "startPx": [368, 553],
+      "support": [-16, 2, -22, 1],
+      "anchorPx": [4, -9],
+      "allowed": [
+        "UpperShelf",
+        "LowerShelf",
+        "Bed",
+        "WardrobeTopBoard",
+        "Floor"
+      ],
+      "example": {
+        "surface": "UpperShelf",
+        "pivotPx": [440, 301]
+      },
+      "heightPx": 17
+    },
+    {
+      "instanceId": "IT_13_JEANS",
+      "spriteId": "IT_13_RUST",
+      "source": "box-2",
+      "sizePx": [46, 36],
+      "pivotPx": [22, 6],
+      "label": "Quần jeans gấp",
+      "bounds": [2, 4, 41, 26],
+      "file": "Sprites/Items/IT_13_JEANS.png",
+      "startPx": [492, 530],
+      "variantOf": "IT_13_RUST",
+      "support": [-20, -1, -22, 2],
+      "anchorPx": [0, -10],
+      "allowed": [
+        "UpperShelf",
+        "LowerShelf",
+        "Bed",
+        "WardrobeTopBoard",
+        "Floor"
+      ],
+      "example": {
+        "surface": "LowerShelf",
+        "pivotPx": [440, 336]
+      },
+      "heightPx": 11
+    },
+    {
+      "instanceId": "IT_13_SAGE",
+      "spriteId": "IT_13_SAGE",
+      "source": "in-room",
+      "sizePx": [46, 36],
+      "pivotPx": [22, 6],
+      "label": "Áo gấp xanh rêu",
+      "bounds": [8, 0, 37, 31],
+      "file": "Sprites/Items/IT_13_SAGE.png",
+      "startPx": [468, 455],
+      "support": [-16, 2, -22, 1],
+      "anchorPx": [4, -9],
+      "allowed": [
+        "UpperShelf",
+        "LowerShelf",
+        "Bed",
+        "WardrobeTopBoard",
+        "Floor"
+      ],
+      "example": {
+        "surface": "UpperShelf",
+        "pivotPx": [400, 321]
+      },
+      "heightPx": 17
+    },
+    {
+      "instanceId": "IT_17",
+      "spriteId": "IT_17",
+      "source": "box-2",
+      "sizePx": [58, 36],
+      "pivotPx": [28, 6],
+      "label": "Mũ và hộp",
+      "bounds": [4, 4, 50, 28],
+      "file": "Sprites/Items/IT_17.png",
+      "startPx": [504, 660],
+      "support": [-20, 7, -19, 6],
+      "anchorPx": [0, -6],
+      "allowed": [
+        "Bed",
+        "WardrobeTopBoard",
+        "WardrobeTop",
+        "WardrobeBottom",
+        "Floor"
+      ],
+      "example": {
+        "surface": "WardrobeBottom",
+        "pivotPx": [448, 396]
+      },
+      "heightPx": 16
+    },
+    {
+      "instanceId": "IT_11",
+      "spriteId": "IT_11",
+      "source": "in-room",
+      "sizePx": [46, 66],
+      "pivotPx": [4, 6],
+      "label": "Túi vải",
+      "bounds": [6, 4, 36, 52],
+      "file": "Sprites/Items/IT_11.png",
+      "startPx": [309, 563],
+      "support": [-9, 2, -37, -8],
+      "anchorPx": [19, -13],
+      "allowed": [
+        "Bed",
+        "WardrobeTopBoard",
+        "Floor"
+      ],
+      "example": {
+        "surface": "Floor",
+        "pivotPx": [545, 453]
+      },
+      "heightPx": 34
+    },
+    {
+      "instanceId": "BOOT_LOCAL",
+      "spriteId": "IT_12",
+      "source": "in-room",
+      "sizePx": [48, 50],
+      "pivotPx": [18, 6],
+      "label": "Bốt 1",
+      "bounds": [4, 4, 40, 40],
+      "file": "Sprites/Items/IT_12.png",
+      "startPx": [463, 640],
+      "support": [-15, 4, -23, 3],
+      "anchorPx": [5, -8],
+      "allowed": [
+        "Floor"
+      ],
+      "example": {
+        "surface": "Floor",
+        "pivotPx": [467, 502]
+      },
+      "heightPx": 24
+    },
+    {
+      "instanceId": "BOOT_RETURN",
+      "spriteId": "IT_12",
+      "source": "incoming",
+      "sizePx": [48, 50],
+      "pivotPx": [18, 6],
+      "label": "Bốt 2",
+      "bounds": [4, 4, 40, 40],
+      "file": "Sprites/Items/IT_12.png",
+      "startPx": [983, 428],
+      "support": [-15, 4, -23, 3],
+      "anchorPx": [5, -8],
+      "allowed": [
+        "Floor"
+      ],
+      "example": {
+        "surface": "Floor",
+        "pivotPx": [511, 480]
+      },
+      "heightPx": 24
+    },
+    {
+      "instanceId": "IT_18",
+      "spriteId": "IT_18",
+      "source": "in-room",
+      "sizePx": [102, 102],
+      "pivotPx": [48, 6],
+      "label": "Giỏ mây",
+      "bounds": [4, 4, 94, 92],
+      "file": "Sprites/Items/IT_18.png",
+      "startPx": [696, 532],
+      "support": [-47, 3, -47, 4],
+      "anchorPx": [0, -22],
+      "allowed": [
+        "Floor"
+      ],
+      "example": {
+        "surface": "Floor",
+        "pivotPx": [400, 524]
+      },
+      "heightPx": 44
+    },
+    {
+      "instanceId": "BR_07",
+      "spriteId": "BR_07",
+      "source": "box-2",
+      "sizePx": [36, 28],
+      "pivotPx": [18, 6],
+      "label": "Thắt lưng",
+      "bounds": [4, 4, 28, 20],
+      "file": "Sprites/Items/BR_07.png",
+      "startPx": [340, 576],
+      "support": [-13, 4, -13, 4],
+      "anchorPx": [0, -4],
+      "allowed": [
+        "UpperShelf",
+        "LowerShelf",
+        "Bed",
+        "WardrobeTopBoard",
+        "WardrobeTop",
+        "WardrobeBottom",
+        "Floor"
+      ],
+      "example": {
+        "surface": "WardrobeTop",
+        "pivotPx": [464, 366]
+      },
+      "heightPx": 10
+    },
+    {
+      "instanceId": "BR_01",
+      "spriteId": "BR_01",
+      "source": "box-1",
+      "sizePx": [92, 46],
+      "pivotPx": [46, 6],
+      "label": "Chăn gấp",
+      "bounds": [4, 4, 84, 38],
+      "file": "Sprites/Items/BR_01.png",
+      "startPx": [529, 622],
+      "support": [-37, 11, -34, 11],
+      "anchorPx": [-1, -12],
+      "allowed": [
+        "Bed",
+        "Floor"
+      ],
+      "example": {
+        "surface": "Bed",
+        "pivotPx": [709, 388]
+      },
+      "heightPx": 14
+    },
+    {
+      "instanceId": "BR_09",
+      "spriteId": "BR_09",
+      "source": "box-2",
+      "sizePx": [42, 34],
+      "pivotPx": [20, 6],
+      "label": "Khăn len",
+      "bounds": [4, 4, 34, 26],
+      "file": "Sprites/Items/BR_09.png",
+      "startPx": [871, 442],
+      "support": [-14, 6, -13, 3],
+      "anchorPx": [1, -4],
+      "allowed": [
+        "Bed",
+        "WardrobeTopBoard",
+        "WardrobeTop",
+        "WardrobeBottom",
+        "Floor"
+      ],
+      "example": {
+        "surface": "WardrobeTop",
+        "pivotPx": [427, 388]
+      },
+      "heightPx": 15
+    },
+    {
+      "instanceId": "PILLOW_LOCAL",
+      "spriteId": "IT_01",
+      "source": "in-room",
+      "sizePx": [64, 50],
+      "pivotPx": [20, 6],
+      "label": "Gối chàm 1",
+      "bounds": [4, 4, 56, 34],
+      "file": "Sprites/Items/IT_01.png",
+      "startPx": [508, 439],
+      "support": [-28, -3, -47, -7],
+      "anchorPx": [12, -21],
+      "allowed": [
+        "Bed",
+        "Floor"
+      ],
+      "example": {
+        "surface": "Bed",
+        "pivotPx": [784, 365]
+      },
+      "heightPx": 8
+    },
+    {
+      "instanceId": "PILLOW_RETURN",
+      "spriteId": "IT_01",
+      "source": "incoming",
+      "sizePx": [64, 50],
+      "pivotPx": [20, 6],
+      "label": "Gối chàm 2",
+      "bounds": [4, 4, 56, 34],
+      "file": "Sprites/Items/IT_01.png",
+      "startPx": [700, 571],
+      "support": [-28, -3, -47, -7],
+      "anchorPx": [12, -21],
+      "allowed": [
+        "Bed",
+        "Floor"
+      ],
+      "example": {
+        "surface": "Bed",
+        "pivotPx": [836, 391]
+      },
+      "heightPx": 8
+    },
+    {
+      "instanceId": "IT_08",
+      "spriteId": "IT_08",
+      "source": "in-room",
+      "sizePx": [60, 44],
+      "pivotPx": [30, 6],
+      "label": "Heo bông",
+      "bounds": [4, 4, 52, 36],
+      "file": "Sprites/Items/IT_08.png",
+      "startPx": [765, 533],
+      "support": [-24, 5, -24, 8],
+      "anchorPx": [-1, -9],
+      "allowed": [
+        "Bed",
+        "Nightstand",
+        "Desk",
+        "WardrobeTopBoard",
+        "Floor"
+      ],
+      "example": {
+        "surface": "Bed",
+        "pivotPx": [777, 407]
+      },
+      "heightPx": 20
+    },
+    {
+      "instanceId": "IT_16_SLATE",
+      "spriteId": "IT_16_SLATE",
+      "source": "in-room",
+      "sizePx": [54, 36],
+      "pivotPx": [26, 6],
+      "label": "Sổ xanh",
+      "bounds": [4, 4, 46, 28],
+      "file": "Sprites/Items/IT_16_SLATE.png",
+      "startPx": [924, 452],
+      "support": [-18, 4, -20, 5],
+      "anchorPx": [0, -8],
+      "allowed": [
+        "Desk",
+        "Nightstand",
+        "Tray",
+        "Hutch",
+        "WardrobeTopBoard",
+        "UpperShelf",
+        "LowerShelf",
+        "Bed",
+        "Floor"
+      ],
+      "example": {
+        "surface": "Hutch",
+        "pivotPx": [524, 128]
+      },
+      "heightPx": 11
+    },
+    {
+      "instanceId": "IT_16_CREAM",
+      "spriteId": "IT_16_CREAM",
+      "source": "box-3",
+      "sizePx": [54, 28],
+      "pivotPx": [26, 6],
+      "label": "Sổ kem",
+      "bounds": [4, 4, 46, 20],
+      "file": "Sprites/Items/IT_16_CREAM.png",
+      "startPx": [544, 584],
+      "support": [-16, 6, -19, 7],
+      "anchorPx": [0, -6],
+      "allowed": [
+        "Desk",
+        "Nightstand",
+        "Tray",
+        "Hutch",
+        "WardrobeTopBoard",
+        "UpperShelf",
+        "LowerShelf",
+        "Bed",
+        "Floor"
+      ],
+      "example": {
+        "surface": "Hutch",
+        "pivotPx": [572, 102]
+      },
+      "heightPx": 7
+    },
+    {
+      "instanceId": "IT_16_OCHRE",
+      "spriteId": "IT_16_OCHRE",
+      "source": "box-3",
+      "sizePx": [54, 36],
+      "pivotPx": [26, 6],
+      "label": "Sổ nâu vàng",
+      "bounds": [4, 4, 46, 28],
+      "file": "Sprites/Items/IT_16_OCHRE.png",
+      "startPx": [548, 392],
+      "support": [-18, 4.5, -20, 5],
+      "anchorPx": [0, -8],
+      "allowed": [
+        "Desk",
+        "Nightstand",
+        "Tray",
+        "Hutch",
+        "WardrobeTopBoard",
+        "UpperShelf",
+        "LowerShelf",
+        "Bed",
+        "Floor"
+      ],
+      "example": {
+        "surface": "Hutch",
+        "pivotPx": [624, 78]
+      },
+      "heightPx": 11
+    },
+    {
+      "instanceId": "BR_06",
+      "spriteId": "BR_06",
+      "source": "box-3",
+      "sizePx": [46, 32],
+      "pivotPx": [22, 6],
+      "label": "Nhật ký",
+      "bounds": [4, 4, 38, 24],
+      "file": "Sprites/Items/BR_06.png",
+      "startPx": [639, 602],
+      "support": [-14, 3, -21, 8],
+      "anchorPx": [1, -8],
+      "allowed": [
+        "Desk",
+        "Nightstand",
+        "Tray",
+        "Bed",
+        "WardrobeTopBoard",
+        "Hutch",
+        "UpperShelf",
+        "LowerShelf",
+        "Desk1",
+        "Desk2",
+        "Desk3",
+        "Desk4",
+        "Floor"
+      ],
+      "example": {
+        "surface": "Desk4",
+        "pivotPx": [559, 334]
+      },
+      "heightPx": 10
+    },
+    {
+      "instanceId": "IT_14",
+      "spriteId": "IT_14",
+      "source": "box-3",
+      "sizePx": [72, 80],
+      "pivotPx": [62, 6],
+      "label": "Khung bằng",
+      "bounds": [4, 4, 64, 72],
+      "file": "Sprites/Items/IT_14.png",
+      "startPx": [638, 570],
+      "support": [-56, 2, -5, 4],
+      "anchorPx": [-26, -14],
+      "allowed": [
+        "Wall",
+        "Floor"
+      ],
+      "example": {
+        "surface": "Wall",
+        "pivotPx": [994, 284]
+      },
+      "heightPx": 42
+    },
+    {
+      "instanceId": "BR_12",
+      "spriteId": "BR_12",
+      "source": "box-3",
+      "sizePx": [72, 80],
+      "pivotPx": [62, 6],
+      "label": "Tranh lá",
+      "bounds": [4, 4, 64, 72],
+      "file": "Sprites/Items/BR_12.png",
+      "startPx": [666, 448],
+      "support": [-56, 2, -5, 4],
+      "anchorPx": [-26, -14],
+      "allowed": [
+        "Wall",
+        "Floor"
+      ],
+      "example": {
+        "surface": "Wall",
+        "pivotPx": [918, 246]
+      },
+      "heightPx": 42
+    },
+    {
+      "instanceId": "IT_09",
+      "spriteId": "IT_09",
+      "source": "in-room",
+      "sizePx": [64, 46],
+      "pivotPx": [32, 6],
+      "label": "Thảm yoga",
+      "bounds": [4, 4, 56, 38],
+      "file": "Sprites/Items/IT_09.png",
+      "startPx": [829, 501],
+      "support": [-22, -5, -35, 11],
+      "anchorPx": [-1, -13],
+      "allowed": [
+        "Floor"
+      ],
+      "example": {
+        "surface": "Floor",
+        "pivotPx": [845, 509]
+      },
+      "heightPx": 17
+    },
+    {
+      "instanceId": "BR_08",
+      "spriteId": "BR_08",
+      "source": "in-room",
+      "sizePx": [58, 50],
+      "pivotPx": [24, 6],
+      "label": "Hộp phụ kiện",
+      "bounds": [4, 4, 50, 42],
+      "file": "Sprites/Items/BR_08.png",
+      "startPx": [383, 595],
+      "support": [-20, 3, -30, 4],
+      "anchorPx": [5, -11],
+      "allowed": [
+        "Desk",
+        "Nightstand",
+        "Bed",
+        "WardrobeTopBoard",
+        "Floor"
+      ],
+      "example": {
+        "surface": "WardrobeTopBoard",
+        "pivotPx": [327, 219]
+      },
+      "heightPx": 24
+    },
+    {
+      "instanceId": "IT_10",
+      "spriteId": "IT_10",
+      "source": "box-2",
+      "sizePx": [52, 38],
+      "pivotPx": [26, 6],
+      "label": "Tạ tay",
+      "bounds": [4, 4, 44, 30],
+      "file": "Sprites/Items/IT_10.png",
+      "startPx": [421, 621],
+      "support": [-23, 3, -21, 4],
+      "anchorPx": [-1, -9],
+      "allowed": [
+        "Floor"
+      ],
+      "example": {
+        "surface": "Floor",
+        "pivotPx": [729, 487]
+      },
+      "heightPx": 14
+    },
+    {
+      "instanceId": "BR_11",
+      "spriteId": "BR_11",
+      "source": "box-2",
+      "sizePx": [44, 28],
+      "pivotPx": [22, 6],
+      "label": "Dây kháng lực",
+      "bounds": [4, 4, 36, 20],
+      "file": "Sprites/Items/BR_11.png",
+      "startPx": [937, 405],
+      "support": [-12, 5, -15, 10],
+      "anchorPx": [-1, -3],
+      "allowed": [
+        "WardrobeTop",
+        "WardrobeBottom",
+        "UpperShelf",
+        "LowerShelf",
+        "Floor"
+      ],
+      "example": {
+        "surface": "Floor",
+        "pivotPx": [949, 411]
+      },
+      "heightPx": 9
+    },
+    {
+      "instanceId": "BR_10",
+      "spriteId": "BR_10",
+      "source": "box-2",
+      "sizePx": [44, 30],
+      "pivotPx": [22, 6],
+      "label": "Gạch yoga",
+      "bounds": [4, 4, 36, 22],
+      "file": "Sprites/Items/BR_10.png",
+      "startPx": [553, 645],
+      "support": [-17, 2, -17, 5],
+      "anchorPx": [-1, -7],
+      "allowed": [
+        "Floor"
+      ],
+      "example": {
+        "surface": "Floor",
+        "pivotPx": [829, 463]
+      },
+      "heightPx": 12
+    }
+  ],
+  "drawers": [
+    {
+      "id": "WardrobeTop",
+      "positionPx": [380, 374],
+      "width": 88,
+      "height": 18,
+      "depth": 52,
+      "inWardrobe": true
+    },
+    {
+      "id": "WardrobeBottom",
+      "positionPx": [380, 392],
+      "width": 88,
+      "height": 18,
+      "depth": 52,
+      "inWardrobe": true
+    },
+    {
+      "id": "Desk1",
+      "positionPx": [522, 272],
+      "width": 34,
+      "height": 18,
+      "depth": 42,
+      "inWardrobe": false
+    },
+    {
+      "id": "Desk2",
+      "positionPx": [522, 290],
+      "width": 34,
+      "height": 18,
+      "depth": 42,
+      "inWardrobe": false
+    },
+    {
+      "id": "Desk3",
+      "positionPx": [522, 308],
+      "width": 34,
+      "height": 18,
+      "depth": 42,
+      "inWardrobe": false
+    },
+    {
+      "id": "Desk4",
+      "positionPx": [522, 326],
+      "width": 34,
+      "height": 18,
+      "depth": 42,
+      "inWardrobe": false
+    }
+  ],
+  "surfaces": {
+    "Floor": {
+      "name": "Sàn",
+      "elevation": 0
+    },
+    "Desk": {
+      "name": "Mặt bàn",
+      "limits": [465, 525, -179, 6],
+      "elevation": 82
+    },
+    "Tray": {
+      "name": "Khay bàn phím",
+      "limits": [529, 578, -95, -29],
+      "elevation": 58
+    },
+    "Hook": {
+      "name": "Móc tai nghe",
+      "limits": [545, 576, -136, -98],
+      "elevation": 44
+    },
+    "Nightstand": {
+      "name": "Tủ đầu giường",
+      "limits": [613, 659, -151, -99],
+      "elevation": 67
+    },
+    "UpperShelf": {
+      "name": "Kệ tủ áo trên",
+      "limits": [498, 523, 58, 146],
+      "elevation": 82
+    },
+    "LowerShelf": {
+      "name": "Kệ tủ áo dưới",
+      "limits": [534, 559, 94, 182],
+      "elevation": 46
+    },
+    "Bed": {
+      "name": "Giường",
+      "limits": [689, 807, -77, 46],
+      "elevation": 50
+    },
+    "Hutch": {
+      "name": "Nóc kệ sách",
+      "limits": [372, 394.5, -275, -94],
+      "elevation": 166
+    },
+    "WardrobeTopBoard": {
+      "name": "Nóc tủ áo",
+      "limits": [347, 387, -56, 85],
+      "elevation": 220
+    },
+    "Wall": {
+      "name": "Tường",
+      "limits": [600, 920, -288, -98],
+      "elevation": 0
+    },
+    "WardrobeTop": {
+      "name": "Ngăn kéo tủ áo trên",
+      "limits": [566, 614, 98, 182],
+      "drawer": 0,
+      "elevation": 42
+    },
+    "WardrobeBottom": {
+      "name": "Ngăn kéo tủ áo dưới",
+      "limits": [584, 632, 116, 200],
+      "drawer": 1,
+      "elevation": 24
+    },
+    "Desk1": {
+      "name": "Ngăn bàn 1",
+      "limits": [535, 573, -22.5, 10],
+      "drawer": 2,
+      "elevation": 77
+    },
+    "Desk2": {
+      "name": "Ngăn bàn 2",
+      "limits": [553, 591, -4.5, 28],
+      "drawer": 3,
+      "elevation": 59
+    },
+    "Desk3": {
+      "name": "Ngăn bàn 3",
+      "limits": [571, 609, 13.5, 46],
+      "drawer": 4,
+      "elevation": 41
+    },
+    "Desk4": {
+      "name": "Ngăn bàn 4",
+      "limits": [589, 627, 31.5, 64],
+      "drawer": 5,
+      "elevation": 23
+    }
+  },
+  "solids": [
+    {
+      "id": "Wardrobe",
+      "box": [540, 607, 132, 291, 0, 220]
+    },
+    {
+      "id": "DeskCabinet",
+      "box": [542, 610, 51, 95, 0, 82]
+    },
+    {
+      "id": "DeskRight",
+      "box": [542, 609, -95, -86, 0, 82]
+    },
+    {
+      "id": "Desktop",
+      "box": [542, 610, -94, 91, 76, 82]
+    },
+    {
+      "id": "Tower",
+      "box": [552, 601, 25, 51, 0, 57]
+    },
+    {
+      "id": "Bed",
+      "box": [738, 858, -94, 100, 0, 50]
+    },
+    {
+      "id": "Nightstand",
+      "box": [678, 732, -94, -35, 0, 67]
+    }
+  ]
+}

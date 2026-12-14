@@ -26,6 +26,7 @@ namespace BeOCD.Editor
             importer.mipmapEnabled = false;
             importer.alphaIsTransparency = true;
             importer.npotScale = TextureImporterNPOTScale.None;
+            importer.maxTextureSize = 2048;
 
             // Default Single mode; sprite sheets use Multiple mode for 48x64 slicing in Sprite Editor
             bool isCharSheet = assetPath.Contains("/Characters/") && assetPath.EndsWith("_Sheet.png");
@@ -43,15 +44,29 @@ namespace BeOCD.Editor
             }
             else if (assetPath.Contains("/Items_3D/"))
             {
-                // Isometric bottom-center contact pivot
+                // Exact isometric bottom-center contact pivot (4px from bottom per Items_3D_Manifest.json)
+                importer.GetSourceTextureWidthAndHeight(out _, out int texHeight);
+                float pivotY = texHeight > 0 ? 4f / texHeight : 0.125f;
                 settings.spriteAlignment = (int)SpriteAlignment.Custom;
-                settings.spritePivot = new Vector2(0.5f, 0.125f);
+                settings.spritePivot = new Vector2(0.5f, pivotY);
             }
-            else if (assetPath.Contains("/CloseUp_OCD/01_Wardrobe_Shirts/"))
+            else if (assetPath.Contains("/CloseUp_OCD/01_Wardrobe_Shirts/") || assetPath.Contains("/Bedroom_HD/Closet_Hanging/"))
             {
-                // Hanger hook pivot near top-center so shirts snap cleanly onto the wardrobe rod
+                // Hanger hook pivot near top-center so clothes snap cleanly onto the wardrobe rod
                 settings.spriteAlignment = (int)SpriteAlignment.Custom;
-                settings.spritePivot = new Vector2(0.5f, 0.94f);
+                settings.spritePivot = new Vector2(0.5f, 0.92f);
+            }
+            else if (assetPath.Contains("/Bedroom_HD/Furniture/"))
+            {
+                settings.spriteAlignment = (int)SpriteAlignment.Custom;
+                settings.spritePivot = new Vector2(0.5f, 0.10f);
+            }
+            else if (assetPath.Contains("/Bedroom_HD/Closet_Folded_Socks_Shoes/")
+                  || assetPath.Contains("/Bedroom_HD/Desk_And_Wall/")
+                  || assetPath.Contains("/Bedroom_HD/Bookshelf_Sortable/"))
+            {
+                settings.spriteAlignment = (int)SpriteAlignment.Custom;
+                settings.spritePivot = new Vector2(0.5f, 0.14f);
             }
             else
             {

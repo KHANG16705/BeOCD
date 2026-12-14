@@ -1,0 +1,170 @@
+{
+  "referenceScene": "Assets/_Game/Rooms/Bedroom/Data/BedroomPreview.json",
+  "approvedFurnitureLayout": "../Bedroom_128/Layout_128.json",
+  "pixelGrid": {
+    "pixelsPerUnit": 128,
+    "macroTilePx": [
+      128,
+      64
+    ],
+    "subgridTilePx": [
+      64,
+      32
+    ],
+    "heightStepPx": 16
+  },
+  "originFromTopLeftPx": [
+    640,
+    610
+  ],
+  "previews": [
+    {
+      "file": "Bedroom_128_Room_1x.png",
+      "sizePx": [
+        1280,
+        720
+      ],
+      "scale": 1
+    },
+    {
+      "file": "Bedroom_128_Room_1080p.png",
+      "sizePx": [
+        1920,
+        1080
+      ],
+      "scale": 1.5
+    }
+  ],
+  "furniture": [
+    {
+      "id": "FF_BED",
+      "file": "Sprites/Furniture/Bed_Walnut_Indigo_128.png",
+      "sizePx": [
+        342,
+        276
+      ],
+      "pivotFromBottomLeftPx": [
+        136,
+        10
+      ],
+      "footprintSubgrid": [
+        6,
+        3,
+        6,
+        4
+      ]
+    },
+    {
+      "id": "FF_NIGHT",
+      "file": "Sprites/Furniture/Nightstand_Walnut_128.png",
+      "sizePx": [
+        128,
+        140
+      ],
+      "pivotFromBottomLeftPx": [
+        59,
+        9
+      ],
+      "footprintSubgrid": [
+        10,
+        7,
+        2,
+        2
+      ]
+    }
+  ],
+  "architectureLayers": [
+    {
+      "file": "Sprites/Architecture/Floor_Open_Edges_128.png",
+      "sizePx": [
+        768,
+        273
+      ],
+      "topLeftPx": [
+        256,
+        418
+      ],
+      "visibleEdgeDepthPx": 16
+    },
+    {
+      "file": "Sprites/Architecture/Floor_Carpet_128.png",
+      "sizePx": [
+        768,
+        384
+      ],
+      "topLeftPx": [
+        256,
+        226
+      ],
+      "rectSubgrid": [
+        0,
+        0,
+        12,
+        12
+      ]
+    },
+    {
+      "file": "Sprites/Architecture/Floor_Hall_Oak_128.png",
+      "sizePx": [
+        384,
+        192
+      ],
+      "topLeftPx": [
+        256,
+        482
+      ],
+      "rectSubgrid": [
+        -4,
+        0,
+        4,
+        8
+      ]
+    },
+    {
+      "file": "Sprites/Architecture/Wall_X_128.png",
+      "sizePx": [
+        384,
+        388
+      ],
+      "topLeftPx": [
+        256,
+        30
+      ],
+      "subgridEdge": [
+        [
+          0,
+          12
+        ],
+        [
+          12,
+          12
+        ]
+      ],
+      "wallHeightPx": 192,
+      "capHeightPx": 4
+    },
+    {
+      "file": "Sprites/Architecture/Wall_Z_128.png",
+      "sizePx": [
+        384,
+        388
+      ],
+      "topLeftPx": [
+        640,
+        30
+      ],
+      "subgridEdge": [
+        [
+          12,
+          12
+        ],
+        [
+          12,
+          0
+        ]
+      ],
+      "wallHeightPx": 192,
+      "capHeightPx": 4
+    }
+  ]
+}

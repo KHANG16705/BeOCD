@@ -1,0 +1,98 @@
+{
+  "grid": {
+    "macroTilePx": [
+      128,
+      64
+    ],
+    "subgridTilePx": [
+      64,
+      32
+    ],
+    "heightStepPx": 16,
+    "pixelsPerUnit": 128
+  },
+  "views": {
+    "native": {
+      "file": "Bedroom_128_1x.png",
+      "sizePx": [
+        1280,
+        720
+      ],
+      "scale": 1
+    },
+    "fullHD": {
+      "file": "Bedroom_128_1080p.png",
+      "sizePx": [
+        1920,
+        1080
+      ],
+      "scale": 1.5
+    }
+  },
+  "sprites": [
+    {
+      "id": "FF_WARDROBE",
+      "file": "Sprites/Wardrobe_128.png",
+      "sizePx": [
+        244,
+        338
+      ],
+      "pivotFromBottomLeftPx": [
+        72,
+        10
+      ],
+      "footprintSubgrid": [
+        0,
+        10,
+        5,
+        2
+      ]
+    },
+    {
+      "id": "FF_DESK",
+      "file": "Sprites/Desk_Hutch_3_Shelves_128.png",
+      "sizePx": [
+        288,
+        350
+      ],
+      "pivotFromBottomLeftPx": [
+        76,
+        10
+      ],
+      "footprintSubgrid": [
+        6,
+        10,
+        6,
+        2
+      ]
+    },
+    {
+      "id": "FF_CHAIR",
+      "file": "Sprites/Task_Chair_128.png",
+      "sizePx": [
+        94,
+        134
+      ],
+      "pivotFromBottomLeftPx": [
+        42,
+        8
+      ],
+      "footprintSubgrid": [
+        7,
+        8,
+        2,
+        2
+      ]
+    }
+  ],
+  "previewPropPositionsFromTopLeftPx": {
+    "IT_13_SAGE": [
+      421,
+      340
+    ],
+    "BR_08": [
+      624,
+      211
+    ]
+  }
+}
