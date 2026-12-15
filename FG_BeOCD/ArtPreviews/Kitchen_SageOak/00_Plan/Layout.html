@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BeOCD · Bếp sồi & xanh rêu</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f2e8;color:#342832;font:16px/1.55 'Segoe UI',sans-serif}main{max-width:1240px;margin:auto;padding:16px 32px}header,nav,footer,.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}header,footer,.row{justify-content:space-between}header{margin-bottom:12px}h1,h2,p{margin:0}h1{font: bold 35px/1.3 Georgia,serif}small{font:bold 12px/2 'Segoe UI';letter-spacing:2px;color:#856249}button{font:600 14px 'Segoe UI';border:1px solid #cdbfae;color:inherit;background:transparent;cursor:pointer;padding:10px 15px;border-radius:24px}button[aria-pressed=true]{color:white;background:#405f50;border-color:#405f50}button:hover{border-color:#405f50}.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px}.stage{display:flex;align-items:center;justify-content:center;position:relative;background:#292731;border-radius:20px;overflow:hidden}svg{width:100%;display:block;max-height:620px}.label{position:absolute;top:16px;left:20px;font-size:12px;color:#f0d3a3;letter-spacing:1px}.legend{position:absolute;bottom:14px;right:18px;color:#ebddc8;font-size:13px}aside{background:#ede6d8;border-radius:20px;padding:22px}h2{font-size:22px;margin:4px 0 10px}p{font-size:15px}.zones{display:grid;gap:4px;grid-template-columns:1fr 1fr;margin-bottom:16px}.zones button{padding:9px 3px;border:none;text-align:left;border-radius:8px}.zones b{display:inline-block;text-align:center;width:28px;color:#ac4937}.zones button[aria-pressed=true] b{color:#ffdb92}.zones button:hover{background:#dacfb9;color:#342832}hr{border:none;border-top:1px solid #d4c6b0;margin:17px 0}#state{font-weight:650;font-size:15px;color:#7d412d;margin-top:10px}footer{padding:9px 0;font-size:14px}i{display:inline-block;width:16px;height:16px;border-radius:5px;vertical-align:-3px;margin:0 6px 0 10px}g[data-id]{cursor:pointer}g[data-id]:hover polygon{stroke:#ffe29d}text{font-family:'Segoe UI';font-weight:700;pointer-events:none} @media(max-width:910px){.layout{grid-template-columns:1fr}main{padding:16px}.stage{padding:25px 0}.zones{grid-template-columns:repeat(3,1fr)}.legend{bottom:6px}.label{top:6px}h1{font-size:28px}}
+</style>
+<main>
+<header><div><small>BEOCD &nbsp; / &nbsp; NHÀ 01 &nbsp; + &nbsp; BẾP</small><h1>Gỗ sồi & xanh rêu</h1></div>
+<nav><button id="iso">Góc game 2:1</button><button id="plan">Mặt bằng</button><button id="pull">Mở ngăn kéo</button><button id="grid">Lưới 6 × 5</button></nav></header>
+<div class="layout">
+<div class="stage"><div class="label" id="caption"></div><svg id="room" aria-label="Sơ đồ bố cục bếp" viewBox="-372 -250 808 640"></svg><div class="legend">Sơ đồ tỷ lệ · Chưa phải nét vẽ cuối</div></div>
+<aside><small>CHỌN KHU ĐỂ XEM</small><div id="zones" class="zones"></div><hr>
+<div aria-live="polite"><small id="measure"></small><h2 id="name"></h2><p id="detail"></p><hr><div class="row"><strong>Lối trước bàn ăn</strong><strong id="gap"></strong></div><p id="state"></p></div></aside></div>
+<footer><span><i style="background:#b05244"></i>Đỏ đất <i style="background:#c57840"></i>Sồi ấm <i style="background:#829278"></i>Xanh rêu <i style="background:#3e4044"></i>Đá xám</span><span>32 món ngoài phòng + 16 món xếp vào tủ & khay</span></footer></main>
+<script>
+const $=id=>document.getElementById(id);
+const zones=[
+['Tủ lạnh','Tủ lạnh hai cửa','68 × 68 · Z 184','Đặt ở đầu dãy để giữ hai vách thoáng. Nền đỏ đất, tay nắm kem, hai nam châm nhỏ và một tờ ghi chú. Bản đầu chỉ dùng làm mốc tỷ lệ.'],
+['Bồn rửa','Rửa và úp bát','80 × 64 · Z 94','Đặt xà phòng và miếng rửa trên gờ khô. Khoét lòng chậu khỏi mặt đặt. Tủ gầm có ống thoát nước, chỉ nhận đồ vệ sinh.'],
+['Máy rửa','Máy rửa bát âm bàn','60 × 64 · Z 94','Mặt trên nối liền với khu sơ chế. Tủ bát hai tầng phía trên bồn và máy rửa nhận tám món men lam và cốc mèo.'],
+['Sơ chế','Thớt và khay muỗng đũa','60 × 64 · Z 94','Hai khoang giữa tạo mặt bàn liền dài 120. Ngăn trên kéo ra 48, chia bốn rãnh. Hãy thử mở khay rồi chuyển sang mặt bằng.'],
+['Bếp nấu','Bếp từ và lò nướng','60 × 64 · Z 94','Hai vùng nấu cho nồi và chảo. Phía trên có máy hút mùi. Tách khối tay cầm khỏi đáy để chảo xoay được mà không xuyên tường.'],
+['Đầu bàn','Chỗ đặt đồ nóng','48 × 64 · Z 94','Chừa mặt đá cạnh bếp để hạ nồi. Giá nông phía trên dành cho gia vị. Tránh đặt thiết bị lớn kín hết đầu bàn.'],
+['Cửa sổ','Góc ăn sáng','60 × 128 · Z 94','Mặt phụ dưới cửa sổ dành cho lò vi sóng, máy nướng bánh và ấm. Mép cửa sổ cao hơn mặt bàn. Để bệ thoáng, thêm một chậu rau thơm.'],
+['Bàn ăn','Bàn gỗ và hai ghế','120 × 72 · Z 78','Bàn lệch về phía trước. Hai ghế thấp ở hai đầu, mặt ngồi Z 48. Có thể kéo ghế riêng. Bàn là chỗ phân đồ khi mới vào phòng.'],
+['Lối vào','Cửa và khoảng trống','RỘNG 80 · V 236–316','Dùng cửa trượt trên vách trái, chừa trống phía trước để nhận đồ. Không kê máy giặt thứ hai vì phòng tắm đã có máy giặt.']
+];
+let topDown=location.hash==="#plan",open=topDown,grid=topDown,active=3,s='';
+const project=([u,v,z])=>topDown?[u,v]:[u-v,(u+v)/2-z];
+function poly(points,fill,line='#542f29',width=1){s+='<polygon points="'+points.map(p=>project(p).join(',')).join(' ')+'" fill="'+fill+'" stroke="'+line+'" stroke-width="'+width+'" stroke-linejoin="round"/>'}
+function flat(x,y,w,d,z,c,b,l){poly([[x,y,z],[x+w,y,z],[x+w,y+d,z],[x,y+d,z]],c,b,l)}
+const oak=['#e49a56','#9f542f','#bd6d38'],dark=['#655761','#34333c','#4b4650'],sage=['#b7c49c','#657963','#869772'],cream=['#fff1d6','#bdab94','#e6cfb2'],red=['#e37b56','#8e3936','#b05244'];
+function box(x,y,w,d,z,h,c=oak){let t=z+h;if(!topDown){
+poly([[x+w,y,z],[x+w,y+d,z],[x+w,y+d,t],[x+w,y,t]],c[1]);
+poly([[x,y+d,z],[x+w,y+d,z],[x+w,y+d,t],[x,y+d,t]],c[2])}
+flat(x,y,w,d,t,c[0])}
+function group(i,draw){s+='<g data-id="'+i+'">';draw();s+='</g>'}
+function mark(i,x,y,z){let [a,b]=project([x,y,z]),on=active===i,r=topDown?9:13;
+group(i,()=>{s+='<circle cx="'+a+'" cy="'+b+'" r="'+r+'" stroke="#ffe7b5" stroke-width="1.4" fill="'+(on?'#f8cc78':'#342832')+'"/><text x="'+a+'" y="'+b+'" dy=".35em" fill="'+(on?'#342832':'white')+'" text-anchor="middle" font-size="'+(topDown?10:14)+'">'+(i+1)+'</text>'})}
+function wall(a,b,h,t,c){poly([[0,a,h],[0,b,h],[0,b,t],[0,a,t]],c)}
+function draw(){
+s='';$('room').setAttribute('viewBox',topDown?'-24 -26 432 374':'-372 -250 808 640');
+box(0,0,384,320,-9,9,['#d7ad7a','#663729','#85462e']);
+for(let j=0;j<10;j++)for(let i=0;i<12;i++)flat(i*32,j*32,32,32,0,(i+j)%2?'#c9b99a':'#ded2b7','#beac90',.45);
+if(grid)for(let j=0;j<5;j++)for(let i=0;i<6;i++)flat(i*64,j*64,64,64,0,'none','#785a4b',topDown?1:1.6);
+if(!topDown){
+wall(0,320,0,234,'#d6c6a8');poly([[0,0,0],[384,0,0],[384,0,234],[0,0,234]],'#f3e8d3');
+poly([[68,0,94],[384,0,94],[384,0,158],[68,0,158]],'#8e9e80');
+wall(0,320,230,234,'#ffe5ba');
+group(8,()=>{wall(236,316,0,211,'#98502f');wall(241,311,6,205,'#c87b42');wall(246,307,18,194,'#d98d4a');wall(249,253,89,107,'#ffe5ba')});
+group(6,()=>{wall(102,226,105,210,'#fff1d6');wall(108,161,112,204,'#8bc5cf');wall(167,220,112,204,'#a3d6df')});
+}else{flat(-4,236,5,80,1,'#c57840');flat(-4,100,5,128,1,'#8bc5cf')}
+group(0,()=>{box(4,0,68,68,0,128,red);box(4,0,68,68,128,56,red);if(!topDown){box(59,68,5,3,84,36,cream);box(59,68,5,3,136,24,cream)}});
+const runs=[[76,80],[156,60],[216,60],[276,60],[336,48]];
+runs.forEach(([x,w],i)=>group(i+1,()=>{
+box(x,0,w,64,0,89,i===1?cream:oak);box(x,0,w,64,89,5,cream);
+if(i===0)flat(88,10,50,40,94,'#8e9ca1');
+if(i===3){flat(280,6,52,52,94,'#393d46');for(let k of [7,32])flat(282, k,48,24,95,'#505461','#888c91');if(!topDown)box(282,64,48,2,12,54,dark)}
+if(i===2&&!topDown)for(let z of [12,38,64]){box(x+2,64,56,1,z,24,oak);box(x+22,65,16,2,z+14,3,cream)}
+if(i===2&&open){box(218,64,56,48,64,6,oak);for(let k=0;k<4;k++)flat(220+13*k,67,12,42,70,'#8c5232')}
+}));
+if(!topDown){
+for(let [x,w] of [[76,80],[156,60],[216,60]]){box(x,0,w,32,154,66,x===216?sage:oak);for(let k of [x+2,x+w/2+1])box(k,32,w/2-3,2,157,60,x===216?sage:cream)}
+box(280,0,52,36,163,10,dark);box(296,0,20,20,173,47,cream);box(340,0,44,22,156,4,oak)}
+group(6,()=>{box(0,100,60,128,0,89,sage);box(0,100,60,128,89,5,cream)});
+group(7,()=>{box(116,192,40,40,0,48,sage);
+for(let x of [164,268])for(let y of [180,236])box(x,y,8,8,0,72,oak);box(160,176,120,72,72,6,oak);box(284,192,40,40,0,48,sage)});
+if(topDown){let y=open?112:64;s+='<path d="M246 '+y+'V176 M242 '+y+'h8 M242 176h8" stroke="#8b342a" stroke-width="1.5"/><text x="253" y="'+((y+176)/2+3)+'" fill="#763222" font-size="10">'+(176-y)+'</text>'}
+[[38,34,184],[116,38,94],[186,38,94],[246,38,94],[306,38,94],[360,38,94],[30,164,94],[220,212,78],[topDown?18:0,276,138]].forEach(([x,y,z],i)=>mark(i,x,y,z));
+$('room').innerHTML=s;
+$('caption').textContent=topDown?'MẶT BẰNG  /  384 × 320':'GÓC GAME  /  128 × 64';
+for(let [k,v] of [['iso',!topDown],['plan',topDown],['pull',open],['grid',grid]])$(k).setAttribute('aria-pressed',v);
+$('pull').textContent=open?'Đóng ngăn kéo':'Mở ngăn kéo';
+$('measure').textContent=zones[active][2]; $('name').textContent=zones[active][1]; $('detail').textContent=zones[active][3];
+$('gap').textContent=(open?64:112)+' đơn vị';
+$('state').textContent=open?'Khay mở 48. Còn vừa một ô lớn tới mép bàn.':'Khay đóng. Còn 1¾ ô lớn tới mép bàn.';
+[...$('zones').children].forEach((b,i)=>b.setAttribute('aria-pressed',active===i))}
+$('zones').innerHTML=zones.map(([name],i)=>'<button data-id="'+i+'"><b>'+(i+1)+'</b>'+name+'</button>').join('');
+document.addEventListener('click',e=>{let z=e.target.closest('[data-id]');if(z)active=+z.dataset.id;else switch(e.target.id){case 'plan':topDown=true;break;case 'iso':topDown=false;break;case 'grid':grid=!grid;break;case 'pull':open=!open;active=3;break;default:return}draw()});draw();
+</script></html>

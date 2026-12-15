@@ -1,0 +1,179 @@
+{
+  "fixedInRoom": [
+    "BTH_02",
+    "BTH_25",
+    "BTH_26",
+    "BTH_27",
+    "BTH_28",
+    "BTH_29",
+    "BTH_37"
+  ],
+  "scatter": {
+    "CL_01": [
+      "Floor",
+      248,
+      72
+    ],
+    "CL_02": [
+      "Floor",
+      188,
+      64
+    ],
+    "CL_04": [
+      "Floor",
+      72,
+      72
+    ],
+    "BT_04": [
+      "Washer",
+      12,
+      120
+    ],
+    "CL_05": [
+      "Floor",
+      144,
+      160
+    ],
+    "BT_15": [
+      "Basin",
+      104,
+      16
+    ],
+    "CL_06": [
+      "Floor",
+      228,
+      132
+    ],
+    "BT_03": [
+      "Basin",
+      156,
+      36
+    ],
+    "BT_12": [
+      "Floor",
+      116,
+      100
+    ],
+    "BT_11": [
+      "Floor",
+      232,
+      80
+    ],
+    "BT_02": [
+      "Floor",
+      136,
+      176
+    ],
+    "BT_06": [
+      "Floor",
+      68,
+      92
+    ],
+    "BT_16": [
+      "Floor",
+      148,
+      72
+    ],
+    "CL_09": [
+      "Floor",
+      248,
+      200
+    ],
+    "CL_07": [
+      "Floor",
+      248,
+      148
+    ],
+    "BT_08": [
+      "Floor",
+      168,
+      164
+    ],
+    "BT_13": [
+      "Floor",
+      248,
+      100
+    ],
+    "CL_12": [
+      "Floor",
+      228,
+      204
+    ],
+    "CL_10": [
+      "Floor",
+      136,
+      96
+    ],
+    "BT_14": [
+      "Floor",
+      92,
+      72
+    ],
+    "BT_10": [
+      "Floor",
+      120,
+      176
+    ],
+    "CL_08": [
+      "Floor",
+      248,
+      124
+    ],
+    "CL_11": [
+      "Floor",
+      248,
+      176
+    ],
+    "BT_09": [
+      "Floor",
+      64,
+      176
+    ],
+    "BT_07": [
+      "Floor",
+      68,
+      104
+    ]
+  },
+  "roomScale": {
+    "BTH_01": {"artSizePx":[18,15],"pivotPx":[11,4],"volume":[12,12,11]},
+    "BTH_03": {"artSizePx":[20,13],"pivotPx":[12,6],"volume":[10,14,6]},
+    "BTH_04": {"artSizePx":[13,23],"pivotPx":[8,4],"volume":[8,8,19]},
+    "BTH_05": {"artSizePx":[13,26],"pivotPx":[8,4],"volume":[8,8,22]},
+    "BTH_06": {"artSizePx":[14,28],"pivotPx":[9,5],"volume":[10,10,23]},
+    "BTH_07": {"artSizePx":[13,26],"pivotPx":[8,5],"volume":[8,10,22]},
+    "BTH_08": {"artSizePx":[12,20],"pivotPx":[8,4],"volume":[8,8,16]},
+    "BTH_17": {"artSizePx":[32,45],"pivotPx":[18,7],"volume":[22,14,37]},
+    "BTH_18": {"artSizePx":[16,30],"pivotPx":[10,5],"volume":[12,10,25]},
+    "BTH_19": {"artSizePx":[16,29],"pivotPx":[10,5],"volume":[12,8,25]},
+    "BTH_20": {"artSizePx":[17,44],"pivotPx":[10,6],"volume":[12,12,38]},
+    "BTH_21": {"artSizePx":[32,27],"pivotPx":[18,8],"volume":[22,18,19]},
+    "BTH_22": {"artSizePx":[24,15],"pivotPx":[14,8],"volume":[8,18,7]},
+    "BTH_23": {"artSizePx":[13,11],"pivotPx":[8,4],"volume":[8,8,7]},
+    "BTH_24": {"artSizePx":[33,23],"pivotPx":[18,8],"volume":[14,22,15]},
+    "BTH_27": {"artSizePx":[27,35],"pivotPx":[15,8],"volume":[20,20,28]},
+    "BTH_39": {"artSizePx":[31,24],"pivotPx":[17,8],"volume":[14,20,17]},
+    "BTH_40": {"artSizePx":[54,30],"pivotPx":[29,15],"volume":[30,30,3]},
+    "BTH_41": {"artSizePx":[8,14],"pivotPx":[6,3],"volume":[6,6,11]},
+    "BTH_42": {"artSizePx":[11,21],"pivotPx":[7,4],"volume":[8,8,18]},
+    "BTH_43": {"artSizePx":[13,23],"pivotPx":[8,4],"volume":[8,8,19]},
+    "BTH_44": {"artSizePx":[10,20],"pivotPx":[7,4],"volume":[6,8,17]},
+    "BTH_45": {"artSizePx":[9,10],"pivotPx":[6,4],"volume":[6,6,7]},
+    "BTH_46": {"artSizePx":[13,16],"pivotPx":[8,5],"volume":[10,10,11]},
+    "BTH_47": {"artSizePx":[22,13],"pivotPx":[13,8],"volume":[6,18,2]},
+    "BTH_48": {"artSizePx":[6,11],"pivotPx":[5,3],"volume":[4,4,9]},
+    "BTH_49": {"artSizePx":[10,19],"pivotPx":[7,4],"volume":[6,8,16]},
+    "BTH_50": {"artSizePx":[12,22],"pivotPx":[8,4],"volume":[8,8,18]},
+    "BTH_51": {"artSizePx":[12,14],"pivotPx":[8,4],"volume":[8,8,10]},
+    "BTH_52": {"artSizePx":[14,14],"pivotPx":[9,5],"volume":[10,10,10]},
+    "BTH_53": {"artSizePx":[15,27],"pivotPx":[9,5],"volume":[8,12,23]},
+    "BTH_54": {"artSizePx":[12,19],"pivotPx":[8,4],"volume":[6,8,16]},
+    "BTH_55": {"artSizePx":[16,32],"pivotPx":[10,5],"volume":[12,10,28]},
+    "BTH_56": {"artSizePx":[22,33],"pivotPx":[13,6],"volume":[16,12,27]},
+    "BTH_57": {"artSizePx":[24,36],"pivotPx":[14,6],"volume":[18,14,30]},
+    "BTH_58": {"artSizePx":[16,29],"pivotPx":[10,5],"volume":[12,8,25]},
+    "BTH_59": {"artSizePx":[13,26],"pivotPx":[8,4],"volume":[8,10,22]},
+    "BTH_61": {"artSizePx":[19,14],"pivotPx":[11,6],"volume":[8,12,5]},
+    "BTH_65": {"artSizePx":[20,17],"pivotPx":[12,6],"volume":[10,12,8]}
+  }
+}

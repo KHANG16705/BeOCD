@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BeOCD · Thử mở tủ bếp</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#211f29;font:16px/1.48 'Segoe UI',sans-serif;color:#fff1dc}
+main{max-width:1280px;margin:auto;padding:22px}header,.line{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1,h2,p{margin:0}h1{font-size:26px}h2{font-size:23px}header{margin-bottom:16px}small{color:#b8d9a6;font-weight:700;letter-spacing:1.7px;font-size:12px}button{border-radius:8px;cursor:pointer;background:#373542;color:#fff1da;border:1px solid #5c586a;font:600 15px 'Segoe UI';padding:10px}button:hover,button:focus-visible{border-color:#ffcc87}button[aria-pressed=true]{background:#ffd498;color:#472c20;border-color:#ffd498}
+.layout{display:grid;grid-template-columns:minmax(0,742px) minmax(350px,1fr);gap:18px}.board,.detail{background:#292731;border:1px solid #403c4b;border-radius:14px}.board{align-self:start;overflow:hidden}.map{position:relative}img{display:block;width:100%;image-rendering:pixelated}svg{position:absolute;width:100%;height:100%;inset:0}
+polygon{cursor:pointer;stroke:#ffe5a3;stroke-width:1.6px;stroke-dasharray:4 4;fill:#ffc870;fill-opacity:.08}
+polygon:hover{stroke:white;stroke-dasharray:none;fill-opacity:.38}.map:not(.guide) polygon:not(:hover){stroke:none;fill-opacity:0}
+.detail{padding:18px;display:flex;flex-direction:column;gap:12px;background:#302e3b}.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}.zoom{margin:0 auto;width:min(100%,355px);position:relative;border:2px solid #564c48;border-radius:8px;overflow:hidden}
+#close{padding:6px 12px}#close:disabled{visibility:hidden}#desc{color:#e5dccd;min-height:48px}#samples{color:#ffd598;font-weight:600}.bottom{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 18px;background:#34323e;font-size:14px}.bottom button{white-space:nowrap;padding:7px 12px;font-size:13px}.summary{padding:12px 14px;background:#24232c;border-radius:8px;margin-top:auto}footer{padding:12px 0 0;font-size:14px;color:#c5bfcc}a{color:#ffcf92}@media(max-width:880px){.layout{grid-template-columns:1fr}main{padding:10px}header{flex-wrap:wrap}.detail{padding:14px}h1{font-size:21px}}
+</style>
+<main>
+<header><div><small>BEOCD &nbsp; / &nbsp; BẾP SỒI VÀ XANH RÊU</small><h1>Mỗi lần mở một khoang</h1></div><span>Thử bố cục · 3 tủ trên và 3 ngăn kéo</span></header>
+<div class="layout"><section class="board"><div class="map guide" id="map">
+<img id="scene" src="Room0.png" alt="Bếp nhìn từ trên xuống">
+<svg viewBox="0 0 742 632" id="targets"></svg></div>
+<div class="bottom"><span>Bấm cánh tủ hoặc mặt ngăn kéo. Bấm lại để đóng.</span><button id="guide" aria-pressed="true">Vùng bấm</button></div></section>
+<section class="detail"><div class="tabs" id="tabs"></div>
+<div class="line"><h2 id="title"></h2><button id="close">Đóng ×</button></div>
+<div class="zoom"><img id="focus" alt="Hình phóng lớn của khoang được chọn"></div>
+<div class="summary" aria-live="polite"><small id="tag"></small><p id="samples"></p><p id="desc"></p></div>
+</section></div>
+<footer>Đây là bản thử thao tác mở, chuyển và đóng bằng chuột trái. Đồ trong hình dùng để nhận biết từng khoang. &nbsp; <a href="Compare.png">Xem cả sáu ảnh</a></footer>
+</main>
+<script>
+const $=s=>document.getElementById(s);
+const options=[
+['','Chọn một khoang','THAO TÁC','Bấm trực tiếp trên hình bếp.','Chọn khoang khác để tự đóng khoang trước. Bấm vùng trống trong bếp để trở về.'],
+['Tủ trái','Bình và đồ cao','TỦ TRÁI · 2 TẦNG','Bình nước và ly thủy tinh','Khoang dưới cao 35 đơn vị cho bình và hũ lớn. Tầng trên thấp hơn, để ly và cốc.'],
+['Tủ giữa','Bát, đĩa và cốc','TỦ GIỮA · 2 TẦNG','Bát men lam và đĩa lớn','Hai tầng cao bằng nhau. Bát và cốc ở trên, đĩa ở dưới. Đặt đĩa nhỏ lên đĩa lớn.'],
+['Tủ phải','Dầu và đồ bảo quản','TỦ PHẢI · 2 TẦNG','Bộ gia vị có dầu và cuộn màng bọc','Để chai đứng ở ngăn dưới. Cuộn màng bọc và giấy bạc nằm ngang trên kệ cao.'],
+['Kéo trên','Dụng cụ ăn','NGĂN TRÊN · 4 RÃNH','Một muỗng và một nĩa','Chia bốn rãnh cho muỗng, nĩa, đũa và dao. Vá chuyển xuống ngăn giữa.'],
+['Kéo giữa','Dụng cụ nấu','NGĂN GIỮA · 3 RÃNH','Phới lồng và muỗng gỗ','Ba rãnh rộng để dụng cụ dài. Nhóm phới, muỗng và vá, kẹp gắp.'],
+['Kéo dưới','Đồ vải và lót nồi','NGĂN DƯỚI · 3 Ô','Găng tay lò và khăn kẻ','Ô lớn chứa găng tay. Hai ô bên phải dành cho khăn gấp và miếng lót.']
+];
+const regions=['380,92 449,126.5 449,189 380,155','450,127 519,161.5 519,224 450,190','520,162 579,191.5 579,254 520,225',...[0,27,54].map(d=>'491,'+(308+d)+' 549,'+(337+d)+' 549,'+(362+d)+' 491,'+(333+d))];
+let active=0;
+$('tabs').innerHTML=options.slice(1).map((row,i)=>'<button data-slot="'+(i+1)+'">'+row[0]+'</button>').join('');
+function draw(i){
+ active=i;let [_,title,tag,samples,desc]=options[i];$('scene').src='Room'+i+'.png';$('focus').src=i?'Focus'+i+'.png':'Room0.png';
+ $('targets').innerHTML=regions.map((shape,k)=>'<polygon data-slot="'+(k+1)+'" points="'+(i===k+1&&i>=4?shape.split(' ').map(p=>{let [x,y]=p.split(',').map(Number);return (x-48)+','+(y+24)}).join(' '):shape+'')+'"><title>'+options[k+1][1]+'</title></polygon>').join('');
+ $('title').textContent=title;$('tag').textContent=tag;$('samples').textContent=samples;$('desc').textContent=desc;$('close').disabled=!i;
+ [...$('tabs').children].forEach((b,k)=>b.setAttribute('aria-pressed',k+1===i));
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-slot]');if(b){let n=Number(b.dataset.slot);draw(active===n?0:n)}else if(e.target.id==='guide')$('guide').setAttribute('aria-pressed',$('map').classList.toggle('guide'));else if(e.target.id==='close'||e.target.id==='targets')draw(0)});
+draw(0);
+</script></html>

@@ -1,0 +1,61 @@
+BathV2 PASS 68 native imports, 65 unique entities, dimensions, PPU, point filtering and pivots
+BathV2 PASS 40 starts, 780 volume pairs
+BathV2 PASS 148532 geometric anchors, 17584 cabinet width and pipe tests
+BathV2 PASS Open reserve cabinet
+Round trip BTH_01
+Round trip BTH_02
+Round trip BTH_03
+Round trip BTH_04
+Round trip BTH_05
+Round trip BTH_06
+Round trip BTH_07
+Round trip BTH_08
+Round trip BTH_09
+Round trip BTH_10
+Round trip BTH_11
+Round trip BTH_12
+Round trip BTH_13
+Round trip BTH_14
+Round trip BTH_15
+Round trip BTH_16
+Round trip BTH_17
+Round trip BTH_18
+Round trip BTH_19
+Round trip BTH_20
+Round trip BTH_21
+Round trip BTH_22
+Round trip BTH_23
+Round trip BTH_24
+Round trip BTH_25
+Round trip BTH_26
+Round trip BTH_27
+Round trip BTH_28
+Round trip BTH_29
+Round trip BTH_30
+Round trip BTH_31
+Round trip BTH_32
+Round trip BTH_33
+Round trip BTH_34
+Round trip BTH_35
+Round trip BTH_36
+Round trip BTH_37
+Round trip BTH_38
+Round trip BTH_39
+Round trip BTH_40
+BathV2 PASS All 40 room drags and returns match initial pixels
+BathV2 PASS Shift picks occluded bottle above rug
+BathV2 PASS Overlapping washbasin objects refused
+BathV2 PASS Invalid drop and Esc restore
+BathV2 PASS Check flags paper on floor
+BathV2 PASS Seventh object refused
+BathV2 PASS Pipe blocked
+BathV2 PASS Wrong cabinet allowed then marked
+BathV2 PASS Mirror hotspot and tray retained
+BathV2 PASS Shelf edge rejected
+BathV2 PASS Shelf overlap refused
+BathV2 PASS All 28 collected and sorted with snapped positions
+BathV2 PASS Reopening preserves contents
+BathV2 PASS 28 shelf to tray to room round trips and restore
+BathV2 PASS Tidy preset
+BathV2 PASS Reset clears tray and cabinets
+BathV2 batch exit 0

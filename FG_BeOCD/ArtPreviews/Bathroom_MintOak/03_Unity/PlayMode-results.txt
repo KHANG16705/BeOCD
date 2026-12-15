@@ -1,0 +1,53 @@
+MintOak PASS 40 PNGs, pivots, size and point filtering
+MintOak PASS 30 starting placements and all 435 pairs
+MintOak PASS 121 item/surface pairs, 65249 geometric anchors, 120861 rejected
+MintOak PASS sink cutout and edges
+MintOak PASS overhead shelf clearance and free side blocked by laundry
+MintOak PASS curved ends of bath and bridge limits
+MintOak PASS occlusion allowed, physical intersection blocked
+MintOak PASS collision rollback, invalid drop and Esc
+Round trip BTH_01
+MintOak PASS passenger 2
+Round trip BTH_02
+Round trip BTH_03
+Round trip BTH_04
+Round trip BTH_05
+Round trip BTH_06
+Round trip BTH_07
+Round trip BTH_08
+Round trip BTH_09
+Round trip BTH_10
+Round trip BTH_11
+Round trip BTH_12
+Round trip BTH_13
+Round trip BTH_14
+Round trip BTH_15
+Round trip BTH_16
+Round trip BTH_17
+Round trip BTH_18
+Round trip BTH_19
+Round trip BTH_20
+Round trip BTH_21
+Round trip BTH_22
+Round trip BTH_23
+Round trip BTH_24
+Round trip BTH_25
+Round trip BTH_26
+Round trip BTH_27
+MintOak PASS passenger 20
+Round trip BTH_28
+Round trip BTH_29
+Round trip BTH_30
+MintOak PASS 30 return trips match original frame
+MintOak PASS floor, washer, bath bridge and shelf transfers
+MintOak PASS one-pixel grid correction
+MintOak PASS open mirror
+MintOak PASS 5560 shelf positions checked across both cabinets
+MintOak PASS 10 on mirror shelves, reject overlap, overflow and Esc
+MintOak PASS close mirror
+MintOak PASS open vanity, hidden mirror items
+MintOak PASS 10 transferred and retained
+MintOak PASS reopen matches previous frame
+MintOak PASS Esc closes cabinet
+MintOak PASS reset tray
+MintOak batch exit 0

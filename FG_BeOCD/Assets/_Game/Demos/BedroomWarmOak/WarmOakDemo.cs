@@ -1,4 +1,5 @@
 using System;
+using BeOCD.DragDrop;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -89,12 +90,20 @@ namespace BeOCD.WarmOak
         public static Vector3 World(int x,int y) => new Vector3(x-640,610-y,0)/PPU;
         public static Vector2Int Pixel(Vector3 p) => new Vector2Int(Mathf.RoundToInt(p.x*PPU)+640,610-Mathf.RoundToInt(p.y*PPU));
 
-        [NonSerialized] private Drop held;
+        private RoomDrag<Drop,Placement> drag;
+        private Drop held => drag?.Item;
+        private struct Placement : IDropPlan
+        {
+            public Vector2Int location;
+            public int zone;
+            public WarmOakGrid.Result verdict;
+            public bool Accepted => verdict==WarmOakGrid.Result.Ready;
+        }
         [NonSerialized] private WarmOakDetails details;
-        private Vector3 offset, doorOrigin, press;
+        private Vector3 doorOrigin, press;
         private int priorStep;
         private float progress, drawerProgress;
-        private bool doorGrabbed, doorMoved, wasDown, resetDown, toggleDown;
+        private bool doorGrabbed, doorMoved, resetDown, toggleDown;
         public int Step { get; private set; }
         public int Goal { get; private set; }
         public int ActiveDrawer { get; private set; }=-1;
@@ -178,6 +187,7 @@ namespace BeOCD.WarmOak
         private void Awake()
         {
             if(!Application.IsPlaying(gameObject)) return;
+            drag=new RoomDrag<Drop,Placement>(Pixel,ResolvePlacement,PlaceItem,restore:EndPreview,threshold:0);
             // The front bed frame occludes wheels parked in the aisle beside the desk.
             transform.Find("Room/FF_BED").GetComponent<SpriteRenderer>().sortingOrder=1400;
             Movable=new Drop[drops.Length+1];
@@ -198,7 +208,7 @@ namespace BeOCD.WarmOak
 
         private void ResetRoom()
         {
-            held=null;
+            drag.Cancel();
             doorGrabbed=false;
             preview.enabled=false;
             Goal=Travel=0;
@@ -317,10 +327,10 @@ namespace BeOCD.WarmOak
             if (dwell>=.28f && CanOpen(hovered)) DrawerGoal=hovered;
         }
 
-        private bool StartPick(Vector3 pointer,Vector2Int px)
+        private bool StartPick(Vector2Int px)
         {
             // Hit only visible alpha, with a small tolerance for thin objects such as the headphones.
-            bool behind=Keyboard.current?.shiftKey.isPressed==true;
+            bool behind=drag.Shift;
             Drop hit=null;
             for(int radius=0;radius<=2 && hit==null;radius++)
             {
@@ -339,8 +349,7 @@ namespace BeOCD.WarmOak
                 }
             }
             if(hit==null) return false;
-            held=hit;
-            offset=hit.item.transform.position-pointer;
+            drag.BeginWorld(hit,hit.item.transform.position);
             hit.item.sortingOrder=HeldOrder;
             hit.shadow.enabled=false;
             hoverDrawer=-1;
@@ -386,18 +395,16 @@ namespace BeOCD.WarmOak
         private void Update()
         {
             if(!Application.IsPlaying(gameObject)) return;
-            var mouse=Mouse.current;
+            drag.Read(roomCamera);
             var keys=Keyboard.current;
-            bool down=mouse!=null && mouse.leftButton.isPressed;
-            bool pressed=down && !wasDown;
-            wasDown=down;
+            bool down=drag.Down;
             bool reset=keys?.rKey.isPressed==true;
             bool toggle=keys?.tKey.isPressed==true;
             bool newReset=reset && !resetDown, newToggle=toggle && !toggleDown;
             resetDown=reset;
             toggleDown=toggle;
             if(newReset) { ResetRoom(); return; }
-            if(mouse==null || keys?.escapeKey.isPressed==true) { Cancel(); return; }
+            if(drag.EscapeHeld) { Cancel(); return; }
             bool key=keys?.kKey.isPressed==true;
             if(held==null && !doorGrabbed && !pulling)
             {
@@ -411,14 +418,12 @@ namespace BeOCD.WarmOak
             if(!doorGrabbed && !WardrobeDrawer && progress!=Goal)
                 SetDoor(Mathf.MoveTowards(progress,Goal,105f*Time.unscaledDeltaTime));
 
-            Vector2 screen=mouse.position.ReadValue();
-            if(!roomCamera.pixelRect.Contains(screen))
+            if(!drag.Inside)
             {
                 if(!down) Cancel();
                 return;
             }
-            Vector3 pointer=roomCamera.ScreenToWorldPoint(new Vector3(screen.x,screen.y,-roomCamera.transform.position.z));
-            pointer.z=0;
+            Vector3 pointer=drag.World;
             if(pulling) { Pull(Pixel(pointer),down); return; }
 
             if(doorGrabbed)
@@ -435,30 +440,46 @@ namespace BeOCD.WarmOak
             }
             if(held==null)
             {
-                if(!pressed) return;
-                var px=Pixel(pointer);
-                if(!StartPick(pointer,px)) { ClickFurniture(pointer,px); return; }
+                if(!drag.Pressed) return;
+                var px=drag.Point;
+                if(!StartPick(px)) { ClickFurniture(pointer,px); return; }
             }
-            if (down) HoverHandle(Pixel(pointer));
-            var p=WarmOakGrid.Snap(held,Pixel(pointer+offset));
-            p=grid.GuidePicture(held,p);
-            if(TrayOpen) p=grid.GuideTray(held,p);
-            Verdict=grid.Resolve(this,held,p,out int zone);
-            HoverZone=zone;
-            bool ok=Verdict==WarmOakGrid.Result.Ready;
+            if(down) HoverHandle(drag.Point);
+            // Drawer and tray geometry can change while holding the pointer still.
+            drag.Step(geometryChanged:true);
+            if(!drag.Active) return;
+            var plan=drag.Preview;
+            Verdict=plan.verdict;
+            HoverZone=plan.zone;
+            bool ok=plan.Accepted;
+            var p=plan.location;
             held.item.transform.position=preview.transform.position=World(p.x,p.y);
             preview.enabled=true;
             preview.color=ok ? new Color(.40f,1,.68f) : new Color(1,.29f,.17f);
             held.item.color=ok ? new Color(1,1,1,.89f) : new Color(1,.53f,.51f,.83f);
-            if(!down)
-            {
-                if(ok)
-                {
-                    held.location=p;
-                    held.zone=zone;
-                }
-                Cancel();
-            }
+        }
+
+        private Placement ResolvePlacement(Drop item,Vector2Int pointer)
+        {
+            var p=WarmOakGrid.Snap(item,pointer+drag.Offset);
+            p=grid.GuidePicture(item,p);
+            if(TrayOpen) p=grid.GuideTray(item,p);
+            var result=grid.Resolve(this,item,p,out int zone);
+            return new Placement { location=p,zone=zone,verdict=result };
+        }
+
+        private void PlaceItem(Drop item,Placement plan)
+        {
+            item.location=plan.location;
+            item.zone=plan.zone;
+            EndPreview(item);
+        }
+
+        private void EndPreview(Drop item)
+        {
+            HoverZone=hoverDrawer=-1;
+            Restore(item);
+            preview.enabled=false;
         }
 
         private void Cancel()
@@ -468,13 +489,7 @@ namespace BeOCD.WarmOak
                 pulling=false;
                 SetSlide(oldSlide);
             }
-            if(held!=null)
-            {
-                HoverZone=hoverDrawer=-1;
-                Restore(held);
-                held=null;
-                preview.enabled=false;
-            }
+            drag?.Cancel();
             if(doorGrabbed)
             {
                 doorGrabbed=false;
@@ -511,4 +526,3 @@ namespace BeOCD.WarmOak
         private void OnDisable() => Cancel();
     }
 }
-

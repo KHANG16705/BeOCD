@@ -1,0 +1,147 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BeOCD · Thử xếp giá inox</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#191820;color:#f9e7ce;font:16px/1.4 system-ui,sans-serif}
+main{max-width:1740px;margin:auto;padding:3vh 3vw}header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(19px,2.2vw,32px);margin:4px 0}small{font-weight:700;letter-spacing:.14em;color:#a9cfad}
+button{font:inherit;padding:10px 18px;border-radius:9px;color:#ffd48c;background:#292731;border:1px solid #665350;cursor:pointer}
+button:hover{background:#493831}canvas{display:block;width:100%;max-width:calc(74vh * 2.3333);margin:18px auto;touch-action:none;image-rendering:pixelated;border-radius:14px;cursor:grab}
+footer{color:#c4bac0}#msg{font-size:clamp(15px,1.5vw,20px);color:#ffdb9b;font-weight:600}
+</style>
+<main><header><div><small>BeOCD　 /　 BẾP GỖ SỒI</small><h1>Thử xếp giá inox</h1></div><button id="reset">Xếp lại từ đầu</button></header>
+<canvas width="1680" height="720" aria-label="Giá bát bên trái và khay đồ sáu ô bên phải"></canvas>
+<footer><span id="msg" role="status">Kéo đĩa xanh từ khay bên phải vào rãnh lớn bên trái.</span><span>Rê ra để đổi ý · Esc để hủy</span></footer></main>
+<script>
+const data=/*IMAGES*/{},images={},canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+const msg=document.querySelector('#msg'),hint=msg.textContent;
+ctx.imageSmoothingEnabled=false;
+const positions=[],names={blue:'Bát lam',green:'Bát xanh',cup:'Cốc',large:'Đĩa lớn',small:'Đĩa nhỏ'};
+const isPlate=t=>t==='large'||t==='small',group=t=>t==='blue'||t==='green'?'bowl':t;
+for(let row=0;row<2;row++)[298,451,604,783,953].forEach((x,i)=>{
+ positions.push({type:i<3?'bowl':'cup',x,y:183+120*row,w:i<3?152:171,h:114});
+});
+for(let g=0;g<2;g++)for(let j=0;j<6;j++)
+ positions.push({type:g?'small':'large',x:(g?684:242)+j*(g?60:68),y:600,w:g?60:68,h:g?158:217});
+for(let j=0;j<6;j++)positions.push({type:'tray',x:1350+(j%2)*180,y:195+175*Math.floor(j/2),w:164,h:158});
+const inTray=i=>i>=22;
+let items,held=null,ready=false,frame=0;
+function reset(){
+ items=Array(28).fill(null);
+ Object.assign(items,{0:'blue',6:'green',4:'cup',10:'large',17:'small',22:'large',23:'small',24:'blue',25:'cup',26:'green'});
+ held=null;msg.textContent=hint;paint()
+}
+function target(x,y){
+ return positions.findIndex((p,i)=>{
+  if(inTray(i))return Math.abs(x-p.x)<=p.w/2&&Math.abs(y-p.y)<=p.h/2;
+  if(y<p.y-p.h||y>p.y+4)return false;
+  const shift=isPlate(p.type)?(p.y-y)*.21256:0;
+  return Math.abs(x-p.x-shift)<p.w/2
+ })
+}
+function allowed(i){
+ return i>=0&&(!items[i]||i===held.from)&&(inTray(i)||positions[i].type===group(held.type))
+}
+function text(str,x,y,size,color){
+ ctx.fillStyle=color;ctx.textAlign='center';ctx.font='bold '+size+'px system-ui';ctx.fillText(str,x,y)
+}
+function board(x,y,w,h,color,edge){
+ ctx.fillStyle=edge;ctx.fillRect(x,y,w,h);ctx.fillStyle=color;ctx.fillRect(x+3,y+3,w-6,h-6)
+}
+function crop(key,x,y){ctx.drawImage(images[key],Math.round(x),Math.round(y))}
+function rackItem(t,p){
+ if(isPlate(t))crop(t,p.x-40,p.y-218);
+ else if(t==='cup')crop(t,p.x-61,p.y-108);
+ else crop(t,p.x-76,p.y-93)
+}
+function normalItem(t,x,y,scale=1,turn=0){
+ // The basket icon is centered independently of the physical placement anchor.
+ ctx.save();ctx.translate(Math.round(x),Math.round(y));ctx.scale(scale,scale);
+ if(isPlate(t)){
+  const small=t==='small',r=small?76:105;
+  if(turn===0)crop(t+'Flat',-112,-70);
+  else{
+   // Project the turning rim and face on their way to the edge-on rack view.
+   const a=turn*Math.PI/2,rx=Math.round(r*Math.cos(a)+22*Math.sin(a)),ry=Math.round(r*(.5+.5*Math.sin(a)));
+   ctx.rotate(.20944*turn);
+   for(let [k,c] of [[1,'#412633'],[.96,'#fff3cf'],[.9,small?'#cc671b':'#365195'],[.82,'#fff4da'],[.68,'#e6bf89'],[.63,'#fff1d0']]){
+    ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(0,0,rx*k,ry*k,0,0,Math.PI*2);ctx.fill()
+   }
+   ctx.fillStyle=small?'#ec8b21':'#43619d';ctx.fillRect(-5,-10,10,20)
+  }
+ }else{
+  ctx.rotate(Math.PI*(1-turn));
+  crop(t,-76,t==='cup'?-57:-50)
+ }
+ ctx.restore()
+}
+function outline(i,c){
+ let p=positions[i],x=p.x-p.w/2,y=p.y-p.h;
+ if(inTray(i))y+=p.h/2;
+ ctx.save();ctx.translate(x,y);
+ if(isPlate(p.type))ctx.transform(1,0,-.21256,1,p.h*.21256,0);
+ ctx.fillStyle=c+'29';ctx.fillRect(2,2,p.w-4,p.h-4);
+ ctx.strokeStyle=c;ctx.lineWidth=3;ctx.strokeRect(3,3,p.w-6,p.h-6);ctx.restore()
+}
+function paint(){
+ if(!ready)return;
+ cancelAnimationFrame(frame);
+ ctx.fillStyle='#292731';ctx.fillRect(0,0,1680,720);crop('empty',0,0);
+ board(1250,36,380,634,'#37343e','#805c47');
+ text('KHAY ĐỒ     '+items.slice(22).filter(Boolean).length+' / 6',1440,86,26,'#ffd68e');
+ for(let i=22;i<28;i++){
+  const p=positions[i];board(p.x-82,p.y-79,164,158,'#354745','#647e70')
+ }
+ let t=held?.type,i=held?.to,valid=held&&allowed(i),dock=valid&&!inTray(i)&&i!==held.from;
+ if(held){
+  positions.forEach((p,n)=>{if(allowed(n)&&!inTray(n)&&n!==held.from)outline(n,'#93d7ad')});
+  if(i>=0)outline(i,valid?'#ffda82':'#ff846c');
+ }
+ for(let j=0;j<items.length;j++){
+  if(!items[j]||j===held?.from)continue;
+  let p=positions[j];if(inTray(j))normalItem(items[j],p.x,p.y,.7);else rackItem(items[j],p)
+ }
+ if(dock){
+  const p=positions[i],a=Math.min(1,(performance.now()-held.entered)/165);
+  if(a<1){
+   const cx=p.x+(isPlate(t)?p.h*.106:0),cy=p.y-p.h*.46;
+   normalItem(t,held.x+(cx-held.x)*a,held.y+(cy-held.y)*a,inTray(held.from) ? .7+.3*a:1,a);
+   frame=requestAnimationFrame(paint)
+  }else rackItem(t,p)
+ }
+ crop('front',0,0);
+ if(held&&!dock)normalItem(t,held.x,held.y,inTray(held.from) ? .7:1);
+ canvas.style.cursor=held?'grabbing':'grab';
+ if(held)msg.textContent=names[t]+'  ·  '+(dock?(isPlate(t)?'Dựng nghiêng 12° · Thả để đặt':'Úp xuống · Thả để đặt'):
+  i<0?'Rê vào vùng sáng':valid?'Thả để trả về khay hoặc vị trí cũ':items[i]?'Chỗ này đã có đồ':'Chọn đúng loại giá')
+}
+function pointer(e){
+ const b=canvas.getBoundingClientRect(),x=(e.clientX-b.left)*1680/b.width,y=(e.clientY-b.top)*720/b.height;
+ return {x,y,to:target(x,y)}
+}
+canvas.onpointerdown=e=>{
+ if(!ready||held||e.button!==0)return;
+ const p=pointer(e),from=p.to;if(!items[from])return;
+ held={...p,from,type:items[from],id:e.pointerId,entered:performance.now()};
+ canvas.setPointerCapture(e.pointerId);paint()
+};
+canvas.onpointermove=e=>{
+ if(!held||held.id!==e.pointerId)return;
+ const p=pointer(e);if(held.to!==p.to)held.entered=performance.now();Object.assign(held,p);paint()
+};
+function end(e,cancel){
+ if(!held||e&&held.id!==e.pointerId)return;
+ const {id,from,type}=held,to=cancel?-1:pointer(e).to;
+ if(allowed(to)&&from!==to){
+  items[from]=null;items[to]=type;
+  msg.textContent=names[type]+(inTray(to)?' đã về khay.':isPlate(type)?' đã dựng đúng rãnh.':' đã úp đúng giá.')
+ }else msg.textContent='Đã trả '+names[type].toLowerCase()+' về vị trí cũ.';
+ held=null;if(canvas.hasPointerCapture(id))canvas.releasePointerCapture(id);paint()
+}
+canvas.onpointerup=e=>end(e,false);
+canvas.onlostpointercapture=canvas.onpointercancel=e=>end(e,true);
+window.onblur=()=>end(null,true);window.onkeydown=e=>{if(e.key==='Escape')end(null,true)};
+document.querySelector('#reset').onclick=reset;
+Promise.all(Object.entries(data).map(async ([id,src])=>{
+ const img=new Image();img.src=src;await img.decode();images[id]=img
+})).then(()=>{ready=true;reset()});
+</script></html>

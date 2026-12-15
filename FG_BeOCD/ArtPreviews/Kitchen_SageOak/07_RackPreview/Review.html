@@ -1,0 +1,28 @@
+<!doctype html><html lang="vi"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bếp gỗ sồi • Duyệt tủ bát và khay ăn</title>
+<style>
+*{box-sizing:border-box}body{background:#191820;color:#f6e8d0;margin:0;font:16px/1.45 system-ui,sans-serif}main{margin:auto;max-width:2000px;padding:20px 3%}header,nav,footer,section{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+small{color:#a7cbb1;letter-spacing:2px;font-weight:700}h1{font-size:24px;margin:3px 0 12px}button,a{font:inherit;padding:.55em .9em;border-radius:6px;border:1px solid #565260;color:#ffdfab;background:#282731;text-decoration:none;cursor:pointer}button[aria-pressed=true]{background:#ffcf87;color:#38262a;border-color:#ffcf87}button:hover,a:hover{border-color:#ffcf87}figure{border-radius:8px;overflow:auto;background:#292731;display:flex;margin:16px 0;min-height:10rem}img{display:block;max-width:100%;max-height:72vh;object-fit:contain;image-rendering:pixelated;margin:auto}figure.exact img{max-width:none;max-height:none}p{color:#d6c8bf;margin:5px 0}#desc{color:#f6e8d0}nav{gap:6px;justify-content:start}footer{font-size:14px}header{margin-bottom:6px}
+</style>
+<main>
+<header><div><small>BeOCD　/　BẾP GỖ SỒI</small><h1>Cận cảnh nội thất</h1></div><a href="RackTest.html">Thử kéo đồ vào giá ↗</a><nav id="type"></nav></header>
+<section><nav id="state"></nav><nav id="res"></nav></section>
+<figure><img id="pic" alt=""></figure>
+<footer><div><strong id="desc"></strong><p>← → đổi trạng thái · ↑ ↓ đổi mẫu · Bấm vào ảnh để xem đúng kích thước hoặc vừa khung.</p></div><a id="save" download>Tải PNG</a></footer>
+</main>
+<script>
+const get=id=>document.getElementById(id), values={type:0,state:2,res:0};
+const options={type:['Tủ bát đĩa','Ngăn kéo'],state:['Trống','Có đồ mẫu','Xếp đầy'],res:['1× · 1280 × 720','1920 × 1080']};
+const text=[['Giá bát hai bậc và 12 rãnh đĩa','2 bát · 2 cốc · 3 đĩa lớn · 2 đĩa nhỏ','6 bát · 4 cốc · 6 đĩa lớn · 6 đĩa nhỏ'],['Khay gỗ bốn ngăn, lót xanh rêu','2 thìa · 2 nĩa · 2 đôi đũa · 1 dao ăn','6 thìa · 6 nĩa · 6 đôi đũa · 3 dao ăn']];
+function show(){
+ const {type,state,res}=values;
+ const file=['Rack','Tray'][type]+'_'+['Empty','Sample','Full'][state]+'_'+['1x','1920x1080'][res]+'.png';
+ get('pic').src=file;get('pic').alt=options.type[type]+' · '+options.state[state];
+ get('save').href=file;get('desc').textContent=text[type][state];
+ for(let key in options)Array.from(get(key).children).forEach((b,i)=>b.setAttribute('aria-pressed',i===values[key]));
+}
+for(let key in options)options[key].forEach((label,i)=>{let b=document.createElement('button');b.textContent=label;b.onclick=()=>{values[key]=i;show()};get(key).appendChild(b)});
+document.querySelector('figure').onclick=e=>e.currentTarget.classList.toggle('exact');
+onkeydown=e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();if(e.key==='ArrowLeft'||e.key==='ArrowRight')values.state=(values.state+(e.key==='ArrowLeft'?2:1))%3;else values.type^=1;show()};show();
+</script></html>

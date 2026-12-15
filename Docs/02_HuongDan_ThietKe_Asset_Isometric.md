@@ -1,4 +1,4 @@
-# Mỹ thuật và kỹ thuật asset BeOCD · Warm Oak
+# Mỹ thuật và kỹ thuật asset BeOCD · Warm Oak và Mint & Warm Oak
 
 **Bản chốt ngày 14/12/2026** · [Scene phòng ngủ](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/Scenes/Bedroom_36_WarmOak_Demo.unity) · [Dữ liệu gốc](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/Layout.json) · [Ảnh và biên bản Play Mode](../FG_BeOCD/ArtPreviews/WarmOak36/VolumePlacement/PlayCheck.md)
 
@@ -6,13 +6,16 @@ BeOCD dùng **pixel art 2D đổ bóng phẳng (flat-shaded), chiếu song song 
 
 | Bạn đang làm gì? | Đọc trước |
 |---|---|
+| Chơi thử phòng tắm V3 hoặc dùng lại giỏ cho phòng khác | [Gom đồ và mở giỏ](../FG_BeOCD/ArtPreviews/Bathroom_MintOak/07_UnityV3/README.md) · [Giỏ dùng chung](#gio-v3) |
+| Chơi thử phòng tắm V2 | [Hướng dẫn bằng chuột và bàn phím](../FG_BeOCD/ArtPreviews/Bathroom_MintOak/05_UnityV2/README.md) · [Mục tiêu và hai tủ](#tam-tu) |
+| Vẽ hoặc sửa đồ phòng tắm | [Bố cục và asset](#phong-tam) · [Lưới và mặt đặt](#tam-luoi) · [Logic kéo thả](#tam-keo) · [Tra đủ 65 món](#tam-danh-muc) · [Kiểm thử](#tam-test) |
 | Vẽ một món mới, chọn màu và chất liệu | [Mẫu tham khảo](#mau) · [Nét vẽ](#net) · [Bảng màu](#mau-sac) |
 | Dựng phòng khác cùng phong cách | [Bố cục cả nhà](#bo-cuc) · [Tỷ lệ và lưới](#luoi) · [Đóng gói](#dong-goi) |
 | Căn vật vào bàn, kệ, tủ | [Đo đáy và tính va chạm](#hinh-hoc) · [Bảng mặt đỡ](#mat-do) · [Tra 36 món và ghế](#danh-muc) |
 | Sửa kéo thả, che khuất, cửa hoặc khay | [Thao tác và thứ tự vẽ](#tuong-tac) · [Cơ cấu chuyển động](#co-cau) |
 | Đưa thay đổi vào Unity | [Tệp cần sửa](#du-lieu) · [Nghiệm thu](#nghiem-thu) · [Chẩn đoán](#chan-doan) |
 
-**Phạm vi.** Bản đã chạy gồm 36 món nhỏ, một ghế xoay kéo riêng, cửa tủ ba lá, sáu ngăn kéo và một khay bàn phím hở. Mẫu hình ảnh bên dưới là bản Unity hiện hành. Tài liệu phân biệt bộ cận cảnh 26 món và các phòng dự kiến với phần đang chạy. Khi so với ảnh thử cũ, ưu tiên bộ `VolumePlacement`, `Layout.json` và mã cùng phiên bản.
+**Phạm vi.** Mục 1–7 dùng phòng ngủ Warm Oak làm mẫu cho phong cách chung và mô tả cơ cấu riêng của phòng ngủ. Mục 8 ghi thông số của phòng tắm Mint & Warm Oak V2. Mục 9 ghi thay đổi của V3 với giỏ gom đồ. Hai phòng cùng dùng lưới 128×64 nhưng có gốc tọa độ, bề mặt, điểm neo và cách mở tủ riêng.
 
 ![Phòng ngủ mẫu trong Unity sau khi xếp 36 món, tủ mở](../FG_BeOCD/ArtPreviews/WarmOak36/VolumePlacement/02_Open.png)
 
@@ -85,7 +88,7 @@ Mặt bằng theo [GDD, mục 7](01_GDD_BeOCD_Isometric.md). Số ô dưới đ�
 | Phòng ngủ 6×6 | Liền trục tủ áo → bàn → cửa sổ. Kệ sách chia hai khoang theo chiều ngang. Giường quay chân về lối vào. Giỏ nằm ngoài đường trượt. | Thảm xám ấm, chăn chàm, ánh đồng của đèn. [Góc ngủ](https://img.itch.zone/aW1hZ2UvMTg0NDkxNC8xMDgyNzUzNC5wbmc=/original/Sn5s1g.png) |
 | Phòng khách 7×5 | Kệ sách cao tựa vách, tủ TV thấp, sofa và bàn trà tạo cụm. Chừa góc thảm cho bàn tay người chơi tiếp cận đồ rơi. | Denim `#527294`, gạch `#A86246`, gỗ nâu của tủ mẫu. [Bố cục sofa](https://img.itch.zone/aW1hZ2UvMTg0NDkxNC8xMDgyNzUyOC5wbmc=/original/J5L4t7.png) |
 | Bếp 6×5 | Tủ lạnh ở đầu dãy, nối mặt bếp theo vách. Chia nhịp bằng bồn rửa và bếp nấu. Bát đĩa theo cụm, để trống vùng đặt đồ nóng. | Ngà `#EAECEE`, đá `#3E4044`, viền gỗ mật ong. [Tủ bếp](https://img.itch.zone/aW1nLzI1MDQ0MDExLnBuZw==/original/oiRRQG.png) · [Lớp tủ lạnh](https://img.itch.zone/aW1nLzI0MTE5Nzc3LnBuZw==/original/VwUv4t.png) |
-| Phòng tắm 4×5 | Kính tắm sát góc, lavabo dưới gương, khăn và chai cùng vùng sử dụng. Chừa vùng mở tủ dưới bồn và khoảng trống trên nền. | Gạch `#CBD6DF`, sứ `#EEF4F8`, kính `#7EA49A`. [Vòi sen và khăn](https://img.itch.zone/aW1nLzE1MTA0Mjk3LnBuZw==/original/WPNfvs.png) |
+| [Phòng tắm 4×5](#phong-tam) | Bồn tắm ở tiền cảnh, máy giặt và kệ bên trái, lavabo dưới gương và tủ giấy bên phải. Chừa khoảng sàn giữa phòng để đặt đồ. | Tường bạc hà `#ADD3CC` và `#98C2BB`, gạch kem `#F1EDDD` và `#DEDFD2`, gỗ sồi ấm. [Ảnh Unity](../FG_BeOCD/ArtPreviews/Bathroom_MintOak/05_UnityV2/01_Room.png) |
 | Hành lang 8×2 | Nối bốn phòng bằng một cốt sàn. Đường gỗ chạy liên tục, tập trung chi tiết ở ngưỡng cửa, chừa trục đi giữa. | Lấy ván sàn và màu cạnh đế từ `FLOOR_HALL` và `FLOOR_EDGES` của mẫu. |
 
 Khi dựng cả nhà, đặt hai tường cao ở biên sau. Vách trước và vách giáp hành lang là phần cắt thấp, có thể ẩn khi nhìn riêng một phòng. Kiểm tra một lần ở góc toàn nhà để đồ cao không che vùng thao tác phòng kế tiếp. Dùng chung một điểm gốc khi ghép sàn các phòng. Phần sàn gỗ nhô ra trước trong mẫu là đoạn nối hành lang.
@@ -539,3 +542,249 @@ if ($check.ExitCode -ne 0 -or !(Select-String -LiteralPath "$project\WarmOakChec
 **Giới hạn hiện tại.** Các khối hộp xấp xỉ hình dạng cong, lõm và vật có nhiều chân. Móc, tranh, ghế, khay và tủ có cách xử lý riêng. Demo chưa cho xếp chồng vật, xoay tự do hoặc lưu bố cục qua lần Play khác. Khi thiết kế món mới, thử cả một vị trí sát mép hợp lệ và một vị trí phải bị từ chối để phát hiện vùng cản quá rộng.
 
 Các gói 64 PPU, sheet nhân vật và manifest toàn nhà v3.1 vẫn có thông số riêng. Giữ nguyên những gói này khi bổ sung nội thất 128 PPU. Khi tạo phòng mới, tách thư mục theo phòng, lưu ảnh mẫu, thông số lưới, danh sách vật, các trạng thái và kết quả kiểm tra cùng phiên bản.
+
+<a id="phong-tam"></a>
+## 8. Phòng tắm Mint & Warm Oak V2
+
+[Chơi thử từng bước](../FG_BeOCD/ArtPreviews/Bathroom_MintOak/05_UnityV2/README.md) · [Scene Unity](../FG_BeOCD/Assets/_Game/Demos/BathroomV2/Scenes/Bathroom_V2_Demo.unity) · [Hình và pivot](../FG_BeOCD/Assets/_Game/Demos/BathroomV2/Manifest.json) · [Khối va chạm](../FG_BeOCD/Assets/_Game/Demos/BathroomV2/Layout.json) · [Danh mục](#tam-danh-muc) · [Kiểm thử](#tam-test)
+
+**Mở trong FG_BeOCD** bằng **Tools → BeOCD → Open Bathroom V2 → Play**. Bấm vào tab **Game**, nhặt đồ từ hai thùng vào khay sáu ô. Nhấn **M** để xếp mỹ phẩm, **L** để cất đồ vệ sinh. Giữ **Shift** khi nhặt món bị che. **Esc** hủy kéo, bỏ chọn hoặc về phòng. **R** đặt lại toàn bộ.
+
+![Phòng tắm khi bắt đầu với 40 món trong phòng, 25 món trong thùng và khay rỗng](../FG_BeOCD/ArtPreviews/Bathroom_MintOak/05_UnityV2/01_Room.png)
+
+### 8.1. Bố cục và quy cách vẽ
+
+Tham khảo cách [Pixel Salvaje bố trí phòng tắm](https://pixel-salvaje.itch.io/isometric-interiors) và giữ hướng sáng, viền gỗ, độ tương phản của [phòng ngủ Warm Oak](../FG_BeOCD/ArtPreviews/WarmOak36/VolumePlacement/02_Open.png). Dùng [bản dựng Mint & Warm Oak](../FG_BeOCD/ArtPreviews/Bathroom_MintOak/01_Concept/README.md) để tra màu, [ảnh lưới](../FG_BeOCD/ArtPreviews/Bathroom_MintOak/01_Concept/Bathroom_MintOak_Grid_2x.png) để đo mặt bằng và ảnh Unity để kiểm tra vùng tương tác.
+
+| Khu vực | Cách dựng | Cần nhìn thấy ở 1× |
+|---|---|---|
+| Tường trái | Cửa gỗ, thanh khăn, máy giặt, áo choàng, giỏ mây, kệ khăn và kệ chai lọ | Mép kệ phân tầng rõ. Khăn lộ nếp gấp, chai có cổ và nắp riêng. |
+| Tường phải | Tủ gương trên lavabo, bồn cầu sát tủ giấy | Giữ thoáng quanh vòi, mép mặt gỗ, tay nắm và khe cửa. Tủ lavabo cận cảnh có ống chữ U. |
+| Tiền cảnh | Bồn tắm, khay gỗ bắc ngang và ghế đẩu bên cạnh | Thành bồn che phần dưới của vật ở phía sau. Tách riêng lớp trước để người chơi vẫn nhặt được vật. |
+| Sàn | Gạch nhạt, thảm bạc hà, khoảng trống giữa hai vùng sử dụng | Mạch gạch là chi tiết trang trí. Khi căn đáy, bám theo trục U và V của lưới. |
+
+- **Nét và màu.** Pixel art 2D đổ bóng phẳng. Mặt trên sáng, mặt phải tối, nguồn sáng trên trái. Dùng viền màu theo vật liệu dày khoảng 1 px ở 1×. Tường bạc hà `#ADD3CC` và `#98C2BB`, ốp kem `#F1EDDD` và `#DEDFD2`. Lặp gỗ sồi ấm ở nẹp, cánh tủ, nắp bồn cầu, khay. Giữ mảng xanh ngọc, vàng, san hô và tím trên chai để tách nhóm khỏi nền.
+- **Đọc hình khi thu nhỏ.** Nhìn bóng dáng trước rồi mới thêm nhãn. Chai tẩy bồn cầu có cổ cong, nước lau sàn có quai, serum có ống nhỏ giọt. Chừa lỗ ở quai. Lược, găng và khăn đặt nằm theo trục sàn. Dùng cùng màu nắp, nhãn và thân giữa hai góc nhìn.
+- **Tỷ lệ.** Lấy kích thước phần hình ở 1× làm mốc. Sữa dưỡng và nước rửa tay cùng 18×32 px. Bình xịt lavabo 18×32 px, bình xịt kính 17×32 px. Vẽ riêng góc nhìn trên xuống cho phòng và chính diện cho tủ. Giữ nguyên hình, tỷ lệ và pivot giữa sàn và mọi mặt đặt ngoài phòng.
+- **Nhập sprite.** PNG RGBA, đệm trong suốt 2 px mỗi cạnh. Unity dùng Sprite Single, Full Rect, 128 PPU, Point, Uncompressed, Clamp, sRGB, giữ kích thước NPOT, tắt mipmap và bật Read/Write để đọc alpha khi nhặt. `sizePx` gồm đệm, `artSizePx` là phần hình. `pivotPx` đo từ góc dưới trái PNG. Chọn tâm điểm tì cho đồ đứng và điểm móc cho đồ treo. Thông số từng món ở [bảng tra](#tam-danh-muc).
+
+[Ảnh nguồn bộ đầu](../FG_BeOCD/ArtPreviews/Bathroom_MintOak/02_Assets/Source/Prompts.md) · [Hình cận cảnh V2](../FG_BeOCD/ArtPreviews/Bathroom_MintOak/04_V2/Source/Prompts.md) · [Nguồn 25 sprite isometric](../FG_BeOCD/ArtPreviews/Bathroom_MintOak/06_Isometric25/Source/Prompt.md) · [So 25 món ở 4×](../FG_BeOCD/ArtPreviews/Bathroom_MintOak/06_Isometric25/Sprites_4x.png)
+
+### 8.2. Cấu trúc dữ liệu và tài nguyên
+
+**65 món độc lập** gồm 40 món đã có trong phòng và 25 món nằm trong hai thùng. Ba trong số 40 món đã có hình cận cảnh. Như vậy 28 món có hai cách hiển thị và 37 món chỉ dùng ngoài phòng. Có **93 sprite vật dụng** cùng 6 ảnh dựng cảnh, tổng cộng 99 PNG tại [Sprites](../FG_BeOCD/Assets/_Game/Demos/BathroomV2/Sprites).
+
+| Tệp hoặc thư mục | Vai trò trong bản đang chạy |
+|---|---|
+| [Room](../FG_BeOCD/Assets/_Game/Demos/BathroomV2/Sprites/Room) | 65 hình `BTH_01` đến `BTH_65`. Tên tệp bắt đầu bằng mã rồi đến dấu gạch dưới và tên tiếng Anh. |
+| [Mirror](../FG_BeOCD/Assets/_Game/Demos/BathroomV2/Sprites/Mirror) và [Vanity](../FG_BeOCD/Assets/_Game/Demos/BathroomV2/Sprites/Vanity) | 16 hình `BT_` và 12 hình `CL_` cho tủ và khay. Thùng hiển thị bản thu nhỏ 60% của hình cận cảnh. |
+| [Fixtures](../FG_BeOCD/Assets/_Game/Demos/BathroomV2/Sprites/Fixtures) | Nền `Room_Back`, thành bồn `Tub_Front`, hai hình `Mirror_Open`, `Vanity_Open` cùng 1280×720. Hai hình bổ sung là tủ giấy `FIX_1_Wall` và thùng `FIX_2_Box`. |
+| [Manifest.json](../FG_BeOCD/Assets/_Game/Demos/BathroomV2/Manifest.json) | Mỗi hình có `id`, đường dẫn, kích thước, pivot và `entity`. Trình dựng ghép hai góc nhìn theo `entity`. Ví dụ `BT_01` và `BTH_23` cùng đại diện cho một hũ kem. |
+| [Layout.json](../FG_BeOCD/Assets/_Game/Demos/BathroomV2/Layout.json) | `models` theo thứ tự số của `BTH_`. `cartons` quy định mã và thứ tự ô cố định. `samples[2]` là bố cục khi bấm **Xem bản đã xếp**. |
+| [BathGrid.cs](../FG_BeOCD/Assets/_Game/Demos/BathroomV2/BathGrid.cs) | Hệ trục, bề mặt, vùng cấm, khối vật, chuyển động cùng mặt đỡ, khay và điều kiện đặt vào kệ. |
+| [BathroomV2.cs](../FG_BeOCD/Assets/_Game/Demos/BathroomV2/BathroomV2.cs) và [BathCanvas.cs](../FG_BeOCD/Assets/_Game/Demos/BathroomV2/BathCanvas.cs) | Đọc chuột và phím, đổi chế độ xem, kiểm tra điểm ảnh, vẽ lớp ảnh, viền báo và cập nhật trạng thái. |
+| [BathroomV2Scene.cs](../FG_BeOCD/Assets/_Game/Demos/BathroomV2/Editor/BathroomV2Scene.cs) | Nhập sprite, ghép hình vào 65 phần tử, dựng camera và ảnh xem trước, ghi scene. Menu **Open Bathroom V2** mở scene đã dựng. |
+
+Các thư mục `01_Concept` đến `04_V2` lưu các bước phát triển trước đây. Khi chỉnh bản Unity, lấy dữ liệu trong [Demos/BathroomV2](../FG_BeOCD/Assets/_Game/Demos/BathroomV2) làm gốc. Bản HTML và scene BathroomMintOak cũ có phạm vi khác.
+
+<a id="tam-luoi"></a>
+### 8.3. Lưới phòng, điểm tựa và mặt đặt
+
+Ảnh gốc 1280×720 px dùng gốc trên trái, X sang phải và Y xuống dưới. Sàn 4×5 ô, mỗi ô hình thoi 128×64 px. Góc sau nằm ở (672, 318). Tăng U một ô tương ứng (+64, +32) px, tăng V một ô tương ứng (−64, +32) px. Cao độ Z tăng theo hướng lên. Mỗi bước nhỏ dọc một trục là 4 đơn vị, chiếu được (±4, +2) px, tạo ô con 8×4 px.
+
+```text
+x = 672 + u − v
+y = 318 + (u + v) / 2 − z
+u = Snap4(y − 318 + z + (x − 672) / 2)
+v = Snap4(y − 318 + z − (x − 672) / 2)
+```
+
+`Snap4` làm tròn đến bội số 4 gần nhất. Khi vẽ, `BathroomV2.Shift` đưa phòng lên 38 px để chừa chỗ cho khay. Khi đọc chuột, cộng lại 38 px trước khi đổi trục. Ví dụ chai rửa tay `BTH_04` bắt đầu tại (80, 36, 80) trên lavabo. Tâm đáy chiếu ra (716, 296), xuất hiện ở (716, 258) trong Game. PNG 22×36 với pivot (11, 5) có góc trên trái ở (705, 227). Đây là phép kiểm tra nhanh khi hình và viền đáy bị tách nhau.
+
+**Mỗi dòng mô hình** có dạng `[a, b, h, zone, u, v, allowed]`. Hai nửa cạnh đáy là a và b, chiều cao là h. `zone, u, v` là điểm bắt đầu. `allowed` liệt kê các mặt được phép, sàn tự được thêm. Ví dụ đáy chai trên rộng 14×14, cao 27. Đáy chiếm U từ 73 đến 87 và V từ 29 đến 43. Đo các số này trong hệ trục của phòng, tách riêng khỏi chiều rộng và cao của PNG.
+
+| Mặt trong mã | Khoảng U | Khoảng V | Z | Quy tắc riêng |
+|---|---|---|---|---|
+| Floor | 0–256 | 0–320 | 0 | Trừ diện tích máy giặt, tủ lavabo, bồn cầu và bồn tắm. |
+| Washer | 5–59 | 66–128 | 89 | Kiểm tra chiều cao dưới hai vùng kệ nhô ra. |
+| Basin | 68–170 | 8–50 | 80 | Loại lòng chậu và chân vòi. |
+| Top / Lower | 0–21 | 74–149 / 10–72 | 171 / 112 | Kệ mở phía tường, độc lập với hai tủ cận cảnh. |
+| Extra | 0–18 | 72–136 | 135 | Kệ khăn. |
+| Tank | 208–241 | 10–31 | 64 | Mặt két bồn cầu. |
+| Rail / Side | 5–11 / 173–179 | 267–307 / 15–41 | 120 / 64 | Hai thanh treo khăn. |
+| Hook / Wall | 0–8 / 24–56 | 138–174 / 0–8 | 170 / 119 | Móc áo và móc gạt nước. |
+| Water | 52–232 | 232–272 | 32 | Kiểm tra thêm từng hàng V theo đường cong mặt nước cho vịt. |
+| Rim | 65–211 | 222–298 | 46 | Vùng đặt khay gỗ bắc qua bồn. |
+| Tray | U khay ±10 | V khay ±36 | Z khay +5 | Mặt gỗ di chuyển cùng `BTH_02`. |
+| Seat | U ghế ±13 | V ghế ±13 | Z ghế +24 | Mặt ghế di chuyển cùng `BTH_28`. |
+| Paper | 196–232 | 0–16 | 131 | Hai cuộn đơn dùng điểm (204, 8) và (224, 8). |
+| Reserve | 200–232 | 4–28 | 163 | Bộ ba cuộn tại (216, 16). Mở cánh gỗ trước khi lấy hoặc đặt. |
+
+Các biên trong bảng giới hạn **toàn bộ đáy**. Tâm hợp lệ cách biên ít nhất a và b theo hai trục. Hai vùng giấy dùng tọa độ ảnh riêng trong `Spot.Pixel` để khớp ngăn gỗ. Muốn đổi hình tủ giấy, kiểm tra cả tọa độ đó, ngưỡng chọn hai cuộn, vùng bấm `PaperDoor` và nét cánh mở trong `DrawRoom`.
+
+<a id="tam-keo"></a>
+### 8.4. Từ khi bấm chuột đến khi thả
+
+| Bước | Cách demo xử lý |
+|---|---|
+| Chọn | `Pick` duyệt từ lớp trước về sau. Ngoài phòng, bỏ qua điểm ảnh có alpha dưới 64/255 và phần bị thành bồn che. **Shift** khi nhấn cho phép tìm lớp phía sau. Thảm không giành lượt chọn khi đã tìm thấy món khác. |
+| Phân biệt bấm và kéo | Độ dịch tính theo ảnh 1×. Đạt 3 px thì bắt đầu kéo. Với đồ ngoài phòng, lưu khoảng cách từ điểm nhấn tới pivot để hình không nhảy. Kéo từ khay vào phòng dùng chuột làm điểm đặt. |
+| Chọn đích | `Destination` ưu tiên vùng khay chung. Trong cận cảnh, chọn hàng và tọa độ X. Ở phòng, có thể trả món trong khay về thùng gốc. Các điểm còn lại chuyển cho `BathGrid.Resolve`. |
+| Căn đáy | Thử các mặt được phép, đổi về U/V theo Z từng mặt, làm tròn lưới rồi giới hạn tâm theo đáy. Mặt thường bắt trong bán kính 8 px. Móc, thanh, hai mép bồn và ngăn giấy bắt trong 18 px. Ưu tiên điểm gần, có lợi thế nhỏ cho mặt cao. Sàn là phương án cuối. |
+| Kiểm tra | `Fits` kiểm tra loại mặt, cao độ, lưới, biên và vật cản cố định. `Check` kiểm tra các món đang ở trong phòng. Nếu điểm đã chọn vướng, giữ viền đỏ ở đó để người chơi tự dịch chuyển. |
+| Xem trước | Hình thoi xanh là đáy đặt được, đỏ là đích bị từ chối. Món đang cầm và đồ nó chở được đưa lên trước. Vị trí gốc còn nguyên đến khi thả. |
+| Thả và hủy | `Apply` chỉ ghi đích hợp lệ. `Commit` kiểm tra lại trước khi đổi vị trí. Thả sai, bấm Esc, mất tiêu điểm lúc đang kéo hoặc nhả chuột ngoài vùng camera sẽ giữ vị trí cũ. |
+
+**Kiểm tra chồng lấn.** Hai đáy phải giao nhau trên cả U và V, đồng thời hai khoảng chiều cao phải giao nhau. Vật đứng chiếm từ Z đến Z+h. Đồ treo ở Rail, Side, Hook hoặc Wall chiếm từ Z−h đến Z. Hai cạnh vừa chạm được phép đặt. Bóng, lề PNG và phần hình che nhau không chiếm thêm thể tích. Khi chuyển đồ treo xuống sàn, điểm neo hình được nâng lên h−3 px so với tâm đáy. Thảm bỏ qua va chạm với vật di động, vẫn phải lọt vào vùng sàn hợp lệ.
+
+**Mặt đỡ di động.** Ghế và khay gỗ mang theo đồ trên Seat và Tray. `Follow` tính độ dịch U, V, Z của từng món theo vật đỡ. Nếu một món trên mặt đỡ vướng vật khác, cả nhóm giữ nguyên vị trí. Khay chung sáu ô là giao diện riêng. Chỉ khay gỗ và ghế có cơ chế chở đồ trong phòng.
+
+**Thứ tự vẽ.** Thảm ở lớp 1, đồ thường dùng `100 + u + v + z`. Thành bồn phân cách ở 1400. Rim và Water ở 2000, đồ trên Tray và Seat ở 3000. Khi kéo, vật đỡ ở 4000, vật đi cùng ở 4001. Nếu hũ nhỏ bị che kín, bấm ô **Trong phòng** để hiện khung vàng trong khoảng 2,4 giây, giữ Shift và nhặt tại khung.
+
+<a id="tam-tu"></a>
+### 8.5. Hai thùng, khay chung, tủ và cách tính 28/28
+
+Hai thùng có **16 và 12 ô** trộn cả hai nhóm theo thứ tự `cartons`. Ban đầu 25 ô có đồ, 3 ô chỉ tới hũ kem trên kệ, cốc bàn chải trên lavabo và bình xịt kính trên sàn. Số còn lại bên thùng tính cả các món cận cảnh đang ở ngoài phòng. Mỗi món có duy nhất một trạng thái lưu trữ.
+
+| `row[i]` | Vị trí | Dữ liệu dùng để đặt |
+|---|---|---|
+| −2 | Trong phòng | `spots[i]` gồm mặt, U, V và Z. |
+| −1 | Trong thùng | Ô gốc theo mã trong `cartons`. |
+| 0 | Khay chung | `slot[i]` là chỉ số 0–5. Tâm các ô cách nhau 110 px từ X=365. |
+| 1 và 2 | Tủ gương | `slot[i]` là X. Mặt kệ trên Y=260 và dưới Y=413. |
+| 3 và 4 | Tủ lavabo | `slot[i]` là X. Mặt kệ trên Y=239 và dưới Y=413. |
+
+1. **Nhặt.** Bấm món trong thùng, trên kệ cận cảnh hoặc món ngoài phòng có hình cận cảnh sẽ đưa vào ô trống đầu tiên. Kéo vào một ô khay đã có đồ từ ngoài khay sẽ chọn ô trống khác. Kéo giữa hai ô trong khay sẽ hoán đổi. Món thứ bảy phải đợi.
+2. **Cất.** Mở tủ rồi kéo từ khay lên kệ, hoặc chọn món trong khay và bấm chỗ trống. Đổi tủ vẫn giữ khay. Muốn chuyển món từ tủ gương sang tủ lavabo, lấy xuống khay trước. Muốn đặt ngoài phòng, bấm **Về phòng** rồi kéo từ khay tới mặt đỡ.
+3. **Căn kệ.** X bắt theo bước 4 px. Chiều rộng W và chiều cao H dùng hình cận cảnh trừ 4 px đệm tổng cộng trên mỗi trục. Mép trái bằng X trừ phần nguyên của W/2, mép phải bằng mép trái cộng W. Hai mép phải nằm trong 370–910. Kệ trên lavabo cho phép H tối đa 108 px và chừa khoảng X từ 600 đến 688 cho ống. Ba kệ khác cho phép tới 132 px. Hai món cùng hàng không được lấn nhau.
+4. **Ví dụ.** Bàn chải chà sàn rộng 67 px tại X=560 chiếm 527–594, nằm bên trái ống. Tại X=568, mép phải 602 lấn ống 2 px nên bị từ chối. Chuyển xuống hàng 4 sẽ hết giới hạn ống, nhưng vẫn cần khoảng trống.
+5. **Kiểm tra.** Cho phép đặt nhầm tủ nếu vừa chỗ. `Correct` chỉ tính nhóm `BT_` ở hàng 1–2 và `CL_` ở hàng 3–4. Người chơi tự chọn tầng và vị trí. Nút **Kiểm tra** ưu tiên nhắc giấy dự phòng sai chỗ, sau đó mở tủ có đồ nhầm và đánh dấu đỏ. Cuối cùng báo số món còn thiếu hoặc đã đủ 28. Điểm này chỉ đo phần phân loại trong hai tủ.
+6. **Giấy dự phòng.** Cất bộ ba cuộn vào khoang gỗ đóng mở phía trên bồn cầu. Hai cuộn đơn có thể nằm trên két hoặc trong ngăn mở. Giấy trên giá dùng hằng ngày thuộc ảnh nền. Ba món dự phòng được kiểm tra riêng, nên vẫn có thể nhận nhắc nhở ở 28/28.
+7. **Đặt lại.** Đóng rồi mở lại tủ trong cùng phiên vẫn giữ đồ. **Khui lại** hoặc **R** trở về trạng thái ban đầu. **Xem bản đã xếp** thay toàn bộ bố cục bằng mẫu. Dừng Play sẽ mất tiến trình.
+
+[Tủ gương](../FG_BeOCD/ArtPreviews/Bathroom_MintOak/05_UnityV2/05_Mirror.png) · [Tủ lavabo và ống](../FG_BeOCD/ArtPreviews/Bathroom_MintOak/05_UnityV2/06_Vanity.png) · [Khoang giấy](../FG_BeOCD/ArtPreviews/Bathroom_MintOak/05_UnityV2/02_Reserve.png) · [Khay đầy](../FG_BeOCD/ArtPreviews/Bathroom_MintOak/05_UnityV2/04_Tray.png)
+
+<a id="tam-danh-muc"></a>
+### 8.6. Bảng tra 65 món ngoài phòng và 28 hình cận cảnh
+
+Hình ghi rộng × cao ở 1×, bỏ đệm. Pivot ngoài phòng ghi X,Y từ dưới trái PNG có đệm. Khối U×V×H đã nhân đôi hai nửa cạnh đáy. Cột ban đầu ghi tên mặt và tâm U,V hoặc thùng chứa. Tất cả đều được thử đặt trên sàn. Cột mặt ngoài sàn liệt kê các lựa chọn bổ sung. Cột cuối dùng mã cận cảnh, kích thước phần hình và hàng/X trong **Xem bản đã xếp**. Đây là một cách xếp hợp lệ, người chơi được đổi chỗ.
+
+#### 40 món có sẵn trong phòng
+
+| Mã và món | Hình · pivot | Khối U×V×H | Ban đầu | Mặt ngoài sàn | Cận cảnh · hình · hàng/X mẫu |
+|---|---|---|---|---|---|
+| BTH_01 · Vịt cao su | 24×20 · 14,5 | 16×16×15 | Water 88,256 | Water, Washer, Basin, Top, Lower, Tray, Seat | — |
+| BTH_02 · Khay gỗ bắc bồn | 98×52 · 51,27 | 22×76×5 | Rim 148,260 | Rim | — |
+| BTH_03 · Đĩa xà phòng | 24×15 · 14,7 | 10×16×8 | Tray 148,256 | Washer, Basin, Top, Lower, Tray, Seat | — |
+| BTH_04 · Nước rửa tay | 18×32 · 11,5 | 14×14×27 | Basin 80,36 | Washer, Basin, Top, Lower, Tray, Seat | — |
+| BTH_05 · Cốc bàn chải | 17×35 · 10,5 | 12×12×30 | Basin 100,36 | Washer, Basin, Top, Lower, Tray, Seat | BT_05 · 40×76 · 2/404 |
+| BTH_06 · Dầu tắm | 17×33 · 10,5 | 12×12×28 | Top 12,104 | Washer, Basin, Top, Lower, Tray, Seat | — |
+| BTH_07 · Dầu gội | 15×31 · 9,5 | 12×12×26 | Lower 12,36 | Washer, Basin, Top, Lower, Tray, Seat | — |
+| BTH_08 · Dầu xả | 14×22 · 9,5 | 12×12×17 | Lower 12,20 | Washer, Basin, Top, Lower, Tray, Seat | — |
+| BTH_09 · Chồng khăn san hô | 40×31 · 22,10 | 18×28×21 | Top 12,132 | Washer, Top, Lower | — |
+| BTH_10 · Chồng khăn kem | 42×27 · 23,10 | 18×28×17 | Washer 48,84 | Washer, Top, Lower | — |
+| BTH_11 · Khăn xanh treo | 23×40 · 13,35 | 6×22×34 | Rail 8,296 | Rail, Side | — |
+| BTH_12 · Khăn vàng treo | 17×30 · 10,27 | 6×16×26 | Rail 8,276 | Rail, Side | — |
+| BTH_13 · Giấy vệ sinh | 16×18 · 10,5 | 12×12×13 | Tank 216,20 | Tank, Washer, Top, Lower, Seat, Paper | — |
+| BTH_14 · Giấy in hoa | 16×18 · 10,5 | 12×12×13 | Tank 232,20 | Tank, Washer, Top, Lower, Seat, Paper | — |
+| BTH_15 · Bộ ba cuộn giấy | 34×32 · 19,8 | 24×20×24 | Reserve 216,16 | Washer, Seat, Reserve | — |
+| BTH_16 · Khăn treo lavabo | 21×40 · 12,36 | 6×20×35 | Side 176,28 | Rail, Side | — |
+| BTH_17 · Nước giặt | 23×32 · 13,6 | 18×16×26 | Washer 28,112 | Washer | — |
+| BTH_18 · Nước xả vải | 15×28 · 9,5 | 12×12×23 | Washer 32,92 | Washer | — |
+| BTH_19 · Bình xịt vệ sinh | 17×32 · 10,5 | 14×12×28 | Floor 104,144 | Washer | CL_03 · 51×98 · 4/596 |
+| BTH_20 · Cọ bồn cầu | 19×45 · 11,6 | 14×14×39 | Floor 248,12 | — | — |
+| BTH_21 · Máy sấy tóc | 35×29 · 19,8 | 24×20×20 | Seat 216,164 | Washer, Basin, Seat | — |
+| BTH_22 · Bàn chải tóc | 28×18 · 16,9 | 10×20×9 | Basin 164,28 | Washer, Basin, Top, Lower, Seat | — |
+| BTH_23 · Hũ kem dưỡng | 16×14 · 10,5 | 12×12×10 | Top 12,88 | Washer, Basin, Top, Lower, Tray, Seat | BT_01 · 46×48 · 1/404 |
+| BTH_24 · Túi cá nhân | 35×25 · 19,8 | 16×22×17 | Lower 8,60 | Washer, Basin, Top, Lower, Seat | — |
+| BTH_25 · Chậu trầu bà | 60×63 · 32,15 | 32×30×53 | Floor 20,284 | Washer | — |
+| BTH_26 · Giỏ đồ giặt | 56×64 · 30,12 | 40×40×53 | Floor 40,156 | — | — |
+| BTH_27 · Thùng rác | 27×45 · 15,8 | 20×20×39 | Floor 232,108 | — | — |
+| BTH_28 · Ghế đẩu | 55×47 · 29,16 | 30×30×24 | Floor 216,164 | — | — |
+| BTH_29 · Thảm chân | 152×77 · 78,42 | 104×56×1 | Floor 132,164 | — | — |
+| BTH_30 · Dép đi tắm | 41×26 · 22,12 | 20×24×7 | Floor 92,116 | — | — |
+| BTH_31 · Áo choàng tắm | 45×88 · 24,83 | 8×36×84 | Hook 4,156 | Hook | — |
+| BTH_32 · Khăn cuộn xanh | 33×22 · 18,8 | 16×20×14 | Extra 8,124 | Extra, Washer | — |
+| BTH_33 · Khăn cuộn hồng | 33×22 · 18,8 | 16×20×14 | Extra 8,100 | Extra, Washer | — |
+| BTH_34 · Khăn mặt vàng | 26×14 · 15,7 | 14×16×6 | Extra 8,80 | Extra, Washer | — |
+| BTH_35 · Khăn mặt lam | 26×14 · 15,7 | 14×16×6 | Washer 48,116 | Extra, Washer | — |
+| BTH_36 · Cây gạt nước | 36×32 · 20,30 | 32×8×32 | Wall 40,4 | Wall | — |
+| BTH_37 · Chậu nhựa | 48×32 · 26,10 | 30×30×22 | Floor 180,96 | — | — |
+| BTH_38 · Giỏ đựng đồ tắm | 40×35 · 22,10 | 24×24×26 | Floor 80,160 | Washer | — |
+| BTH_39 · Hộp khăn giấy | 32×27 · 18,8 | 16×20×20 | Floor 124,76 | Tank, Washer | — |
+| BTH_40 · Cân sức khỏe | 48×29 · 26,14 | 30×30×6 | Floor 148,124 | — | — |
+
+#### 14 món chăm sóc cá nhân trong thùng
+
+| Mã và món | Hình · pivot | Khối U×V×H | Ban đầu | Mặt ngoài sàn | Cận cảnh · hình · hàng/X mẫu |
+|---|---|---|---|---|---|
+| BTH_41 · Serum | 12×23 · 8,4 | 10×10×19 | Thùng 1 | Washer, Basin, Top, Lower | BT_02 · 30×64 · 1/472 |
+| BTH_42 · Nước cân bằng | 15×29 · 9,5 | 10×12×24 | Thùng 2 | Washer, Basin, Top, Lower | BT_03 · 38×80 · 1/536 |
+| BTH_43 · Sữa dưỡng | 18×32 · 11,5 | 14×14×27 | Thùng 1 | Washer, Basin, Top, Lower | BT_04 · 48×96 · 1/608 |
+| BTH_44 · Kem đánh răng | 12×23 · 8,4 | 6×10×20 | Thùng 1 | Washer, Basin, Top, Lower | BT_06 · 32×62 · 2/472 |
+| BTH_45 · Chỉ nha khoa | 13×14 · 8,5 | 8×10×10 | Thùng 1 | Washer, Basin, Top, Lower | BT_07 · 32×34 · 2/536 |
+| BTH_46 · Hũ tăm bông | 16×20 · 10,5 | 12×12×15 | Thùng 1 | Washer, Basin, Top, Lower | BT_08 · 43×54 · 2/608 |
+| BTH_47 · Lược bỏ túi | 26×15 · 15,9 | 8×20×2 | Thùng 2 | Washer, Basin, Top, Lower | BT_09 · 27×66 · 2/676 |
+| BTH_48 · Son dưỡng | 8×16 · 6,3 | 6×6×14 | Thùng 2 | Washer, Basin, Top, Lower | BT_10 · 18×42 · 1/880 |
+| BTH_49 · Kem chống nắng | 13×25 · 8,4 | 6×10×22 | Thùng 1 | Washer, Basin, Top, Lower | BT_11 · 34×66 · 1/676 |
+| BTH_50 · Nước tẩy trang | 15×27 · 9,5 | 12×12×22 | Thùng 1 | Washer, Basin, Top, Lower | BT_12 · 36×74 · 1/748 |
+| BTH_51 · Nước hoa | 16×19 · 10,5 | 12×12×14 | Thùng 2 | Washer, Basin, Top, Lower | BT_13 · 42×52 · 1/816 |
+| BTH_52 · Hộp bông tẩy trang | 17×17 · 10,5 | 12×12×12 | Thùng 1 | Washer, Basin, Top, Lower | BT_14 · 45×48 · 2/748 |
+| BTH_53 · Nước súc miệng | 17×30 · 10,5 | 10×14×25 | Thùng 2 | Washer, Basin, Top, Lower | BT_15 · 44×82 · 2/816 |
+| BTH_54 · Sữa rửa mặt | 14×23 · 9,4 | 6×10×20 | Thùng 2 | Washer, Basin, Top, Lower | BT_16 · 38×64 · 2/880 |
+
+#### 11 dụng cụ vệ sinh trong thùng
+
+| Mã và món | Hình · pivot | Khối U×V×H | Ban đầu | Mặt ngoài sàn | Cận cảnh · hình · hàng/X mẫu |
+|---|---|---|---|---|---|
+| BTH_55 · Gel tẩy bồn cầu | 18×36 · 11,5 | 14×14×31 | Thùng 1 | Washer | CL_01 · 48×104 · 4/416 |
+| BTH_56 · Nước tẩy | 23×35 · 13,6 | 18×16×29 | Thùng 1 | Washer | CL_02 · 62×102 · 4/504 |
+| BTH_57 · Nước lau sàn | 24×35 · 14,6 | 18×16×29 | Thùng 2 | Washer | CL_04 · 68×100 · 4/688 |
+| BTH_58 · Bình xịt lavabo | 18×32 · 11,5 | 14×12×28 | Thùng 2 | Washer | CL_05 · 54×94 · 4/780 |
+| BTH_59 · Chai tẩy cặn | 15×30 · 9,5 | 10×12×25 | Thùng 2 | Washer | CL_06 · 40×86 · 4/864 |
+| BTH_60 · Găng tay cao su | 28×21 · 16,11 | 14×22×5 | Thùng 1 | Washer | CL_07 · 65×76 · 3/412 |
+| BTH_61 · Bọt biển | 21×16 · 12,7 | 10×12×6 | Thùng 1 | Washer | CL_08 · 55×30 · 3/488 |
+| BTH_62 · Bàn chải chà sàn | 27×22 · 15,8 | 10×18×10 | Thùng 1 | Washer | CL_09 · 67×42 · 3/560 |
+| BTH_63 · Khăn lau | 26×18 · 15,8 | 14×16×6 | Thùng 2 | Washer | CL_10 · 63×35 · 3/724 |
+| BTH_64 · Cuộn túi rác | 23×16 · 13,7 | 10×16×7 | Thùng 1 | Washer | CL_11 · 57×30 · 3/796 |
+| BTH_65 · Hộp viên vệ sinh | 22×19 · 13,7 | 10×14×9 | Thùng 2 | Washer | CL_12 · 58×43 · 3/872 |
+
+<a id="tam-test"></a>
+### 8.7. Khi thay hình hoặc sửa logic
+
+1. **Thay hình cùng kích thước.** Giữ đường dẫn và tệp `.meta` để giữ GUID. Đo điểm tì trên nền ở 1×. So điểm tì với hình thoi lúc kéo và khi thả. Nếu thay kích thước hoặc pivot, sửa cả dữ liệu ảnh và thông số nhập trong Unity.
+2. **Đổi hình dạng.** Kiểm tra lại `a, b, h` trong `models` và vùng được phép. Đổi ảnh kệ thì kiểm tra `Surface`, `Fits`, `ShelfError`, `Level` và vùng bấm. Các giá trị thực thi có phần nằm trong C#, sửa riêng JSON có thể chưa đủ.
+3. **Thêm mã mới.** Bản V2 cố định 65 vật, 93 hình, 40 món khởi tạo ngoài phòng và 28 món cần phân loại. Trước khi tăng số lượng, đồng bộ `Count`, mảng trong trình dựng, thứ tự `BTH_`, chỉ số cha con, `cartons`, bố cục thùng, `samples[2]`, bộ đếm và các điều kiện kiểm thử. Một ảnh của món đã có cần dùng đúng `entity` cũ.
+4. **Dựng và chạy thử.** Lệnh dựng `BeOCD.BathV2.BathroomV2Scene.Build` ghi lại scene trong Unity batch mode. Dùng bản sao dự án khi dựng thử. Chạy [BathV2PlayCheck](../FG_BeOCD/Assets/_Game/Demos/BathroomV2/Editor/BathV2PlayCheck.cs) theo [hướng dẫn Play Mode](../FG_BeOCD/ArtPreviews/Bathroom_MintOak/05_UnityV2/README.md). Giữ kết xuất ảnh để so trước và sau.
+5. **Nghiệm thu.** Kiểm tra một vị trí sát mép hợp lệ và một vị trí vượt mép, một lần kéo bị chặn, một lần hủy, một món sau thành bồn, một mặt đỡ chở đồ và khay sáu ô đầy. Kiểm tra đồ qua lại giữa hai góc nhìn giữ đúng mã và chỉ xuất hiện ở một nơi.
+
+**Mốc kiểm thử đã lưu.** [Log Unity](../FG_BeOCD/ArtPreviews/Bathroom_MintOak/06_Isometric25/PlayMode-results.txt) ghi 93 hình vật dụng, 780 cặp lúc mở phòng, 149.851 điểm đặt thỏa điều kiện hình học và 17.584 phép thử kệ. Đã kéo trả 40 món, đưa 28 món qua khay và tủ, kiểm tra riêng 25 hình mới và [đặt đủ 65 món đồng thời](../FG_BeOCD/ArtPreviews/Bathroom_MintOak/06_Isometric25/09_Isometric25.png). Ảnh cuối là tình huống kiểm thử. Khi mở scene bình thường, 25 món vẫn nằm trong thùng.
+
+**Giới hạn.** Đáy chữ nhật và chiều cao là xấp xỉ. Chai có quai và đồ cong vẫn chiếm một khối bao. Tủ gương và lavabo mở thành giao diện cận cảnh. Demo chưa lưu qua phiên, chưa xoay tự do hoặc cho chồng tùy ý các món lên nhau.
+
+<a id="gio-v3"></a>
+## 9. Bathroom V3 và giỏ đồ dùng chung
+
+[Chơi thử V3](../FG_BeOCD/ArtPreviews/Bathroom_MintOak/07_UnityV3/README.md) · [Scene riêng](../FG_BeOCD/Assets/_Game/Demos/BathroomV3/Scenes/Bathroom_V3_Demo.unity) · [Ảnh mở đầu](../FG_BeOCD/ArtPreviews/Bathroom_MintOak/07_UnityV3/01_Room.png)
+
+V3 bắt đầu với **65 món cùng nằm trong phòng**, kể cả bộ giấy ở khoang kín. Giữ 40 vị trí cũ. Với 25 dòng có vị trí ban đầu là thùng trong [bảng tra V2](#tam-danh-muc), thay bằng mặt và tọa độ U,V từ `scatter` trong [RoomSetup.json](../FG_BeOCD/Assets/_Game/Demos/BathroomV3/RoomSetup.json). Cả 25 vị trí đều đi qua kiểm tra biên và va chạm khi nạp. Hai bảng thùng được bỏ. V3 dùng chung `BathGrid`, `BathCanvas`, dữ liệu nền và một phần hình của V2. Giữ thư mục BathroomV2 khi di chuyển demo.
+
+**Tỷ lệ V3 hiện hành.** Dùng [bảng 65 món đã hiệu chỉnh và nguồn kích thước thực tế](../FG_BeOCD/ArtPreviews/Bathroom_MintOak/08_RealScale/README.md). Mặt máy giặt Z=89 tương ứng khoảng 84,5 cm. Can nước giặt 5 lít có đáy 22×14, cao 37, hình 32×45 px. Trường `roomScale` ghi kích thước hình, pivot và khối va chạm riêng cho 39 món ngoài phòng. Hình chính diện trong tủ giữ tỷ lệ cận cảnh.
+
+### 9.1. Quy tắc sử dụng
+
+- Mặc định kéo để di chuyển. Bấm **G** để hiện giỏ và bật chế độ gom. Bấm từng món để nhặt. Giữ và kéo vẫn đặt được ngoài phòng. **G** lần nữa tắt gom và thu giỏ. **B** mở giỏ độc lập. Thu giỏ cũng tắt gom để tránh nhặt nhầm. Đồ trong giỏ được giữ khi đổi chế độ.
+- V3 cho mang **58 món**. Bảy ngoại lệ trong `fixedInRoom` chỉ được chuyển trong phòng, gồm khay gỗ, chậu cây, giỏ quần áo, thùng rác, ghế, thảm và chậu nhựa. Có 28 món vào được hai tủ. 30 món nhỏ còn lại có thể mang và đặt lại trong phòng.
+- Mở tủ sẽ dừng gom và hiện giỏ. Có thể kéo một món cận cảnh thẳng đến mặt cánh tủ, thả rồi bấm vào khoảng trống trên kệ. Hình tủ mở là bước chọn vị trí. Đích sai giữ món ở nguồn. **Esc** bỏ chọn. Các mặt cánh có cạnh xiên theo hướng tủ để tránh bắt nhầm mặt lavabo.
+- Nút **Kiểm tra** nhắc lần lượt giấy dự trữ, đồ sai tủ, đồ còn trong giỏ và món cận cảnh cần tìm. 28/28 chỉ đếm phân loại tủ. Giỏ phải trống và giấy ở đúng chỗ để nhận thông báo xong.
+
+### 9.2. Tích hợp phòng khác
+
+[CarryBasket.cs](../FG_BeOCD/Assets/_Game/Shared/Carry/CarryBasket.cs) là lớp C# thuần, quản lý sức chứa, vị trí ô, mã vật, trạng thái mở và chế độ gom. [BathroomV3.cs](../FG_BeOCD/Assets/_Game/Demos/BathroomV3/BathroomV3.cs) xử lý chuột, phím, hình, luật tủ và tọa độ. Giỏ không phụ thuộc vào loại tủ hay Unity.
+
+1. Gán mã ổn định và duy nhất cho từng vật. Hai góc nhìn cùng dùng một mã. Với nhiều bản cùng loại, thêm số thứ tự và phạm vi căn nhà hoặc phòng gốc. Giữ nguyên mã khi vật đi sang phòng khác.
+2. Phòng quyết định món nào được mang. Gọi `TryStore(id, ô)` trước khi gỡ vật khỏi nguồn. Nếu giỏ đầy, giữ nguyên nguồn. Kéo trong giỏ sẽ đổi ô. Dùng `Find(id)` để tra ô hiện tại, kể cả khi người chơi vừa hoán đổi.
+3. Phòng đích tự kiểm tra quy tắc của nó, ví dụ cặp tất, màu gáy sách, ngăn dụng cụ hoặc kích thước kệ. Chỉ gọi `Remove(id)` khi đích đã nhận món. Hủy kéo, giấu giỏ và đóng tủ đều giữ nguyên dữ liệu.
+4. Trong demo này, `BathroomV3` tạo giỏ khi khởi tạo và xóa khi **Chơi lại**. Khi nối nhiều scene, để phiên chơi sở hữu một giỏ, cấp cùng đối tượng cho các phòng, đồng bộ danh mục hình theo mã và trạng thái của vật ở phòng gốc. Không gọi `Clear()` khi chuyển phòng. Việc đi giữa các phòng và lưu game chưa có trong bản thử.
+
+[Kiểm thử Unity V3](../FG_BeOCD/ArtPreviews/Bathroom_MintOak/07_UnityV3/PlayMode-results.txt) kiểm tra riêng lớp giỏ với mã từ nhiều phòng, sau đó kiểm tra bằng thao tác trong scene phòng tắm.

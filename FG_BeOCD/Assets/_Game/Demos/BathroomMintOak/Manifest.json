@@ -1,0 +1,791 @@
+{
+  "version": 1,
+  "room": {
+    "tiles": [
+      4,
+      5
+    ],
+    "gridPx": [
+      128,
+      64
+    ],
+    "originTopLeftPx": [
+      672,
+      318
+    ],
+    "canvasPx": [
+      1280,
+      720
+    ],
+    "ppu": 128,
+    "empty": "Base/Bathroom_Empty.png",
+    "layers": [
+      "Base/Room_Back.png",
+      "Base/Tub_Front.png"
+    ]
+  },
+  "pivotOrigin": "bottom-left",
+  "paddingPx": 2,
+  "items": [
+    {
+      "id": "BTH_01",
+      "name": "Vịt cao su",
+      "file": "Room_30/BTH_01_Duck.png",
+      "sizePx": [
+        28,
+        24
+      ],
+      "artSizePx": [
+        24,
+        20
+      ],
+      "pivotPx": [
+        14,
+        5
+      ],
+      "mount": "surface",
+      "suggestion": "Nước trong bồn"
+    },
+    {
+      "id": "BTH_02",
+      "name": "Khay gỗ bắc bồn",
+      "file": "Room_30/BTH_02_BathBridge.png",
+      "sizePx": [
+        102,
+        56
+      ],
+      "artSizePx": [
+        98,
+        52
+      ],
+      "pivotPx": [
+        51,
+        27
+      ],
+      "mount": "surface",
+      "suggestion": "Hai mép bồn"
+    },
+    {
+      "id": "BTH_03",
+      "name": "Đĩa xà phòng",
+      "file": "Room_30/BTH_03_SoapDish.png",
+      "sizePx": [
+        28,
+        19
+      ],
+      "artSizePx": [
+        24,
+        15
+      ],
+      "pivotPx": [
+        14,
+        7
+      ],
+      "mount": "surface",
+      "suggestion": "Khay gỗ, lavabo"
+    },
+    {
+      "id": "BTH_04",
+      "name": "Nước rửa tay",
+      "file": "Room_30/BTH_04_HandWash.png",
+      "sizePx": [
+        22,
+        36
+      ],
+      "artSizePx": [
+        18,
+        32
+      ],
+      "pivotPx": [
+        11,
+        5
+      ],
+      "mount": "surface",
+      "suggestion": "Lavabo, kệ"
+    },
+    {
+      "id": "BTH_05",
+      "name": "Cốc bàn chải",
+      "file": "Room_30/BTH_05_BrushCup.png",
+      "sizePx": [
+        21,
+        39
+      ],
+      "artSizePx": [
+        17,
+        35
+      ],
+      "pivotPx": [
+        10,
+        5
+      ],
+      "mount": "surface",
+      "suggestion": "Lavabo"
+    },
+    {
+      "id": "BTH_06",
+      "name": "Dầu tắm",
+      "file": "Room_30/BTH_06_AmberPump.png",
+      "sizePx": [
+        21,
+        37
+      ],
+      "artSizePx": [
+        17,
+        33
+      ],
+      "pivotPx": [
+        10,
+        5
+      ],
+      "mount": "surface",
+      "suggestion": "Kệ, khay gỗ"
+    },
+    {
+      "id": "BTH_07",
+      "name": "Dầu gội",
+      "file": "Room_30/BTH_07_Shampoo.png",
+      "sizePx": [
+        19,
+        35
+      ],
+      "artSizePx": [
+        15,
+        31
+      ],
+      "pivotPx": [
+        9,
+        5
+      ],
+      "mount": "surface",
+      "suggestion": "Kệ, khay gỗ"
+    },
+    {
+      "id": "BTH_08",
+      "name": "Dầu xả",
+      "file": "Room_30/BTH_08_Conditioner.png",
+      "sizePx": [
+        18,
+        26
+      ],
+      "artSizePx": [
+        14,
+        22
+      ],
+      "pivotPx": [
+        9,
+        5
+      ],
+      "mount": "surface",
+      "suggestion": "Kệ, khay gỗ"
+    },
+    {
+      "id": "BTH_09",
+      "name": "Chồng khăn san hô",
+      "file": "Room_30/BTH_09_CoralStack.png",
+      "sizePx": [
+        44,
+        35
+      ],
+      "artSizePx": [
+        40,
+        31
+      ],
+      "pivotPx": [
+        22,
+        10
+      ],
+      "mount": "surface",
+      "suggestion": "Kệ, máy giặt"
+    },
+    {
+      "id": "BTH_10",
+      "name": "Chồng khăn kem",
+      "file": "Room_30/BTH_10_LinenStack.png",
+      "sizePx": [
+        46,
+        31
+      ],
+      "artSizePx": [
+        42,
+        27
+      ],
+      "pivotPx": [
+        23,
+        10
+      ],
+      "mount": "surface",
+      "suggestion": "Kệ, máy giặt"
+    },
+    {
+      "id": "BTH_11",
+      "name": "Khăn xanh treo",
+      "file": "Room_30/BTH_11_NavyTowel.png",
+      "sizePx": [
+        27,
+        44
+      ],
+      "artSizePx": [
+        23,
+        40
+      ],
+      "pivotPx": [
+        13,
+        35
+      ],
+      "mount": "rail",
+      "suggestion": "Thanh treo tường"
+    },
+    {
+      "id": "BTH_12",
+      "name": "Khăn vàng treo",
+      "file": "Room_30/BTH_12_SunTowel.png",
+      "sizePx": [
+        21,
+        34
+      ],
+      "artSizePx": [
+        17,
+        30
+      ],
+      "pivotPx": [
+        10,
+        27
+      ],
+      "mount": "rail",
+      "suggestion": "Thanh treo tường"
+    },
+    {
+      "id": "BTH_13",
+      "name": "Giấy vệ sinh",
+      "file": "Room_30/BTH_13_PaperRoll.png",
+      "sizePx": [
+        20,
+        22
+      ],
+      "artSizePx": [
+        16,
+        18
+      ],
+      "pivotPx": [
+        10,
+        5
+      ],
+      "mount": "surface",
+      "suggestion": "Nóc két, tủ dưới"
+    },
+    {
+      "id": "BTH_14",
+      "name": "Giấy in hoa",
+      "file": "Room_30/BTH_14_FlowerRoll.png",
+      "sizePx": [
+        20,
+        22
+      ],
+      "artSizePx": [
+        16,
+        18
+      ],
+      "pivotPx": [
+        10,
+        5
+      ],
+      "mount": "surface",
+      "suggestion": "Nóc két, tủ dưới"
+    },
+    {
+      "id": "BTH_15",
+      "name": "Bộ ba cuộn giấy",
+      "file": "Room_30/BTH_15_PaperStack.png",
+      "sizePx": [
+        38,
+        36
+      ],
+      "artSizePx": [
+        34,
+        32
+      ],
+      "pivotPx": [
+        19,
+        8
+      ],
+      "mount": "surface",
+      "suggestion": "Tủ dưới, cạnh bồn cầu"
+    },
+    {
+      "id": "BTH_16",
+      "name": "Khăn treo lavabo",
+      "file": "Room_30/BTH_16_SageTowel.png",
+      "sizePx": [
+        25,
+        44
+      ],
+      "artSizePx": [
+        21,
+        40
+      ],
+      "pivotPx": [
+        12,
+        36
+      ],
+      "mount": "rail",
+      "suggestion": "Thanh bên lavabo"
+    },
+    {
+      "id": "BTH_17",
+      "name": "Nước giặt",
+      "file": "Room_30/BTH_17_Detergent.png",
+      "sizePx": [
+        27,
+        36
+      ],
+      "artSizePx": [
+        23,
+        32
+      ],
+      "pivotPx": [
+        13,
+        6
+      ],
+      "mount": "surface",
+      "suggestion": "Máy giặt, tủ dưới"
+    },
+    {
+      "id": "BTH_18",
+      "name": "Nước xả vải",
+      "file": "Room_30/BTH_18_Softener.png",
+      "sizePx": [
+        19,
+        32
+      ],
+      "artSizePx": [
+        15,
+        28
+      ],
+      "pivotPx": [
+        9,
+        5
+      ],
+      "mount": "surface",
+      "suggestion": "Máy giặt, tủ dưới"
+    },
+    {
+      "id": "BTH_19",
+      "name": "Bình xịt vệ sinh",
+      "file": "Room_30/BTH_19_Spray.png",
+      "sizePx": [
+        21,
+        36
+      ],
+      "artSizePx": [
+        17,
+        32
+      ],
+      "pivotPx": [
+        10,
+        5
+      ],
+      "mount": "surface",
+      "suggestion": "Tủ dưới, máy giặt"
+    },
+    {
+      "id": "BTH_20",
+      "name": "Cọ bồn cầu",
+      "file": "Room_30/BTH_20_ToiletBrush.png",
+      "sizePx": [
+        23,
+        49
+      ],
+      "artSizePx": [
+        19,
+        45
+      ],
+      "pivotPx": [
+        11,
+        6
+      ],
+      "mount": "surface",
+      "suggestion": "Sàn cạnh bồn cầu"
+    },
+    {
+      "id": "BTH_21",
+      "name": "Máy sấy tóc",
+      "file": "Room_30/BTH_21_Dryer.png",
+      "sizePx": [
+        39,
+        33
+      ],
+      "artSizePx": [
+        35,
+        29
+      ],
+      "pivotPx": [
+        19,
+        8
+      ],
+      "mount": "surface",
+      "suggestion": "Mặt khô, tủ dưới"
+    },
+    {
+      "id": "BTH_22",
+      "name": "Bàn chải tóc",
+      "file": "Room_30/BTH_22_Hairbrush.png",
+      "sizePx": [
+        32,
+        22
+      ],
+      "artSizePx": [
+        28,
+        18
+      ],
+      "pivotPx": [
+        16,
+        9
+      ],
+      "mount": "surface",
+      "suggestion": "Mặt khô, tủ dưới"
+    },
+    {
+      "id": "BTH_23",
+      "name": "Hũ kem dưỡng",
+      "file": "Room_30/BTH_23_Cream.png",
+      "sizePx": [
+        20,
+        18
+      ],
+      "artSizePx": [
+        16,
+        14
+      ],
+      "pivotPx": [
+        10,
+        5
+      ],
+      "mount": "surface",
+      "suggestion": "Lavabo, kệ"
+    },
+    {
+      "id": "BTH_24",
+      "name": "Túi cá nhân",
+      "file": "Room_30/BTH_24_Washbag.png",
+      "sizePx": [
+        39,
+        29
+      ],
+      "artSizePx": [
+        35,
+        25
+      ],
+      "pivotPx": [
+        19,
+        8
+      ],
+      "mount": "surface",
+      "suggestion": "Kệ, máy giặt"
+    },
+    {
+      "id": "BTH_25",
+      "name": "Chậu trầu bà",
+      "file": "Room_30/BTH_25_Plant.png",
+      "sizePx": [
+        64,
+        67
+      ],
+      "artSizePx": [
+        60,
+        63
+      ],
+      "pivotPx": [
+        32,
+        15
+      ],
+      "mount": "surface",
+      "suggestion": "Sàn"
+    },
+    {
+      "id": "BTH_26",
+      "name": "Giỏ đồ giặt",
+      "file": "Room_30/BTH_26_Hamper.png",
+      "sizePx": [
+        60,
+        68
+      ],
+      "artSizePx": [
+        56,
+        64
+      ],
+      "pivotPx": [
+        30,
+        12
+      ],
+      "mount": "surface",
+      "suggestion": "Sàn cạnh máy giặt"
+    },
+    {
+      "id": "BTH_27",
+      "name": "Thùng rác",
+      "file": "Room_30/BTH_27_Bin.png",
+      "sizePx": [
+        31,
+        49
+      ],
+      "artSizePx": [
+        27,
+        45
+      ],
+      "pivotPx": [
+        15,
+        8
+      ],
+      "mount": "surface",
+      "suggestion": "Sàn"
+    },
+    {
+      "id": "BTH_28",
+      "name": "Ghế đẩu",
+      "file": "Room_30/BTH_28_Stool.png",
+      "sizePx": [
+        59,
+        51
+      ],
+      "artSizePx": [
+        55,
+        47
+      ],
+      "pivotPx": [
+        29,
+        16
+      ],
+      "mount": "surface",
+      "suggestion": "Sàn"
+    },
+    {
+      "id": "BTH_29",
+      "name": "Thảm chân",
+      "file": "Room_30/BTH_29_Mat.png",
+      "sizePx": [
+        156,
+        81
+      ],
+      "artSizePx": [
+        152,
+        77
+      ],
+      "pivotPx": [
+        78,
+        42
+      ],
+      "mount": "surface",
+      "suggestion": "Sàn cạnh bồn tắm"
+    },
+    {
+      "id": "BTH_30",
+      "name": "Dép đi tắm",
+      "file": "Room_30/BTH_30_Slippers.png",
+      "sizePx": [
+        45,
+        30
+      ],
+      "artSizePx": [
+        41,
+        26
+      ],
+      "pivotPx": [
+        22,
+        12
+      ],
+      "mount": "surface",
+      "suggestion": "Sàn"
+    },
+    {
+      "id": "BT_01",
+      "name": "Kem anh đào",
+      "file": "CloseUp_10/BT_01_Cherry.png",
+      "sizePx": [
+        50,
+        52
+      ],
+      "artSizePx": [
+        46,
+        48
+      ],
+      "pivotPx": [
+        25,
+        2
+      ],
+      "mount": "cabinet",
+      "suggestion": "Kệ trên"
+    },
+    {
+      "id": "BT_02",
+      "name": "Serum",
+      "file": "CloseUp_10/BT_02_Serum.png",
+      "sizePx": [
+        34,
+        68
+      ],
+      "artSizePx": [
+        30,
+        64
+      ],
+      "pivotPx": [
+        17,
+        2
+      ],
+      "mount": "cabinet",
+      "suggestion": "Kệ trên"
+    },
+    {
+      "id": "BT_03",
+      "name": "Nước cân bằng",
+      "file": "CloseUp_10/BT_03_Toner.png",
+      "sizePx": [
+        42,
+        84
+      ],
+      "artSizePx": [
+        38,
+        80
+      ],
+      "pivotPx": [
+        21,
+        2
+      ],
+      "mount": "cabinet",
+      "suggestion": "Kệ trên"
+    },
+    {
+      "id": "BT_04",
+      "name": "Sữa dưỡng",
+      "file": "CloseUp_10/BT_04_Lotion.png",
+      "sizePx": [
+        52,
+        100
+      ],
+      "artSizePx": [
+        48,
+        96
+      ],
+      "pivotPx": [
+        26,
+        2
+      ],
+      "mount": "cabinet",
+      "suggestion": "Kệ trên"
+    },
+    {
+      "id": "BT_05",
+      "name": "Cốc bàn chải",
+      "file": "CloseUp_10/BT_05_BrushCup.png",
+      "sizePx": [
+        44,
+        80
+      ],
+      "artSizePx": [
+        40,
+        76
+      ],
+      "pivotPx": [
+        22,
+        2
+      ],
+      "mount": "cabinet",
+      "suggestion": "Kệ dưới"
+    },
+    {
+      "id": "BT_06",
+      "name": "Kem đánh răng",
+      "file": "CloseUp_10/BT_06_Toothpaste.png",
+      "sizePx": [
+        36,
+        66
+      ],
+      "artSizePx": [
+        32,
+        62
+      ],
+      "pivotPx": [
+        18,
+        2
+      ],
+      "mount": "cabinet",
+      "suggestion": "Kệ dưới"
+    },
+    {
+      "id": "BT_07",
+      "name": "Chỉ nha khoa",
+      "file": "CloseUp_10/BT_07_Floss.png",
+      "sizePx": [
+        36,
+        38
+      ],
+      "artSizePx": [
+        32,
+        34
+      ],
+      "pivotPx": [
+        18,
+        2
+      ],
+      "mount": "cabinet",
+      "suggestion": "Kệ dưới"
+    },
+    {
+      "id": "BT_08",
+      "name": "Hũ tăm bông",
+      "file": "CloseUp_10/BT_08_Cotton.png",
+      "sizePx": [
+        47,
+        58
+      ],
+      "artSizePx": [
+        43,
+        54
+      ],
+      "pivotPx": [
+        23,
+        2
+      ],
+      "mount": "cabinet",
+      "suggestion": "Kệ dưới"
+    },
+    {
+      "id": "BT_09",
+      "name": "Lược bỏ túi",
+      "file": "CloseUp_10/BT_09_Comb.png",
+      "sizePx": [
+        31,
+        70
+      ],
+      "artSizePx": [
+        27,
+        66
+      ],
+      "pivotPx": [
+        15,
+        2
+      ],
+      "mount": "cabinet",
+      "suggestion": "Kệ dưới"
+    },
+    {
+      "id": "BT_10",
+      "name": "Son dưỡng",
+      "file": "CloseUp_10/BT_10_LipBalm.png",
+      "sizePx": [
+        22,
+        46
+      ],
+      "artSizePx": [
+        18,
+        42
+      ],
+      "pivotPx": [
+        11,
+        2
+      ],
+      "mount": "cabinet",
+      "suggestion": "Kệ dưới"
+    }
+  ]
+}

@@ -268,6 +268,16 @@ namespace BeOCD.WarmOak
 
             Capture("01_Floor");
             var laptop=Item("IT_02");
+            // Releasing outside the camera must discard a perfectly valid desk preview.
+            var grab=Solid(laptop);
+            var source=laptop.location;
+            Pointer(At(source)+grab,true);yield return null;
+            Pointer(WarmOakDemo.World(532,231)+grab,true);yield return null;
+            Verify(demo.IsHeld(laptop)&&demo.Verdict==Status.Ready,"drag session has a valid desk preview");
+            Pointer(WarmOakDemo.World(-500,260),false);yield return null;
+            Verify(!demo.IsHeld(laptop)&&!demo.preview.enabled&&laptop.location==source&&
+                laptop.item.transform.position==At(source)&&laptop.shadow.enabled,"outside release restores laptop and shadow");
+
             var blue=Item("IT_13_BLUE");
             var jeans=Item("IT_13_JEANS");
             var ssd=Item("BR_03");
@@ -434,4 +444,3 @@ namespace BeOCD.WarmOak
         }
     }
 }
-

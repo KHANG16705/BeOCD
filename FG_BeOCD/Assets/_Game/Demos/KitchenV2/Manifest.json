@@ -1,0 +1,3526 @@
+{
+  "version": "KitchenV2",
+  "canvas": [
+    1280,
+    720
+  ],
+  "origin": [
+    608,
+    302
+  ],
+  "cellPx": [
+    128,
+    64
+  ],
+  "snapUV": 4,
+  "ppu": 128,
+  "surfaces": {
+    "Floor": [
+      0,
+      0,
+      384,
+      320,
+      0
+    ],
+    "Breakfast": [
+      1,
+      101,
+      59,
+      227,
+      94
+    ],
+    "Sink": [
+      77,
+      1,
+      155,
+      63,
+      94
+    ],
+    "Prep": [
+      156,
+      1,
+      275,
+      63,
+      94
+    ],
+    "Cook": [
+      277,
+      4,
+      335,
+      58,
+      94
+    ],
+    "Landing": [
+      337,
+      1,
+      383,
+      63,
+      94
+    ],
+    "Table": [
+      161,
+      177,
+      279,
+      247,
+      78
+    ],
+    "LeftSeat": [
+      117,
+      193,
+      155,
+      231,
+      48
+    ],
+    "RightSeat": [
+      285,
+      193,
+      323,
+      231,
+      48
+    ],
+    "DishesA": [
+      79,
+      2,
+      145,
+      32,
+      157,
+      192
+    ],
+    "DishesB": [
+      148,
+      2,
+      215,
+      32,
+      157,
+      186
+    ],
+    "CupsA": [
+      79,
+      2,
+      145,
+      32,
+      195,
+      218
+    ],
+    "CupsB": [
+      148,
+      2,
+      215,
+      32,
+      189,
+      218
+    ],
+    "PantryA": [
+      218,
+      2,
+      273,
+      32,
+      157,
+      193
+    ],
+    "PantryB": [
+      218,
+      2,
+      273,
+      32,
+      196,
+      218
+    ],
+    "Spices": [
+      338,
+      1,
+      380,
+      21,
+      156,
+      193
+    ],
+    "SpicesTop": [
+      338,
+      1,
+      380,
+      21,
+      197,
+      234
+    ],
+    "Tray1": [
+      220,
+      65,
+      232,
+      109,
+      65,
+      85
+    ],
+    "Tray2": [
+      233,
+      65,
+      244,
+      109,
+      65,
+      85
+    ],
+    "Tray3": [
+      245,
+      65,
+      256,
+      109,
+      65,
+      85
+    ],
+    "Tray4": [
+      257,
+      65,
+      272,
+      109,
+      65,
+      85
+    ],
+    "BoxA": [
+      156,
+      256,
+      300,
+      312,
+      5
+    ],
+    "BoxB": [
+      328,
+      132,
+      380,
+      252,
+      5
+    ],
+    "Tray5": [
+      220,
+      65,
+      236,
+      109,
+      38,
+      58
+    ],
+    "Tray6": [
+      237,
+      65,
+      255,
+      109,
+      38,
+      58
+    ],
+    "Tray7": [
+      256,
+      65,
+      272,
+      109,
+      38,
+      58
+    ],
+    "Tray8": [
+      220,
+      65,
+      242,
+      109,
+      11,
+      31
+    ],
+    "Tray9": [
+      244,
+      65,
+      272,
+      85,
+      11,
+      31
+    ],
+    "Tray10": [
+      244,
+      87,
+      272,
+      109,
+      11,
+      31
+    ]
+  },
+  "tiles": [
+    {
+      "name": "Shell",
+      "sprite": "../01_Furniture/Tiles/Shell.png",
+      "topLeft": [
+        280,
+        60
+      ],
+      "sizePx": [
+        721,
+        609
+      ]
+    },
+    {
+      "name": "WindowDoor",
+      "sprite": "../01_Furniture/Tiles/WindowDoor.png",
+      "topLeft": [
+        289,
+        135
+      ],
+      "sizePx": [
+        236,
+        332
+      ]
+    },
+    {
+      "name": "Fridge",
+      "sprite": "../01_Furniture/Tiles/Fridge.png",
+      "topLeft": [
+        530,
+        120
+      ],
+      "sizePx": [
+        158,
+        262
+      ]
+    },
+    {
+      "name": "Breakfast",
+      "sprite": "../01_Furniture/Tiles/Breakfast.png",
+      "topLeft": [
+        374,
+        256
+      ],
+      "sizePx": [
+        210,
+        199
+      ]
+    },
+    {
+      "name": "SinkClosed",
+      "sprite": "../01_Furniture/Tiles/SinkClosed.png",
+      "topLeft": [
+        619,
+        284
+      ],
+      "sizePx": [
+        82,
+        123
+      ]
+    },
+    {
+      "name": "SinkOpen",
+      "sprite": "../01_Furniture/Tiles/SinkOpen.png",
+      "topLeft": [
+        582,
+        284
+      ],
+      "sizePx": [
+        120,
+        150
+      ]
+    },
+    {
+      "name": "Cubbies",
+      "sprite": "../01_Furniture/Tiles/Cubbies.png",
+      "topLeft": [
+        650,
+        119
+      ],
+      "sizePx": [
+        237,
+        186
+      ]
+    },
+    {
+      "name": "Canopy",
+      "sprite": "../01_Furniture/Tiles/Canopy.png",
+      "topLeft": [
+        648,
+        116
+      ],
+      "sizePx": [
+        344,
+        241
+      ]
+    },
+    {
+      "name": "Table",
+      "sprite": "../01_Furniture/Tiles/Table.png",
+      "topLeft": [
+        510,
+        390
+      ],
+      "sizePx": [
+        208,
+        184
+      ]
+    },
+    {
+      "name": "StoolLeft",
+      "sprite": "../01_Furniture/Tiles/StoolLeft.png",
+      "topLeft": [
+        482,
+        407
+      ],
+      "sizePx": [
+        94,
+        96
+      ]
+    },
+    {
+      "name": "StoolRight",
+      "sprite": "../01_Furniture/Tiles/StoolRight.png",
+      "topLeft": [
+        650,
+        491
+      ],
+      "sizePx": [
+        94,
+        96
+      ]
+    },
+    {
+      "name": "BoxA",
+      "sprite": "../01_Furniture/Tiles/BoxA.png",
+      "topLeft": [
+        442,
+        489
+      ],
+      "sizePx": [
+        220,
+        126
+      ]
+    },
+    {
+      "name": "BoxB",
+      "sprite": "../01_Furniture/Tiles/BoxB.png",
+      "topLeft": [
+        674,
+        513
+      ],
+      "sizePx": [
+        192,
+        112
+      ]
+    },
+    {
+      "name": "Kitchen",
+      "topLeft": [
+        606,
+        238
+      ],
+      "sizePx": [
+        389,
+        295
+      ]
+    },
+    {
+      "name": "Divider",
+      "topLeft": [
+        650,
+        143
+      ],
+      "sizePx": [
+        237,
+        123
+      ]
+    },
+    {
+      "name": "Upper0",
+      "topLeft": [
+        648,
+        138
+      ],
+      "sizePx": [
+        204,
+        167
+      ]
+    },
+    {
+      "name": "Lower0",
+      "topLeft": [
+        759,
+        355
+      ],
+      "sizePx": [
+        63,
+        113
+      ]
+    },
+    {
+      "name": "Upper1",
+      "topLeft": [
+        615,
+        138
+      ],
+      "sizePx": [
+        237,
+        167
+      ]
+    },
+    {
+      "name": "Lower1",
+      "topLeft": [
+        713,
+        356
+      ],
+      "sizePx": [
+        109,
+        112
+      ]
+    },
+    {
+      "name": "Lip1",
+      "topLeft": [
+        711,
+        378
+      ],
+      "sizePx": [
+        111,
+        60
+      ]
+    },
+    {
+      "name": "Upper2",
+      "topLeft": [
+        648,
+        138
+      ],
+      "sizePx": [
+        204,
+        167
+      ]
+    },
+    {
+      "name": "Lower2",
+      "topLeft": [
+        713,
+        355
+      ],
+      "sizePx": [
+        109,
+        113
+      ]
+    },
+    {
+      "name": "Lip2",
+      "topLeft": [
+        711,
+        405
+      ],
+      "sizePx": [
+        111,
+        60
+      ]
+    },
+    {
+      "name": "Upper3",
+      "topLeft": [
+        648,
+        138
+      ],
+      "sizePx": [
+        221,
+        186
+      ]
+    },
+    {
+      "name": "Lower3",
+      "topLeft": [
+        713,
+        355
+      ],
+      "sizePx": [
+        109,
+        135
+      ]
+    },
+    {
+      "name": "Lip3",
+      "topLeft": [
+        711,
+        432
+      ],
+      "sizePx": [
+        111,
+        60
+      ]
+    },
+    {
+      "name": "ShelfBack",
+      "topLeft": [
+        0,
+        0
+      ],
+      "sizePx": [
+        526,
+        174
+      ]
+    },
+    {
+      "name": "Bin1",
+      "topLeft": [
+        0,
+        0
+      ],
+      "sizePx": [
+        124,
+        358
+      ]
+    },
+    {
+      "name": "Bin2",
+      "topLeft": [
+        0,
+        0
+      ],
+      "sizePx": [
+        169,
+        358
+      ]
+    },
+    {
+      "name": "Bin3",
+      "topLeft": [
+        0,
+        0
+      ],
+      "sizePx": [
+        225,
+        358
+      ]
+    },
+    {
+      "name": "Bin4",
+      "topLeft": [
+        0,
+        0
+      ],
+      "sizePx": [
+        291,
+        174
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "KT_01",
+      "name": "Lò vi sóng",
+      "sprite": "Room/KT_01_Microwave.png",
+      "sizePx": [
+        89,
+        77
+      ],
+      "pivotPx": [
+        44,
+        23
+      ],
+      "volume": [
+        36,
+        48,
+        30
+      ],
+      "before": {
+        "surface": "Breakfast",
+        "uv": [
+          24,
+          132
+        ],
+        "baseZ": 94,
+        "positionPx": [
+          500,
+          286
+        ]
+      },
+      "after": {
+        "surface": "Breakfast",
+        "uv": [
+          24,
+          132
+        ],
+        "baseZ": 94,
+        "positionPx": [
+          500,
+          286
+        ]
+      }
+    },
+    {
+      "id": "KT_02",
+      "name": "Máy nướng bánh",
+      "sprite": "Room/KT_02_Toaster.png",
+      "sizePx": [
+        43,
+        38
+      ],
+      "pivotPx": [
+        22,
+        10
+      ],
+      "volume": [
+        20,
+        26,
+        20
+      ],
+      "before": {
+        "surface": "Floor",
+        "uv": [
+          92,
+          280
+        ],
+        "baseZ": 0,
+        "positionPx": [
+          420,
+          488
+        ]
+      },
+      "after": {
+        "surface": "Breakfast",
+        "uv": [
+          24,
+          180
+        ],
+        "baseZ": 94,
+        "positionPx": [
+          452,
+          310
+        ]
+      }
+    },
+    {
+      "id": "KT_03",
+      "name": "Ấm điện",
+      "sprite": "Room/KT_03_Kettle.png",
+      "sizePx": [
+        34,
+        38
+      ],
+      "pivotPx": [
+        17,
+        8
+      ],
+      "volume": [
+        18,
+        18,
+        24
+      ],
+      "before": {
+        "surface": "Floor",
+        "uv": [
+          352,
+          96
+        ],
+        "baseZ": 0,
+        "positionPx": [
+          864,
+          526
+        ]
+      },
+      "after": {
+        "surface": "Breakfast",
+        "uv": [
+          28,
+          212
+        ],
+        "baseZ": 94,
+        "positionPx": [
+          424,
+          328
+        ]
+      }
+    },
+    {
+      "id": "KT_04",
+      "name": "Giấy ăn",
+      "sprite": "Room/KT_04_Paper.png",
+      "sizePx": [
+        24,
+        39
+      ],
+      "pivotPx": [
+        12,
+        7
+      ],
+      "volume": [
+        14,
+        14,
+        29
+      ],
+      "before": {
+        "surface": "BoxA",
+        "uv": [
+          284,
+          300
+        ],
+        "baseZ": 5,
+        "positionPx": [
+          592,
+          589
+        ]
+      },
+      "after": {
+        "surface": "Prep",
+        "uv": [
+          248,
+          12
+        ],
+        "baseZ": 94,
+        "positionPx": [
+          844,
+          338
+        ]
+      }
+    },
+    {
+      "id": "KT_05",
+      "name": "Nồi gang",
+      "sprite": "Room/KT_05_Pot.png",
+      "sizePx": [
+        47,
+        35
+      ],
+      "pivotPx": [
+        24,
+        11
+      ],
+      "volume": [
+        26,
+        26,
+        16
+      ],
+      "before": {
+        "surface": "Cook",
+        "uv": [
+          292,
+          20
+        ],
+        "baseZ": 94,
+        "positionPx": [
+          880,
+          364
+        ]
+      },
+      "after": {
+        "surface": "Cook",
+        "uv": [
+          292,
+          20
+        ],
+        "baseZ": 94,
+        "positionPx": [
+          880,
+          364
+        ]
+      }
+    },
+    {
+      "id": "KT_06",
+      "name": "Chảo",
+      "sprite": "Room/KT_06_Pan.png",
+      "sizePx": [
+        56,
+        33
+      ],
+      "pivotPx": [
+        22,
+        10
+      ],
+      "volume": [
+        26,
+        26,
+        7
+      ],
+      "handle": {
+        "direction": "-V",
+        "size": [
+          6,
+          16,
+          4
+        ],
+        "baseZ": 4
+      },
+      "before": {
+        "surface": "Table",
+        "uv": [
+          260,
+          224
+        ],
+        "baseZ": 78,
+        "positionPx": [
+          644,
+          466
+        ]
+      },
+      "after": {
+        "surface": "Cook",
+        "uv": [
+          320,
+          40
+        ],
+        "baseZ": 94,
+        "positionPx": [
+          888,
+          388
+        ]
+      }
+    },
+    {
+      "id": "KT_07",
+      "name": "Chồng đĩa lam",
+      "sprite": "Room/KT_07_PlateBlue.png",
+      "sizePx": [
+        40,
+        27
+      ],
+      "pivotPx": [
+        20,
+        10
+      ],
+      "volume": [
+        24,
+        24,
+        10
+      ],
+      "before": {
+        "surface": "BoxA",
+        "uv": [
+          172,
+          272
+        ],
+        "baseZ": 5,
+        "positionPx": [
+          508,
+          519
+        ]
+      },
+      "after": {
+        "surface": "DishesB",
+        "uv": [
+          164,
+          16
+        ],
+        "baseZ": 161,
+        "positionPx": [
+          756,
+          231
+        ]
+      }
+    },
+    {
+      "id": "KT_08",
+      "name": "Chồng đĩa ngọc",
+      "sprite": "Room/KT_08_PlateJade.png",
+      "sizePx": [
+        38,
+        26
+      ],
+      "pivotPx": [
+        19,
+        9
+      ],
+      "volume": [
+        22,
+        22,
+        10
+      ],
+      "before": {
+        "surface": "BoxA",
+        "uv": [
+          208,
+          272
+        ],
+        "baseZ": 5,
+        "positionPx": [
+          544,
+          537
+        ]
+      },
+      "after": {
+        "surface": "DishesB",
+        "uv": [
+          196,
+          16
+        ],
+        "baseZ": 161,
+        "positionPx": [
+          788,
+          247
+        ]
+      }
+    },
+    {
+      "id": "KT_09",
+      "name": "Chồng bát lam",
+      "sprite": "Room/KT_09_BowlsBlue.png",
+      "sizePx": [
+        27,
+        24
+      ],
+      "pivotPx": [
+        14,
+        6
+      ],
+      "volume": [
+        14,
+        14,
+        12
+      ],
+      "before": {
+        "surface": "BoxA",
+        "uv": [
+          244,
+          268
+        ],
+        "baseZ": 5,
+        "positionPx": [
+          584,
+          553
+        ]
+      },
+      "after": {
+        "surface": "CupsB",
+        "uv": [
+          160,
+          16
+        ],
+        "baseZ": 198,
+        "positionPx": [
+          752,
+          192
+        ]
+      }
+    },
+    {
+      "id": "KT_10",
+      "name": "Chồng bát ngọc",
+      "sprite": "Room/KT_10_BowlsJade.png",
+      "sizePx": [
+        27,
+        24
+      ],
+      "pivotPx": [
+        14,
+        6
+      ],
+      "volume": [
+        14,
+        14,
+        12
+      ],
+      "before": {
+        "surface": "BoxA",
+        "uv": [
+          276,
+          268
+        ],
+        "baseZ": 5,
+        "positionPx": [
+          616,
+          569
+        ]
+      },
+      "after": {
+        "surface": "CupsB",
+        "uv": [
+          180,
+          16
+        ],
+        "baseZ": 198,
+        "positionPx": [
+          772,
+          202
+        ]
+      }
+    },
+    {
+      "id": "KT_11",
+      "name": "Cốc chấm bi",
+      "sprite": "Room/KT_11_DotMug.png",
+      "sizePx": [
+        20,
+        19
+      ],
+      "pivotPx": [
+        10,
+        5
+      ],
+      "volume": [
+        12,
+        10,
+        11
+      ],
+      "before": {
+        "surface": "Breakfast",
+        "uv": [
+          44,
+          184
+        ],
+        "baseZ": 94,
+        "positionPx": [
+          468,
+          322
+        ]
+      },
+      "after": {
+        "surface": "Table",
+        "uv": [
+          180,
+          224
+        ],
+        "baseZ": 78,
+        "positionPx": [
+          564,
+          426
+        ]
+      }
+    },
+    {
+      "id": "KT_12",
+      "name": "Cốc xanh",
+      "sprite": "Room/KT_12_BlueMug.png",
+      "sizePx": [
+        20,
+        18
+      ],
+      "pivotPx": [
+        10,
+        5
+      ],
+      "volume": [
+        12,
+        10,
+        10
+      ],
+      "before": {
+        "surface": "Prep",
+        "uv": [
+          220,
+          16
+        ],
+        "baseZ": 94,
+        "positionPx": [
+          812,
+          326
+        ]
+      },
+      "after": {
+        "surface": "Table",
+        "uv": [
+          260,
+          196
+        ],
+        "baseZ": 78,
+        "positionPx": [
+          672,
+          452
+        ]
+      }
+    },
+    {
+      "id": "KT_13",
+      "name": "Ly thủy tinh",
+      "sprite": "Room/KT_13_Glass.png",
+      "sizePx": [
+        16,
+        21
+      ],
+      "pivotPx": [
+        8,
+        5
+      ],
+      "volume": [
+        8,
+        8,
+        14
+      ],
+      "before": {
+        "surface": "CupsA",
+        "uv": [
+          112,
+          16
+        ],
+        "baseZ": 195,
+        "positionPx": [
+          704,
+          171
+        ]
+      },
+      "after": {
+        "surface": "CupsA",
+        "uv": [
+          112,
+          16
+        ],
+        "baseZ": 195,
+        "positionPx": [
+          704,
+          171
+        ]
+      }
+    },
+    {
+      "id": "KT_14",
+      "name": "Bộ gia vị",
+      "sprite": "Room/KT_14_Condiments.png",
+      "sizePx": [
+        39,
+        37
+      ],
+      "pivotPx": [
+        20,
+        9
+      ],
+      "volume": [
+        24,
+        16,
+        23
+      ],
+      "before": {
+        "surface": "PantryA",
+        "uv": [
+          232,
+          16
+        ],
+        "baseZ": 157,
+        "positionPx": [
+          824,
+          269
+        ]
+      },
+      "after": {
+        "surface": "PantryA",
+        "uv": [
+          232,
+          16
+        ],
+        "baseZ": 157,
+        "positionPx": [
+          824,
+          269
+        ]
+      }
+    },
+    {
+      "id": "KT_15",
+      "name": "Thớt và đế dao",
+      "sprite": "Room/KT_15_Block.png",
+      "sizePx": [
+        46,
+        49
+      ],
+      "pivotPx": [
+        23,
+        12
+      ],
+      "volume": [
+        28,
+        20,
+        32
+      ],
+      "before": {
+        "surface": "BoxB",
+        "uv": [
+          352,
+          152
+        ],
+        "baseZ": 5,
+        "positionPx": [
+          808,
+          549
+        ]
+      },
+      "after": {
+        "surface": "Prep",
+        "uv": [
+          212,
+          16
+        ],
+        "baseZ": 94,
+        "positionPx": [
+          804,
+          322
+        ]
+      }
+    },
+    {
+      "id": "KT_16",
+      "name": "Bộ rửa bát",
+      "sprite": "Room/KT_16_DishSoap.png",
+      "sizePx": [
+        30,
+        34
+      ],
+      "pivotPx": [
+        15,
+        7
+      ],
+      "volume": [
+        16,
+        12,
+        23
+      ],
+      "before": {
+        "surface": "Sink",
+        "uv": [
+          144,
+          56
+        ],
+        "baseZ": 94,
+        "positionPx": [
+          696,
+          308
+        ]
+      },
+      "after": {
+        "surface": "Sink",
+        "uv": [
+          144,
+          56
+        ],
+        "baseZ": 94,
+        "positionPx": [
+          696,
+          308
+        ]
+      }
+    },
+    {
+      "id": "KT_17",
+      "name": "Ngũ cốc",
+      "sprite": "Room/KT_17_Cereal.png",
+      "sizePx": [
+        33,
+        45
+      ],
+      "pivotPx": [
+        17,
+        8
+      ],
+      "volume": [
+        20,
+        10,
+        32
+      ],
+      "before": {
+        "surface": "BoxB",
+        "uv": [
+          356,
+          192
+        ],
+        "baseZ": 5,
+        "positionPx": [
+          772,
+          571
+        ]
+      },
+      "after": {
+        "surface": "Breakfast",
+        "uv": [
+          48,
+          204
+        ],
+        "baseZ": 94,
+        "positionPx": [
+          452,
+          334
+        ]
+      }
+    },
+    {
+      "id": "KT_18",
+      "name": "Trà",
+      "sprite": "Room/KT_18_Tea.png",
+      "sizePx": [
+        23,
+        25
+      ],
+      "pivotPx": [
+        12,
+        7
+      ],
+      "volume": [
+        12,
+        12,
+        14
+      ],
+      "before": {
+        "surface": "BoxB",
+        "uv": [
+          344,
+          232
+        ],
+        "baseZ": 5,
+        "positionPx": [
+          720,
+          585
+        ]
+      },
+      "after": {
+        "surface": "SpicesTop",
+        "uv": [
+          372,
+          12
+        ],
+        "baseZ": 197,
+        "positionPx": [
+          968,
+          297
+        ]
+      }
+    },
+    {
+      "id": "KT_19",
+      "name": "Thùng rác",
+      "sprite": "Room/KT_19_Bin.png",
+      "sizePx": [
+        42,
+        62
+      ],
+      "pivotPx": [
+        21,
+        11
+      ],
+      "volume": [
+        26,
+        26,
+        45
+      ],
+      "before": {
+        "surface": "Floor",
+        "uv": [
+          76,
+          184
+        ],
+        "baseZ": 0,
+        "positionPx": [
+          500,
+          432
+        ]
+      },
+      "after": {
+        "surface": "Floor",
+        "uv": [
+          344,
+          100
+        ],
+        "baseZ": 0,
+        "positionPx": [
+          852,
+          524
+        ]
+      }
+    },
+    {
+      "id": "KT_20",
+      "name": "Đĩa trái cây",
+      "sprite": "Room/KT_20_Fruit.png",
+      "sizePx": [
+        43,
+        37
+      ],
+      "pivotPx": [
+        22,
+        7
+      ],
+      "volume": [
+        26,
+        26,
+        20
+      ],
+      "before": {
+        "surface": "Landing",
+        "uv": [
+          364,
+          32
+        ],
+        "baseZ": 94,
+        "positionPx": [
+          940,
+          406
+        ]
+      },
+      "after": {
+        "surface": "Table",
+        "uv": [
+          220,
+          216
+        ],
+        "baseZ": 78,
+        "positionPx": [
+          612,
+          442
+        ]
+      }
+    },
+    {
+      "id": "KT_21",
+      "name": "Nồi cơm",
+      "sprite": "Room/KT_21_RiceCooker.png",
+      "sizePx": [
+        49,
+        45
+      ],
+      "pivotPx": [
+        25,
+        12
+      ],
+      "volume": [
+        30,
+        30,
+        26
+      ],
+      "before": {
+        "surface": "Floor",
+        "uv": [
+          132,
+          272
+        ],
+        "baseZ": 0,
+        "positionPx": [
+          468,
+          504
+        ]
+      },
+      "after": {
+        "surface": "Landing",
+        "uv": [
+          360,
+          32
+        ],
+        "baseZ": 94,
+        "positionPx": [
+          936,
+          404
+        ]
+      }
+    },
+    {
+      "id": "KT_22",
+      "name": "Phin cà phê",
+      "sprite": "Room/KT_22_Phin.png",
+      "sizePx": [
+        21,
+        28
+      ],
+      "pivotPx": [
+        11,
+        6
+      ],
+      "volume": [
+        12,
+        12,
+        18
+      ],
+      "before": {
+        "surface": "BoxA",
+        "uv": [
+          168,
+          300
+        ],
+        "baseZ": 5,
+        "positionPx": [
+          476,
+          531
+        ]
+      },
+      "after": {
+        "surface": "Table",
+        "uv": [
+          232,
+          188
+        ],
+        "baseZ": 78,
+        "positionPx": [
+          652,
+          434
+        ]
+      }
+    },
+    {
+      "id": "KT_23",
+      "name": "Bình nước",
+      "sprite": "Room/KT_23_Jug.png",
+      "sizePx": [
+        30,
+        36
+      ],
+      "pivotPx": [
+        15,
+        8
+      ],
+      "volume": [
+        18,
+        16,
+        23
+      ],
+      "before": {
+        "surface": "DishesA",
+        "uv": [
+          96,
+          16
+        ],
+        "baseZ": 157,
+        "positionPx": [
+          688,
+          201
+        ]
+      },
+      "after": {
+        "surface": "DishesA",
+        "uv": [
+          96,
+          16
+        ],
+        "baseZ": 157,
+        "positionPx": [
+          688,
+          201
+        ]
+      }
+    },
+    {
+      "id": "KT_24",
+      "name": "Giỏ bánh",
+      "sprite": "Room/KT_24_Bread.png",
+      "sizePx": [
+        47,
+        34
+      ],
+      "pivotPx": [
+        24,
+        10
+      ],
+      "volume": [
+        28,
+        22,
+        15
+      ],
+      "before": {
+        "surface": "RightSeat",
+        "uv": [
+          304,
+          212
+        ],
+        "baseZ": 48,
+        "positionPx": [
+          700,
+          512
+        ]
+      },
+      "after": {
+        "surface": "Table",
+        "uv": [
+          260,
+          232
+        ],
+        "baseZ": 78,
+        "positionPx": [
+          636,
+          470
+        ]
+      }
+    },
+    {
+      "id": "KT_25",
+      "name": "Nước mắm",
+      "sprite": "Room/KT_25_FishSauce.png",
+      "sizePx": [
+        17,
+        34
+      ],
+      "pivotPx": [
+        9,
+        5
+      ],
+      "volume": [
+        8,
+        8,
+        26
+      ],
+      "before": {
+        "surface": "Prep",
+        "uv": [
+          260,
+          44
+        ],
+        "baseZ": 94,
+        "positionPx": [
+          824,
+          360
+        ]
+      },
+      "after": {
+        "surface": "Spices",
+        "uv": [
+          348,
+          12
+        ],
+        "baseZ": 156,
+        "positionPx": [
+          944,
+          326
+        ]
+      }
+    },
+    {
+      "id": "KT_26",
+      "name": "Đường",
+      "sprite": "Room/KT_26_Sugar.png",
+      "sizePx": [
+        21,
+        24
+      ],
+      "pivotPx": [
+        11,
+        6
+      ],
+      "volume": [
+        12,
+        12,
+        14
+      ],
+      "before": {
+        "surface": "Breakfast",
+        "uv": [
+          12,
+          200
+        ],
+        "baseZ": 94,
+        "positionPx": [
+          420,
+          314
+        ]
+      },
+      "after": {
+        "surface": "DishesA",
+        "uv": [
+          136,
+          16
+        ],
+        "baseZ": 157,
+        "positionPx": [
+          728,
+          221
+        ]
+      }
+    },
+    {
+      "id": "KT_27",
+      "name": "Gạo",
+      "sprite": "Room/KT_27_Rice.png",
+      "sizePx": [
+        34,
+        40
+      ],
+      "pivotPx": [
+        17,
+        9
+      ],
+      "volume": [
+        20,
+        20,
+        26
+      ],
+      "before": {
+        "surface": "Floor",
+        "uv": [
+          76,
+          236
+        ],
+        "baseZ": 0,
+        "positionPx": [
+          448,
+          458
+        ]
+      },
+      "after": {
+        "surface": "DishesA",
+        "uv": [
+          116,
+          16
+        ],
+        "baseZ": 157,
+        "positionPx": [
+          708,
+          211
+        ]
+      }
+    },
+    {
+      "id": "KT_28",
+      "name": "Ớt",
+      "sprite": "Room/KT_28_Chilli.png",
+      "sizePx": [
+        19,
+        21
+      ],
+      "pivotPx": [
+        10,
+        5
+      ],
+      "volume": [
+        10,
+        10,
+        12
+      ],
+      "before": {
+        "surface": "BoxB",
+        "uv": [
+          368,
+          232
+        ],
+        "baseZ": 5,
+        "positionPx": [
+          744,
+          597
+        ]
+      },
+      "after": {
+        "surface": "Spices",
+        "uv": [
+          368,
+          12
+        ],
+        "baseZ": 156,
+        "positionPx": [
+          964,
+          336
+        ]
+      }
+    },
+    {
+      "id": "KT_29",
+      "name": "Khay úp",
+      "sprite": "Room/KT_29_Rack.png",
+      "sizePx": [
+        58,
+        40
+      ],
+      "pivotPx": [
+        29,
+        14
+      ],
+      "volume": [
+        32,
+        26,
+        13
+      ],
+      "before": {
+        "surface": "Prep",
+        "uv": [
+          176,
+          24
+        ],
+        "baseZ": 94,
+        "positionPx": [
+          760,
+          308
+        ]
+      },
+      "after": {
+        "surface": "Prep",
+        "uv": [
+          172,
+          24
+        ],
+        "baseZ": 94,
+        "positionPx": [
+          756,
+          306
+        ]
+      }
+    },
+    {
+      "id": "KT_30",
+      "name": "Khăn",
+      "sprite": "Room/KT_30_Towel.png",
+      "sizePx": [
+        36,
+        25
+      ],
+      "pivotPx": [
+        18,
+        10
+      ],
+      "volume": [
+        20,
+        18,
+        5
+      ],
+      "before": {
+        "surface": "Tray9",
+        "uv": [
+          256,
+          76
+        ],
+        "baseZ": 11,
+        "positionPx": [
+          788,
+          457
+        ]
+      },
+      "after": {
+        "surface": "Tray9",
+        "uv": [
+          256,
+          76
+        ],
+        "baseZ": 11,
+        "positionPx": [
+          788,
+          457
+        ]
+      },
+      "close": {
+        "sprite": "Close/KT_30.png",
+        "sizePx": [
+          100,
+          90
+        ],
+        "pivotPx": [
+          50,
+          0
+        ]
+      }
+    },
+    {
+      "id": "KT_31",
+      "name": "Chậu húng",
+      "sprite": "Room/KT_31_Basil.png",
+      "sizePx": [
+        40,
+        42
+      ],
+      "pivotPx": [
+        20,
+        8
+      ],
+      "volume": [
+        18,
+        18,
+        30
+      ],
+      "before": {
+        "surface": "Floor",
+        "uv": [
+          40,
+          292
+        ],
+        "baseZ": 0,
+        "positionPx": [
+          356,
+          468
+        ]
+      },
+      "after": {
+        "surface": "SpicesTop",
+        "uv": [
+          352,
+          12
+        ],
+        "baseZ": 197,
+        "positionPx": [
+          948,
+          287
+        ]
+      }
+    },
+    {
+      "id": "KT_32",
+      "name": "Bình hoa",
+      "sprite": "Room/KT_32_Flowers.png",
+      "sizePx": [
+        41,
+        51
+      ],
+      "pivotPx": [
+        21,
+        7
+      ],
+      "volume": [
+        16,
+        16,
+        38
+      ],
+      "before": {
+        "surface": "Table",
+        "uv": [
+          180,
+          188
+        ],
+        "baseZ": 78,
+        "positionPx": [
+          600,
+          408
+        ]
+      },
+      "after": {
+        "surface": "Table",
+        "uv": [
+          208,
+          188
+        ],
+        "baseZ": 78,
+        "positionPx": [
+          628,
+          422
+        ]
+      }
+    },
+    {
+      "id": "DS_01",
+      "name": "Đĩa lớn",
+      "sprite": "Room/DS_01_Large.png",
+      "sizePx": [
+        41,
+        25
+      ],
+      "pivotPx": [
+        21,
+        11
+      ],
+      "volume": [
+        26,
+        26,
+        4
+      ],
+      "close": {
+        "sprite": "Close/DS_01_Large.png",
+        "sizePx": [
+          103,
+          99
+        ],
+        "pivotPx": [
+          52,
+          2
+        ],
+        "target": "DishShelf",
+        "anchorPx": [
+          130,
+          276
+        ]
+      },
+      "before": {
+        "surface": "DishesB",
+        "uv": [
+          164,
+          16
+        ],
+        "baseZ": 157,
+        "positionPx": [
+          756,
+          235
+        ]
+      },
+      "after": {
+        "surface": "DishesB",
+        "uv": [
+          164,
+          16
+        ],
+        "baseZ": 157,
+        "positionPx": [
+          756,
+          235
+        ]
+      }
+    },
+    {
+      "id": "DS_02",
+      "name": "Đĩa lớn",
+      "sprite": "Room/DS_02_Large.png",
+      "sizePx": [
+        41,
+        25
+      ],
+      "pivotPx": [
+        21,
+        11
+      ],
+      "volume": [
+        26,
+        26,
+        4
+      ],
+      "close": {
+        "sprite": "Close/DS_02_Large.png",
+        "sizePx": [
+          103,
+          99
+        ],
+        "pivotPx": [
+          52,
+          2
+        ],
+        "target": "DishShelf",
+        "anchorPx": [
+          240,
+          276
+        ]
+      },
+      "before": {
+        "surface": "Table",
+        "uv": [
+          212,
+          196
+        ],
+        "baseZ": 78,
+        "positionPx": [
+          624,
+          428
+        ]
+      },
+      "after": {
+        "surface": "DishesB",
+        "uv": [
+          196,
+          16
+        ],
+        "baseZ": 157,
+        "positionPx": [
+          788,
+          251
+        ]
+      }
+    },
+    {
+      "id": "DS_03",
+      "name": "Đĩa nhỏ",
+      "sprite": "Room/DS_03_Small.png",
+      "sizePx": [
+        32,
+        20
+      ],
+      "pivotPx": [
+        16,
+        9
+      ],
+      "volume": [
+        18,
+        18,
+        4
+      ],
+      "close": {
+        "sprite": "Close/DS_03_Small.png",
+        "sizePx": [
+          78,
+          75
+        ],
+        "pivotPx": [
+          39,
+          2
+        ],
+        "target": "DishShelf",
+        "anchorPx": [
+          340,
+          276
+        ]
+      },
+      "before": {
+        "surface": "Table",
+        "uv": [
+          256,
+          188
+        ],
+        "baseZ": 78,
+        "positionPx": [
+          676,
+          446
+        ]
+      },
+      "after": {
+        "surface": "DishesB",
+        "uv": [
+          164,
+          16
+        ],
+        "baseZ": 171,
+        "positionPx": [
+          756,
+          221
+        ]
+      }
+    },
+    {
+      "id": "DS_04",
+      "name": "Đĩa nhỏ",
+      "sprite": "Room/DS_04_Small.png",
+      "sizePx": [
+        32,
+        20
+      ],
+      "pivotPx": [
+        16,
+        9
+      ],
+      "volume": [
+        18,
+        18,
+        4
+      ],
+      "close": {
+        "sprite": "Close/DS_04_Small.png",
+        "sizePx": [
+          78,
+          75
+        ],
+        "pivotPx": [
+          39,
+          2
+        ],
+        "target": "DishShelf",
+        "anchorPx": [
+          432,
+          276
+        ]
+      },
+      "before": {
+        "surface": "Breakfast",
+        "uv": [
+          20,
+          172
+        ],
+        "baseZ": 94,
+        "positionPx": [
+          456,
+          304
+        ]
+      },
+      "after": {
+        "surface": "DishesB",
+        "uv": [
+          196,
+          16
+        ],
+        "baseZ": 171,
+        "positionPx": [
+          788,
+          237
+        ]
+      }
+    },
+    {
+      "id": "DS_05",
+      "name": "Bát men",
+      "sprite": "Room/DS_05_Bowl.png",
+      "sizePx": [
+        27,
+        21
+      ],
+      "pivotPx": [
+        14,
+        6
+      ],
+      "volume": [
+        14,
+        14,
+        9
+      ],
+      "close": {
+        "sprite": "Close/DS_05_Bowl.png",
+        "sizePx": [
+          68,
+          50
+        ],
+        "pivotPx": [
+          34,
+          2
+        ],
+        "target": "DishShelf",
+        "anchorPx": [
+          131,
+          136
+        ]
+      },
+      "before": {
+        "surface": "CupsB",
+        "uv": [
+          160,
+          16
+        ],
+        "baseZ": 189,
+        "positionPx": [
+          752,
+          201
+        ]
+      },
+      "after": {
+        "surface": "CupsB",
+        "uv": [
+          160,
+          16
+        ],
+        "baseZ": 189,
+        "positionPx": [
+          752,
+          201
+        ]
+      }
+    },
+    {
+      "id": "DS_06",
+      "name": "Bát men",
+      "sprite": "Room/DS_06_Bowl.png",
+      "sizePx": [
+        27,
+        21
+      ],
+      "pivotPx": [
+        14,
+        6
+      ],
+      "volume": [
+        14,
+        14,
+        9
+      ],
+      "close": {
+        "sprite": "Close/DS_06_Bowl.png",
+        "sizePx": [
+          68,
+          50
+        ],
+        "pivotPx": [
+          34,
+          2
+        ],
+        "target": "DishShelf",
+        "anchorPx": [
+          217,
+          136
+        ]
+      },
+      "before": {
+        "surface": "Breakfast",
+        "uv": [
+          36,
+          212
+        ],
+        "baseZ": 94,
+        "positionPx": [
+          432,
+          332
+        ]
+      },
+      "after": {
+        "surface": "CupsB",
+        "uv": [
+          180,
+          16
+        ],
+        "baseZ": 189,
+        "positionPx": [
+          772,
+          211
+        ]
+      }
+    },
+    {
+      "id": "DS_07",
+      "name": "Cốc mèo",
+      "sprite": "Room/DS_07_Cat.png",
+      "sizePx": [
+        21,
+        20
+      ],
+      "pivotPx": [
+        11,
+        5
+      ],
+      "volume": [
+        12,
+        10,
+        11
+      ],
+      "close": {
+        "sprite": "Close/DS_07_Cat.png",
+        "sizePx": [
+          59,
+          49
+        ],
+        "pivotPx": [
+          30,
+          2
+        ],
+        "target": "DishShelf",
+        "anchorPx": [
+          341,
+          136
+        ]
+      },
+      "before": {
+        "surface": "Table",
+        "uv": [
+          212,
+          228
+        ],
+        "baseZ": 78,
+        "positionPx": [
+          592,
+          444
+        ]
+      },
+      "after": {
+        "surface": "CupsB",
+        "uv": [
+          196,
+          16
+        ],
+        "baseZ": 189,
+        "positionPx": [
+          788,
+          219
+        ]
+      }
+    },
+    {
+      "id": "DS_08",
+      "name": "Cốc mèo",
+      "sprite": "Room/DS_08_Cat.png",
+      "sizePx": [
+        21,
+        20
+      ],
+      "pivotPx": [
+        11,
+        5
+      ],
+      "volume": [
+        12,
+        10,
+        11
+      ],
+      "close": {
+        "sprite": "Close/DS_08_Cat.png",
+        "sizePx": [
+          59,
+          49
+        ],
+        "pivotPx": [
+          30,
+          2
+        ],
+        "target": "DishShelf",
+        "anchorPx": [
+          429,
+          136
+        ]
+      },
+      "before": {
+        "surface": "Table",
+        "uv": [
+          172,
+          212
+        ],
+        "baseZ": 78,
+        "positionPx": [
+          568,
+          416
+        ]
+      },
+      "after": {
+        "surface": "CupsB",
+        "uv": [
+          208,
+          16
+        ],
+        "baseZ": 189,
+        "positionPx": [
+          800,
+          225
+        ]
+      }
+    },
+    {
+      "id": "CT_01",
+      "name": "Muỗng",
+      "sprite": "Room/CT_01_Spoon.png",
+      "sizePx": [
+        26,
+        18
+      ],
+      "pivotPx": [
+        13,
+        9
+      ],
+      "volume": [
+        4,
+        18,
+        3
+      ],
+      "close": {
+        "sprite": "Close/CT_01_Spoon.png",
+        "sizePx": [
+          29,
+          85
+        ],
+        "pivotPx": [
+          15,
+          43
+        ],
+        "target": "Tray1",
+        "anchorPx": [
+          82,
+          148
+        ]
+      },
+      "before": {
+        "surface": "Tray1",
+        "uv": [
+          224,
+          88
+        ],
+        "baseZ": 65,
+        "positionPx": [
+          744,
+          393
+        ]
+      },
+      "after": {
+        "surface": "Tray1",
+        "uv": [
+          224,
+          88
+        ],
+        "baseZ": 65,
+        "positionPx": [
+          744,
+          393
+        ]
+      }
+    },
+    {
+      "id": "CT_02",
+      "name": "Muỗng",
+      "sprite": "Room/CT_02_Spoon.png",
+      "sizePx": [
+        26,
+        18
+      ],
+      "pivotPx": [
+        13,
+        9
+      ],
+      "volume": [
+        4,
+        18,
+        3
+      ],
+      "close": {
+        "sprite": "Close/CT_02_Spoon.png",
+        "sizePx": [
+          29,
+          85
+        ],
+        "pivotPx": [
+          15,
+          43
+        ],
+        "target": "Tray1",
+        "anchorPx": [
+          131,
+          148
+        ]
+      },
+      "before": {
+        "surface": "Table",
+        "uv": [
+          232,
+          196
+        ],
+        "baseZ": 78,
+        "positionPx": [
+          644,
+          438
+        ]
+      },
+      "after": {
+        "surface": "Tray1",
+        "uv": [
+          228,
+          88
+        ],
+        "baseZ": 65,
+        "positionPx": [
+          748,
+          395
+        ]
+      }
+    },
+    {
+      "id": "CT_03",
+      "name": "Nĩa",
+      "sprite": "Room/CT_03_Fork.png",
+      "sizePx": [
+        27,
+        18
+      ],
+      "pivotPx": [
+        14,
+        9
+      ],
+      "volume": [
+        4,
+        20,
+        3
+      ],
+      "close": {
+        "sprite": "Close/CT_03_Fork.png",
+        "sizePx": [
+          27,
+          88
+        ],
+        "pivotPx": [
+          14,
+          44
+        ],
+        "target": "Tray2",
+        "anchorPx": [
+          198,
+          148
+        ]
+      },
+      "before": {
+        "surface": "Tray2",
+        "uv": [
+          236,
+          88
+        ],
+        "baseZ": 65,
+        "positionPx": [
+          756,
+          399
+        ]
+      },
+      "after": {
+        "surface": "Tray2",
+        "uv": [
+          236,
+          88
+        ],
+        "baseZ": 65,
+        "positionPx": [
+          756,
+          399
+        ]
+      }
+    },
+    {
+      "id": "CT_04",
+      "name": "Nĩa",
+      "sprite": "Room/CT_04_Fork.png",
+      "sizePx": [
+        27,
+        18
+      ],
+      "pivotPx": [
+        14,
+        9
+      ],
+      "volume": [
+        4,
+        20,
+        3
+      ],
+      "close": {
+        "sprite": "Close/CT_04_Fork.png",
+        "sizePx": [
+          27,
+          88
+        ],
+        "pivotPx": [
+          14,
+          44
+        ],
+        "target": "Tray2",
+        "anchorPx": [
+          247,
+          148
+        ]
+      },
+      "before": {
+        "surface": "BoxA",
+        "uv": [
+          216,
+          296
+        ],
+        "baseZ": 5,
+        "positionPx": [
+          528,
+          553
+        ]
+      },
+      "after": {
+        "surface": "Tray2",
+        "uv": [
+          240,
+          88
+        ],
+        "baseZ": 65,
+        "positionPx": [
+          760,
+          401
+        ]
+      }
+    },
+    {
+      "id": "CT_05",
+      "name": "Đôi đũa",
+      "sprite": "Room/CT_05_Chopsticks.png",
+      "sizePx": [
+        30,
+        19
+      ],
+      "pivotPx": [
+        15,
+        9
+      ],
+      "volume": [
+        4,
+        24,
+        2
+      ],
+      "close": {
+        "sprite": "Close/CT_05_Chopsticks.png",
+        "sizePx": [
+          21,
+          102
+        ],
+        "pivotPx": [
+          11,
+          51
+        ],
+        "target": "Tray3",
+        "anchorPx": [
+          314,
+          148
+        ]
+      },
+      "before": {
+        "surface": "Table",
+        "uv": [
+          184,
+          228
+        ],
+        "baseZ": 78,
+        "positionPx": [
+          564,
+          430
+        ]
+      },
+      "after": {
+        "surface": "Tray3",
+        "uv": [
+          248,
+          88
+        ],
+        "baseZ": 65,
+        "positionPx": [
+          768,
+          405
+        ]
+      }
+    },
+    {
+      "id": "CT_06",
+      "name": "Đôi đũa",
+      "sprite": "Room/CT_06_Chopsticks.png",
+      "sizePx": [
+        30,
+        19
+      ],
+      "pivotPx": [
+        15,
+        9
+      ],
+      "volume": [
+        4,
+        24,
+        2
+      ],
+      "close": {
+        "sprite": "Close/CT_06_Chopsticks.png",
+        "sizePx": [
+          21,
+          102
+        ],
+        "pivotPx": [
+          11,
+          51
+        ],
+        "target": "Tray3",
+        "anchorPx": [
+          363,
+          148
+        ]
+      },
+      "before": {
+        "surface": "BoxA",
+        "uv": [
+          240,
+          296
+        ],
+        "baseZ": 5,
+        "positionPx": [
+          552,
+          565
+        ]
+      },
+      "after": {
+        "surface": "Tray3",
+        "uv": [
+          252,
+          88
+        ],
+        "baseZ": 65,
+        "positionPx": [
+          772,
+          407
+        ]
+      }
+    },
+    {
+      "id": "CT_07",
+      "name": "Dao bếp",
+      "sprite": "Room/CT_07_Chef.png",
+      "sizePx": [
+        34,
+        23
+      ],
+      "pivotPx": [
+        17,
+        11
+      ],
+      "volume": [
+        4,
+        26,
+        3
+      ],
+      "close": {
+        "sprite": "Close/CT_07_Chef.png",
+        "sizePx": [
+          25,
+          114
+        ],
+        "pivotPx": [
+          13,
+          57
+        ],
+        "target": "Tray4",
+        "anchorPx": [
+          421,
+          148
+        ]
+      },
+      "before": {
+        "surface": "Table",
+        "uv": [
+          196,
+          228
+        ],
+        "baseZ": 78,
+        "positionPx": [
+          576,
+          436
+        ]
+      },
+      "after": {
+        "surface": "Tray4",
+        "uv": [
+          264,
+          88
+        ],
+        "baseZ": 65,
+        "positionPx": [
+          784,
+          413
+        ]
+      }
+    },
+    {
+      "id": "CT_08",
+      "name": "Vá gỗ",
+      "sprite": "Room/CT_08_Ladle.png",
+      "sizePx": [
+        39,
+        26
+      ],
+      "pivotPx": [
+        20,
+        13
+      ],
+      "volume": [
+        8,
+        30,
+        6
+      ],
+      "close": {
+        "sprite": "Close/CT_08_Ladle.png",
+        "sizePx": [
+          48,
+          130
+        ],
+        "pivotPx": [
+          24,
+          65
+        ],
+        "target": "Tray4",
+        "anchorPx": [
+          474,
+          148
+        ]
+      },
+      "before": {
+        "surface": "Table",
+        "uv": [
+          272,
+          196
+        ],
+        "baseZ": 78,
+        "positionPx": [
+          684,
+          458
+        ]
+      },
+      "after": {
+        "surface": "Tray6",
+        "uv": [
+          248,
+          88
+        ],
+        "baseZ": 38,
+        "positionPx": [
+          768,
+          432
+        ]
+      }
+    },
+    {
+      "id": "KV_01",
+      "name": "Màng bọc",
+      "volume": [
+        32,
+        6,
+        6
+      ],
+      "sprite": "Room/KV_01.png",
+      "sizePx": [
+        43,
+        30
+      ],
+      "pivotPx": [
+        21,
+        13
+      ],
+      "close": {
+        "sprite": "Close/KV_01.png",
+        "sizePx": [
+          160,
+          30
+        ],
+        "pivotPx": [
+          80,
+          0
+        ]
+      },
+      "before": {
+        "surface": "PantryB",
+        "uv": [
+          240,
+          12
+        ],
+        "baseZ": 196,
+        "positionPx": [
+          836,
+          232
+        ]
+      },
+      "after": {
+        "surface": "PantryB",
+        "uv": [
+          240,
+          12
+        ],
+        "baseZ": 196,
+        "positionPx": [
+          836,
+          232
+        ]
+      }
+    },
+    {
+      "id": "KV_02",
+      "name": "Phới lồng",
+      "volume": [
+        8,
+        36,
+        6
+      ],
+      "sprite": "Room/KV_02.png",
+      "sizePx": [
+        42,
+        24
+      ],
+      "pivotPx": [
+        21,
+        11
+      ],
+      "close": {
+        "sprite": "Close/KV_02.png",
+        "sizePx": [
+          40,
+          180
+        ],
+        "pivotPx": [
+          20,
+          0
+        ]
+      },
+      "before": {
+        "surface": "Tray5",
+        "uv": [
+          224,
+          88
+        ],
+        "baseZ": 38,
+        "positionPx": [
+          744,
+          420
+        ]
+      },
+      "after": {
+        "surface": "Tray5",
+        "uv": [
+          224,
+          88
+        ],
+        "baseZ": 38,
+        "positionPx": [
+          744,
+          420
+        ]
+      }
+    },
+    {
+      "id": "KV_03",
+      "name": "Muỗng gỗ",
+      "volume": [
+        6,
+        30,
+        4
+      ],
+      "sprite": "Room/KV_03.png",
+      "sizePx": [
+        37,
+        22
+      ],
+      "pivotPx": [
+        18,
+        9
+      ],
+      "close": {
+        "sprite": "Close/KV_03.png",
+        "sizePx": [
+          40,
+          150
+        ],
+        "pivotPx": [
+          20,
+          0
+        ]
+      },
+      "before": {
+        "surface": "Tray6",
+        "uv": [
+          240,
+          88
+        ],
+        "baseZ": 38,
+        "positionPx": [
+          760,
+          428
+        ]
+      },
+      "after": {
+        "surface": "Tray6",
+        "uv": [
+          240,
+          88
+        ],
+        "baseZ": 38,
+        "positionPx": [
+          760,
+          428
+        ]
+      }
+    },
+    {
+      "id": "KV_04",
+      "name": "Găng tay lò",
+      "volume": [
+        20,
+        28,
+        5
+      ],
+      "sprite": "Room/KV_04.png",
+      "sizePx": [
+        43,
+        23
+      ],
+      "pivotPx": [
+        26,
+        10
+      ],
+      "close": {
+        "sprite": "Close/KV_04.png",
+        "sizePx": [
+          100,
+          140
+        ],
+        "pivotPx": [
+          50,
+          0
+        ]
+      },
+      "before": {
+        "surface": "Tray8",
+        "uv": [
+          232,
+          88
+        ],
+        "baseZ": 11,
+        "positionPx": [
+          752,
+          451
+        ]
+      },
+      "after": {
+        "surface": "Tray8",
+        "uv": [
+          232,
+          88
+        ],
+        "baseZ": 11,
+        "positionPx": [
+          752,
+          451
+        ]
+      }
+    },
+    {
+      "id": "KV_05",
+      "name": "Giấy bạc",
+      "volume": [
+        32,
+        6,
+        6
+      ],
+      "sprite": "Room/KV_05.png",
+      "sizePx": [
+        43,
+        30
+      ],
+      "pivotPx": [
+        21,
+        13
+      ],
+      "close": {
+        "sprite": "Close/KV_05.png",
+        "sizePx": [
+          160,
+          30
+        ],
+        "pivotPx": [
+          80,
+          0
+        ]
+      },
+      "before": {
+        "surface": "Prep",
+        "uv": [
+          212,
+          44
+        ],
+        "baseZ": 94,
+        "positionPx": [
+          776,
+          336
+        ]
+      },
+      "after": {
+        "surface": "PantryB",
+        "uv": [
+          240,
+          24
+        ],
+        "baseZ": 196,
+        "positionPx": [
+          824,
+          238
+        ]
+      }
+    },
+    {
+      "id": "KV_06",
+      "name": "Dầu mè",
+      "volume": [
+        10,
+        10,
+        31
+      ],
+      "sprite": "Room/KV_06.png",
+      "sizePx": [
+        25,
+        44
+      ],
+      "pivotPx": [
+        12,
+        8
+      ],
+      "close": {
+        "sprite": "Close/KV_06.png",
+        "sizePx": [
+          50,
+          155
+        ],
+        "pivotPx": [
+          25,
+          0
+        ]
+      },
+      "before": {
+        "surface": "Prep",
+        "uv": [
+          256,
+          16
+        ],
+        "baseZ": 94,
+        "positionPx": [
+          848,
+          344
+        ]
+      },
+      "after": {
+        "surface": "PantryA",
+        "uv": [
+          260,
+          16
+        ],
+        "baseZ": 157,
+        "positionPx": [
+          852,
+          283
+        ]
+      }
+    },
+    {
+      "id": "KV_07",
+      "name": "Kẹp gắp",
+      "volume": [
+        8,
+        34,
+        5
+      ],
+      "sprite": "Room/KV_07.png",
+      "sizePx": [
+        43,
+        26
+      ],
+      "pivotPx": [
+        19,
+        10
+      ],
+      "close": {
+        "sprite": "Close/KV_07.png",
+        "sizePx": [
+          40,
+          170
+        ],
+        "pivotPx": [
+          20,
+          0
+        ]
+      },
+      "before": {
+        "surface": "Table",
+        "uv": [
+          240,
+          204
+        ],
+        "baseZ": 78,
+        "positionPx": [
+          644,
+          446
+        ]
+      },
+      "after": {
+        "surface": "Tray7",
+        "uv": [
+          260,
+          88
+        ],
+        "baseZ": 38,
+        "positionPx": [
+          780,
+          438
+        ]
+      }
+    },
+    {
+      "id": "KV_08",
+      "name": "Vá thủng",
+      "volume": [
+        8,
+        34,
+        5
+      ],
+      "sprite": "Room/KV_08.png",
+      "sizePx": [
+        40,
+        26
+      ],
+      "pivotPx": [
+        19,
+        11
+      ],
+      "close": {
+        "sprite": "Close/KV_08.png",
+        "sizePx": [
+          40,
+          170
+        ],
+        "pivotPx": [
+          20,
+          0
+        ]
+      },
+      "before": {
+        "surface": "Floor",
+        "uv": [
+          48,
+          248
+        ],
+        "baseZ": 0,
+        "positionPx": [
+          408,
+          450
+        ]
+      },
+      "after": {
+        "surface": "Tray7",
+        "uv": [
+          268,
+          88
+        ],
+        "baseZ": 38,
+        "positionPx": [
+          788,
+          442
+        ]
+      }
+    },
+    {
+      "id": "KV_09",
+      "name": "Phới dẹt",
+      "volume": [
+        8,
+        32,
+        4
+      ],
+      "sprite": "Room/KV_09.png",
+      "sizePx": [
+        42,
+        26
+      ],
+      "pivotPx": [
+        19,
+        11
+      ],
+      "close": {
+        "sprite": "Close/KV_09.png",
+        "sizePx": [
+          40,
+          160
+        ],
+        "pivotPx": [
+          20,
+          0
+        ]
+      },
+      "before": {
+        "surface": "Floor",
+        "uv": [
+          64,
+          288
+        ],
+        "baseZ": 0,
+        "positionPx": [
+          384,
+          478
+        ]
+      },
+      "after": {
+        "surface": "Tray5",
+        "uv": [
+          232,
+          88
+        ],
+        "baseZ": 38,
+        "positionPx": [
+          752,
+          424
+        ]
+      }
+    },
+    {
+      "id": "KV_10",
+      "name": "Lót nồi",
+      "volume": [
+        16,
+        16,
+        3
+      ],
+      "sprite": "Room/KV_10.png",
+      "sizePx": [
+        25,
+        17
+      ],
+      "pivotPx": [
+        12,
+        8
+      ],
+      "close": {
+        "sprite": "Close/KV_10.png",
+        "sizePx": [
+          80,
+          80
+        ],
+        "pivotPx": [
+          40,
+          0
+        ]
+      },
+      "before": {
+        "surface": "Prep",
+        "uv": [
+          168,
+          48
+        ],
+        "baseZ": 94,
+        "positionPx": [
+          728,
+          316
+        ]
+      },
+      "after": {
+        "surface": "Tray10",
+        "uv": [
+          252,
+          96
+        ],
+        "baseZ": 11,
+        "positionPx": [
+          764,
+          465
+        ]
+      }
+    },
+    {
+      "id": "KV_11",
+      "name": "Khăn xanh",
+      "volume": [
+        20,
+        18,
+        5
+      ],
+      "sprite": "Room/KV_11.png",
+      "sizePx": [
+        43,
+        29
+      ],
+      "pivotPx": [
+        21,
+        13
+      ],
+      "close": {
+        "sprite": "Close/KV_11.png",
+        "sizePx": [
+          100,
+          90
+        ],
+        "pivotPx": [
+          50,
+          0
+        ]
+      },
+      "before": {
+        "surface": "Floor",
+        "uv": [
+          104,
+          304
+        ],
+        "baseZ": 0,
+        "positionPx": [
+          408,
+          506
+        ]
+      },
+      "after": {
+        "surface": "Tray9",
+        "uv": [
+          256,
+          76
+        ],
+        "baseZ": 16,
+        "positionPx": [
+          788,
+          452
+        ]
+      }
+    },
+    {
+      "id": "KV_12",
+      "name": "Lót ly",
+      "volume": [
+        8,
+        8,
+        6
+      ],
+      "sprite": "Room/KV_12.png",
+      "sizePx": [
+        19,
+        16
+      ],
+      "pivotPx": [
+        9,
+        6
+      ],
+      "close": {
+        "sprite": "Close/KV_12.png",
+        "sizePx": [
+          40,
+          40
+        ],
+        "pivotPx": [
+          20,
+          0
+        ]
+      },
+      "before": {
+        "surface": "Breakfast",
+        "uv": [
+          48,
+          168
+        ],
+        "baseZ": 94,
+        "positionPx": [
+          488,
+          316
+        ]
+      },
+      "after": {
+        "surface": "Tray10",
+        "uv": [
+          264,
+          96
+        ],
+        "baseZ": 11,
+        "positionPx": [
+          776,
+          471
+        ]
+      }
+    }
+  ]
+}

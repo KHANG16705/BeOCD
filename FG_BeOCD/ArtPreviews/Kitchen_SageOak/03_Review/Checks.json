@@ -1,0 +1,39 @@
+{
+  "before": {
+    "objects": 48,
+    "mainPairs": 1128,
+    "totalChecks": 1224
+  },
+  "after": {
+    "objects": 48,
+    "mainPairs": 1128,
+    "totalChecks": 1182
+  },
+  "frames": {
+    "01_Furniture/Furniture": [
+      0,
+      0
+    ],
+    "01_Furniture/FurnitureOpen": [
+      0,
+      0
+    ],
+    "03_Review/01_Before": [
+      48,
+      0
+    ],
+    "03_Review/02_After": [
+      24,
+      24
+    ],
+    "03_Review/03_AfterOpen": [
+      48,
+      0
+    ]
+  },
+  "gridPx": [
+    128,
+    64
+  ],
+  "drawerClearance": 64
+}

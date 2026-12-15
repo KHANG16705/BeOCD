@@ -1,0 +1,22 @@
+Kitchen PASS Start 48 sprites, pivots, contact patches, grid and 1128 pairs
+Kitchen PASS Mouse drag and exact round trip for all 48 items
+Kitchen PASS 44 portable items through G and basket to exact starts, 4 room-only
+Kitchen PASS 35126 valid grid positions and 2388 off-edge rejections across all surfaces
+Kitchen PASS Basket to chosen non-example shelf position
+Kitchen PASS Escape, collision and outside floor rollback
+Kitchen PASS G picks six, rejects bulky and seventh
+Kitchen PASS B hide and restore, slot swap
+Kitchen PASS Basket to floor with no duplicates
+Kitchen PASS Clickable cupboard door
+Kitchen PASS Clickable drawer face
+Kitchen PASS Clickable under-sink door
+Kitchen PASS 16 direct drops, small plates on large, 4 separate cutlery lanes
+Kitchen PASS T and K preserve cabinet contents
+Kitchen PASS Shared bag and close views, valid and wrong lane
+Kitchen PASS Pan handle prevents tall mug underneath
+Kitchen PASS Entire kitchen arranged via input, both staging trays cleared
+Kitchen PASS Interactive result 48 sprites, pivots, contact patches, grid and 1128 pairs
+Kitchen PASS Cancel cabinet preview without losing source
+Kitchen PASS Approved layout 48 sprites, pivots, contact patches, grid and 1128 pairs
+Kitchen PASS Table edge, basin, wrong type, headroom, pan handle
+Kitchen batch exit 0

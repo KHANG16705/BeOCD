@@ -1,0 +1,11 @@
+Kitchen PASS Start 60 sprites, pivots, contact patches, grid and 1770 pairs
+Kitchen PASS 30 directed switches and all 12 shelf samples via basket
+Kitchen PASS 48 loose objects dragged with mouse to floor and back
+Kitchen PASS six-slot limit, wrong lane rollback, correct lane
+Kitchen PASS cancel, closed cupboard handoff, drawer obstruction
+Kitchen PASS 3 px press threshold, hover while dragging, close and reopen
+Kitchen PASS 41321 valid grid positions and 2620 off-edge rejections across all surfaces
+Kitchen PASS Entire round completed with left mouse alone
+Kitchen PASS Complete 60 sprites, pivots, contact patches, grid and 1770 pairs
+Kitchen PASS 60 sorted and supports locked
+Kitchen batch exit 0

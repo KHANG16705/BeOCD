@@ -1,5 +1,11 @@
 # BeOCD (v3.1 / Art v6 — Connected House Isometric & 3-Tier *Unpacking* OCD)
 
+**[Kéo thả dùng chung trong FG_BeOCD](Docs/04_KeoThaDungChung.md)** · Bedroom 36 Warm Oak, Bathroom V3 và Kitchen V3 · [Kết quả Play Mode](FG_BeOCD/ArtPreviews/SharedDrag/PlayMode.txt)
+
+**[Demo phòng bếp](FG_BeOCD/ArtPreviews/Kitchen_SageOak/04_Unity/README.md)** · Tools → BeOCD → Open Kitchen Demo · 48 món, giỏ G/B, tủ bát T và ngăn kéo K.
+
+**Demo phòng tắm V3** · [Gom đồ bằng G và mở giỏ bằng B](FG_BeOCD/ArtPreviews/Bathroom_MintOak/07_UnityV3/README.md) · [Logic giỏ dùng chung](Docs/02_HuongDan_ThietKe_Asset_Isometric.md#gio-v3) · [Tỷ lệ 65 món V3](FG_BeOCD/ArtPreviews/Bathroom_MintOak/08_RealScale/README.md) · [Demo V2 với hai thùng](FG_BeOCD/ArtPreviews/Bathroom_MintOak/05_UnityV2/README.md)
+
 ![Bản đồ Chuẩn Ngôi nhà #1 Isometric 2:1](Assets/_Game/Sprites/Rooms/House01_MasterBaseMap.png)
 
 Trò chơi mô phỏng dọn dẹp và giải đố sắp xếp ngăn nắp 2.5D phong cách **Pure Crisp Flat-Shaded 2D *Unpacking* Pixel Art Isometric (`2:1`)** trên PC (Unity `6000.6.0f1` — 2D URP), đồ án môn học nhóm **4 thành viên**.

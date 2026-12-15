@@ -1,0 +1,18 @@
+Unity 6000.6.0f1 batch Play Mode, 18 warmup + 120 samples of KitchenDemo.Update. us = microseconds. 3 = pantry, 4/5/6 = drawers from top to bottom.
+Before
+Kitchen PERF view 3 count 120 us 367.60 B 0
+Kitchen PERF view 4 count 120 us 220.01 B 0
+Kitchen PERF view 5 count 120 us 220.44 B 0
+Kitchen PERF view 6 count 120 us 210.53 B 0
+After
+Kitchen PERF view 3 count 120 us 18.46 B 0
+Kitchen PERF view 4 count 120 us 29.60 B 0
+Kitchen PERF view 5 count 120 us 18.20 B 0
+Kitchen PERF view 6 count 120 us 19.71 B 0
+KitchenDemo.Update, Unity 6000.6.0f1 batch Play Mode, 18 warmup + 120 samples, us = microseconds. 1 = jugs, 2 = dishes.
+Before
+Kitchen PERF view 1 count 120 us 339.24
+Kitchen PERF view 2 count 120 us 286.69
+After
+Kitchen PERF view 1 count 120 us 17.60
+Kitchen PERF view 2 count 120 us 27.02

@@ -1,0 +1,10 @@
+PASS 40 starting room items on grid, 28 close-ups, tray empty
+PASS 40 room item hit targets
+PASS Invalid drop, valid 2:1 movement, Escape
+PASS Loose toilet paper on floor flagged by Check
+PASS Seventh item rejected, shared tray, pipe, wrong cabinet feedback
+PASS Shelf overlap and overhang rejected
+PASS All 28 picked manually and stored, no double copies
+PASS Cleaning bottle returned to room and picked back up
+PASS Return from shelf to tray to room
+PASS Reset

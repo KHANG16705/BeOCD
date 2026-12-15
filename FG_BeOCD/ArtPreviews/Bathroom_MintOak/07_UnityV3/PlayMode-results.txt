@@ -1,0 +1,16 @@
+BathV3 PASS 39 native room sizes, contact patches, Z limits, pivots and pixel imports
+BathV3 PASS 5 L detergent washer to floor, collision and exact return
+BathV3 PASS Shared basket, mixed room keys, duplicate IDs, swap and capacity
+BathV3 PASS 65 native placements and 2080 volume pairs, basket initially collapsed
+BathV3 PASS Normal placement, overlap and Esc rollback
+BathV3 PASS G picks six, blocks bulky and seventh, no loss
+BathV3 PASS Basket hotkeys, mouse button and slot swap
+BathV3 PASS Pipe, edge, overlap, wrong cabinet, transfer via basket
+BathV3 PASS Direct to cabinets, cancel, retry and commit
+BathV3 PASS All 58 portable items to bag and exact starting anchor, 7 bulky items stay in room
+BathV3 PASS Shift pickup behind tub and at least 75% visible pixels per initial portable item
+BathV3 PASS Manual drop, blocked drop and Esc preserve slot
+BathV3 PASS Room-only dryer returns to stool
+BathV3 PASS 28/28 all cabinets, six-slot bag empty
+BathV3 PASS All 28 restored pixel-for-pixel
+BathV3 batch exit 0
