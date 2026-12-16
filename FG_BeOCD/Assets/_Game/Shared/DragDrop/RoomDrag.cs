@@ -23,6 +23,26 @@ namespace BeOCD.DragDrop
         P lastPoint;
         Vector3? worldOffset;
 
+        readonly Func<TItem,string> itemName;
+        string name;
+        float showUntil;
+        public const float CaptionSeconds=2.1f;
+
+        // All room views use the same name from press through release, including simple taps.
+        public string ItemName => Active || Time.unscaledTime<showUntil ? name : null;
+        public void Identify(TItem item)
+        {
+            name=itemName?.Invoke(item);
+            showUntil=Time.unscaledTime+CaptionSeconds;
+        }
+        public string Caption(string detail=null)
+        {
+            string title=ItemName;
+            if(string.IsNullOrEmpty(title))return detail;
+            if(string.IsNullOrEmpty(detail))return title;
+            return detail.StartsWith(title,StringComparison.Ordinal) ? detail : title+"   ·   "+detail;
+        }
+
         public bool Down { get; private set; }
         public bool Pressed { get; private set; }
         public bool Inside { get; private set; }
@@ -43,9 +63,10 @@ namespace BeOCD.DragDrop
 
         public RoomDrag(Func<Vector3,P> pixel, Func<TItem,P,TPlan> resolve, Action<TItem,TPlan> commit,
             Action<TItem> click = null, Action<TItem,TPlan> reject = null, Action<TItem> restore = null,
-            int threshold = 3)
+            int threshold = 3, Func<TItem,string> itemName = null)
         {
             if (threshold < 0) throw new ArgumentOutOfRangeException(nameof(threshold));
+            this.itemName = itemName;
             this.pixel = pixel ?? throw new ArgumentNullException(nameof(pixel));
             this.resolve = resolve ?? throw new ArgumentNullException(nameof(resolve));
             this.commit = commit ?? throw new ArgumentNullException(nameof(commit));
@@ -68,6 +89,7 @@ namespace BeOCD.DragDrop
             var screen = mouse == null ? Vector2.zero : mouse.position.ReadValue();
             Inside = mouse != null && camera.pixelRect.Contains(screen);
             Pressed = Inside && held && !Down && !escape;
+            if(Pressed || EscapePressed)name=null;
             Down = held;
             if (Inside)
             {
@@ -86,6 +108,7 @@ namespace BeOCD.DragDrop
         public void Begin(TItem item, P anchor)
         {
             if (!Pressed || Active) throw new InvalidOperationException("Begin requires a fresh press");
+            Identify(item);
             Active = true;
             Item = item;
             Offset = anchor - Point;
@@ -129,6 +152,7 @@ namespace BeOCD.DragDrop
         public void Place(TItem item, P point)
         {
             if (Active) throw new InvalidOperationException("Finish the current drag first");
+            Identify(item);
             Finish(item, resolve(item, point));
         }
 
@@ -146,6 +170,7 @@ namespace BeOCD.DragDrop
         {
             if (!Active) return;
             var item = Detach();
+            name=null;
             restore?.Invoke(item);
         }
 
@@ -153,6 +178,7 @@ namespace BeOCD.DragDrop
         TItem Detach()
         {
             var item = Item;
+            showUntil=Time.unscaledTime+CaptionSeconds;
             Item = default;
             Preview = default;
             Offset = default;

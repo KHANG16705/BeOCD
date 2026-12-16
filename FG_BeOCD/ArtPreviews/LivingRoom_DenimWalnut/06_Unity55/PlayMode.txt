@@ -1,0 +1,28 @@
+Unity 6000.6.0f1, Play Mode, 2026-12-16 17:11 Isolated snapshot of FG_BeOCD. Real Input System mouse and keyboard simulation plus layout checks.
+bed - 459 PASS
+WarmOak PLAY CHECK COMPLETE
+bath - 17 PASS
+BathV3 batch exit 0
+kitchen - 21 PASS
+Kitchen batch exit 0
+live - 19 PASS
+Living PASS 93 imported sprites incl. trim and drawer layers
+Living PASS 55 IDs and 16 books
+Living PASS 4 seasons with standing rows and mixed shelf order
+Living PASS remove middle book from stack
+Living PASS full shelf blocks insertion
+Living PASS cup transported by tray
+Living PASS 55 named taps, pixel picks, drags and Esc rollbacks
+Living PASS RMB override, auto row insertion and stacking
+Living PASS invalid release rolls back entire preview
+Living PASS G/B collect, reopen and drag to stack
+Living PASS drawer 1 with 3 persistent items
+Living PASS drawer 2 with 3 persistent items
+Living PASS drawer 3 with 3 persistent items
+Living PASS drawer 4 with 3 persistent items
+Living PASS retrieve item from closed and reopened drawer
+Living PASS 55 approved destinations through Resolve, no collisions
+Living PASS insert either side without committing preview
+Living PASS wall frames, dinosaur head, sofa cushions, solid drawer rails
+Living PASS Living room play mode complete
+Living batch exit 0

@@ -1,0 +1,1995 @@
+{
+  "catalog": {
+    "BK_01": {
+      "upright": {
+        "file": "BK_01_upright.png",
+        "pivot": [
+          15,
+          24
+        ],
+        "size": [
+          31,
+          33
+        ]
+      },
+      "flat": {
+        "file": "BK_01_flat.png",
+        "pivot": [
+          18,
+          18
+        ],
+        "size": [
+          37,
+          29
+        ]
+      }
+    },
+    "BK_02": {
+      "upright": {
+        "file": "BK_02_upright.png",
+        "pivot": [
+          15,
+          29
+        ],
+        "size": [
+          31,
+          38
+        ]
+      },
+      "flat": {
+        "file": "BK_02_flat.png",
+        "pivot": [
+          20,
+          20
+        ],
+        "size": [
+          42,
+          32
+        ]
+      }
+    },
+    "BK_03": {
+      "upright": {
+        "file": "BK_03_upright.png",
+        "pivot": [
+          15,
+          34
+        ],
+        "size": [
+          31,
+          43
+        ]
+      },
+      "flat": {
+        "file": "BK_03_flat.png",
+        "pivot": [
+          23,
+          21
+        ],
+        "size": [
+          47,
+          34
+        ]
+      }
+    },
+    "BK_04": {
+      "upright": {
+        "file": "BK_04_upright.png",
+        "pivot": [
+          15,
+          39
+        ],
+        "size": [
+          31,
+          48
+        ]
+      },
+      "flat": {
+        "file": "BK_04_flat.png",
+        "pivot": [
+          25,
+          22
+        ],
+        "size": [
+          52,
+          36
+        ]
+      }
+    },
+    "BK_05": {
+      "upright": {
+        "file": "BK_05_upright.png",
+        "pivot": [
+          15,
+          24
+        ],
+        "size": [
+          31,
+          33
+        ]
+      },
+      "flat": {
+        "file": "BK_05_flat.png",
+        "pivot": [
+          18,
+          18
+        ],
+        "size": [
+          37,
+          29
+        ]
+      }
+    },
+    "BK_06": {
+      "upright": {
+        "file": "BK_06_upright.png",
+        "pivot": [
+          15,
+          29
+        ],
+        "size": [
+          31,
+          38
+        ]
+      },
+      "flat": {
+        "file": "BK_06_flat.png",
+        "pivot": [
+          20,
+          20
+        ],
+        "size": [
+          42,
+          32
+        ]
+      }
+    },
+    "BK_07": {
+      "upright": {
+        "file": "BK_07_upright.png",
+        "pivot": [
+          15,
+          34
+        ],
+        "size": [
+          31,
+          43
+        ]
+      },
+      "flat": {
+        "file": "BK_07_flat.png",
+        "pivot": [
+          23,
+          21
+        ],
+        "size": [
+          47,
+          34
+        ]
+      }
+    },
+    "BK_08": {
+      "upright": {
+        "file": "BK_08_upright.png",
+        "pivot": [
+          15,
+          39
+        ],
+        "size": [
+          31,
+          48
+        ]
+      },
+      "flat": {
+        "file": "BK_08_flat.png",
+        "pivot": [
+          25,
+          22
+        ],
+        "size": [
+          52,
+          36
+        ]
+      }
+    },
+    "BK_09": {
+      "upright": {
+        "file": "BK_09_upright.png",
+        "pivot": [
+          15,
+          24
+        ],
+        "size": [
+          31,
+          33
+        ]
+      },
+      "flat": {
+        "file": "BK_09_flat.png",
+        "pivot": [
+          18,
+          18
+        ],
+        "size": [
+          37,
+          29
+        ]
+      }
+    },
+    "BK_10": {
+      "upright": {
+        "file": "BK_10_upright.png",
+        "pivot": [
+          15,
+          29
+        ],
+        "size": [
+          31,
+          38
+        ]
+      },
+      "flat": {
+        "file": "BK_10_flat.png",
+        "pivot": [
+          20,
+          20
+        ],
+        "size": [
+          42,
+          32
+        ]
+      }
+    },
+    "BK_11": {
+      "upright": {
+        "file": "BK_11_upright.png",
+        "pivot": [
+          15,
+          34
+        ],
+        "size": [
+          31,
+          43
+        ]
+      },
+      "flat": {
+        "file": "BK_11_flat.png",
+        "pivot": [
+          23,
+          21
+        ],
+        "size": [
+          47,
+          34
+        ]
+      }
+    },
+    "BK_12": {
+      "upright": {
+        "file": "BK_12_upright.png",
+        "pivot": [
+          15,
+          39
+        ],
+        "size": [
+          31,
+          48
+        ]
+      },
+      "flat": {
+        "file": "BK_12_flat.png",
+        "pivot": [
+          25,
+          22
+        ],
+        "size": [
+          52,
+          36
+        ]
+      }
+    },
+    "BK_13": {
+      "upright": {
+        "file": "BK_13_upright.png",
+        "pivot": [
+          15,
+          24
+        ],
+        "size": [
+          31,
+          33
+        ]
+      },
+      "flat": {
+        "file": "BK_13_flat.png",
+        "pivot": [
+          18,
+          18
+        ],
+        "size": [
+          37,
+          29
+        ]
+      }
+    },
+    "BK_14": {
+      "upright": {
+        "file": "BK_14_upright.png",
+        "pivot": [
+          15,
+          29
+        ],
+        "size": [
+          31,
+          38
+        ]
+      },
+      "flat": {
+        "file": "BK_14_flat.png",
+        "pivot": [
+          20,
+          20
+        ],
+        "size": [
+          42,
+          32
+        ]
+      }
+    },
+    "BK_15": {
+      "upright": {
+        "file": "BK_15_upright.png",
+        "pivot": [
+          15,
+          34
+        ],
+        "size": [
+          31,
+          43
+        ]
+      },
+      "flat": {
+        "file": "BK_15_flat.png",
+        "pivot": [
+          23,
+          21
+        ],
+        "size": [
+          47,
+          34
+        ]
+      }
+    },
+    "BK_16": {
+      "upright": {
+        "file": "BK_16_upright.png",
+        "pivot": [
+          15,
+          39
+        ],
+        "size": [
+          31,
+          48
+        ]
+      },
+      "flat": {
+        "file": "BK_16_flat.png",
+        "pivot": [
+          25,
+          22
+        ],
+        "size": [
+          52,
+          36
+        ]
+      }
+    },
+    "Console": {
+      "default": {
+        "file": "Console.png",
+        "pivot": [
+          30,
+          25
+        ],
+        "size": [
+          61,
+          42
+        ]
+      }
+    },
+    "PadBlue": {
+      "default": {
+        "file": "PadBlue.png",
+        "pivot": [
+          9,
+          14
+        ],
+        "size": [
+          20,
+          17
+        ]
+      }
+    },
+    "PadCream": {
+      "default": {
+        "file": "PadCream.png",
+        "pivot": [
+          9,
+          14
+        ],
+        "size": [
+          20,
+          17
+        ]
+      }
+    },
+    "Game0": {
+      "default": {
+        "file": "Game0.png",
+        "pivot": [
+          17,
+          12
+        ],
+        "size": [
+          35,
+          22
+        ]
+      }
+    },
+    "Board0": {
+      "default": {
+        "file": "Board0.png",
+        "pivot": [
+          37,
+          29
+        ],
+        "size": [
+          75,
+          49
+        ]
+      }
+    },
+    "Game1": {
+      "default": {
+        "file": "Game1.png",
+        "pivot": [
+          17,
+          12
+        ],
+        "size": [
+          35,
+          22
+        ]
+      }
+    },
+    "Board1": {
+      "default": {
+        "file": "Board1.png",
+        "pivot": [
+          37,
+          29
+        ],
+        "size": [
+          75,
+          49
+        ]
+      }
+    },
+    "Speaker": {
+      "default": {
+        "file": "Speaker.png",
+        "pivot": [
+          23,
+          25
+        ],
+        "size": [
+          47,
+          38
+        ]
+      }
+    },
+    "Remote": {
+      "default": {
+        "file": "Remote.png",
+        "pivot": [
+          16,
+          11
+        ],
+        "size": [
+          33,
+          21
+        ]
+      }
+    },
+    "Tray": {
+      "default": {
+        "file": "Tray.png",
+        "pivot": [
+          42,
+          24
+        ],
+        "size": [
+          85,
+          47
+        ]
+      }
+    },
+    "BookOpen": {
+      "default": {
+        "file": "BookOpen.png",
+        "pivot": [
+          26,
+          26
+        ],
+        "size": [
+          54,
+          33
+        ]
+      }
+    },
+    "Teapot": {
+      "default": {
+        "file": "Teapot.png",
+        "pivot": [
+          19,
+          28
+        ],
+        "size": [
+          40,
+          34
+        ]
+      }
+    },
+    "Cup0": {
+      "default": {
+        "file": "Cup0.png",
+        "pivot": [
+          7,
+          15
+        ],
+        "size": [
+          16,
+          18
+        ]
+      }
+    },
+    "Cup1": {
+      "default": {
+        "file": "Cup1.png",
+        "pivot": [
+          7,
+          15
+        ],
+        "size": [
+          16,
+          18
+        ]
+      }
+    },
+    "Tissues": {
+      "default": {
+        "file": "Tissues.png",
+        "pivot": [
+          21,
+          26
+        ],
+        "size": [
+          43,
+          38
+        ]
+      }
+    },
+    "Pillow0": {
+      "default": {
+        "file": "Pillow0.png",
+        "pivot": [
+          28,
+          47
+        ],
+        "size": [
+          57,
+          55
+        ]
+      }
+    },
+    "Pillow1": {
+      "default": {
+        "file": "Pillow1.png",
+        "pivot": [
+          28,
+          47
+        ],
+        "size": [
+          57,
+          55
+        ]
+      }
+    },
+    "Pillow2": {
+      "default": {
+        "file": "Pillow2.png",
+        "pivot": [
+          28,
+          47
+        ],
+        "size": [
+          57,
+          55
+        ]
+      }
+    },
+    "Pillow3": {
+      "default": {
+        "file": "Pillow3.png",
+        "pivot": [
+          28,
+          47
+        ],
+        "size": [
+          57,
+          55
+        ]
+      }
+    },
+    "Throw": {
+      "drape": {
+        "file": "Throw_drape.png",
+        "pivot": [
+          46,
+          77
+        ],
+        "size": [
+          120,
+          107
+        ]
+      },
+      "fold": {
+        "file": "Throw_fold.png",
+        "pivot": [
+          44,
+          37
+        ],
+        "size": [
+          93,
+          58
+        ]
+      }
+    },
+    "Plant": {
+      "default": {
+        "file": "Plant.png",
+        "pivot": [
+          17,
+          43
+        ],
+        "size": [
+          36,
+          48
+        ]
+      }
+    },
+    "Flowers": {
+      "default": {
+        "file": "Flowers.png",
+        "pivot": [
+          14,
+          33
+        ],
+        "size": [
+          29,
+          37
+        ]
+      }
+    },
+    "Pothos": {
+      "default": {
+        "file": "Pothos.png",
+        "pivot": [
+          30,
+          46
+        ],
+        "size": [
+          59,
+          106
+        ]
+      }
+    },
+    "Photo": {
+      "default": {
+        "file": "Photo.png",
+        "pivot": [
+          14,
+          28
+        ],
+        "size": [
+          30,
+          33
+        ]
+      }
+    },
+    "DinoGreen": {
+      "default": {
+        "file": "DinoGreen.png",
+        "pivot": [
+          18,
+          29
+        ],
+        "size": [
+          37,
+          33
+        ]
+      }
+    },
+    "DinoOrange": {
+      "default": {
+        "file": "DinoOrange.png",
+        "pivot": [
+          17,
+          19
+        ],
+        "size": [
+          36,
+          24
+        ]
+      }
+    },
+    "Art0": {
+      "default": {
+        "file": "Art0.png",
+        "pivot": [
+          38,
+          61
+        ],
+        "size": [
+          69,
+          82
+        ]
+      }
+    },
+    "Art1": {
+      "default": {
+        "file": "Art1.png",
+        "pivot": [
+          38,
+          61
+        ],
+        "size": [
+          69,
+          82
+        ]
+      }
+    },
+    "Clock": {
+      "default": {
+        "file": "Clock.png",
+        "pivot": [
+          19,
+          41
+        ],
+        "size": [
+          39,
+          43
+        ]
+      }
+    },
+    "Rattan": {
+      "default": {
+        "file": "Rattan.png",
+        "pivot": [
+          17,
+          41
+        ],
+        "size": [
+          35,
+          49
+        ]
+      }
+    },
+    "Umbrella0": {
+      "up": {
+        "file": "Umbrella0_up.png",
+        "pivot": [
+          8,
+          75
+        ],
+        "size": [
+          24,
+          77
+        ]
+      },
+      "down": {
+        "file": "Umbrella0_down.png",
+        "pivot": [
+          33,
+          32
+        ],
+        "size": [
+          77,
+          51
+        ]
+      }
+    },
+    "Umbrella1": {
+      "up": {
+        "file": "Umbrella1_up.png",
+        "pivot": [
+          8,
+          75
+        ],
+        "size": [
+          24,
+          77
+        ]
+      },
+      "down": {
+        "file": "Umbrella1_down.png",
+        "pivot": [
+          33,
+          32
+        ],
+        "size": [
+          77,
+          51
+        ]
+      }
+    }
+  },
+  "states": {
+    "01_Unpacked": {
+      "BK_11": {
+        "pose": "upright",
+        "base": [
+          27,
+          83,
+          14
+        ],
+        "pixel": [
+          648,
+          309
+        ]
+      },
+      "BK_01": {
+        "pose": "upright",
+        "base": [
+          27,
+          101,
+          14
+        ],
+        "pixel": [
+          630,
+          318
+        ]
+      },
+      "BK_13": {
+        "pose": "upright",
+        "base": [
+          27,
+          47,
+          53
+        ],
+        "pixel": [
+          684,
+          252
+        ]
+      },
+      "BK_08": {
+        "pose": "upright",
+        "base": [
+          27,
+          65,
+          53
+        ],
+        "pixel": [
+          666,
+          261
+        ]
+      },
+      "BK_03": {
+        "pose": "upright",
+        "base": [
+          27,
+          47,
+          92
+        ],
+        "pixel": [
+          684,
+          213
+        ]
+      },
+      "BK_14": {
+        "pose": "upright",
+        "base": [
+          27,
+          65,
+          92
+        ],
+        "pixel": [
+          666,
+          222
+        ]
+      },
+      "BK_06": {
+        "pose": "upright",
+        "base": [
+          27,
+          79,
+          131
+        ],
+        "pixel": [
+          652,
+          190
+        ]
+      },
+      "BK_12": {
+        "pose": "upright",
+        "base": [
+          27,
+          97,
+          131
+        ],
+        "pixel": [
+          634,
+          199
+        ]
+      },
+      "BK_09": {
+        "pose": "flat",
+        "base": [
+          19,
+          35,
+          174
+        ],
+        "pixel": [
+          688,
+          121
+        ]
+      },
+      "BK_04": {
+        "pose": "flat",
+        "base": [
+          19,
+          35,
+          183
+        ],
+        "pixel": [
+          688,
+          112
+        ]
+      },
+      "DinoGreen": {
+        "pose": "default",
+        "base": [
+          21,
+          305,
+          55
+        ],
+        "pixel": [
+          420,
+          376
+        ]
+      },
+      "Cup0": {
+        "pose": "default",
+        "base": [
+          35,
+          233,
+          55
+        ],
+        "pixel": [
+          506,
+          347
+        ]
+      },
+      "Teapot": {
+        "pose": "default",
+        "base": [
+          34,
+          191,
+          55
+        ],
+        "pixel": [
+          547,
+          326
+        ]
+      },
+      "Flowers": {
+        "pose": "default",
+        "base": [
+          20,
+          138,
+          55
+        ],
+        "pixel": [
+          586,
+          292
+        ]
+      },
+      "Game0": {
+        "pose": "default",
+        "base": [
+          36,
+          272,
+          55
+        ],
+        "pixel": [
+          468,
+          367
+        ]
+      },
+      "Art1": {
+        "pose": "default",
+        "base": [
+          75,
+          16,
+          0
+        ],
+        "pixel": [
+          763,
+          314
+        ]
+      },
+      "Art0": {
+        "pose": "default",
+        "base": [
+          146,
+          14,
+          0
+        ],
+        "pixel": [
+          836,
+          348
+        ]
+      },
+      "Clock": {
+        "pose": "default",
+        "base": [
+          192,
+          18,
+          0
+        ],
+        "pixel": [
+          878,
+          373
+        ]
+      },
+      "Rattan": {
+        "pose": "default",
+        "base": [
+          303,
+          24,
+          0
+        ],
+        "pixel": [
+          983,
+          432
+        ]
+      },
+      "Pillow1": {
+        "pose": "default",
+        "base": [
+          110,
+          79,
+          0
+        ],
+        "pixel": [
+          735,
+          363
+        ]
+      },
+      "Umbrella0": {
+        "pose": "down",
+        "base": [
+          238,
+          36,
+          0
+        ],
+        "pixel": [
+          906,
+          405
+        ]
+      },
+      "Umbrella1": {
+        "pose": "down",
+        "base": [
+          279,
+          65,
+          0
+        ],
+        "pixel": [
+          918,
+          440
+        ]
+      },
+      "DinoOrange": {
+        "pose": "default",
+        "base": [
+          21,
+          78,
+          174
+        ],
+        "pixel": [
+          647,
+          144
+        ]
+      },
+      "Game1": {
+        "pose": "default",
+        "base": [
+          25,
+          391,
+          0
+        ],
+        "pixel": [
+          338,
+          476
+        ]
+      },
+      "Pothos": {
+        "pose": "default",
+        "base": [
+          9,
+          399,
+          80
+        ],
+        "pixel": [
+          314,
+          392
+        ]
+      },
+      "Pillow0": {
+        "pose": "default",
+        "base": [
+          61,
+          376,
+          0
+        ],
+        "pixel": [
+          389,
+          487
+        ]
+      },
+      "Board0": {
+        "pose": "default",
+        "base": [
+          136,
+          412,
+          0
+        ],
+        "pixel": [
+          428,
+          542
+        ]
+      },
+      "Pillow2": {
+        "pose": "default",
+        "base": [
+          117,
+          378,
+          0
+        ],
+        "pixel": [
+          443,
+          516
+        ]
+      },
+      "Tissues": {
+        "pose": "default",
+        "base": [
+          29,
+          422,
+          0
+        ],
+        "pixel": [
+          311,
+          494
+        ]
+      },
+      "Console": {
+        "pose": "default",
+        "base": [
+          86,
+          423,
+          0
+        ],
+        "pixel": [
+          367,
+          523
+        ]
+      },
+      "PadCream": {
+        "pose": "default",
+        "base": [
+          171,
+          428,
+          0
+        ],
+        "pixel": [
+          447,
+          568
+        ]
+      },
+      "Tray": {
+        "pose": "default",
+        "base": [
+          81,
+          294,
+          0
+        ],
+        "pixel": [
+          491,
+          456
+        ]
+      },
+      "Plant": {
+        "pose": "default",
+        "base": [
+          15,
+          361,
+          0
+        ],
+        "pixel": [
+          358,
+          456
+        ]
+      },
+      "BK_02": {
+        "pose": "flat",
+        "base": [
+          67,
+          344,
+          0
+        ],
+        "pixel": [
+          427,
+          474
+        ]
+      },
+      "BK_10": {
+        "pose": "flat",
+        "base": [
+          305,
+          116,
+          0
+        ],
+        "pixel": [
+          893,
+          479
+        ]
+      },
+      "BK_05": {
+        "pose": "flat",
+        "base": [
+          121,
+          272,
+          45
+        ],
+        "pixel": [
+          553,
+          420
+        ]
+      },
+      "Photo": {
+        "pose": "default",
+        "base": [
+          115,
+          177,
+          45
+        ],
+        "pixel": [
+          642,
+          369
+        ]
+      },
+      "Speaker": {
+        "pose": "default",
+        "base": [
+          114,
+          225,
+          45
+        ],
+        "pixel": [
+          593,
+          393
+        ]
+      },
+      "PadBlue": {
+        "pose": "default",
+        "base": [
+          145,
+          235,
+          45
+        ],
+        "pixel": [
+          614,
+          413
+        ]
+      },
+      "Cup1": {
+        "pose": "default",
+        "base": [
+          147,
+          199,
+          45
+        ],
+        "pixel": [
+          652,
+          396
+        ]
+      },
+      "Pillow3": {
+        "pose": "default",
+        "base": [
+          227,
+          167,
+          44
+        ],
+        "pixel": [
+          764,
+          421
+        ]
+      },
+      "BK_15": {
+        "pose": "flat",
+        "base": [
+          223,
+          272,
+          46
+        ],
+        "pixel": [
+          655,
+          470
+        ]
+      },
+      "Remote": {
+        "pose": "default",
+        "base": [
+          219,
+          215,
+          46
+        ],
+        "pixel": [
+          708,
+          439
+        ]
+      },
+      "BK_07": {
+        "pose": "flat",
+        "base": [
+          245,
+          397,
+          57
+        ],
+        "pixel": [
+          552,
+          532
+        ]
+      },
+      "Board1": {
+        "pose": "default",
+        "base": [
+          300,
+          364,
+          0
+        ],
+        "pixel": [
+          640,
+          600
+        ]
+      },
+      "BookOpen": {
+        "pose": "default",
+        "base": [
+          305,
+          300,
+          0
+        ],
+        "pixel": [
+          709,
+          571
+        ]
+      },
+      "Throw": {
+        "pose": "fold",
+        "base": [
+          301,
+          225,
+          0
+        ],
+        "pixel": [
+          780,
+          531
+        ]
+      },
+      "BK_16": {
+        "pose": "flat",
+        "base": [
+          306,
+          149,
+          0
+        ],
+        "pixel": [
+          861,
+          496
+        ]
+      }
+    },
+    "02_Arranged": {
+      "Art1": {
+        "pose": "default",
+        "base": [
+          102,
+          0,
+          131
+        ],
+        "pixel": [
+          806,
+          188
+        ]
+      },
+      "Art0": {
+        "pose": "default",
+        "base": [
+          102,
+          0,
+          77
+        ],
+        "pixel": [
+          806,
+          242
+        ]
+      },
+      "Clock": {
+        "pose": "default",
+        "base": [
+          170,
+          6,
+          127
+        ],
+        "pixel": [
+          868,
+          229
+        ]
+      },
+      "BK_16": {
+        "pose": "upright",
+        "base": [
+          27,
+          71,
+          14
+        ],
+        "pixel": [
+          660,
+          303
+        ]
+      },
+      "BK_15": {
+        "pose": "upright",
+        "base": [
+          27,
+          81,
+          14
+        ],
+        "pixel": [
+          650,
+          308
+        ]
+      },
+      "BK_14": {
+        "pose": "upright",
+        "base": [
+          27,
+          91,
+          14
+        ],
+        "pixel": [
+          640,
+          313
+        ]
+      },
+      "BK_13": {
+        "pose": "upright",
+        "base": [
+          27,
+          101,
+          14
+        ],
+        "pixel": [
+          630,
+          318
+        ]
+      },
+      "DinoGreen": {
+        "pose": "default",
+        "base": [
+          26,
+          87,
+          53
+        ],
+        "pixel": [
+          643,
+          272
+        ]
+      },
+      "BK_12": {
+        "pose": "upright",
+        "base": [
+          27,
+          35,
+          53
+        ],
+        "pixel": [
+          696,
+          246
+        ]
+      },
+      "BK_11": {
+        "pose": "upright",
+        "base": [
+          27,
+          45,
+          53
+        ],
+        "pixel": [
+          686,
+          251
+        ]
+      },
+      "BK_10": {
+        "pose": "upright",
+        "base": [
+          27,
+          55,
+          53
+        ],
+        "pixel": [
+          676,
+          256
+        ]
+      },
+      "BK_09": {
+        "pose": "upright",
+        "base": [
+          27,
+          65,
+          53
+        ],
+        "pixel": [
+          666,
+          261
+        ]
+      },
+      "DinoOrange": {
+        "pose": "default",
+        "base": [
+          26,
+          89,
+          92
+        ],
+        "pixel": [
+          641,
+          234
+        ]
+      },
+      "BK_08": {
+        "pose": "upright",
+        "base": [
+          27,
+          35,
+          92
+        ],
+        "pixel": [
+          696,
+          207
+        ]
+      },
+      "BK_07": {
+        "pose": "upright",
+        "base": [
+          27,
+          45,
+          92
+        ],
+        "pixel": [
+          686,
+          212
+        ]
+      },
+      "BK_06": {
+        "pose": "upright",
+        "base": [
+          27,
+          55,
+          92
+        ],
+        "pixel": [
+          676,
+          217
+        ]
+      },
+      "BK_05": {
+        "pose": "upright",
+        "base": [
+          27,
+          65,
+          92
+        ],
+        "pixel": [
+          666,
+          222
+        ]
+      },
+      "BK_04": {
+        "pose": "upright",
+        "base": [
+          27,
+          67,
+          131
+        ],
+        "pixel": [
+          664,
+          184
+        ]
+      },
+      "BK_03": {
+        "pose": "upright",
+        "base": [
+          27,
+          77,
+          131
+        ],
+        "pixel": [
+          654,
+          189
+        ]
+      },
+      "BK_02": {
+        "pose": "upright",
+        "base": [
+          27,
+          87,
+          131
+        ],
+        "pixel": [
+          644,
+          194
+        ]
+      },
+      "BK_01": {
+        "pose": "upright",
+        "base": [
+          27,
+          97,
+          131
+        ],
+        "pixel": [
+          634,
+          199
+        ]
+      },
+      "Game0": {
+        "pose": "default",
+        "base": [
+          24,
+          46,
+          131
+        ],
+        "pixel": [
+          682,
+          172
+        ]
+      },
+      "Game1": {
+        "pose": "default",
+        "base": [
+          24,
+          46,
+          134
+        ],
+        "pixel": [
+          682,
+          169
+        ]
+      },
+      "Pothos": {
+        "pose": "default",
+        "base": [
+          14,
+          102,
+          174
+        ],
+        "pixel": [
+          616,
+          152
+        ]
+      },
+      "Console": {
+        "pose": "default",
+        "base": [
+          35,
+          239,
+          16
+        ],
+        "pixel": [
+          500,
+          389
+        ]
+      },
+      "PadBlue": {
+        "pose": "default",
+        "base": [
+          43,
+          190,
+          17
+        ],
+        "pixel": [
+          557,
+          368
+        ]
+      },
+      "PadCream": {
+        "pose": "default",
+        "base": [
+          43,
+          210,
+          17
+        ],
+        "pixel": [
+          537,
+          378
+        ]
+      },
+      "Speaker": {
+        "pose": "default",
+        "base": [
+          38,
+          215,
+          55
+        ],
+        "pixel": [
+          527,
+          340
+        ]
+      },
+      "Photo": {
+        "pose": "default",
+        "base": [
+          39,
+          292,
+          55
+        ],
+        "pixel": [
+          451,
+          379
+        ]
+      },
+      "Plant": {
+        "pose": "default",
+        "base": [
+          18,
+          308,
+          55
+        ],
+        "pixel": [
+          414,
+          376
+        ]
+      },
+      "Flowers": {
+        "pose": "default",
+        "base": [
+          20,
+          137,
+          55
+        ],
+        "pixel": [
+          587,
+          292
+        ]
+      },
+      "Board0": {
+        "pose": "default",
+        "base": [
+          136,
+          257,
+          16
+        ],
+        "pixel": [
+          583,
+          449
+        ]
+      },
+      "Board1": {
+        "pose": "default",
+        "base": [
+          136,
+          197,
+          16
+        ],
+        "pixel": [
+          643,
+          419
+        ]
+      },
+      "Tissues": {
+        "pose": "default",
+        "base": [
+          115,
+          174,
+          45
+        ],
+        "pixel": [
+          645,
+          368
+        ]
+      },
+      "BookOpen": {
+        "pose": "default",
+        "base": [
+          142,
+          193,
+          45
+        ],
+        "pixel": [
+          653,
+          391
+        ]
+      },
+      "Tray": {
+        "pose": "default",
+        "base": [
+          127,
+          256,
+          45
+        ],
+        "pixel": [
+          575,
+          415
+        ]
+      },
+      "Teapot": {
+        "pose": "default",
+        "base": [
+          125,
+          244,
+          48
+        ],
+        "pixel": [
+          585,
+          405
+        ]
+      },
+      "Cup0": {
+        "pose": "default",
+        "base": [
+          130,
+          260,
+          48
+        ],
+        "pixel": [
+          574,
+          415
+        ]
+      },
+      "Cup1": {
+        "pose": "default",
+        "base": [
+          130,
+          273,
+          48
+        ],
+        "pixel": [
+          561,
+          422
+        ]
+      },
+      "Remote": {
+        "pose": "default",
+        "base": [
+          153,
+          222,
+          45
+        ],
+        "pixel": [
+          635,
+          411
+        ]
+      },
+      "Pillow0": {
+        "pose": "default",
+        "base": [
+          243,
+          154,
+          44
+        ],
+        "pixel": [
+          793,
+          423
+        ]
+      },
+      "Pillow1": {
+        "pose": "default",
+        "base": [
+          228,
+          177,
+          44
+        ],
+        "pixel": [
+          755,
+          427
+        ]
+      },
+      "Pillow2": {
+        "pose": "default",
+        "base": [
+          245,
+          282,
+          44
+        ],
+        "pixel": [
+          667,
+          488
+        ]
+      },
+      "Pillow3": {
+        "pose": "default",
+        "base": [
+          231,
+          302,
+          44
+        ],
+        "pixel": [
+          633,
+          491
+        ]
+      },
+      "Throw": {
+        "pose": "drape",
+        "base": [
+          250,
+          229,
+          29
+        ],
+        "pixel": [
+          725,
+          479
+        ]
+      },
+      "Rattan": {
+        "pose": "default",
+        "base": [
+          177,
+          23,
+          0
+        ],
+        "pixel": [
+          858,
+          368
+        ]
+      },
+      "Umbrella0": {
+        "pose": "up",
+        "base": [
+          174,
+          25,
+          3
+        ],
+        "pixel": [
+          853,
+          365
+        ]
+      },
+      "Umbrella1": {
+        "pose": "up",
+        "base": [
+          181,
+          20,
+          3
+        ],
+        "pixel": [
+          865,
+          366
+        ]
+      }
+    }
+  }
+}

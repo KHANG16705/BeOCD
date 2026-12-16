@@ -65,7 +65,7 @@ namespace BeOCD.KitchenV3
         public GameObject BuildPreview()
         {
             var data=JObject.Parse(manifest.text);
-            drag=new RoomDrag<int,Plan>(Pixel,Destination,Apply,TapItem,Reject);
+            drag=new RoomDrag<int,Plan>(Pixel,Destination,Apply,TapItem,Reject,itemName:i=>Grid.labels[i]);
             Grid=new KitchenGrid(data);
             Bag=new CarryBasket();
             tilesAt=new Rect[tiles.Length];
@@ -349,10 +349,11 @@ namespace BeOCD.KitchenV3
                 hint=DragHint();
                 Ghost(Held,plan.p,plan.error==null);
             }
+            if(drag.Active || Message!=null)hint=drag.Caption(!moving && drag.Active?null:hint);
             ui.Label(new Rect(200,675,880,30),hint,16,moving&&plan.error!=null?Bad:0xffead0);
             ui.End();
         }
-        void Tell(string s){Message=s;until=Time.unscaledTime+2.1f;}
+        void Tell(string s){Message=s;until=Time.unscaledTime+RoomDrag<int,Plan>.CaptionSeconds;}
         void Cancel(){drag.Cancel();Selected=hover=turning=-1;Message=null;pressedDoor=dwell=0;}
         bool OpenDoor(int n){
             if(!Grid.Show(n)){Tell("Bị chắn bởi "+Grid.labels[Grid.Blocker]);return false;}
@@ -429,7 +430,7 @@ namespace BeOCD.KitchenV3
             }
             Selected=-1;
             if(item>=0){
-                if(Grid.Covered(item)){Tell("Nhấc món trên cùng trước");return;}
+                if(Grid.Covered(item)){drag.Identify(item);Tell("Nhấc món trên cùng trước");return;}
                 var source=Grid.current[item];
                 drag.Begin(item,source.s==Surface.Basket||Owner(source.s)>0?p:source.Pixel);
                 BeginGrip(item);

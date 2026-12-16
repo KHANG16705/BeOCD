@@ -187,7 +187,7 @@ namespace BeOCD.WarmOak
         private void Awake()
         {
             if(!Application.IsPlaying(gameObject)) return;
-            drag=new RoomDrag<Drop,Placement>(Pixel,ResolvePlacement,PlaceItem,restore:EndPreview,threshold:0);
+            drag=new RoomDrag<Drop,Placement>(Pixel,ResolvePlacement,PlaceItem,restore:EndPreview,threshold:0,itemName:d=>d.label);
             // The front bed frame occludes wheels parked in the aisle beside the desk.
             transform.Find("Room/FF_BED").GetComponent<SpriteRenderer>().sortingOrder=1400;
             Movable=new Drop[drops.Length+1];
@@ -504,7 +504,8 @@ namespace BeOCD.WarmOak
             if(!Application.IsPlaying(gameObject)) return;
             if(held==null || HoverZone<0)
             {
-                if(Time.unscaledTime<until) GUI.Box(new Rect(Screen.width/2-150,Screen.height-44,300,32),message);
+                string text=drag?.Caption(Time.unscaledTime<until?message:null);
+                if(!string.IsNullOrEmpty(text)) GUI.Box(new Rect(Screen.width/2-210,Screen.height-44,420,32),text);
                 return;
             }
             caption ??= new GUIStyle(GUI.skin.box) { alignment=TextAnchor.MiddleCenter };
@@ -519,7 +520,7 @@ namespace BeOCD.WarmOak
             };
             float width=Mathf.Min(Screen.width-12,caption.fontSize*33);
             GUI.Box(new Rect((Screen.width-width)/2,Screen.height-caption.fontSize*2.8f,width,caption.fontSize*2.2f),
-                held.label+"   →   "+hint,caption);
+                drag.Caption(hint),caption);
         }
 
         private void OnApplicationFocus(bool focus) { if(!focus) Cancel(); }

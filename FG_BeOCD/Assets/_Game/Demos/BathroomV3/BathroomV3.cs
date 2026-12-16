@@ -77,7 +77,7 @@ namespace BeOCD.BathV3
 
         void Initialize()
         {
-            drag=new RoomDrag<int,Plan>(Pixel,Destination,Apply,TapItem,(i,plan)=>Notify(plan.error));
+            drag=new RoomDrag<int,Plan>(Pixel,Destination,Apply,TapItem,(i,plan)=>Notify(plan.error),itemName:i=>labels[i]);
             Bag=new CarryBasket();
             config=JObject.Parse(setup.text);
             // Keep V2's data unchanged. The contact patch is in room axes, not image pixels.
@@ -150,7 +150,7 @@ namespace BeOCD.BathV3
         {
             Message=message;
             lit=highlight;
-            until=Time.unscaledTime+2.4f;
+            until=Time.unscaledTime+RoomDrag<int,Plan>.CaptionSeconds;
         }
 
         void Inspect()
@@ -387,6 +387,7 @@ namespace BeOCD.BathV3
             }
             if(View==0&&hover>=0&&Grid.row[hover]==Room&&close[hover]&&!Bag.Collecting&&Held<0&&Message==null)
                 hint=labels[hover]+"   ·   Kéo đến cánh tủ hoặc nhấn G để gom";
+            if(drag.Active || Message!=null)hint=drag.Caption(!moved && drag.Active?null:hint);
             int hintY=Bag.Visible?568:620;
             if(Bag.Visible&&View==0)canvas.Fill(new Rect(306,574,668,16),0x282734);
             canvas.Label(new Rect(306,hintY,668,26),hint,15,moved&&pending.error!=null?Red:Bag.Collecting?Mint:0xffefcf);

@@ -1,8 +1,10 @@
 # BeOCD (v3.1 / Art v6 — Connected House Isometric & 3-Tier *Unpacking* OCD)
 
-**[Kéo thả dùng chung trong FG_BeOCD](Docs/04_KeoThaDungChung.md)** · Bedroom 36 Warm Oak, Bathroom V3 và Kitchen V3 · [Kết quả Play Mode](FG_BeOCD/ArtPreviews/SharedDrag/PlayMode.txt)
+**[Kéo thả dùng chung trong FG_BeOCD](Docs/04_KeoThaDungChung.md)** · Bedroom 36 Warm Oak, Bathroom V3, Kitchen V3 và Living Room 55 · [Kết quả Play Mode bốn phòng](FG_BeOCD/ArtPreviews/LivingRoom_DenimWalnut/06_Unity55/PlayMode.txt)
 
-**[Demo phòng bếp](FG_BeOCD/ArtPreviews/Kitchen_SageOak/04_Unity/README.md)** · Tools → BeOCD → Open Kitchen Demo · 48 món, giỏ G/B, tủ bát T và ngăn kéo K.
+**[Demo phòng khách 55 món](FG_BeOCD/ArtPreviews/LivingRoom_DenimWalnut/06_Unity55/README.md)** · Tools → BeOCD → Open Living Room 55 · [Asset, lưới và pivot](Docs/02_HuongDan_ThietKe_Asset_Isometric.md#phong-khach) · [Xếp sách Bốn Mùa](Docs/02_HuongDan_ThietKe_Asset_Isometric.md#sach-bon-mua) · [Che khuất](Docs/02_HuongDan_ThietKe_Asset_Isometric.md#khach-che-khuat)
+
+**[Demo phòng bếp V3](FG_BeOCD/ArtPreviews/Kitchen_SageOak/08_UnityV3/README.md)** · Tools → BeOCD → Open Kitchen V3 · 82 ID, giỏ G/B, ba tủ và ba ngăn kéo mở bằng chuột trái.
 
 **Demo phòng tắm V3** · [Gom đồ bằng G và mở giỏ bằng B](FG_BeOCD/ArtPreviews/Bathroom_MintOak/07_UnityV3/README.md) · [Logic giỏ dùng chung](Docs/02_HuongDan_ThietKe_Asset_Isometric.md#gio-v3) · [Tỷ lệ 65 món V3](FG_BeOCD/ArtPreviews/Bathroom_MintOak/08_RealScale/README.md) · [Demo V2 với hai thùng](FG_BeOCD/ArtPreviews/Bathroom_MintOak/05_UnityV2/README.md)
 

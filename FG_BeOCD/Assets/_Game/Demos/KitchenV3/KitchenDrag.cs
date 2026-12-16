@@ -165,7 +165,7 @@ namespace BeOCD.KitchenV3
                 else if(HasStoragePreview&&q.z>Grid.areas[(int)q.s].z)destination="Thả lên khăn bên dưới";
                 else destination=Grid.names[(int)q.s];
             }
-            return Grid.labels[Held]+"   ·   "+destination;
+            return drag.Caption(destination);
         }
     }
 }

@@ -1,4 +1,6 @@
-# Mỹ thuật và kỹ thuật asset BeOCD · Warm Oak và Mint & Warm Oak
+# Mỹ thuật và kỹ thuật asset BeOCD · Nhà isometric 2:1
+
+**Cập nhật 16/12/2026** · [Phòng khách 55 món](#phong-khach) · [Sách Bốn Mùa](#sach-bon-mua) · [Che khuất](#khach-che-khuat) · [Kéo thả bốn phòng](04_KeoThaDungChung.md)
 
 **Bản chốt ngày 14/12/2026** · [Scene phòng ngủ](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/Scenes/Bedroom_36_WarmOak_Demo.unity) · [Dữ liệu gốc](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/Layout.json) · [Ảnh và biên bản Play Mode](../FG_BeOCD/ArtPreviews/WarmOak36/VolumePlacement/PlayCheck.md)
 
@@ -15,7 +17,7 @@ BeOCD dùng **pixel art 2D đổ bóng phẳng (flat-shaded), chiếu song song 
 | Sửa kéo thả, che khuất, cửa hoặc khay | [Thao tác và thứ tự vẽ](#tuong-tac) · [Cơ cấu chuyển động](#co-cau) |
 | Đưa thay đổi vào Unity | [Tệp cần sửa](#du-lieu) · [Nghiệm thu](#nghiem-thu) · [Chẩn đoán](#chan-doan) |
 
-**Phạm vi.** Mục 1–7 dùng phòng ngủ Warm Oak làm mẫu cho phong cách chung và mô tả cơ cấu riêng của phòng ngủ. Mục 8 ghi thông số của phòng tắm Mint & Warm Oak V2. Mục 9 ghi thay đổi của V3 với giỏ gom đồ. Hai phòng cùng dùng lưới 128×64 nhưng có gốc tọa độ, bề mặt, điểm neo và cách mở tủ riêng.
+Mục 1–7 dùng phòng ngủ Warm Oak làm mẫu. Mục 8–9 mô tả phòng tắm V2 và V3. Mục 10 ghi thông số phòng khách Denim & Walnut. Mỗi phòng dùng gốc tọa độ, bước căn đồ nhỏ và cách mở tủ riêng. Xem [cách tích hợp bếp V3 và các phòng khác](04_KeoThaDungChung.md).
 
 ![Phòng ngủ mẫu trong Unity sau khi xếp 36 món, tủ mở](../FG_BeOCD/ArtPreviews/WarmOak36/VolumePlacement/02_Open.png)
 
@@ -788,3 +790,122 @@ V3 bắt đầu với **65 món cùng nằm trong phòng**, kể cả bộ giấ
 4. Trong demo này, `BathroomV3` tạo giỏ khi khởi tạo và xóa khi **Chơi lại**. Khi nối nhiều scene, để phiên chơi sở hữu một giỏ, cấp cùng đối tượng cho các phòng, đồng bộ danh mục hình theo mã và trạng thái của vật ở phòng gốc. Không gọi `Clear()` khi chuyển phòng. Việc đi giữa các phòng và lưu game chưa có trong bản thử.
 
 [Kiểm thử Unity V3](../FG_BeOCD/ArtPreviews/Bathroom_MintOak/07_UnityV3/PlayMode-results.txt) kiểm tra riêng lớp giỏ với mã từ nhiều phòng, sau đó kiểm tra bằng thao tác trong scene phòng tắm.
+
+<a id="phong-khach"></a>
+## 10. Phòng khách Denim & Walnut · 55 món
+
+Mở **Tools → BeOCD → Open Living Room 55**, bấm **Play** rồi thao tác trong tab **Game**. Cả phòng nằm trong một khung hình. Bốn ngăn kéo mở ngay dưới TV. Nhấn một món để đọc tên ở cạnh dưới màn hình.
+
+![Ảnh Play Mode đặt hai tranh sát giá, khủng long xanh trong ngăn thứ hai và ba gối trên sofa](../FG_BeOCD/ArtPreviews/LivingRoom_DenimWalnut/06_Unity55/05_Visibility.png)
+
+[Vừa khui](../FG_BeOCD/ArtPreviews/LivingRoom_DenimWalnut/06_Unity55/01_Start.png) · [Đã xếp](../FG_BeOCD/ArtPreviews/LivingRoom_DenimWalnut/06_Unity55/04_Arranged.png) · [Scene Unity](../FG_BeOCD/Assets/_Game/Demos/LivingRoom55/Scenes/LivingRoom_55_Demo.unity) · [Danh mục đang chạy](../FG_BeOCD/Assets/_Game/Demos/LivingRoom55/Inventory.json) · [Cách dùng chuột và giỏ](04_KeoThaDungChung.md)
+
+### 10.1. Bố cục, màu và nét vẽ
+
+Dùng [Isometric Interiors của Pixel Salvaje](https://pixel-salvaje.itch.io/isometric-interiors) để đối chiếu tỷ lệ nội thất, cách đọc từng vật nhỏ và độ tương phản. Ảnh mẫu người dùng cung cấp định hướng bố cục, độ dày gáy sách và khoảng cách giữa các cuốn. [Nguồn mỹ thuật](../FG_BeOCD/ArtPreviews/LivingRoom_DenimWalnut/Source/) lưu bản nghiên cứu, atlas, mô tả và mã dựng hình.
+
+- **Vách gạch** đặt cửa sổ, kệ TV thấp, giá sách cao ở góc. **Vách kem** dành một khoảng tường liền cho tranh và đồng hồ, cửa ra vào ở ngoài cùng. Chừa lối từ cửa đến mép thảm.
+- **Cụm giữa** gồm thảm sáng, bàn trà hai mặt đỡ, sofa denim quay về TV. Lưng ghế nằm gần người chơi. Tách mặt ngồi khỏi lưng ghế để gối nằm lọt vào lòng ghế, còn chăn vắt qua phía trước.
+- **Nét vẽ** dùng pixel art 2D đổ bóng phẳng. Giữ đường xiên đi ngang 2 px thì lên hoặc xuống 1 px, cạnh đứng song song. Mặt trên bắt sáng, cạnh bên tối hơn, khe tủ có vùng tối riêng. Dùng điểm sáng mảnh ở mép gỗ, tay nắm và gáy sách. Vân gỗ ngắn, thưa. Kiểm tra ở 1× để chữ trên gáy và nếp vải không hòa vào viền.
+- **Tỷ lệ** giữ cùng mật độ pixel giữa các phòng. Dùng một tư thế với kích thước và pivot cố định khi di chuyển. Với vật đổi tư thế, vẽ sẵn từng hướng trong catalog. Hình thu nhỏ trong ô giỏ chỉ phục vụ giao diện.
+
+| Vật liệu | Màu thực dùng trong mã vẽ | Chi tiết nhận diện |
+|---|---|---|
+| Gỗ sáng | `#E49A56`, `#C57840`, `#99502F`, sáng `#FFDC90` | Mặt bàn, tủ TV, tay kéo |
+| Gỗ nâu | `#C27846`, `#A35531`, `#693328`, viền `#331F23` | Vách kệ, lòng ngăn và cạnh khuất |
+| Denim | `#273346`, `#3A5077`, `#4B6391`, `#62879F`, `#88A9B5` | Lưng ghế, mặt ngồi, đường may |
+| Vải ấm | `#DB6845`, `#DE9B3E`, `#E9C08B` | Gối đỏ cam, gối vàng, chăn kem |
+| Kiến trúc | `#B36047`, `#DAC4A7`, `#292731` | Gạch, tường sáng và nền ngoài phòng |
+
+### 10.2. Danh mục sản xuất
+
+**55 ID** tương ứng **77 PNG vật phẩm** và **16 PNG kết cấu**, tổng cộng **93 sprite nhập vào Unity**. Một cuốn sách có hai hình nhưng chỉ có một ID. Đồ cất trong ngăn vẫn thuộc 55 món.
+
+| Nhóm | Số món | ID trong `Inventory.json` |
+|---|---:|---|
+| Sách Bốn Mùa | 16 | `BK_01`–`BK_16` |
+| Giá sách và nóc tủ | 6 | `DinoGreen`, `DinoOrange`, `Pothos`, `Landscape`, `Pencils`, `Basket` |
+| Bàn trà | 6 | `Tray`, `Teapot`, `Cup0`, `Cup1`, `Cookies`, `Flowers` |
+| Sofa | 4 | `Pillow0`, `Pillow1`, `Pillow2`, `Throw` |
+| Treo tường | 3 | `Art0`, `Art1`, `Clock` |
+| Cạnh cửa | 3 | `Rattan`, `Umbrella0`, `Umbrella1` |
+| Trang trí | 3 | `Photo`, `Lamp`, `Plant` |
+| Thiết bị | 2 | `Console`, `Speaker` |
+| Phụ kiện của bốn ngăn | 12 | Xem bảng ở mục 10.6 |
+
+Phân biệt `Basket` là hộp mây trang trí, `Rattan` là giỏ cắm ô, còn `CarryBasket` là giỏ gom bằng G/B. `Tray` có thể mang theo ấm và hai chén. Khi di chuyển cả khay, cộng cùng độ dịch `u, v, z` vào từng món con. Cơ chế tương tự áp dụng cho ô trong giỏ mây. Lấy đồ con ra trước khi gom vật đỡ vào giỏ G/B.
+
+### 10.3. Lưới, pivot và vùng đặt
+
+Khung gốc 1280×720. Một ô 128×64 có hai vectơ ảnh (64, 32) và (−64, 32). Gốc sàn sau phòng ở (704, 268). Tọa độ ảnh tính từ trái trên. Mỗi bước 64 đơn vị theo `u` hoặc `v` đi hết một cạnh ô. Tăng `z` đưa điểm lên cao.
+
+```text
+x = 704 + u − v
+y = 268 + ceil((u + v) / 2) − z
+pivot Unity theo px = (pivotX, chiều cao PNG − pivotY)
+```
+
+Ví dụ, sách đứng tại (28, 100, 96) có điểm neo ảnh (632, 236). Đưa sang (28, 92, 96) dịch đúng (+8, −4) px. Trong [LivingScene.cs](../FG_BeOCD/Assets/_Game/Demos/LivingRoom55/Editor/LivingScene.cs), chia pivot đã đổi trục cho kích thước PNG khi gán pivot chuẩn hóa. Import **Sprite Single, 128 PPU, Full Rect, Point, Uncompressed, Read/Write**, tắt mipmap. Giữ dữ liệu alpha để nhận chuột theo pixel.
+
+| Mặt đỡ | Khoảng u | Khoảng v | z mặt đỡ | Điều kiện đáng chú ý |
+|---|---|---|---|---|
+| Sàn | 4–320 | 4–448 | 0 | Bước 4 đơn vị, trừ chân đồ lớn và hành trình ngăn kéo |
+| Mặt kệ TV | 4–50 | 124–322 | 55 | Trừ chân và thân TV |
+| Hộc máy chơi game | 18–46 | 181–265 | 16 | Trần z = 46 |
+| Bàn trà trên / dưới | 100–164 / 106–158 | 154–296 / 160–290 | 45 / 16 | Trần tầng dưới z = 35 |
+| Bàn bên / bậu cửa sổ | 210–267 / 0–16 | 380–437 / 329–438 | 57 / 80 | Kiểm tra toàn bộ đáy |
+| Ghế sofa | 201–257 | 131–319 | 46 | Gối có vùng riêng. Chăn có tư thế vắt |
+| Bốn tầng sách | 9–38 | 17–111 | 14, 55, 96, 137 | Lòng cao 37, bước tầng 41 |
+| Nóc giá | 4–40 | 11–117 | 180 | Không tính vào Bốn Mùa |
+
+Các khoảng trên là mép vùng đỡ. `Size` trả nửa chiều rộng, nửa chiều sâu và toàn bộ chiều cao. `Fit` trừ hai nửa kích thước khi giới hạn tâm, thường làm tròn theo bước 2 trên nội thất. Với khay và ngăn kéo, tìm thêm điểm trống lân cận trong 10 đơn vị. `Overlap` kiểm tra giao nhau trên các trục của cùng mặt đỡ. Hai mép vừa chạm vẫn hợp lệ. Tranh cùng vách xét theo u và z. Vùng bóng đổ và khoảng trong suốt không làm đáy vật rộng ra.
+
+<a id="sach-bon-mua"></a>
+### 10.4. Xếp sách Bốn Mùa
+
+[LivingLayout.cs](../FG_BeOCD/Assets/_Game/Demos/LivingRoom55/LivingLayout.cs) xử lý `Resolve`, `Lift`, `OnShelf`, `Commit` và `Seasons`. Dùng `BK_01`–`04` cho xuân xanh lá, `05`–`08` cho hạ đỏ cam, `09`–`12` cho thu nâu đất, `13`–`16` cho đông xanh lam. Một tầng được một điểm khi có đủ bốn cuốn cùng mùa và không lẫn sách mùa khác. Có thể phối hợp sách đứng, sách nằm và đồ trang trí. Người chơi tự chọn tầng. Bộ đếm 4/4 chỉ xác nhận phần sách.
+
+| Tư thế | Đáy u × v | Cao | PNG và pivot gốc của BK_01 |
+|---|---|---:|---|
+| Đứng, `upright` | 18 × 8 | 28 | 29×44, (14, 35) |
+| Nằm, `flat` | 18 × 28 | 8 | 49×34, (24, 20) |
+
+1. **Nhấc.** Sao chép các vị trí sang phương án tạm. Lấy một cuốn đứng sẽ kéo các cuốn sát nhau bên v nhỏ lên 8 đơn vị cho đến chỗ đứt hàng. Lấy sách nằm ở giữa chồng sẽ hạ sách ở trên cùng tâm xuống 8 đơn vị.
+2. **Chọn tư thế.** Trong tầng trống, sách tự đứng. Đưa vào chồng nằm cùng tầng, cách tâm theo v tối đa 14 đơn vị, sách tự nằm. Trên mặt phẳng khác mặc định là nằm. Khi đang kéo, bấm phải để đổi và giữ tư thế cho lượt kéo đó. Bấm phải lần nữa để đổi lại.
+3. **Chọn khe.** Gáy nhìn thấy nằm ở `u + 9`, gần người chơi hơn pivot. Nửa trái và phải của gáy quyết định phía chèn. Khi sắp xếp lại trong cùng tầng, tính vị trí cuốn đích sau khi đã khép khe nguồn.
+4. **Dồn sách đứng.** Tách đoạn kệ bằng hai vật chắn gần nhất, kể cả chồng nằm. Sắp các tâm theo v. Muốn thêm một cuốn vào đoạn có n cuốn, chiều dài cần ít nhất `8 × (n + 1)`. Nếu cách hàng bên cạnh tối đa 12 đơn vị, hút vào nhịp 8. Giới hạn tâm theo số cuốn hai phía rồi đẩy những cuốn bị lấn sang hai bên. Từ chối nếu phải dời điểm chèn quá 16 đơn vị. Kệ trống dài 94 chứa tối đa 11 cuốn đứng.
+5. **Chồng nằm.** Giữ trùng tâm, đáy cuốn sau bằng đỉnh cuốn trước. Ví dụ tầng z = 55 có các đáy 55, 63, 71, 79. Đỉnh cuốn thứ tư là 87, dưới trần 92. Cuốn thứ năm sẽ cao đến 95 và bị từ chối. Giới hạn này thuộc lòng kệ.
+6. **Kết thúc.** Chỉ ghi cả phương án khi thả hợp lệ. Thả sai hoặc Esc giữ nguyên thứ tự, chiều cao chồng và ô giỏ ban đầu. Chuyển động dồn hàng chỉ làm mượt hình, không sửa dữ liệu trước khi thả.
+
+<a id="khach-che-khuat"></a>
+### 10.5. Che khuất và nhận chuột
+
+Trong [LivingDemo.cs](../FG_BeOCD/Assets/_Game/Demos/LivingRoom55/LivingDemo.cs), `Order` quyết định lớp vẽ, `Opaque` đọc alpha và `Pick` tìm vật ở trước tại đúng pixel bấm. Sau bước chọn vật, kiểm tra các lớp nội thất nằm trước vật đó. Pixel có alpha trên 0,2 được coi là có hình. Khi lật ngang, cả khung nhận chuột và tọa độ đọc texture đều đổi theo. Viền miệng giỏ chọn chính giỏ mây. Bấm vào khoảng trống trong PNG có thể chọn món thấy được phía sau.
+
+| Dấu hiệu cần kiểm tra | Cách dựng và xử lý |
+|---|---|
+| Thành giá cắt mất tranh | Giới hạn `Trim` theo biên gỗ. Vẽ tranh ở lớp 525 sau nẹp 520. Tâm hai tranh có u tối thiểu 72. Kiểm tra cả khung khi kéo sát mép trái. |
+| Đầu mô hình lọt sang tầng trên | `BuildShelfCovers` dựng bốn dải che từ nền phòng ở đúng tọa độ. Lớp che của mỗi tầng cao hơn đồ trong tầng đó và thấp hơn đồ ở tầng kế tiếp. Khủng long xanh quay vào trong và đặt ở u = 30 khi vào kệ. |
+| Gối nằm trên lưng ghế | Thứ tự vẽ là mặt ngồi, gối, lưng và tay vịn, chăn vắt. Tâm gối u = 218–234. Chăn ở u = 250, z = 29. Chừa ít nhất 50 đơn vị theo v giữa tâm chăn và từng gối. |
+| Chuột xuyên bàn hoặc thành kéo | Dùng cùng SpriteRenderer cho lớp che và kiểm tra pixel. Các món phía sau chỉ nhặt được ở phần lộ ra. Đồ trên tầng dưới bàn nằm giữa `Table` và `TableFront`. |
+
+### 10.6. Bốn ngăn kéo dưới TV
+
+Nhấn tay nắm bằng chuột trái để mở hoặc đóng. Chỉ một ngăn mở tại một thời điểm. Cả bốn ngăn nhận cùng 12 phụ kiện. Bố cục dưới đây dùng để kiểm thử và gợi ý cho người chơi.
+
+| Ngăn | Món mẫu | Ảnh Play Mode |
+|---|---|---|
+| Trái trên | `PadBlue`, `PadRed`, `Remote` | [0](../FG_BeOCD/ArtPreviews/LivingRoom_DenimWalnut/06_Unity55/03_Drawer0.png) |
+| Trái dưới | `Headphones`, `Cable`, `Charger` | [1](../FG_BeOCD/ArtPreviews/LivingRoom_DenimWalnut/06_Unity55/03_Drawer1.png) |
+| Phải trên | `Movie`, `Music`, `Game` | [2](../FG_BeOCD/ArtPreviews/LivingRoom_DenimWalnut/06_Unity55/03_Drawer2.png) |
+| Phải dưới | `Domino`, `Cards`, `Die` | [3](../FG_BeOCD/ArtPreviews/LivingRoom_DenimWalnut/06_Unity55/03_Drawer3.png) |
+
+`Drawer0…3` chứa lòng, đáy kín, thành xa và vách sau. `Lip0…3` chứa thành gần, mặt ngoài và tay nắm. Vẽ đồ giữa hai lớp. Thành dọc cao 9 đơn vị để hở phần cầm remote. Lòng mở có u = 51–85, v từ gốc ngăn +3 đến +47, z bằng đáy +3. Gốc v trái là 268, phải là 128. Đáy trên z = 31, dưới z = 12. Khi đọc bố cục mẫu, `drawer` đánh số 1–4 còn code dùng 0–3. Cộng 38 vào u của tọa độ cất để đối chiếu khi mở. Đóng ngăn chỉ ẩn đồ, mở lại giữ nguyên vị trí trong phiên.
+
+### 10.7. Sửa asset và nghiệm thu
+
+1. Chọn đúng nguồn. [Bản vẽ duyệt 05](../FG_BeOCD/ArtPreviews/LivingRoom_DenimWalnut/05_LivingRoom55/) lưu hình gốc. [Bộ trong Unity](../FG_BeOCD/Assets/_Game/Demos/LivingRoom55/) chứa các chỉnh sửa sau khi chơi thử. Giữ `catalog`, `labels`, `states.01_Unpacked` và `states.02_Arranged` đồng bộ theo ID. Bố cục thứ hai là mẫu kiểm tra.
+2. Với Node.js và `pngjs` 7, chạy `node LivingRoom55Shelf.cjs` từ thư mục [Source](../FG_BeOCD/ArtPreviews/LivingRoom_DenimWalnut/Source/) để xuất lại bản duyệt 05. Thêm `--fronts` để ghi trực tiếp các PNG mặt trước, ngăn kéo, sofa và nẹp vào demo. Lệnh này chỉ dựng lại một phần bộ. Giữ các PNG còn lại, tên tiếng Việt và hiệu chỉnh tọa độ của Unity.
+3. Đổi hình giữ nguyên tên và `.meta` nếu cùng asset. Đổi kích thước hoặc tư thế thì cập nhật pivot, vùng đỡ, lớp vẽ và bài thử. `LivingScene.Build` là lệnh batch dựng lại scene từ dữ liệu và ghi đè file scene. Để chơi hoặc chạy kiểm thử bản đã lưu chỉ cần mở scene.
+4. Chạy [LivingCheck.Run](../FG_BeOCD/Assets/_Game/Demos/LivingRoom55/Editor/LivingCheck.cs) theo [hướng dẫn bốn phòng](04_KeoThaDungChung.md). Kiểm tra 55 tên, nhặt và hủy, chèn hai phía, rút giữa chồng, kệ đầy, G/B, mở lại bốn ngăn và lấy đồ. Bài thử bố cục mẫu chạy 55 đích qua `Resolve`.
+5. Đối chiếu [ảnh 1× và biên bản](../FG_BeOCD/ArtPreviews/LivingRoom_DenimWalnut/06_Unity55/). Ở các vị trí thử, hai tranh phải nhặt được trên 100% pixel có hình, khủng long xanh ít nhất 99%, mỗi gối ít nhất 70%. Các ngưỡng này dùng cho cảnh kiểm thử. Chúng không quyết định vật có được đặt vào chỗ trống hay không.
