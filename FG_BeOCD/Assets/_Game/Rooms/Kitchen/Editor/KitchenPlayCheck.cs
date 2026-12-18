@@ -351,7 +351,44 @@ namespace BeOCD.KitchenV3
             Need(!demo.Bounds(25).Overlaps(demo.Bounds(48)),"jar fits beside wrap");
             Verify(true,"flush fit at u=250, preview equals release, no floating, overlap or overhang");
         }
+        static IEnumerable PantryLedges(){
+            foreach(var f in OpenWith(3,52))yield return f;
+            var wrap=G.example[48];
+            var foil=G.example[52];
+            var top=demo.Zone(Surface.PantryB);
+            Need(G.Error(52,G.Place(52,Surface.PantryB,240,20))!=null,"no floating between ledges");
+            foreach(var f in Drag(52,P.RoundToInt(demo.DetailRect(52,foil).center)))yield return f;
+            Confirm(52,foil);
+            Need(demo.Bounds(48).yMax==top.y+85 && demo.Bounds(52).yMax==top.yMax-11,
+                "both cartons touch their wood ledges");
+            foreach(int i in new[]{13,48,52}){
+                var tex=demo.close[i].texture;
+                Need(tex.filterMode==FilterMode.Point && tex.GetPixels32().Take(tex.width).Count(c=>c.a>=96)>.9f*tex.width,
+                    "flat grounded sprite "+G.ids[i]);
+            }
+            At(new P(90,80),false);yield return new WaitForSecondsRealtime(.18f);
+            Capture("PantryFront");
+            foreach(int i in new[]{48,52}){
+                var bounds=demo.Bounds(i);
+                foreach(int x in new[]{39,558}){
+                    var to=new P(x,Mathf.RoundToInt(bounds.center.y));
+                    foreach(var f in Drag(i,to))yield return f;
+                    Need(G.current[i].u==(x==39?234:257)&&demo.Bounds(i).yMax==bounds.yMax,
+                        "slide to cabinet edge "+G.ids[i]+" x="+x);
+                }
+            }
+            foreach(var f in Click(Hit(52)))yield return f;
+            foreach(var f in Click(545,145))yield return f;
+            foreach(var f in Click(KitchenDemo.Handle(3)))yield return f;
+            Need(G.current[52].s==Surface.Basket&&demo.Bounds(48).yMax==top.y+85,"independent ledges after reopen");
+            foreach(var f in Drag(48,P.RoundToInt(demo.DetailRect(48,foil).center)))yield return f;
+            Confirm(48,foil);
+            foreach(var f in Drag(52,P.RoundToInt(demo.DetailRect(52,wrap).center)))yield return f;
+            Confirm(52,wrap);
+            Verify(true,"both ledges, left and right stops, swap, remove, reopen and flat sprite bases");
+        }
         static IEnumerable StorageDrags(){
+            foreach(var f in PantryLedges())yield return f;
             foreach(var f in ShelfGaps())yield return f;
             foreach(var f in CupboardDrags())yield return f;
             foreach(var f in OpenWith(3,53,52))yield return f;

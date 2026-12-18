@@ -1773,6 +1773,17 @@
           824,
           269
         ]
+      },
+      "close": {
+        "sprite": "Close/KT_14.png",
+        "sizePx": [
+          96,
+          56
+        ],
+        "pivotPx": [
+          48,
+          0
+        ]
       }
     },
     {
@@ -1940,6 +1951,17 @@
         "positionPx": [
           968,
           297
+        ]
+      },
+      "close": {
+        "sprite": "Close/KT_18.png",
+        "sizePx": [
+          36,
+          36
+        ],
+        "pivotPx": [
+          18,
+          0
         ]
       }
     },
@@ -2235,6 +2257,17 @@
           944,
           326
         ]
+      },
+      "close": {
+        "sprite": "Close/KT_25.png",
+        "sizePx": [
+          28,
+          62
+        ],
+        "pivotPx": [
+          14,
+          0
+        ]
       }
     },
     {
@@ -2276,6 +2309,17 @@
         "positionPx": [
           728,
           221
+        ]
+      },
+      "close": {
+        "sprite": "Close/KT_26.png",
+        "sizePx": [
+          36,
+          36
+        ],
+        "pivotPx": [
+          18,
+          0
         ]
       }
     },
@@ -2360,6 +2404,17 @@
         "positionPx": [
           964,
           336
+        ]
+      },
+      "close": {
+        "sprite": "Close/KT_28.png",
+        "sizePx": [
+          36,
+          36
+        ],
+        "pivotPx": [
+          18,
+          0
         ]
       }
     },
@@ -3526,11 +3581,11 @@
       "close": {
         "sprite": "Close/KV_01.png",
         "sizePx": [
-          160,
-          30
+          144,
+          22
         ],
         "pivotPx": [
-          80,
+          72,
           0
         ]
       },
@@ -3738,11 +3793,11 @@
       "close": {
         "sprite": "Close/KV_05.png",
         "sizePx": [
-          160,
-          30
+          144,
+          22
         ],
         "pivotPx": [
-          80,
+          72,
           0
         ]
       },

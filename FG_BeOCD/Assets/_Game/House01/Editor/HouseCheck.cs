@@ -385,6 +385,11 @@ namespace BeOCD.House01
                     Need(d.View==owner&&d.Selected==i,"enter storage "+i);
                     var at=dest.rail>=0?d.RailCenter(dest.rail):P.RoundToInt(d.DetailRect(i,dest).center);
                     foreach(var f in Click(at))yield return f;
+                    if(g.ids[i]=="KV_05"){
+                        Need(d.close[13] && d.close[48] && d.close[52],"pantry close-ups in house prefab");
+                        At(new V(90,80));yield return new UnityEngine.WaitForSecondsRealtime(.2f);
+                        Capture("Kitchen_Pantry");
+                    }
                     foreach(var f in Click(new V(544,145)))yield return f;
                 }
                 Need(g.current[i].Equals(dest),"kitchen "+i+" expected "+dest+" actual "+g.current[i]);

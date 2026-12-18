@@ -32,31 +32,33 @@ namespace BeOCD.KitchenV3
             }
         }
 
+        // Mặt gỗ và đáy sprite lấy cùng một cao độ trên màn hình.
+        static float LedgeY(Rect zone, int row) => row == RearLedge ? zone.y + 85 : zone.yMax - 11;
+
         Rect ShelfFoot(int i, Spot p)
         {
             var r = Zone(p.s);
             var a = Grid.areas[(int)p.s];
             var body = Grid.Body(i, p);
             float dx = (r.width - 14) / (a.r - a.l);
-            float depth = p.s == Surface.PantryB ? r.height - 38 : 28;
-            float dy = depth / (a.b - a.t);
             float left = r.x + 7 + (body.l - a.l) * dx;
-            float back = r.yMax - 6 - depth + (body.t - a.t) * dy;
-            return new Rect(left, back, (body.r - body.l) * dx, (body.b - body.t) * dy);
+            float width = (body.r - body.l) * dx;
+            if (p.s == Surface.PantryB)
+                return new Rect(left, LedgeY(r, p.v) - 9, width, 10);
+            float dy = 28f / (a.b - a.t);
+            float back = r.yMax - 34 + (body.t - a.t) * dy;
+            return new Rect(left, back, width, (body.b - body.t) * dy);
         }
 
         Rect ShelfRect(int i, Spot p)
         {
             var foot = ShelfFoot(i, p);
-            bool topDown = p.s == Surface.PantryB;
-            if (topDown && (i == 48 || i == 52))
-                return new Rect(Mathf.Round(foot.x) + 2, Mathf.Round(foot.y) + 1,
-                    Mathf.Floor(foot.width) - 4, Mathf.Floor(foot.height) - 2);
             var tex = DetailArt(i).texture;
             var a = Grid.areas[(int)p.s];
             float clearance = Zone(p.s).height - 57;
             float unit = clearance / (a.roof - a.z);
-            float maxHeight = topDown ? foot.height - 2 : Mathf.Min(clearance, Grid.size[i].z * unit * 1.4f + 10);
+            float maxHeight = p.s == Surface.PantryB ? 44 : Mathf.Min(clearance, Grid.size[i].z * unit * 1.4f + 10);
+            if (Grid.ids[i] == "KT_14") maxHeight = tex.height * 2;
             float scale = Mathf.Min((foot.width - 4) / tex.width, maxHeight / (tex.height - bottomPadding[i]));
             int w = Mathf.RoundToInt(tex.width * scale), h = Mathf.RoundToInt(tex.height * scale);
             float bottom = Mathf.Round(foot.yMax - 1);
@@ -68,11 +70,34 @@ namespace BeOCD.KitchenV3
             var foot = ShelfFoot(i, p);
             // Vệt tối theo đúng diện tích chiếm chỗ, kể cả khi thân chai thon hơn đáy.
             canvas.Image(foot, null, preview ? new Color(.42f, 1, .69f, .5f) : new Color(.19f, .06f, .03f, .18f));
-            float w = Mathf.Round(image.width * (p.s == Surface.PantryB ? .99f : .78f));
+            float w = Mathf.Round(image.width * (p.s == Surface.PantryB || Grid.ids[i] == "KT_14" ? .97f : .78f));
             float x = Mathf.Round(image.center.x - w / 2);
             float y = Mathf.Round(foot.yMax - 1);
             canvas.Image(new Rect(x - 3, y - 3, w + 6, 5), null, new Color(.22f, .08f, .04f, .22f));
             canvas.Image(new Rect(x, y - 2, w, 3), null, new Color(.22f, .08f, .04f, .46f));
+        }
+
+        void DrawPantryLedge(Rect zone, int row)
+        {
+            float x = zone.x + 2, y = LedgeY(zone, row), width = zone.width - 4;
+            if (row == RearLedge)
+            {
+                // Đợt sau cao hơn. Lấy vân ngang của mặt kệ, thêm bóng dưới mép trước.
+                var wood = tiles[index["ShelfBack"]].texture;
+                ui.Image(new Rect(x, y + 9, width, 7), null, new Color(.19f, .06f, .03f, .32f));
+                ui.Fill(new Rect(x, y - 12, width, 2), 0x572a24);
+                ui.Tile(new Rect(x, y - 10, width, 13), wood, new Rect(0, 5f / wood.height, 1, 13f / wood.height), Color.white);
+            }
+            ui.Fill(new Rect(x, y + 3, width, 8), 0x512728);
+            ui.Fill(new Rect(x, y + 3, width, 2), 0xffc06a);
+            ui.Fill(new Rect(x, y + 5, width, 4), 0xac582b);
+            ui.Fill(new Rect(x, y + 5, width, 1), 0xd57c3b);
+            for (int side = 0; side < 2; side++)
+            {
+                float pin = x + 6 + side * (width - 16);
+                ui.Fill(new Rect(pin, y + 5, 4, 4), 0x72361d);
+                ui.Fill(new Rect(pin, y + 5, 3, 2), 0xf6b657);
+            }
         }
 
         public Rect DetailRect(int i, Spot p)
@@ -115,17 +140,12 @@ namespace BeOCD.KitchenV3
             foreach (var s in Zones[View])
             {
                 var r = Zone(s);
-                string bg = s == Surface.PantryB ? "Bin4" : Cabinet(s) ? "ShelfBack" : View == 5 ? "Bin2" : s == Surface.Tray8 ? "Bin3" : "Bin4";
+                string bg = Cabinet(s) ? "ShelfBack" : View == 5 ? "Bin2" : s == Surface.Tray8 ? "Bin3" : "Bin4";
                 ui.Image(r, tiles[index[bg]]);
                 if (s == Surface.PantryB)
                 {
-                    // Khay nhìn từ trên xuống, tách khỏi mặt lưng của các ngăn đứng.
-                    var tray = new Rect(r.x + 5, r.y + 29, r.width - 10, r.height - 33);
-                    ui.Image(tray, null, new Color(1, .75f, .42f, .25f));
-                    ui.Fill(new Rect(tray.x, tray.y, tray.width, 3), 0x784026);
-                    ui.Fill(new Rect(tray.x, tray.yMax - 2, tray.width, 2), 0xe39b56);
-                    ui.Fill(new Rect(tray.x, tray.y, 2, tray.height), 0x864729);
-                    ui.Fill(new Rect(tray.xMax - 2, tray.y, 2, tray.height), 0x864729);
+                    DrawPantryLedge(r, RearLedge);
+                    DrawPantryLedge(r, FrontLedge);
                 }
                 ui.Label(new Rect(r.x, r.y + 4, r.width, 23), Grid.names[(int)s], 14, 0xffe4b1);
             }

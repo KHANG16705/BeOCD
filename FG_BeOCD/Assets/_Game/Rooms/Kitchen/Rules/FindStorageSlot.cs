@@ -15,6 +15,12 @@ namespace BeOCD.KitchenV3
         void ShelfAxis(List<int> points, int i, Surface s, bool horizontal)
         {
             points.Clear();
+            if (!horizontal && s == Surface.PantryB)
+            {
+                points.Add(RearLedge);
+                points.Add(FrontLedge);
+                return;
+            }
             var a = Grid.areas[(int)s];
             int half = (horizontal ? Grid.size[i].x : Grid.size[i].y) / 2;
             int min = (horizontal ? a.l : a.t) + half, max = (horizontal ? a.r : a.b) - half;

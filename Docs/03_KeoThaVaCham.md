@@ -49,7 +49,9 @@ U và V là hai trục sàn. Z là độ cao. Bước 4 theo một trục sàn d
 
 ### Hai tủ bếp xếp tự do
 
-- **Bình và ly** dùng chung nhóm bình, cốc và hũ ở hai tầng. Chiều cao ngăn quyết định món nào vừa. **Gia vị và màng bọc** nhận gia vị, gạo và ngũ cốc ở dưới. Khay trên nhận hai cuộn và các hũ nhỏ như trà, đường, ớt.
+- **Bình và ly** dùng chung nhóm bình, cốc và hũ ở hai tầng. Chiều cao ngăn quyết định món nào vừa. **Gia vị và màng bọc** nhận gia vị, gạo và ngũ cốc ở dưới.
+- [Ngăn trên của tủ gia vị](../FG_BeOCD/ArtPreviews/House01_Welcome/Unity/Kitchen_Pantry.png) có hai đợt gỗ độc lập. Kéo ngang để xếp hộp màng bọc, giấy bạc và hũ nhỏ dọc từng đợt. Kéo lên hoặc xuống để đổi đợt. Hai hàng dùng tọa độ V = 12 và 24 của mẫu. Trục U vẫn căn lưới và bắt sát cạnh, kể cả khi đổi chỗ hai hộp. Cả hình xem trước lẫn hình đã đặt dùng cùng `LedgeY` với mép gỗ.
+- [PantryArt.cjs](../FG_BeOCD/ArtPreviews/Kitchen_SageOak/08_UnityV3/PantryArt.cjs) tạo 7 sprite chính diện cho bộ gia vị, trà, nước mắm, đường, ớt, màng bọc và giấy bạc. Chạy với `pngjs` 7 và một thư mục xuất riêng. `Manifest.json` tham chiếu các hình này qua `close`, ảnh phòng vẫn dùng `sprite` và pivot gốc.
 - `ShelfAxis` thử các tâm cách nhau 4 đơn vị, thêm điểm chạm vách, cạnh món bên cạnh và tâm cũ. [CheckStorage](../FG_BeOCD/Assets/_Game/Rooms/Kitchen/Rules/CheckStorage.cs) kiểm tra toàn bộ khối, mặt đỡ và giới hạn chiều cao. Ví dụ [hũ đường rộng 12](../FG_BeOCD/ArtPreviews/Kitchen_SageOak/08_UnityV3/ShelfGap.png) vừa khe từ U = 244 đến 256 tại U = 250. Hai tâm 248 và 252 đều va chạm.
 - [DrawCabinet](../FG_BeOCD/Assets/_Game/Rooms/Kitchen/View/DrawCabinet.cs) chiếu diện tích chiếm chỗ lên gỗ và căn chân sprite sau khi bỏ viền trong suốt. Hình xem trước và hình sau khi thả dùng cùng `DetailRect`. Bóng đổ chỉ dùng để vẽ.
 - Với dụng cụ mảnh, [KitchenDrag](../FG_BeOCD/Assets/_Game/Rooms/Kitchen/KitchenDrag.cs) ưu tiên điểm bấm trực tiếp rồi mới tìm pixel nhìn thấy trong bán kính 3 px. Tên trong giỏ và nhãn dưới bốn khoang giúp phân biệt muỗng, nĩa, đũa và dao.

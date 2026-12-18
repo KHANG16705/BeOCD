@@ -1,4 +1,5 @@
 Kitchen PASS Start 82 sprites, pivots, contact patches, grid and 3321 pairs
+Kitchen PASS both ledges, left and right stops, swap, remove, reopen and flat sprite bases
 Kitchen PASS mug and kettle on jug shelf, height limit retained
 Kitchen PASS flush fit at u=250, preview equals release, no floating, overlap or overhang
 Kitchen PASS release position and outside cancellation preserve original jar slot
@@ -15,7 +16,7 @@ Kitchen PASS cancel, closed cupboard handoff, drawer obstruction
 Kitchen PASS 3 px press threshold, hover while dragging, close and reopen
 Kitchen PASS turning and rollback for both plate sizes, bowl and cup
 Kitchen PASS two-deep spoons/forks, third rejected, lower locked until top lifted
-Kitchen PASS 52861 valid grid positions and 3484 off-edge rejections across all surfaces
+Kitchen PASS 52849 valid grid positions and 3484 off-edge rejections across all surfaces
 Kitchen PASS All 3034 item and rail combinations, 205 valid
 Kitchen PASS Entire round completed with left mouse alone
 Kitchen PASS Complete 82 sprites, pivots, contact patches, grid and 3321 pairs

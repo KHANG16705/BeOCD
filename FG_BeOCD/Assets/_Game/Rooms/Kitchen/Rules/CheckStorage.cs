@@ -7,6 +7,8 @@ namespace BeOCD.KitchenV3
     {
         public static bool Fitted(Surface s) => Owner(s) == 2 || Owner(s) == 4;
         public static bool FreeShelf(Surface s) => Owner(s) == 1 || Owner(s) == 3;
+        // Hai hàng sâu của khay có gờ đỡ riêng. Giữ tọa độ V của bộ mẫu.
+        public const int RearLedge = 12, FrontLedge = 24;
         public bool Matches(int i, Rail r) => r.kind == "bowl" ? fit[i] == "green" || fit[i] == "blue" : fit[i] == r.kind;
 
         public int Occupant(int n, int level, int skip = -1)
@@ -65,6 +67,8 @@ namespace BeOCD.KitchenV3
                 return "Hãy mở tủ hoặc ngăn kéo";
             if (!Allowed(i, p.s))
                 return Tray(p.s) ? "Sai rãnh dụng cụ" : "Không hợp bề mặt";
+            if (p.s == Surface.PantryB && p.v != RearLedge && p.v != FrontLedge)
+                return "Đặt lên một trong hai đợt gỗ";
             if (Fitted(p.s))
             {
                 if (p.rail < 0 || p.rail >= rails.Length)
