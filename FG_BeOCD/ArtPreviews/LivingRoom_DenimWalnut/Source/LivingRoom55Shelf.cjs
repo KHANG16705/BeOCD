@@ -663,7 +663,7 @@ board(210,356,51,57,57,6,maple);
 // Geometry is in the room's original 2:1 basis. The open tray has a solid base,
 // two full length side rails, a rear return and a separate near wall and fascia.
 function exportFronts(){
- const out=__dirname+'/../../../Assets/_Game/Demos/LivingRoom55/Sprites/';
+ const out=__dirname+'/../../../Assets/_Game/Rooms/LivingRoom/Sprites/';
  function write(name){
   fs.writeFileSync(out+name+'.png',PNG.sync.write(im));
   im=make(1280,720);
@@ -704,7 +704,7 @@ function exportFronts(){
  }
  write('Trim');
 }
-const frontDir=__dirname+'/../../../Assets/_Game/Demos/LivingRoom55/Sprites/';
+const frontDir=__dirname+'/../../../Assets/_Game/Rooms/LivingRoom/Sprites/';
 if(process.argv.includes('--fronts')){
  exportFronts();render(false);process.exit(0);
 }

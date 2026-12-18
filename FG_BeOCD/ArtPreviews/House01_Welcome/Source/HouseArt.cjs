@@ -67,7 +67,7 @@ const BG='292731',creamWall='f1d4a8',teal=['95b7a3','497776','69958a','363845','
 const info={frame:[1280,720],origin:[544,259],tile:[128,64],width:512,depth:320,rise:224,stairs:{head:[214,60],foot:[438,60],treads:14,run:16,rise:16},layers:{},doors:{
  Entry:[0,0,252,'entry'],Living:[0,0,83,'living'],Kitchen:[0,76,0,'kitchen'],
  Bedroom:[1,0,101,'bedroom'],Bath:[1,100,0,'bath']}}
-const loadArt=n=>PNG.sync.read(fs.readFileSync(path.join(out,'../../Assets/_Game/Demos/LivingRoom55/Sprites',n+'.png')))
+const loadArt=n=>PNG.sync.read(fs.readFileSync(path.join(out,'../../Assets/_Game/Rooms/LivingRoom/Sprites',n+'.png')))
 const save=(n,img=im)=>fs.writeFileSync(path.join(out,n+'.png'),PNG.sync.write(img))
 function layer(n,draw){
  let orig=im;im=make(1280,720);draw()

@@ -1,15 +1,18 @@
-// Run node Build.cjs PATH_TO_KitchenV3 with pngjs 7 installed. No V2 assets are modified.
+// Run node Build.cjs PATH_TO_OUTPUT with pngjs 7. Use a separate export folder.
 const fs=require('fs'),path=require('path'),{PNG}=require('pngjs');
 const dest=path.resolve(process.argv[2]);
-if(path.basename(dest)!=='KitchenV3')throw Error('Expected KitchenV3');
+const source=path.resolve(__dirname,'../../../Assets/_Game/Rooms/Kitchen');
+if(dest===source)throw Error('Use a separate output folder for the art review.');
 process.chdir(path.join(__dirname,'../07_RackPreview'));
-const old='../../../Assets/_Game/Demos/KitchenV2/',out=dest+'/Sprites/';
+const out=dest+'/Sprites/';
 for(let dir of ['Room','Close','Tiles']){
  fs.mkdirSync(out+dir,{recursive:true});
- for(let file of fs.readdirSync(old+'Sprites/'+dir))if(file.endsWith('.png'))
-  fs.copyFileSync(old+'Sprites/'+dir+'/'+file,out+dir+'/'+file)
+ for(let file of fs.readdirSync(source+'/Sprites/'+dir))if(file.endsWith('.png'))
+  fs.copyFileSync(source+'/Sprites/'+dir+'/'+file,out+dir+'/'+file)
 }
-const m=JSON.parse(fs.readFileSync(old+'Manifest.json'));m.version='KitchenV3';
+const m=JSON.parse(fs.readFileSync(source+'/Manifest.json'));
+if(m.items.length!==82)throw Error('Expected the final 82-item kitchen.');
+m.tiles=m.tiles.filter(tile=>!tile.name.startsWith('Fit_'));
 const preview=fs.readFileSync('RackTest.html','utf8');
 const layers=JSON.parse(preview.split('const data=')[1].split(',images={}')[0]);
 function tile(name,img){
@@ -102,11 +105,6 @@ for(let a of [0,1])for(let j=0;j<3;j++)slot('Tray'+(a+1),a?'fork':'spoon',(a?[23
 for(let j=0;j<6;j++)slot('Tray3','stick',246+2*j,88,2,24,688+35*j,132,35);
 for(let j=0;j<3;j++)slot('Tray4','knife',260+4*j,88,4,26,973+74*j,135,74);
 const list=m.items;
-for(let i of [32,33,34,35,36,37,40,40,40,40,42,42,42,42,44,44,44,44,46,46]){
- list.push({...list[i],id:'V3_'+list.length});
-}
-// Two further small dishes are needed in addition to the original pair.
-list.push({...list[34],id:'V3_80'},{...list[35],id:'V3_81'});
 function place(i,key,n,level=0){
  const a=slots[n],u=Math.round(a.u/4)*4,v=Math.round(a.v/4)*4,z=a.z+3*level;
  list[i][key]={surface:a.surface,uv:[u,v],baseZ:z,slot:n,positionPx:[608+u-v,302+(u+v)/2-z]}

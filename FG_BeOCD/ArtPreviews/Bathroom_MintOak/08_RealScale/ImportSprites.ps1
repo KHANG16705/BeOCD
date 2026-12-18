@@ -1,8 +1,8 @@
 # Rebuild only the native V3 room sprites. Run with PowerShell 7 on Windows.
 $ErrorActionPreference='Stop'
 $art=(Resolve-Path (Join-Path $PSScriptRoot '..')).Path
-$game=(Resolve-Path "$art/../../Assets/_Game/Demos").Path
-$room="$game/BathroomV3"
+$game=(Resolve-Path "$art/../../Assets/_Game/Rooms").Path
+$room="$game/Bathroom"
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Drawing
 Add-Type -ReferencedAssemblies 'System.Console','System.Drawing.Common','System.Drawing.Primitives','System.Private.Windows.Core','System.Private.Windows.GdiPlus' -TypeDefinition @'
@@ -40,11 +40,11 @@ public class Sheet {
 }
 '@
 $spec=(Get-Content "$room/RoomSetup.json" -Raw|ConvertFrom-Json).roomScale
-$items=(Get-Content "$game/BathroomV2/Manifest.json" -Raw|ConvertFrom-Json).items
+$items=(Get-Content "$room/Manifest.json" -Raw|ConvertFrom-Json).items
 $sheet=@{
  bath=[Drawing.Bitmap]::new("$art/02_Assets/Source/Bath.png")
  wash=[Drawing.Bitmap]::new("$art/02_Assets/Source/Laundry.png")
- bin=[Drawing.Bitmap]::new("$game/BathroomV2/Sprites/Room/BTH_27_Bin.png")
+ bin=[Drawing.Bitmap]::new("$PSScriptRoot/BinSource.png")
  extra=[Drawing.Bitmap]::new("$art/04_V2/Source/Extras.png")
  small=[Drawing.Bitmap]::new("$art/06_Isometric25/Source/Isometric25.png")
 }
@@ -55,7 +55,7 @@ try{
    $item=$items|Where-Object id -eq $key
    $w,$h=$spec.$key.artSizePx
    $img=[Sheet]::Slice($sheet[$src],$n,$w,$h)
-   $img.Save("$room/$($item.file)",[Drawing.Imaging.ImageFormat]::Png)
+   $img.Save("$room/Sprites/$($item.file)",[Drawing.Imaging.ImageFormat]::Png)
    $img.Dispose()
  }
 }finally{foreach($s in $sheet.Values){$s.Dispose()}}

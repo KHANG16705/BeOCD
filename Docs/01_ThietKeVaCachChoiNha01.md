@@ -6,7 +6,7 @@
 
 ## Một lượt chơi
 
-1. **Nhận đơn.** Mở [House01_Demo](../FG_BeOCD/Assets/_Game/Demos/House01/Scenes/House01_Demo.unity), bấm Play trong Unity, chọn **Chơi → Đơn hàng bí mật → An hoặc Nhi → Nhận đơn**. Hai nhân vật dùng chung cách điều khiển.
+1. **Nhận đơn.** Mở [House01](../FG_BeOCD/Assets/_Game/House01/Scenes/House01.unity), bấm Play trong Unity, chọn **Chơi → Đơn hàng bí mật → An hoặc Nhi → Nhận đơn**. Hai nhân vật dùng chung cách điều khiển.
 2. **Đi trong sảnh.** Bấm vào sàn để đi, bấm cửa hoặc cầu thang để đi tới và tương tác. Có thể dùng WASD hoặc phím mũi tên rồi nhấn **E** khi đứng gần. Nhân vật đi vòng qua vật cản và chỉ mở cửa khi đến nơi.
 3. **Vào phòng.** Lần đầu ghé, nhân viên đứng ở lối vào. Bấm **Tiếp**, Enter hoặc Space để qua thoại. Nhả phím hoặc chuột sau câu cuối. Khi nhân viên ẩn đi, bạn có thể sắp đồ.
 4. **Dọn từng khu.** Giữ chuột trái để kéo, nhả để đặt, nhấn **Esc** khi đang kéo để hủy. Ở phòng có giỏ, bấm **G** rồi bấm từng món muốn gom. Bấm G lần nữa để dừng. **B** mở hoặc đóng giỏ. Mỗi phòng giữ giỏ riêng.
@@ -19,10 +19,10 @@ Trong **Tools → BeOCD**, chọn lệnh ở cột thứ hai. Bấm tên phòng 
 
 | Tầng và phòng | Lệnh mở | Thử thao tác | Ảnh Unity |
 | --- | --- | --- | --- |
-| Trệt · [Khách](../FG_BeOCD/Assets/_Game/Demos/LivingRoom55/Scenes/LivingRoom_55_Demo.unity) | Open Living Room 55 | 55 món. Rê vào gáy để chen sách, chuột phải khi đang kéo để đổi tư thế. Mở bốn ngăn dưới TV. | [Đầu lượt](../FG_BeOCD/ArtPreviews/House01_Welcome/Unity/Living_Start.png) · [Đã dọn](../FG_BeOCD/ArtPreviews/House01_Welcome/Unity/Living_Tidy.png) |
-| Trệt · [Bếp](../FG_BeOCD/Assets/_Game/Demos/KitchenV3/Scenes/Kitchen_V3_Demo.unity) | Open Kitchen V3 | 82 món gồm 24 món mẫu và 58 món ngoài. Bấm tay nắm hoặc giữ món trên tủ khoảng 0,35 giây. Đưa đĩa vào giá để tự xoay. | [Đầu lượt](../FG_BeOCD/ArtPreviews/House01_Welcome/Unity/Kitchen_Start.png) · [Đã dọn](../FG_BeOCD/ArtPreviews/House01_Welcome/Unity/Kitchen_Tidy.png) |
-| Trên · [Ngủ](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/Scenes/Bedroom_36_WarmOak_Demo.unity) | Open Bedroom Warm Oak | 50 món rời, 8 áo treo và ghế. Mở hết cửa trượt rồi kéo áo dọc thanh. Bấm ngăn kéo hoặc kéo kệ bàn phím. | [Đầu lượt](../FG_BeOCD/ArtPreviews/House01_Welcome/Unity/Bedroom_Start.png) · [Đã dọn](../FG_BeOCD/ArtPreviews/House01_Welcome/Unity/Bedroom_Tidy.png) |
-| Trên · [Tắm](../FG_BeOCD/Assets/_Game/Demos/BathroomV3/Scenes/Bathroom_V3_Demo.unity) | Open Bathroom V3 | 65 món, 58 món có thể gom và 28 món có hình cận cảnh. Gom đồ, mở tủ gương hoặc lavabo, kéo từ giỏ lên kệ. | [Đầu lượt](../FG_BeOCD/ArtPreviews/House01_Welcome/Unity/Bath_Start.png) · [Đã dọn](../FG_BeOCD/ArtPreviews/House01_Welcome/Unity/Bath_Tidy.png) |
+| Trệt · [Khách](../FG_BeOCD/Assets/_Game/Rooms/LivingRoom/Scenes/LivingRoom.unity) | Open Living Room | 55 món. Rê vào gáy để chen sách, chuột phải khi đang kéo để đổi tư thế. Mở bốn ngăn dưới TV. | [Đầu lượt](../FG_BeOCD/ArtPreviews/House01_Welcome/Unity/Living_Start.png) · [Đã dọn](../FG_BeOCD/ArtPreviews/House01_Welcome/Unity/Living_Tidy.png) |
+| Trệt · [Bếp](../FG_BeOCD/Assets/_Game/Rooms/Kitchen/Scenes/Kitchen.unity) | Open Kitchen | 82 món gồm 24 món mẫu và 58 món ngoài. Bấm tay nắm hoặc giữ món trên tủ khoảng 0,35 giây. Đưa đĩa vào giá để tự xoay. | [Đầu lượt](../FG_BeOCD/ArtPreviews/House01_Welcome/Unity/Kitchen_Start.png) · [Đã dọn](../FG_BeOCD/ArtPreviews/House01_Welcome/Unity/Kitchen_Tidy.png) |
+| Trên · [Ngủ](../FG_BeOCD/Assets/_Game/Rooms/Bedroom/Scenes/Bedroom.unity) | Open Bedroom | 50 món rời, 8 áo treo và ghế. Mở hết cửa trượt rồi kéo áo dọc thanh. Bấm ngăn kéo hoặc kéo kệ bàn phím. | [Đầu lượt](../FG_BeOCD/ArtPreviews/House01_Welcome/Unity/Bedroom_Start.png) · [Đã dọn](../FG_BeOCD/ArtPreviews/House01_Welcome/Unity/Bedroom_Tidy.png) |
+| Trên · [Tắm](../FG_BeOCD/Assets/_Game/Rooms/Bathroom/Scenes/Bathroom.unity) | Open Bathroom | 65 món, 58 món có thể gom và 28 món có hình cận cảnh. Gom đồ, mở tủ gương hoặc lavabo, kéo từ giỏ lên kệ. | [Đầu lượt](../FG_BeOCD/ArtPreviews/House01_Welcome/Unity/Bath_Start.png) · [Đã dọn](../FG_BeOCD/ArtPreviews/House01_Welcome/Unity/Bath_Tidy.png) |
 
 ## Đã xếp xong mà vẫn còn món?
 
@@ -37,7 +37,7 @@ Rê chuột vào **Còn … món · Gợi ý** ở góc trên bên phải khi đ
 
 ## Khi sửa màn
 
-- [Story.vi.json](../FG_BeOCD/Assets/_Game/Demos/House01/Data/Story.vi.json) chứa thoại. [hall.json](../FG_BeOCD/Assets/_Game/Demos/House01/Data/hall.json) định vị sảnh, cửa và thang. [cast.json](../FG_BeOCD/Assets/_Game/Demos/House01/Data/cast.json) xác định khung nhân vật và điểm chân.
-- [HouseVisit.cs](../FG_BeOCD/Assets/_Game/Demos/House01/HouseVisit.cs) đếm đồ từng phòng. [HouseDemo.cs](../FG_BeOCD/Assets/_Game/Demos/House01/HouseDemo.cs) chuyển trạng thái và kiểm tra bàn giao.
-- Nhà 01 dùng [bốn prefab](../FG_BeOCD/Assets/_Game/Demos/House01/Rooms). Nếu thay liên kết asset trong scene phòng, đồng bộ lại bằng [HouseScene.Build](../FG_BeOCD/Assets/_Game/Demos/House01/Editor/HouseScene.cs). Thử cả scene phòng lẫn Nhà 01 để phát hiện trường hợp chỉ một bên nhận thay đổi.
+- [Story.vi.json](../FG_BeOCD/Assets/_Game/House01/Dialogue/Story.vi.json) chứa thoại. Phong phụ trách nội dung, thứ tự câu và khung thoại trong [Dialogue](../FG_BeOCD/Assets/_Game/House01/Dialogue). [hall.json](../FG_BeOCD/Assets/_Game/House01/Data/hall.json) định vị sảnh, cửa và thang. [cast.json](../FG_BeOCD/Assets/_Game/House01/Data/cast.json) xác định khung nhân vật và điểm chân.
+- [HouseVisit.cs](../FG_BeOCD/Assets/_Game/House01/HouseVisit.cs) đếm đồ từng phòng. [HouseDemo.cs](../FG_BeOCD/Assets/_Game/House01/HouseDemo.cs) chuyển trạng thái và kiểm tra bàn giao.
+- Nhà 01 dùng [bốn prefab](../FG_BeOCD/Assets/_Game/House01/Rooms). Nếu thay liên kết asset trong scene phòng, đồng bộ lại bằng [HouseScene.Build](../FG_BeOCD/Assets/_Game/House01/Editor/HouseScene.cs). Thử cả scene phòng lẫn Nhà 01 để phát hiện trường hợp chỉ một bên nhận thay đổi.
 - [Thiết kế đầy đủ trước khi rút gọn](https://github.com/KHANG16705/BeOCD/blob/f911aa07b45bca07524742c9a293aba1aa0c802e/Docs/05_LuongChoi_Nha01.md) lưu bản đồ sảnh, kịch bản và quy trình dựng. [GDD v4.0](https://github.com/KHANG16705/BeOCD/blob/f911aa07b45bca07524742c9a293aba1aa0c802e/Docs/01_GDD_BeOCD_Isometric.md) lưu định hướng ban đầu của nhóm.

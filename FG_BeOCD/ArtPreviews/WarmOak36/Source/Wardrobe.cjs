@@ -1,7 +1,7 @@
 // Render the interactive Warm Oak wardrobe on its native 2:1 pixel grid.
 // Run from this folder with Node and pngjs. All coordinates are source pixels.
 const fs=require('fs'), path=require('path'), {PNG}=require('pngjs')
-const root=path.resolve(__dirname,'../../../Assets/_Game/Demos/BedroomWarmOak')
+const root=path.resolve(__dirname,'../../../Assets/_Game/Rooms/Bedroom')
 const out=path.join(root,'Sprites/Wardrobe')
 fs.mkdirSync(out,{recursive:true})
 let im

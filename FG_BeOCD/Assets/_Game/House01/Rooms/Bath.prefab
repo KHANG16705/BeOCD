@@ -1,0 +1,448 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6031775463000810666
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 9058818985441348891}
+  m_Layer: 0
+  m_Name: Bath
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &9058818985441348891
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6031775463000810666}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 7767715979230888944}
+  - {fileID: 6955114806170536795}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &7339344028600848231
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7767715979230888944}
+  - component: {fileID: 1977413049876611791}
+  - component: {fileID: 2602605095106591163}
+  m_Layer: 0
+  m_Name: Main Camera
+  m_TagString: MainCamera
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7767715979230888944
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7339344028600848231}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -10}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9058818985441348891}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!20 &1977413049876611791
+Camera:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7339344028600848231}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_ClearFlags: 2
+  m_BackGroundColor: {r: 0.15686275, g: 0.15294118, b: 0.20392157, a: 1}
+  m_projectionMatrixMode: 1
+  m_GateFitMode: 2
+  m_FOVAxisMode: 0
+  m_Iso: 200
+  m_ShutterSpeed: 0.005
+  m_Aperture: 16
+  m_FocusDistance: 10
+  m_FocalLength: 50
+  m_BladeCount: 5
+  m_Curvature: {x: 2, y: 11}
+  m_BarrelClipping: 0.25
+  m_Anamorphism: 0
+  m_SensorSize: {x: 36, y: 24}
+  m_LensShift: {x: 0, y: 0}
+  m_NormalizedViewPortRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+  near clip plane: 0.3
+  far clip plane: 1000
+  field of view: 60
+  orthographic: 1
+  orthographic size: 2.8125
+  m_Depth: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RenderingPath: -1
+  m_TargetTexture: {fileID: 0}
+  m_TargetDisplay: 0
+  m_TargetEye: 3
+  m_HDR: 0
+  m_AllowMSAA: 0
+  m_AllowDynamicResolution: 0
+  m_ForceIntoRT: 0
+  m_OcclusionCulling: 1
+  m_StereoConvergence: 10
+  m_StereoSeparation: 0.022
+--- !u!114 &2602605095106591163
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7339344028600848231}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0ef434c336186d4d963f0e7860d0c6b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BeOCD.RoomCamera
+--- !u!1 &7702726162101959499
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6955114806170536795}
+  - component: {fileID: 5142001669987262277}
+  m_Layer: 0
+  m_Name: Bathroom V3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6955114806170536795
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7702726162101959499}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9058818985441348891}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5142001669987262277
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7702726162101959499}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b303b09c94155a04385dda5bc133edc9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BeOCD.BathV3.BathroomV3
+  roomCamera: {fileID: 1977413049876611791}
+  layout: {fileID: 4900000, guid: 949262401ee08114989a64b599ead9f7, type: 3}
+  setup: {fileID: 4900000, guid: 3d1642d66cfc8454aaf0b6d727d327fe, type: 3}
+  props:
+  - {fileID: 21300000, guid: e09a5d3f6b4a91047b94496669a348ba, type: 3}
+  - {fileID: 21300000, guid: 0d0629057e189684fb6778a3e5af9e08, type: 3}
+  - {fileID: 21300000, guid: 12babaa42aaaaab47821910ec59a940d, type: 3}
+  - {fileID: 21300000, guid: e0aa86ec88588e840a81e96649ec6ea7, type: 3}
+  - {fileID: 21300000, guid: 5df263a70f266124ca82819f5467d86d, type: 3}
+  - {fileID: 21300000, guid: 0c2fd82b4ce5edf4e8c2f58ade41c6ca, type: 3}
+  - {fileID: 21300000, guid: e76f77580446fe24b9b1ada3f20ede6e, type: 3}
+  - {fileID: 21300000, guid: 0e818b4927350974a8761f68e4b4025e, type: 3}
+  - {fileID: 21300000, guid: 86e1a969a836e224fab6605b1df9d508, type: 3}
+  - {fileID: 21300000, guid: d650bdc6d22d27044909d9be077ea2c6, type: 3}
+  - {fileID: 21300000, guid: 6c5da9077331512408ed53d0a00291c4, type: 3}
+  - {fileID: 21300000, guid: 36f23509f452cdd45856370715441f8d, type: 3}
+  - {fileID: 21300000, guid: f23ae1c8c3b05314093310bd2ac7be54, type: 3}
+  - {fileID: 21300000, guid: fa244f0a51f934e41a4a20c5f47c456a, type: 3}
+  - {fileID: 21300000, guid: 7cd04a37ff557e94088a2503d24c0ce5, type: 3}
+  - {fileID: 21300000, guid: 5436b3becace79244acf610df7e7591a, type: 3}
+  - {fileID: 21300000, guid: b78f5d9bfba14ed4b818f2a043586b02, type: 3}
+  - {fileID: 21300000, guid: 8111da938c9ef1146a2b3e5e41c69a17, type: 3}
+  - {fileID: 21300000, guid: 5b4e89960ae5b1842883431a63da9712, type: 3}
+  - {fileID: 21300000, guid: 6a551f5ff56640445959e487ba1ade64, type: 3}
+  - {fileID: 21300000, guid: d30585952bfd0744597ddb81cb7a69ee, type: 3}
+  - {fileID: 21300000, guid: a5b1a1edb27475c4094560a11f57e33b, type: 3}
+  - {fileID: 21300000, guid: 3034722b70c67bd498dd52b507d222b2, type: 3}
+  - {fileID: 21300000, guid: 56faaf08b06bb594cb795fd7ac09239e, type: 3}
+  - {fileID: 21300000, guid: 330c10a102f8a244cbba8ae499eac553, type: 3}
+  - {fileID: 21300000, guid: 2b2237461b1d8264da9367846a93a608, type: 3}
+  - {fileID: 21300000, guid: 4f70699a8c759d34a8543269ebfa7c53, type: 3}
+  - {fileID: 21300000, guid: 2a8204bfde3333a4fbe87b7fef73cb5f, type: 3}
+  - {fileID: 21300000, guid: 12557f71ea6a86645bbffd4135b0a3e6, type: 3}
+  - {fileID: 21300000, guid: 01ab56a3263eef247ac4e589da03947d, type: 3}
+  - {fileID: 21300000, guid: fad84089c2af4d24eb28c296504b9df7, type: 3}
+  - {fileID: 21300000, guid: c8afe66dc2375ab45bbbcda9ef6c5b53, type: 3}
+  - {fileID: 21300000, guid: a90c3b74ee5f32748aa4749fa17b48cb, type: 3}
+  - {fileID: 21300000, guid: 5534b28a9c01a2c4892f6042c80950a3, type: 3}
+  - {fileID: 21300000, guid: 7c96ed8285c70304281ff36a882b51e9, type: 3}
+  - {fileID: 21300000, guid: 4457ef760b79c1c4592af51b6db95651, type: 3}
+  - {fileID: 21300000, guid: 6498c580516fc6f4cb0e35b049bb331b, type: 3}
+  - {fileID: 21300000, guid: 9ab5ce2ad9f5e3442b0f942dd45dd0e3, type: 3}
+  - {fileID: 21300000, guid: 86bd5bd0ea0e2c84c9d2e2b622fd965a, type: 3}
+  - {fileID: 21300000, guid: d46b878615a20d343a4ee2ce702d9adf, type: 3}
+  - {fileID: 21300000, guid: 812183c0f1093e842801cb95c6826f76, type: 3}
+  - {fileID: 21300000, guid: af2959ee557d5c94fb202233eac9d00a, type: 3}
+  - {fileID: 21300000, guid: 04be84e7189035742bdb01933748203b, type: 3}
+  - {fileID: 21300000, guid: c8d4ab93d0da1304e9a6e386405407e5, type: 3}
+  - {fileID: 21300000, guid: 2d1e21919fb318344b073d2c9b52175c, type: 3}
+  - {fileID: 21300000, guid: c29dd0edbd670d244938725658b08f6d, type: 3}
+  - {fileID: 21300000, guid: 8d89cf8aacdd9ef47a0c38a2af230053, type: 3}
+  - {fileID: 21300000, guid: a304ca77edbc2e0408df1ae0bb9595e2, type: 3}
+  - {fileID: 21300000, guid: 9e06b7eebd7418e4ebdf0fbadf273571, type: 3}
+  - {fileID: 21300000, guid: 17ce364317ea5044e8ab31b37a51101d, type: 3}
+  - {fileID: 21300000, guid: e3d4e3308ecedb94482605b9d392a487, type: 3}
+  - {fileID: 21300000, guid: 309370311be9d4248b81d270474a8a2f, type: 3}
+  - {fileID: 21300000, guid: 78260eb916699684c8c681bacf0cf0e7, type: 3}
+  - {fileID: 21300000, guid: 51850b1cfaa19114baee48e7b0b68aec, type: 3}
+  - {fileID: 21300000, guid: 5537003993a5ea748829aa4585e78ee6, type: 3}
+  - {fileID: 21300000, guid: a7c379662096cd54e964e7aefd27b728, type: 3}
+  - {fileID: 21300000, guid: 90603ede910c02e4182d0b1ecbffcf30, type: 3}
+  - {fileID: 21300000, guid: 29e0c0c05deccca4e9186e1eb0363148, type: 3}
+  - {fileID: 21300000, guid: b264c19ab8664804dbda69ec32fd952c, type: 3}
+  - {fileID: 21300000, guid: afa7f17da7fc33c4cbac8cca184a82cb, type: 3}
+  - {fileID: 21300000, guid: 01680d9936e989948bfef4cf69769ebd, type: 3}
+  - {fileID: 21300000, guid: d213350cc86d97c43b93e73d840b446b, type: 3}
+  - {fileID: 21300000, guid: 59f24bacad6db9a498567c2179ebc317, type: 3}
+  - {fileID: 21300000, guid: 9b998998f88bf634b9eb1ca5f877af65, type: 3}
+  - {fileID: 21300000, guid: 01632cb68096f304e9d6256675933d5b, type: 3}
+  close:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 21300000, guid: 71f2820c0b5e6d24ea7dc4559aa459a9, type: 3}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 21300000, guid: dc8a489b0c3edb643810e410ea50684f, type: 3}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 21300000, guid: 6849b501d7cc0384d86ea16806dcfad7, type: 3}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 21300000, guid: 37c0b6f680cd9684d8f1c9561fee1cc5, type: 3}
+  - {fileID: 21300000, guid: d97b56832332b8b47a2bbcdbe212f5ee, type: 3}
+  - {fileID: 21300000, guid: d4c4e8ee9b6ed774fbcce2d4b73ed495, type: 3}
+  - {fileID: 21300000, guid: 5918137d72b40b0459c749f9dc5e8904, type: 3}
+  - {fileID: 21300000, guid: 35cb44980767b13408bfc2d256fad137, type: 3}
+  - {fileID: 21300000, guid: 3800eee31a5e73342a86c6ea6c8afaf5, type: 3}
+  - {fileID: 21300000, guid: 6dadd36da5889804ca0869c6ea4efb17, type: 3}
+  - {fileID: 21300000, guid: 4bfa5ed5b1e50944f8df1fa9f2830c35, type: 3}
+  - {fileID: 21300000, guid: 15c5fddf3bf0be141a98db753a6bc659, type: 3}
+  - {fileID: 21300000, guid: deee0d80fe0ab4c43b46d97b1691bcd8, type: 3}
+  - {fileID: 21300000, guid: 635499fe9e7040345b683970e2668d96, type: 3}
+  - {fileID: 21300000, guid: 91fb94d6b7ea2de4f8262b8ba5aea4fc, type: 3}
+  - {fileID: 21300000, guid: 5bd4342c203eb544ab930368ec7ea758, type: 3}
+  - {fileID: 21300000, guid: 73ef624cdad0785448d7171be222957a, type: 3}
+  - {fileID: 21300000, guid: fa183f894d77c164a871ef30543b2c9a, type: 3}
+  - {fileID: 21300000, guid: 794fbb55a20be094e9afec76be6c94dd, type: 3}
+  - {fileID: 21300000, guid: 7fd61d6032cb46d4ebc4d30eac9ba7b8, type: 3}
+  - {fileID: 21300000, guid: 2eb13e8c5069f534582f5d508d5c07eb, type: 3}
+  - {fileID: 21300000, guid: aaa61604029d26749a6d87b737a130e0, type: 3}
+  - {fileID: 21300000, guid: fcadf33804fb3894981e82bed5318f7d, type: 3}
+  - {fileID: 21300000, guid: 5759cb1d4cd2798488a1f892aa1e72a6, type: 3}
+  - {fileID: 21300000, guid: 5392aa73f1b3d414eaad04a63f5d91d6, type: 3}
+  - {fileID: 21300000, guid: 7a7702e25c7136e4f88205f9dab557ce, type: 3}
+  - {fileID: 21300000, guid: 448339a8135c27545be496525bfe8483, type: 3}
+  - {fileID: 21300000, guid: 73a1740aed3c4654cb5c29b1837d7125, type: 3}
+  ids:
+  - BTH_01
+  - BTH_02
+  - BTH_03
+  - BTH_04
+  - BTH_05
+  - BTH_06
+  - BTH_07
+  - BTH_08
+  - BTH_09
+  - BTH_10
+  - BTH_11
+  - BTH_12
+  - BTH_13
+  - BTH_14
+  - BTH_15
+  - BTH_16
+  - BTH_17
+  - BTH_18
+  - BTH_19
+  - BTH_20
+  - BTH_21
+  - BTH_22
+  - BTH_23
+  - BTH_24
+  - BTH_25
+  - BTH_26
+  - BTH_27
+  - BTH_28
+  - BTH_29
+  - BTH_30
+  - BTH_31
+  - BTH_32
+  - BTH_33
+  - BTH_34
+  - BTH_35
+  - BTH_36
+  - BTH_37
+  - BTH_38
+  - BTH_39
+  - BTH_40
+  - BT_02
+  - BT_03
+  - BT_04
+  - BT_06
+  - BT_07
+  - BT_08
+  - BT_09
+  - BT_10
+  - BT_11
+  - BT_12
+  - BT_13
+  - BT_14
+  - BT_15
+  - BT_16
+  - CL_01
+  - CL_02
+  - CL_04
+  - CL_05
+  - CL_06
+  - CL_07
+  - CL_08
+  - CL_09
+  - CL_10
+  - CL_11
+  - CL_12
+  labels:
+  - "V\u1ECBt cao su"
+  - "Khay g\u1ED7 b\u1EAFc b\u1ED3n"
+  - "\u0110\u0129a x\xE0 ph\xF2ng"
+  - "N\u01B0\u1EDBc r\u1EEDa tay"
+  - "C\u1ED1c b\xE0n ch\u1EA3i"
+  - "D\u1EA7u t\u1EAFm"
+  - "D\u1EA7u g\u1ED9i"
+  - "D\u1EA7u x\u1EA3"
+  - "Ch\u1ED3ng kh\u0103n san h\xF4"
+  - "Ch\u1ED3ng kh\u0103n kem"
+  - "Kh\u0103n xanh treo"
+  - "Kh\u0103n v\xE0ng treo"
+  - "Gi\u1EA5y v\u1EC7 sinh"
+  - "Gi\u1EA5y in hoa"
+  - "B\u1ED9 ba cu\u1ED9n gi\u1EA5y"
+  - "Kh\u0103n treo lavabo"
+  - "N\u01B0\u1EDBc gi\u1EB7t"
+  - "N\u01B0\u1EDBc x\u1EA3 v\u1EA3i"
+  - "B\xECnh x\u1ECBt v\u1EC7 sinh"
+  - "C\u1ECD b\u1ED3n c\u1EA7u"
+  - "M\xE1y s\u1EA5y t\xF3c"
+  - "B\xE0n ch\u1EA3i t\xF3c"
+  - "H\u0169 kem d\u01B0\u1EE1ng"
+  - "T\xFAi c\xE1 nh\xE2n"
+  - "Ch\u1EADu tr\u1EA7u b\xE0"
+  - "Gi\u1ECF \u0111\u1ED3 gi\u1EB7t"
+  - "Th\xF9ng r\xE1c"
+  - "Gh\u1EBF \u0111\u1EA9u"
+  - "Th\u1EA3m ch\xE2n"
+  - "D\xE9p \u0111i t\u1EAFm"
+  - "\xC1o cho\xE0ng t\u1EAFm"
+  - "Kh\u0103n cu\u1ED9n xanh"
+  - "Kh\u0103n cu\u1ED9n h\u1ED3ng"
+  - "Kh\u0103n m\u1EB7t v\xE0ng"
+  - "Kh\u0103n m\u1EB7t lam"
+  - "C\xE2y g\u1EA1t n\u01B0\u1EDBc"
+  - "Ch\u1EADu nh\u1EF1a"
+  - "Gi\u1ECF \u0111\u1EF1ng \u0111\u1ED3 t\u1EAFm"
+  - "H\u1ED9p kh\u0103n gi\u1EA5y"
+  - "C\xE2n s\u1EE9c kh\u1ECFe"
+  - Serum
+  - "N\u01B0\u1EDBc c\xE2n b\u1EB1ng"
+  - "S\u1EEFa d\u01B0\u1EE1ng"
+  - "Kem \u0111\xE1nh r\u0103ng"
+  - "Ch\u1EC9 nha khoa"
+  - "H\u0169 t\u0103m b\xF4ng"
+  - "L\u01B0\u1EE3c b\u1ECF t\xFAi"
+  - "Son d\u01B0\u1EE1ng"
+  - "Kem ch\u1ED1ng n\u1EAFng"
+  - "N\u01B0\u1EDBc t\u1EA9y trang"
+  - "N\u01B0\u1EDBc hoa"
+  - "H\u1ED9p b\xF4ng t\u1EA9y trang"
+  - "N\u01B0\u1EDBc s\xFAc mi\u1EC7ng"
+  - "S\u1EEFa r\u1EEDa m\u1EB7t"
+  - "Gel t\u1EA9y b\u1ED3n c\u1EA7u"
+  - "N\u01B0\u1EDBc t\u1EA9y"
+  - "N\u01B0\u1EDBc lau s\xE0n"
+  - "B\xECnh x\u1ECBt lavabo"
+  - "Chai t\u1EA9y c\u1EB7n"
+  - "G\u0103ng tay cao su"
+  - "B\u1ECDt bi\u1EC3n"
+  - "B\xE0n ch\u1EA3i ch\xE0 s\xE0n"
+  - "Kh\u0103n lau"
+  - "Cu\u1ED9n t\xFAi r\xE1c"
+  - "H\u1ED9p vi\xEAn v\u1EC7 sinh"
+  back: {fileID: 21300000, guid: a947c8140aa56bf4c9ea29be59ddd773, type: 3}
+  tub: {fileID: 21300000, guid: 4188d4a8717e2e54f8be060ee63cbb51, type: 3}
+  mirror: {fileID: 21300000, guid: ec8b4e5f2f712a247bc0121cfb3cf818, type: 3}
+  vanity: {fileID: 21300000, guid: c9612aaed4a949d4083410430859ddb8, type: 3}
+  wall: {fileID: 21300000, guid: abc0b2730769c554aa11591cf67299f0, type: 3}
+  editPreview: {fileID: 0}

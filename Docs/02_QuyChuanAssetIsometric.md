@@ -19,11 +19,11 @@ BeOCD dùng **pixel art 2D, đổ bóng phẳng, chiếu song song 2:1**. Hình 
 | Đệm xanh chàm | `#25212B` → `#3A5077` → `#62879F` |
 | Vải kem | `#E9C08B` → `#F0D3A3` → `#FFE9C2` |
 
-Dùng nền xem phòng `#292731`. Nhấn màu đất nung `#B05244`, vàng mù tạt `#CC9C4A` và rêu `#6C7C60` trên đồ nhỏ. Đối chiếu với [nội thất Warm Oak](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/Sprites/Room).
+Dùng nền xem phòng `#292731`. Nhấn màu đất nung `#B05244`, vàng mù tạt `#CC9C4A` và rêu `#6C7C60` trên đồ nhỏ. Đối chiếu với [nội thất Warm Oak](../FG_BeOCD/Assets/_Game/Rooms/Bedroom/Sprites/Room).
 
 ## Đo một món kéo thả
 
-Mở [Layout.json phòng ngủ](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/Layout.json), tìm `IT_02` để đối chiếu với laptop.
+Mở [Layout.json phòng ngủ](../FG_BeOCD/Assets/_Game/Rooms/Bedroom/Layout.json), tìm `IT_02` để đối chiếu với laptop.
 
 | Trường | Ý nghĩa | Laptop |
 | --- | --- | --- |
@@ -40,11 +40,11 @@ Tọa độ đặt trên ảnh tính từ **góc trái trên**. Giữ nguyên k�
 
 | Khu vực | Nguồn đang dùng | Điều cần giữ |
 | --- | --- | --- |
-| Sảnh và cầu thang | [hall.json](../FG_BeOCD/Assets/_Game/Demos/House01/Data/hall.json) · [cast.json](../FG_BeOCD/Assets/_Game/Demos/House01/Data/cast.json) · [Art](../FG_BeOCD/Assets/_Game/Demos/House01/Art) | Khung nhân vật 96 × 128, chân ở (48, 120). Canh chân giữa các hướng. Vẽ riêng lan can trước để che chân khi lên tầng. |
-| Ngủ · Warm Oak | [Layout](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/Layout.json) · [Sprites](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/Sprites) | Giữ dáng áo treo nghiêng. Hai kệ đủ chỗ cho ba áo gấp và ba quần gấp. Ngăn trên dành cho thắt lưng và tất, ngăn dưới dành cho đồ lót và khăn. Vẽ đáy, vách và mép trước ngăn tách lớp. |
-| Tắm · Mint & Warm Oak | [Manifest V2](../FG_BeOCD/Assets/_Game/Demos/BathroomV2/Manifest.json) · [Layout V2](../FG_BeOCD/Assets/_Game/Demos/BathroomV2/Layout.json) · [RoomSetup V3](../FG_BeOCD/Assets/_Game/Demos/BathroomV3/RoomSetup.json) | V3 kế thừa dữ liệu V2. Xem `roomScale` để khớp hình ngoài phòng với thể tích. Tránh đếm hình cận cảnh thành món thứ hai. |
-| Bếp · Sage Oak | [Manifest V3](../FG_BeOCD/Assets/_Game/Demos/KitchenV3/Manifest.json) · [Sprites](../FG_BeOCD/Assets/_Game/Demos/KitchenV3/Sprites) | Mỗi tủ có đồ mẫu riêng. Giữ các rãnh inox, tư thế đĩa nghiêng, cốc úp, đồ ăn xếp lồng và thành ngăn kín hai bên. |
-| Khách · Denim & Walnut | [Inventory](../FG_BeOCD/Assets/_Game/Demos/LivingRoom55/Inventory.json) · [Sprites](../FG_BeOCD/Assets/_Game/Demos/LivingRoom55/Sprites) | 16 sách có gáy dày 8, sâu 18, cao 28. Tách mép từng kệ, ngăn TV và lưng sofa. Vẽ riêng ấm, chén và khay. |
+| Sảnh và cầu thang | [hall.json](../FG_BeOCD/Assets/_Game/House01/Data/hall.json) · [cast.json](../FG_BeOCD/Assets/_Game/House01/Data/cast.json) · [Art](../FG_BeOCD/Assets/_Game/House01/Art) | Khung nhân vật 96 × 128, chân ở (48, 120). Canh chân giữa các hướng. Vẽ riêng lan can trước để che chân khi lên tầng. |
+| Ngủ · Warm Oak | [Layout](../FG_BeOCD/Assets/_Game/Rooms/Bedroom/Layout.json) · [Sprites](../FG_BeOCD/Assets/_Game/Rooms/Bedroom/Sprites) | Giữ dáng áo treo nghiêng. Hai kệ đủ chỗ cho ba áo gấp và ba quần gấp. Ngăn trên dành cho thắt lưng và tất, ngăn dưới dành cho đồ lót và khăn. Vẽ đáy, vách và mép trước ngăn tách lớp. |
+| Tắm · Mint & Warm Oak | [Manifest](../FG_BeOCD/Assets/_Game/Rooms/Bathroom/Manifest.json) · [Layout](../FG_BeOCD/Assets/_Game/Rooms/Bathroom/Layout.json) · [RoomSetup](../FG_BeOCD/Assets/_Game/Rooms/Bathroom/RoomSetup.json) | Xem `roomScale` để khớp hình ngoài phòng với thể tích. Tránh đếm hình cận cảnh thành món thứ hai. |
+| Bếp · Sage Oak | [Manifest](../FG_BeOCD/Assets/_Game/Rooms/Kitchen/Manifest.json) · [Sprites](../FG_BeOCD/Assets/_Game/Rooms/Kitchen/Sprites) | Mỗi tủ có đồ mẫu riêng. Giữ các rãnh inox, tư thế đĩa nghiêng, cốc úp, đồ ăn xếp lồng và thành ngăn kín hai bên. |
+| Khách · Denim & Walnut | [Inventory](../FG_BeOCD/Assets/_Game/Rooms/LivingRoom/Inventory.json) · [Sprites](../FG_BeOCD/Assets/_Game/Rooms/LivingRoom/Sprites) | 16 sách có gáy dày 8, sâu 18, cao 28. Tách mép từng kệ, ngăn TV và lưng sofa. Vẽ riêng ấm, chén và khay. |
 
 ## Đưa vào Unity
 
