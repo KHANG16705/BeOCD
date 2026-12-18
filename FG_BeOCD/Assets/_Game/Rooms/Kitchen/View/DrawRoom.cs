@@ -28,7 +28,7 @@ namespace BeOCD.KitchenV3
             layers.Add((r, s, i));
         }
 
-        static int Depth(Spot p) => p.z * 1024 + p.u + p.v;
+        static int Depth(Spot p) => p.z * 1024 + (FreeShelf(p.s) ? p.v : p.u + p.v);
         bool Hidden(int i) => i == Held && moving;
 
         void Items(Surface from, Surface to)
@@ -53,7 +53,7 @@ namespace BeOCD.KitchenV3
                 }
                 int half = Grid.size[i].x / 2;
                 ui.Image(new Rect(p.Pixel.x - half, p.Pixel.y - 1, half * 2, 3), null, new Color(.18f, .09f, .12f, .23f));
-                ui.Image(r, props[i], Bag.Collecting && hover == i ? new Color(1, .94f, .6f) : Color.white);
+                ui.Image(r, props[i], hover == i ? new Color(1, .94f, .6f) : Color.white);
                 Register(i, r, props[i]);
             }
         }

@@ -101,6 +101,7 @@ namespace BeOCD.KitchenV3
                         pixels[sprite] = sprite.texture.GetPixels32();
                 }
             }
+            MeasureShelfArt();
             ui = new RoomCanvas(transform, roomCamera);
             ui.root.gameObject.name = "Kitchen • 1280 × 720";
             Draw();

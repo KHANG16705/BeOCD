@@ -44,8 +44,15 @@ U và V là hai trục sàn. Z là độ cao. Bước 4 theo một trục sàn d
 | --- | --- | --- |
 | [Ngủ](../FG_BeOCD/Assets/_Game/Rooms/Bedroom/WarmOakGrid.cs) | (640, 610), bước 4. Cộng `anchor`, căn lưới rồi trừ `anchor`. | [GuideWardrobe](../FG_BeOCD/Assets/_Game/Rooms/Bedroom/Rules/SnapToSurface.cs) căn đồ gấp vào kệ. [WarmOakRail](../FG_BeOCD/Assets/_Game/Rooms/Bedroom/WarmOakRail.cs) chèn áo theo vị trí móc khi cửa mở hết. |
 | [Tắm](../FG_BeOCD/Assets/_Game/Rooms/Bathroom/BathGrid.cs) | (672, 318), bước 4. [PlaceItem](../FG_BeOCD/Assets/_Game/Rooms/Bathroom/Actions/PlaceItem.cs) cộng lại độ dịch 38 px lúc đổi từ chuột sang lưới. | Hàng 0 là giỏ, hàng 1–2 thuộc tủ gương, 3–4 thuộc tủ lavabo. [ShelfError](../FG_BeOCD/Assets/_Game/Rooms/Bathroom/Rules/StoreInCabinet.cs) kiểm tra chiều cao, khoảng trống và ống nước. |
-| [Bếp](../FG_BeOCD/Assets/_Game/Rooms/Kitchen/KitchenGrid.cs) | (608, 302), bước 4. Các rãnh hẹp có thể chung điểm lưới, phân biệt bằng `slot`. | [FindStorageSlot](../FG_BeOCD/Assets/_Game/Rooms/Kitchen/Rules/FindStorageSlot.cs) tìm chỗ gần chuột. [KitchenStorage](../FG_BeOCD/Assets/_Game/Rooms/Kitchen/KitchenStorage.cs) xử lý đĩa nghiêng, cốc úp và xếp lồng. Mỗi cột thìa hoặc nĩa chứa tối đa hai chiếc cùng loại. |
+| [Bếp](../FG_BeOCD/Assets/_Game/Rooms/Kitchen/KitchenGrid.cs) | (608, 302), bước 4. Tủ bình và tủ gia vị có thêm điểm sát mép. Các rãnh hẹp có thể chung điểm lưới, phân biệt bằng `slot`. | [FindStorageSlot](../FG_BeOCD/Assets/_Game/Rooms/Kitchen/Rules/FindStorageSlot.cs) tìm chỗ gần chuột. [KitchenStorage](../FG_BeOCD/Assets/_Game/Rooms/Kitchen/KitchenStorage.cs) xử lý đĩa nghiêng, cốc úp và xếp lồng. Mỗi cột muỗng hoặc nĩa chứa tối đa hai chiếc cùng loại. |
 | [Khách](../FG_BeOCD/Assets/_Game/Rooms/LivingRoom/LivingLayout.cs) | (704, 268), hàm `Snap` mặc định bước 2. Hàng sách có bước riêng theo bề dày gáy. | [PlaceItem](../FG_BeOCD/Assets/_Game/Rooms/LivingRoom/Actions/PlaceItem.cs) chọn ngăn, tường, khay, giá, mặt bàn hoặc sàn theo điểm thả. |
+
+### Hai tủ bếp xếp tự do
+
+- **Bình và ly** dùng chung nhóm bình, cốc và hũ ở hai tầng. Chiều cao ngăn quyết định món nào vừa. **Gia vị và màng bọc** nhận gia vị, gạo và ngũ cốc ở dưới. Khay trên nhận hai cuộn và các hũ nhỏ như trà, đường, ớt.
+- `ShelfAxis` thử các tâm cách nhau 4 đơn vị, thêm điểm chạm vách, cạnh món bên cạnh và tâm cũ. [CheckStorage](../FG_BeOCD/Assets/_Game/Rooms/Kitchen/Rules/CheckStorage.cs) kiểm tra toàn bộ khối, mặt đỡ và giới hạn chiều cao. Ví dụ [hũ đường rộng 12](../FG_BeOCD/ArtPreviews/Kitchen_SageOak/08_UnityV3/ShelfGap.png) vừa khe từ U = 244 đến 256 tại U = 250. Hai tâm 248 và 252 đều va chạm.
+- [DrawCabinet](../FG_BeOCD/Assets/_Game/Rooms/Kitchen/View/DrawCabinet.cs) chiếu diện tích chiếm chỗ lên gỗ và căn chân sprite sau khi bỏ viền trong suốt. Hình xem trước và hình sau khi thả dùng cùng `DetailRect`. Bóng đổ chỉ dùng để vẽ.
+- Với dụng cụ mảnh, [KitchenDrag](../FG_BeOCD/Assets/_Game/Rooms/Kitchen/KitchenDrag.cs) ưu tiên điểm bấm trực tiếp rồi mới tìm pixel nhìn thấy trong bán kính 3 px. Tên trong giỏ và nhãn dưới bốn khoang giúp phân biệt muỗng, nĩa, đũa và dao.
 
 ## Sách Bốn Mùa
 

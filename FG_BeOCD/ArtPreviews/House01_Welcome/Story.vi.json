@@ -18,14 +18,15 @@
         80
       ],
       "lines": [
-        "Ối dồi ôi !!! Ấm một nơi, chén một nơi. Chúng mày đang giận nhau à ?",
-        "Xong bộ ấm chén là đến lượt bọn mày nhé đống sách."
+        ["$","neutral","Ối dồi ôi !!! Ấm một nơi, chén một nơi. Chúng mày đang giận nhau à ?"],
+        ["$","neutral","Xong bộ ấm chén là đến lượt bọn mày nhé đống sách."],
+        ["Lan","warm","Em giữ chuột trái để kéo đồ nhé. Khi cầm sách, bấm chuột phải để đổi giữa dựng đứng và đặt nằm."]
       ],
       "entryScale": 1.5
     },
     "Kitchen": {
       "label": "Phòng bếp",
-      "before": "Kitchen_SageOak/08_UnityV3/01_Room",
+      "before": "House01_Welcome/Unity/Kitchen_Start",
       "after": "Kitchen_SageOak/08_UnityV3/Complete",
       "entry": [
         320,
@@ -36,8 +37,9 @@
         64
       ],
       "lines": [
-        "Chị ơi, cái nồi này chị để dưới sàn để lúc đói khỏi phải cúi tìm à =)))",
-        "Thôi, cố gắng phòng này xong còn qua phòng tiếp theo."
+        ["$","neutral","Chị ơi, cái nồi này chị để dưới sàn để lúc đói khỏi phải cúi tìm à =)))"],
+        ["$","neutral","Thôi, cố gắng phòng này xong còn qua phòng tiếp theo."],
+        ["Lan","warm","Rê chuột lên món nhỏ để xem tên nhé. Nhấn G rồi bấm từng món để gom, sau đó bấm tay nắm tủ để xếp từ giỏ."]
       ],
       "entryScale": 1.5
     },
@@ -54,8 +56,9 @@
         96
       ],
       "lines": [
-        "Ủa, laptop nằm dưới đất, quần áo nằm trên giường. Thế bà chị ngủ đâu?",
-        "Laptop cho lên bàn thôi... Đôi bốt cất gọn không đi vào vấp ngã chết."
+        ["$","neutral","Ủa, laptop nằm dưới đất, quần áo nằm trên giường. Thế bà chị ngủ đâu?"],
+        ["$","neutral","Laptop cho lên bàn thôi... Đôi bốt cất gọn không đi vào vấp ngã chết."],
+        ["Lan","warm","Em bấm cửa trượt để mở tủ áo nhé. Khi cửa mở hết, kéo áo dọc thanh treo là đổi được chỗ."]
       ],
       "entryScale": 1.5
     },
@@ -72,8 +75,9 @@
         64
       ],
       "lines": [
-        "Chị mua dầu gội kiểu sợ mai người ta ngừng sản xuất hết à?",
-        "Mấy chai nhỏ e cho vào  tủ trước nhé. Còn để chỗ mà đặt bàn chải chứ bừa quá hiu hiu."
+        ["$","neutral","Chị mua dầu gội kiểu sợ mai người ta ngừng sản xuất hết à?"],
+        ["$","neutral","Mấy chai nhỏ e cho vào  tủ trước nhé. Còn để chỗ mà đặt bàn chải chứ bừa quá hiu hiu."],
+        ["Lan","warm","Em nhấn G rồi bấm từng chai để gom vào giỏ nhé. Bấm tủ gương hoặc tủ dưới lavabo rồi kéo đồ từ giỏ lên kệ."]
       ],
       "entryScale": 1.375
     }

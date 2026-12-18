@@ -8,10 +8,21 @@
 
 1. **Nhận đơn.** Mở [House01](../FG_BeOCD/Assets/_Game/House01/Scenes/House01.unity), bấm Play trong Unity, chọn **Chơi → Đơn hàng bí mật → An hoặc Nhi → Nhận đơn**. Hai nhân vật dùng chung cách điều khiển.
 2. **Đi trong sảnh.** Bấm vào sàn để đi, bấm cửa hoặc cầu thang để đi tới và tương tác. Có thể dùng WASD hoặc phím mũi tên rồi nhấn **E** khi đứng gần. Nhân vật đi vòng qua vật cản và chỉ mở cửa khi đến nơi.
-3. **Vào phòng.** Lần đầu ghé, nhân viên đứng ở lối vào. Bấm **Tiếp**, Enter hoặc Space để qua thoại. Nhả phím hoặc chuột sau câu cuối. Khi nhân viên ẩn đi, bạn có thể sắp đồ.
+3. **Vào phòng.** Lần đầu ghé, bấm **Tiếp**, Enter hoặc Space để nghe hai câu của nhân viên và một lời nhắc của Lan. Bấm **Dọn thôi** rồi nhả chuột hoặc phím để bắt đầu. Khi quay lại phòng trong cùng lượt, bạn có thể dọn tiếp ngay.
 4. **Dọn từng khu.** Giữ chuột trái để kéo, nhả để đặt, nhấn **Esc** khi đang kéo để hủy. Ở phòng có giỏ, bấm **G** rồi bấm từng món muốn gom. Bấm G lần nữa để dừng. **B** mở hoặc đóng giỏ. Mỗi phòng giữ giỏ riêng.
 5. **Đổi phòng.** Bấm **Ra sảnh** khi đã nhả đồ. Esc ưu tiên hủy thao tác hoặc đóng phần đang xem. Trở vào phòng sẽ giữ nguyên bố cục trong lượt chơi và bỏ qua thoại đã nghe. **Chơi tiếp** ở menu dùng lại lượt đang mở. Nhận đơn mới sẽ dọn lại từ đầu.
 6. **Bàn giao.** Khi đủ **4/4** và không cầm đồ, sau khoảng 1,35 giây sảnh trệt hiện lại. Lan cảm ơn, Minh trở về và hai người ôm nhau. Nhân viên bước ra, lúc này mới có cảnh cận mặt hài hước và thông báo hoàn thành.
+
+## Lời nhắc đầu phòng trong Nhà 01
+
+| Phòng | Thao tác nên thử |
+|---|---|
+| [Khách](../FG_BeOCD/ArtPreviews/House01_Welcome/Unity/Living_Guide.png) | Giữ chuột trái kéo sách. Bấm chuột phải khi đang cầm để đổi giữa dựng đứng và đặt nằm. |
+| [Bếp](../FG_BeOCD/ArtPreviews/House01_Welcome/Unity/Kitchen_Guide.png) | Rê chuột lên [món nhỏ](../FG_BeOCD/ArtPreviews/House01_Welcome/Unity/Kitchen_Spoon.png) để xem ảnh lớn, tên và chỗ cất gợi ý. Nhấn G, bấm từng món rồi bấm tay nắm tủ. Kéo từ giỏ vào [ngăn có nhãn](../FG_BeOCD/ArtPreviews/Kitchen_SageOak/08_UnityV3/CutleryGuide.png). |
+| [Ngủ](../FG_BeOCD/ArtPreviews/House01_Welcome/Unity/Bedroom_Guide.png) | Bấm mở cửa trượt rồi kéo áo dọc thanh treo để đổi chỗ. |
+| [Tắm](../FG_BeOCD/ArtPreviews/House01_Welcome/Unity/Bath_Guide.png) | Nhấn G để gom từng chai, mở tủ gương hoặc tủ lavabo rồi kéo từ giỏ lên kệ. |
+
+**Bếp Nhà 01** có 21 món cần dọn lúc bắt đầu, giảm từ 32. [HouseVisit](../FG_BeOCD/Assets/_Game/House01/HouseVisit.cs) cất sẵn thêm 11 món trên sàn và 3 món trên bàn. Cả 82 món vẫn có mặt, gồm 38 món trong tủ và 44 món ở ngoài. Bạn có thể lấy đồ đã cất ra. **Chơi lại** khôi phục bố cục này. Mở riêng Kitchen.unity để thử bộ đầy đủ với 24 món mẫu ban đầu.
 
 ## Mở riêng từng phòng
 

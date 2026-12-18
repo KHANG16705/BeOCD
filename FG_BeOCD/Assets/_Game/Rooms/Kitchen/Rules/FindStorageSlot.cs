@@ -1,4 +1,5 @@
 // Tìm vị trí đặt gần con trỏ trong tủ và ngăn kéo.
+using System.Collections.Generic;
 using UnityEngine;
 using P = UnityEngine.Vector2Int;
 using static BeOCD.KitchenV3.KitchenGrid;
@@ -7,6 +8,36 @@ namespace BeOCD.KitchenV3
 {
     public sealed partial class KitchenDemo
     {
+        readonly List<int> columns = new List<int>();
+        readonly List<int> rows = new List<int>();
+
+        // Giữ các tâm lưới cũ trước, bổ sung các điểm sát vách và sát đồ bên cạnh.
+        void ShelfAxis(List<int> points, int i, Surface s, bool horizontal)
+        {
+            points.Clear();
+            var a = Grid.areas[(int)s];
+            int half = (horizontal ? Grid.size[i].x : Grid.size[i].y) / 2;
+            int min = (horizontal ? a.l : a.t) + half, max = (horizontal ? a.r : a.b) - half;
+            for (int x = (min + 3) / 4 * 4; x <= max; x += 4)
+                points.Add(x);
+            if (!FreeShelf(s)) return;
+            void Add(int x)
+            {
+                if (x >= min && x <= max && !points.Contains(x)) points.Add(x);
+            }
+            Add(min);
+            Add(max);
+            for (int j = 0; j < Count; j++)
+            {
+                if (j == i || Grid.current[j].s != s) continue;
+                var body = Grid.Body(j, Grid.current[j]);
+                Add((horizontal ? body.l : body.t) - half);
+                Add((horizontal ? body.r : body.b) + half);
+            }
+            // Nhấc rồi đặt lại sau khi món bên cạnh đã được di chuyển.
+            if (Grid.current[i].s == s) Add(horizontal ? Grid.current[i].u : Grid.current[i].v);
+        }
+
         void BuildPlaces(int i, Surface s)
         {
             cachedItem = i;
@@ -19,11 +50,16 @@ namespace BeOCD.KitchenV3
                 return;
             }
             var a = Grid.areas[(int)s];
-            int halfU = Grid.size[i].x / 2, halfV = Grid.size[i].y / 2;
-            int left = (a.l + halfU + 3) / 4 * 4, right = (a.r - halfU) / 4 * 4;
-            for (int u = left; u <= right; u += 4)
+            if (Grid.size[i].z > a.roof - a.z)
             {
-                for (int v = (a.t + halfV + 3) / 4 * 4; v <= a.b - halfV; v += 4)
+                rejected = "Món này cao hơn ngăn";
+                return;
+            }
+            ShelfAxis(columns, i, s, true);
+            ShelfAxis(rows, i, s, false);
+            foreach (int u in columns)
+            {
+                foreach (int v in rows)
                 {
                     var q = Grid.Place(i, s, u, v);
                     var error = Grid.Error(i, q);
@@ -37,9 +73,10 @@ namespace BeOCD.KitchenV3
             }
             // Two tools share these bins. On entry leave room for the partner.
             // Inside the bin all legal 4-unit positions remain available.
-            if (Grid.current[i].s != s && (s == Surface.Tray5 || s == Surface.Tray6 || s == Surface.Tray7 || s == Surface.Tray10))
+            if (places.Count > 1 && Grid.current[i].s != s && (s == Surface.Tray5 || s == Surface.Tray6 || s == Surface.Tray7 || s == Surface.Tray10))
             {
-                bool bothEdges = places.Count > 1 && places[0].spot.u == left && places[places.Count - 1].spot.u == right;
+                int left = columns[0], right = columns[columns.Count - 1];
+                bool bothEdges = places[0].spot.u == left && places[places.Count - 1].spot.u == right;
                 if (bothEdges)
                 for (int k = places.Count - 1; k >= 0; k--)
                 {

@@ -6,6 +6,7 @@ namespace BeOCD.KitchenV3
     public sealed partial class KitchenGrid
     {
         public static bool Fitted(Surface s) => Owner(s) == 2 || Owner(s) == 4;
+        public static bool FreeShelf(Surface s) => Owner(s) == 1 || Owner(s) == 3;
         public bool Matches(int i, Rail r) => r.kind == "bowl" ? fit[i] == "green" || fit[i] == "blue" : fit[i] == r.kind;
 
         public int Occupant(int n, int level, int skip = -1)
@@ -84,7 +85,9 @@ namespace BeOCD.KitchenV3
                 return "Sai vị trí";
             var a = areas[(int)p.s];
             var body = Body(i, p);
-            if (p.u % 4 != 0 || p.v % 4 != 0 || !body.Inside(a) || i == 5 && !Handle(p).Inside(a))
+            if (!FreeShelf(p.s) && (p.u % 4 != 0 || p.v % 4 != 0))
+                return "Lệch lưới";
+            if (!body.Inside(a) || i == 5 && !Handle(p).Inside(a))
                 return "Vượt mép hoặc quá cao";
             if (p.rail < 0 && p.z != a.z)
             {

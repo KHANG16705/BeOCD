@@ -10,10 +10,10 @@ namespace BeOCD.House01
             bool room = State == Phase.Speech;
             var lines = room ? script["rooms"][roomID[index]]["lines"] : script[State == Phase.Intro ? "opening" : "closing"];
             var row = lines[line];
-            string actor = room ? "$" : (string)row[0];
-            string face = room ? "neutral" : (string)row[1];
+            string actor = (string)row[0];
+            string face = (string)row[1];
             string who = actor == "$" ? Player : actor;
-            string value = room ? (string)row : (string)row[2];
+            string value = (string)row[2];
             string more = line < ((Newtonsoft.Json.Linq.JArray)lines).Count - 1 ? "Tiếp  ›" :
                 room ? "Dọn thôi" : State == Phase.Intro ? "Vào nhà" : "Rời đi";
             ui.Card(new Rect(152, 19, 976, 135), Border, Dark);

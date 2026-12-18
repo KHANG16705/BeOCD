@@ -29,17 +29,17 @@ namespace BeOCD.KitchenV3
                 case Surface.Cook:
                     return i == 4 || i == 5;
                 case Surface.DishesA:
-                    return i == 22 || i == 21 || i == 26 || i == 25 || i == 16 || i == 17;
                 case Surface.CupsA:
-                    return i >= 10 && i <= 12 || i == 21 || i == 38 || i == 39;
+                    // Hai tầng dùng chung nhóm đồ. Chiều cao thực quyết định món nào vừa.
+                    return i is 2 or 10 or 11 or 12 or 16 or 17 or 21 or 22 or 25 or 26 or 38 or 39;
                 case Surface.DishesB:
                     return Stack(i) == 1;
                 case Surface.CupsB:
                     return Stack(i) == 2 || i == 38 || i == 39 || i == 10 || i == 11;
                 case Surface.PantryA:
-                    return i == 13 || i == 24 || i == 25 || i == 27 || i == 53 || i == 17;
+                    return i is 13 or 16 or 17 or 24 or 25 or 26 or 27 or 53;
                 case Surface.PantryB:
-                    return i == 48 || i == 52;
+                    return i is 48 or 52 or 17 or 25 or 27;
                 case Surface.Spices:
                 case Surface.SpicesTop:
                     return i == 30 || i == 24 || i == 25 || i == 27 || i == 17 || i == 53;

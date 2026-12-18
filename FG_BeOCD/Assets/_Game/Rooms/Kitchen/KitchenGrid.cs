@@ -61,7 +61,7 @@ namespace BeOCD.KitchenV3
         {
             "Sàn", "Quầy sáng", "Bồn rửa", "Sơ chế", "Bếp từ",
             "Quầy cạnh bếp", "Bàn ăn", "Ghế trái", "Ghế phải", "Bình và hũ",
-            "Đĩa", "Ly", "Bát và cốc", "Dầu và gia vị", "Cuộn bọc",
+            "Đĩa", "Ly và hũ thấp", "Bát và cốc", "Dầu và gia vị", "Cuộn bọc và hũ nhỏ",
             "Kệ gia vị", "Kệ trên", "Muỗng", "Nĩa", "Đũa",
             "Dao", "Phới", "Muỗng và vá", "Kẹp và vá thủng", "Găng lò",
             "Khăn", "Miếng lót", "Khay gỗ", "Khay gỗ"
@@ -116,6 +116,19 @@ namespace BeOCD.KitchenV3
                 size[i] = new Vector3Int((int)a[0], (int)a[1], (int)a[2]);
                 initial[i] = Read(m["before"]);
                 example[i] = Read(m["after"]);
+            }
+            Reset();
+        }
+
+        // Áp dụng một lần khi tạo phòng. Nút Chơi lại dùng lại chính bố cục này.
+        public void StartWithStoredItems(params string[] itemIds)
+        {
+            foreach (string id in itemIds)
+            {
+                int i = Array.IndexOf(ids, id);
+                if (i < 0 || Owner(example[i].s) == 0)
+                    throw new ArgumentException("Missing storage example for " + id);
+                initial[i] = example[i];
             }
             Reset();
         }

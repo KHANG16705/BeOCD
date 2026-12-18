@@ -29,7 +29,9 @@ namespace BeOCD.KitchenV3
                 if (i == Selected)
                     ui.Card(r, 0x705449, Light);
                 var s = Normal(i);
-                ui.Image(IconRect(s, r), s);
+                ui.Image(BagIcon(i, s, r), s);
+                if (Utensil(i))
+                    ui.Label(new Rect(r.x, r.yMax - 24, r.width, 20), Grid.labels[i], 13, 0xffefdc);
                 Register(i, r, null);
             }
         }
@@ -49,6 +51,8 @@ namespace BeOCD.KitchenV3
             Button(Reset, "Chơi lại");
             Button(Gather, "", Bag.Collecting);
             Button(Basket, "", Bag.Visible);
+            ui.Label(new Rect(Gather.x, Gather.yMax + 3, Gather.width, 22), Bag.Collecting ? "Dừng [G]" : "Gom [G]", 13, Light);
+            ui.Label(new Rect(Basket.x, Basket.yMax + 3, Basket.width, 22), "Giỏ [B]", 13, Light);
             int c = Bag.Collecting ? 0x422c29 : Light;
             for (int k = 0; k < 3; k++)
             {

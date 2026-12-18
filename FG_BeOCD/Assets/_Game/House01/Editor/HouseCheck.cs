@@ -249,6 +249,9 @@ namespace BeOCD.House01
             Need(!demo.Current.driver.enabled&&demo.Current.Remaining>0,"fresh room");
             Capture(name+"_Entry");
             foreach(var f in Tap(Key.Space)) yield return f;
+            foreach(var f in Tap(Key.Space)) yield return f;
+            Need(demo.State==Phase.Speech&&!demo.Current.driver.enabled,"guide before cleaning");
+            Capture(name+"_Guide");
             At(new V(1051,87),true);yield return null;yield return null;
             Need(!demo.Current.driver.enabled && demo.State==Phase.Release,"hold final click");
             At(new V(1051,87));
@@ -359,11 +362,20 @@ namespace BeOCD.House01
         {
             var d=(KitchenDemo)demo.Current.driver;
             var g=d.Grid;
+            Verify(demo.Current.Remaining==21&&g.initial.Count(p=>KitchenGrid.Owner(p.s)>0)==38,
+                "first kitchen has 21 loose items and 38 pre-stored");
+            for(int n=0;n<KitchenGrid.Count;n++)
+                Need(g.Error(n,g.current[n])==null,"kitchen start "+g.ids[n]);
+            At(Grip(d.Bounds(41),p=>d.Pick(p)==41));yield return null;
+            Capture("Kitchen_Spoon");
+            foreach(var f in Click(new V(1185,30)))yield return f;
+            Need(g.current.SequenceEqual(g.initial)&&demo.Current.Remaining==21,"reset keeps introductory kitchen");
             int[] route={33,6,7,34,35,37,8,9,65,80,81,67,71,68,69,72,73,76,77,79,41,43,44,45,46,47,54,55,56,57,58,59,
                 52,53,25,26,5,10,11,14,3,31,19,20,21,23,28,1,2,16,18,24,27,17,30};
             foreach(int i in route)
             {
                 var dest=g.example[i];
+                if(g.current[i].Equals(dest))continue;
                 int owner=KitchenGrid.Owner(dest.s);
                 P from=Grip(d.Bounds(i),p=>d.Pick(p)==i);
                 if(owner==0){
@@ -507,6 +519,9 @@ namespace BeOCD.House01
             Need(demo.Current.driver is LivingDemo,"second door replaces first");
             Capture("Living_Entry");
             for(int i=0;i<2;i++)foreach(var f in Tap(Key.Space))yield return f;
+            Need(demo.State==Phase.Speech&&!demo.Current.driver.enabled,"living guide before cleaning");
+            Capture("Living_Guide");
+            foreach(var f in Tap(Key.Space))yield return f;
             foreach(var f in Await(Phase.Clean))yield return f;
             Capture("Living_Start");
             foreach(var f in Living())yield return f;
@@ -563,7 +578,7 @@ namespace BeOCD.House01
             Capture("09_StairOcclusion");
             Verify(demo.Position==new V(182,30) && demo.Floor==0,"An blocked by stairs and visible behind foreground");
             foreach(var f in Enter(608,74,"An_Kitchen"))yield return f;
-            Verify(demo.Current.Remaining==32&&demo.Completed==0,"clean replay data, alternate first room");
+            Verify(demo.Current.Remaining==21&&demo.Completed==0,"clean replay data, alternate first room");
         }
     }
 }

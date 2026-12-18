@@ -42,7 +42,7 @@ function set(n){mode=n;timer=0;keys.clear();ui.innerHTML=layout();stage.dataset.
 function button(t,action,cls=''){return '<button class="'+cls+'" data-go="'+action+'">'+t+'</button>'}
 function pic(n){return '<img data-art="'+n+'" src="'+data.png[n]+'" alt="">'}
 function dialogue(){
- let lines=mode=='intro'?story.opening:mode=='outro'?story.closing:rooms[room].lines.map(t=>['$','neutral',t])
+ let lines=mode=='intro'?story.opening:mode=='outro'?story.closing:rooms[room].lines
  let [id,mood,t]=lines[textNo]
  // Only the results screen can call for a comic portrait.
  if(id==='$'||!['neutral','warm','concern'].includes(mood))mood='neutral'

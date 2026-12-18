@@ -45,6 +45,10 @@ namespace BeOCD.House01
             {
                 driver = kitchen;
                 kitchen.ShowGroupScore = false;
+                // Nhà 01 chỉ để lại một bộ muỗng, nĩa, đũa, dao cho người mới tập.
+                kitchen.Grid.StartWithStoredItems(
+                    "CT_05", "CT_08", "KV_07", "KV_08", "KV_09",
+                    "V3_67", "V3_68", "V3_69", "V3_71", "V3_72", "V3_73", "V3_76", "V3_77", "V3_79");
                 kitchen.Draw();
             }
             else if (bath)

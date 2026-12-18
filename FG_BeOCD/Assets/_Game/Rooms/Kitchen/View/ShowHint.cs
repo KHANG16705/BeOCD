@@ -44,13 +44,33 @@ namespace BeOCD.KitchenV3
             }
         }
 
+        void ItemGuide(int i)
+        {
+            var dest = Grid.example[i].s;
+            int owner = KitchenGrid.Owner(dest);
+            string suggestion = owner > 0 ? Titles[owner] : Grid.names[(int)dest];
+            var s = Normal(i);
+            var card = Focus ? new Rect(1038, 534, 232, 78) : new Rect(40, 234, 204, 212);
+            ui.Card(card, 0x34333e, 0x766353);
+            var art = Focus ? new Rect(card.x + 6, card.y + 6, 62, 66) : new Rect(card.x + 8, card.y + 8, 188, 128);
+            ui.Fill(art, 0x39504d);
+            float scale = Mathf.Min(4f, (art.width - 10) / s.texture.width, (art.height - 10) / s.texture.height);
+            int w = Mathf.RoundToInt(s.texture.width * scale), h = Mathf.RoundToInt(s.texture.height * scale);
+            ui.Image(new Rect(art.center.x - w / 2, art.center.y - h / 2, w, h), s);
+            float x = Focus ? art.xMax : card.x, y = Focus ? card.y + 9 : art.yMax + 6;
+            ui.Label(new Rect(x, y, card.xMax - x, 30), Grid.labels[i], Focus ? 15 : 18, Light);
+            ui.Label(new Rect(x, y + 30, card.xMax - x, 24), suggestion, 13, Good);
+        }
+
         private void DrawHint()
         {
             string hint = Bag.Collecting ? "Bấm từng món để gom vào giỏ" :
                 Focus ? "Kéo vào đúng ngăn   ·   Bấm món trong ngăn để cho vào giỏ   ·   Bấm ngoài để đóng" :
                 "Bấm vào tủ hoặc ngăn kéo để mở   ·   Giữ và kéo món đồ để xếp";
             if (FittedView && !Bag.Collecting)
-                hint = View == 2 ? "Bát và cốc ở trên   ·   Đĩa lớn bên trái, đĩa nhỏ bên phải" : "Thìa   ·   Nĩa   ·   Đũa   ·   Dao ăn     |     Mỗi cột thìa và nĩa chứa hai chiếc";
+                hint = View == 2 ? "Bát và cốc ở trên   ·   Đĩa lớn bên trái, đĩa nhỏ bên phải" : "Mỗi rãnh muỗng hoặc nĩa xếp lồng được hai chiếc";
+            if (hover >= 0 && Held < 0 && Selected < 0 && hotDoor == 0)
+                ItemGuide(hover);
             if (hover >= 0)
                 hint = Grid.labels[hover] + (Grid.Covered(hover) ? "   ·   Nhấc món trên trước" : "");
             if (Selected >= 0)

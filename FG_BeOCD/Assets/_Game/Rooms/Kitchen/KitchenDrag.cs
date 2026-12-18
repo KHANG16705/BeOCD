@@ -24,6 +24,14 @@ namespace BeOCD.KitchenV3
             return new Rect(slot.center.x - w / 2, slot.center.y - h / 2, w, h);
         }
 
+        Rect BagIcon(int i, Sprite s, Rect slot)
+        {
+            if (!Utensil(i)) return IconRect(s, slot);
+            float scale = 68f / Mathf.Max(s.texture.width, s.texture.height);
+            int w = Mathf.RoundToInt(s.texture.width * scale), h = Mathf.RoundToInt(s.texture.height * scale);
+            return new Rect(slot.center.x - w / 2, slot.y + 41 - h / 2, w, h);
+        }
+
         void BeginGrip(int i)
         {
             var source = Grid.current[i];
@@ -31,7 +39,7 @@ namespace BeOCD.KitchenV3
             if (source.s == Surface.Basket)
             {
                 gripSprite = Normal(i);
-                grip = IconRect(gripSprite, grip);
+                grip = BagIcon(i, gripSprite, grip);
                 if (!grip.Contains(press))
                     grip.center = press;
             }
@@ -53,11 +61,11 @@ namespace BeOCD.KitchenV3
                 gripSprite = props[i];
         }
 
-        // Only expand the pick point inside the same compartment, after exact alpha picking.
+        // Ưu tiên đúng pixel. Cho phép lệch tối đa 3 px khi nhặt cán mảnh.
         int PickTool(P p)
         {
             int exact = Pick(p);
-            if (exact >= 0 || !Focus || !(FittedView ? FitArea : Detail).Contains(p))
+            if (exact >= 0 || Focus && !(FittedView ? FitArea : Detail).Contains(p))
                 return exact;
             int rail = FittedView ? RailAt(p) : -1;
             int best = 10, result = -1;
@@ -66,10 +74,11 @@ namespace BeOCD.KitchenV3
                 var a = layers[j];
                 if (!a.sprite)
                     continue;
-                if (a.id < 0)
+                if (a.id < 0 && Focus)
                     break;
+                if (!Focus && (a.id < 0 || !Utensil(a.id))) continue;
                 var q = Grid.current[a.id];
-                if (Owner(q.s) != View || (FittedView ? q.rail != rail : !Zone(q.s).Contains(p)))
+                if (Focus && (Owner(q.s) != View || (FittedView ? q.rail != rail : !Zone(q.s).Contains(p))))
                     continue;
                 if (p.x < a.rect.xMin - 3 || p.x >= a.rect.xMax + 3 || p.y < a.rect.yMin - 3 || p.y >= a.rect.yMax + 3)
                     continue;
@@ -78,7 +87,10 @@ namespace BeOCD.KitchenV3
                     for (int y = -3; y <= 3; y++)
                     {
                         int d = x * x + y * y;
-                        if (d < best && Ink(a.sprite, a.rect, p + new P(x, y)))
+                        var point = p + new P(x, y);
+                        // Khi hai cán cách đều, giữ món vừa được người chơi trỏ tới.
+                        bool nearest = d < best || d == best && result >= 0 && a.id == hover;
+                        if (nearest && Ink(a.sprite, a.rect, point) && (Focus || Pick(point) == a.id))
                         {
                             result = a.id;
                             best = d;
@@ -121,6 +133,8 @@ namespace BeOCD.KitchenV3
                 else
                 {
                     var r = DetailRect(Held, q);
+                    if (FreeShelf(q.s))
+                        ShelfContact(dragLayer, Held, q, r, true);
                     dragLayer.Image(r, DetailArt(Held), new Color(.74f, 1, .83f, .85f));
                     Outline(r, 0x78ecb0);
                 }
@@ -143,7 +157,7 @@ namespace BeOCD.KitchenV3
             var tint = HasStoragePreview ? new Color(1, 1, 1, overTarget ? .16f : .48f) :
                 valid || !(FittedView ? FitArea : Detail).Contains(cursor) ? Color.white : new Color(1, .54f, .44f, .9f);
             // On the dish rack the carried sprite itself turns into the preview.
-            if (!TurningDish)
+            if (!TurningDish && !(HasStoragePreview && FreeShelf(q.s)))
                 dragLayer.Image(carried, gripSprite, tint);
             dragLayer.Label(new Rect(200, 675, 880, 30), DragHint(), 16, valid ? 0xffead0 : Bad);
             dragLayer.End();

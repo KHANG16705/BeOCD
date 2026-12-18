@@ -24,12 +24,16 @@ namespace BeOCD.KitchenV3
         Sprite Art(string name) => tiles[index["Fit_" + name]];
         static bool Ceramic(string t) => t == "cup" || t == "blue" || t == "green" || t == "large" || t == "small";
 
+        bool Utensil(int i) => Owner(Grid.example[i].s) is 4 or 5;
+
         Sprite Normal(int i)
         {
             string t = Grid.fit[i];
             if (Ceramic(t))
                 return Art(t + "Flat");
-            return View > 0 && close[i] ? close[i] : props[i];
+            if (Owner(Grid.example[i].s) == 4)
+                return Art(t);
+            return DetailArt(i);
         }
 
         Rect ToCanvas(float x, float y, float w, float h) => new Rect(Mathf.Round(x * Scale), Top + Mathf.Round(y * Scale),

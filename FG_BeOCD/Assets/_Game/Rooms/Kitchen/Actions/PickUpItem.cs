@@ -67,7 +67,6 @@ namespace BeOCD.KitchenV3
         void Press(P p)
         {
             Message = null;
-            hover = -1;
             cachedItem = -1;
             if (Gather.Contains(p))
             {
@@ -171,6 +170,7 @@ namespace BeOCD.KitchenV3
             if (pressed)
             {
                 Press(p);
+                hover = -1;
                 dirty = true;
             }
             if (pressedDoor > 0)

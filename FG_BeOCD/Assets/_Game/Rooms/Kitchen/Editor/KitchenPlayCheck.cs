@@ -315,7 +315,44 @@ namespace BeOCD.KitchenV3
             }
             Verify(true,"dish animation at both zooms, idle rendering, seam, interruption, full slot and Esc");
         }
+        static IEnumerable ShelfGaps(){
+            foreach(var f in OpenWith(1,2,10))yield return f;
+            var lowCup=G.Place(10,Surface.DishesA,112,16);
+            foreach(var f in Drag(10,P.RoundToInt(demo.DetailRect(10,lowCup).center)))yield return f;
+            Confirm(10,lowCup);
+            var kettle=G.Place(2,Surface.DishesA,136,16);
+            foreach(var f in Drag(2,P.RoundToInt(demo.DetailRect(2,kettle).center)))yield return f;
+            Confirm(2,kettle);
+            Need(G.Error(2,G.Place(2,Surface.CupsA,136,16))!=null,"tall kettle cannot enter short shelf");
+            Verify(true,"mug and kettle on jug shelf, height limit retained");
+
+            foreach(var f in OpenWith(3,24,25))yield return f;
+            var sauce=G.Place(24,Surface.PantryA,260,16);
+            foreach(var f in Drag(24,P.RoundToInt(demo.DetailRect(24,sauce).center)))yield return f;
+            Confirm(24,sauce);
+            var sugar=G.Place(25,Surface.PantryA,250,16);
+            foreach(int u in new[]{248,252,268})
+                Need(G.Error(25,G.Place(25,Surface.PantryA,u,16))!=null,"reject overlap or overhang at "+u);
+            var to=P.RoundToInt(demo.DetailRect(25,sugar).center);
+            At(Hit(25),true);yield return null;
+            At(to,true);yield return null;
+            Need(demo.HasStoragePreview&&demo.PreviewSpot.Equals(sugar),"preview in 12-unit gap");
+            At(to,false);yield return null;
+            Confirm(25,sugar);
+            foreach(int i in new[]{13,24,25})
+                Need(G.Error(i,G.current[i])==null&&demo.Bounds(i).yMax>=demo.Zone(Surface.PantryA).yMax-24,
+                    "supported on shelf "+i);
+            Capture("ShelfGap");
+            foreach(var f in Click(Hit(24)))yield return f;
+            Need(G.current[24].s==Surface.Basket&&G.Error(25,sugar)==null,"support independent of neighbour");
+            var besideWrap=G.Place(25,Surface.PantryB,264,12);
+            foreach(var f in Drag(25,P.RoundToInt(demo.DetailRect(25,besideWrap).center)))yield return f;
+            Confirm(25,besideWrap);
+            Need(!demo.Bounds(25).Overlaps(demo.Bounds(48)),"jar fits beside wrap");
+            Verify(true,"flush fit at u=250, preview equals release, no floating, overlap or overhang");
+        }
         static IEnumerable StorageDrags(){
+            foreach(var f in ShelfGaps())yield return f;
             foreach(var f in CupboardDrags())yield return f;
             foreach(var f in OpenWith(3,53,52))yield return f;
             foreach(var f in Drag(53,new P(310,250)))yield return f;
@@ -331,7 +368,7 @@ namespace BeOCD.KitchenV3
             var edge=new P(290,410);
             At(edge,true);yield return null;
             var shown=demo.PreviewSpot;
-            Need(demo.HasStoragePreview&&shown.u>=252,"spice clears existing stand");
+            Need(demo.HasStoragePreview&&G.Body(53,shown).l==G.Body(13,G.current[13]).r,"spice flush with stand");
             Capture("DragSpice");
             At(edge,false);yield return null;
             Confirm(53,shown);
@@ -408,6 +445,17 @@ namespace BeOCD.KitchenV3
             At(new P(100,100),false);yield return null;
             Capture("01_Room");
             Validate("Start");
+            At(Hit(41),false);yield return null;
+            Capture("SpoonGuide");
+            var thin=Hit(41);
+            while(demo.Pick(thin)==41)thin+=P.up;
+            Need(demo.Pick(thin)<0,"near spoon, no exact hit");
+            At(thin,true);yield return null;
+            Need(demo.Held==41,"grip thin handle just outside art at "+thin+" got "+demo.Held);
+            At(thin,false);yield return null;
+            foreach(var f in OpenWith(4,41,43,45,46))yield return f;
+            At(Hit(45),false);yield return null;
+            Capture("CutleryGuide");
 
             var start=G.initial;
             foreach(var f in StorageDrags())yield return f;

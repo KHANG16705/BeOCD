@@ -94,6 +94,11 @@ namespace BeOCD.KitchenV3
             Button(CloseFit, "×");
             var rect = ToCanvas(0, 0, 1280, 720);
             ui.Image(rect, Art(View == 2 ? "empty" : "drawer"));
+            if (View == 4)
+            {
+                for (int j = 0; j < Zones[4].Length; j++)
+                    ui.Label(ToCanvas(108 + 271 * j, 653, 246, 58), Grid.names[(int)Zones[4][j]], large ? 17 : 14, Light);
+            }
             int chosen = Held >= 0 && moving ? Held : Selected;
             if (chosen >= 0)
             {
