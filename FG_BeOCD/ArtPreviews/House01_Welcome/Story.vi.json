@@ -18,8 +18,8 @@
         80
       ],
       "lines": [
-        "Ơ, bộ ấm chén đang chơi trốn tìm à? Ấm một nơi, chén một nẻo.",
-        "Mình gom cả bộ lên khay trước. Còn sách thì… bốn mùa trong một ngày luôn!"
+        "Ối dồi ôi !!! Ấm một nơi, chén một nơi. Chúng mày đang giận nhau à ?",
+        "Xong bộ ấm chén là đến lượt bọn mày nhé đống sách."
       ],
       "entryScale": 1.5
     },
@@ -36,8 +36,8 @@
         64
       ],
       "lines": [
-        "Ủa, ai bày tiệc mà mời cả nồi niêu xuống sàn thế này?",
-        "Để mình thử cái giá inox kia. Xếp đĩa vào rãnh nghe «keng» một cái là mê!"
+        "Chị ơi, cái nồi này chị để dưới sàn để lúc đói khỏi phải cúi tìm à =)))",
+        "Thôi, cố gắng phòng này xong còn qua phòng tiếp theo."
       ],
       "entryScale": 1.5
     },
@@ -54,8 +54,8 @@
         96
       ],
       "lines": [
-        "Chỗ này là phòng ngủ hay phòng trưng bày… những thứ chưa kịp gấp?",
-        "Cứu cái laptop trước đã. Nó sắp thành thảm chùi chân rồi!"
+        "Ủa, laptop nằm dưới đất, quần áo nằm trên giường. Thế bà chị ngủ đâu?",
+        "Laptop cho lên bàn thôi... Đôi bốt cất gọn không đi vào vấp ngã chết."
       ],
       "entryScale": 1.5
     },
@@ -72,8 +72,8 @@
         64
       ],
       "lines": [
-        "Chà, thơm thế! Khoan… chai nào là dầu gội, chai nào là nước giặt vậy?",
-        "Thôi, nhặt mấy cuộn giấy lên chỗ khô trước. Còn vịt thì cứ việc bơi nhé!"
+        "Chị mua dầu gội kiểu sợ mai người ta ngừng sản xuất hết à?",
+        "Mấy chai nhỏ e cho vào  tủ trước nhé. Còn để chỗ mà đặt bàn chải chứ bừa quá hiu hiu."
       ],
       "entryScale": 1.375
     }
@@ -82,48 +82,48 @@
     [
       "Lan",
       "concern",
-      "Ôi, may quá, cậu tới rồi! Chiều nay chồng tôi đi công tác về, mà nhà cửa còn bừa bộn quáaaa!"
+      "May quá, em tới rồi. Chị mới chuyển nhà, dọn được đúng một góc. Cái góc chị đang đứng ấy :')"
     ],
     [
       "Lan",
       "concern",
-      "Cậu giúp tôi dọn cho ngăn nắp thật nhanh nhé. Anh ấy mà thấy cảnh này thì gia đình tôi tan nát mất, hu hu…"
+      "Chiều anh Minh về. Chị lỡ bảo với ảnh là dọn gần xong rồi"
     ],
     [
       "$",
       "neutral",
-      "Chị yên tâm! Em sẽ cho ngôi nhà này… BIẾN HÌNHHHH!"
+      "Gần xong á chị? Bừa vãi… Thôi, để em làm từng phòng."
     ]
   ],
   "closing": [
     [
       "Lan",
       "warm",
-      "Trời ơi, sạch quá! Cảm ơn cậu, cảm ơn cậu nhiều lắm! Ơ… tiếng chìa khóa!",
+      "Gọn hẳn luôn. Cảm ơn em nha. Ơ, anh Minh về kìa.",
       "thanks"
     ],
     [
       "Minh",
       "concern",
-      "Anh về rồi đây! Ủa… em ơi, ai đây?",
+      "Anh về rồi. Nhà cửa gọn gàng quá không quen haha. Chào em, em ghé chơi hả?",
       "arrive"
     ],
     [
       "Lan",
       "concern",
-      "À… bạn giao hàng ấy mà anh!",
+      "À, em ấy giao hàng. Thấy em bày quá nên phụ một tay thôi hihi :)",
       "cover"
     ],
     [
       "Minh",
       "warm",
-      "Nhà mình đẹp quá! Em vất vả rồi. Lại đây anh ôm cái nào!",
+      "Anh còn tưởng tối nay ăn cơm trên thùng kk. Lại đây anh ôm cái nha e gái hehe.",
       "hug"
     ],
     [
       "$",
       "neutral",
-      "Dạ, em vừa giao xong… một căn nhà sạch bong. Em xin phép ạ!",
+      "Dạ, thôi em có việc phải về trước. Hai anh chị cứ ôm tự nhiên, em tự ra được ạ. :') :')",
       "leave"
     ]
   ],
