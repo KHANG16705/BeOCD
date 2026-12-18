@@ -53,7 +53,7 @@ namespace BeOCD.KitchenV3
                 }
                 int half = Grid.size[i].x / 2;
                 ui.Image(new Rect(p.Pixel.x - half, p.Pixel.y - 1, half * 2, 3), null, new Color(.18f, .09f, .12f, .23f));
-                ui.Image(r, props[i], hover == i ? new Color(1, .94f, .6f) : Color.white);
+                ui.Image(r, props[i], hover == i ? ItemGuideUI.HoverTint : Color.white);
                 Register(i, r, props[i]);
             }
         }

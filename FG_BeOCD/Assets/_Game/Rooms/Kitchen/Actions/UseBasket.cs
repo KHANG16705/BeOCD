@@ -8,13 +8,7 @@ namespace BeOCD.KitchenV3
         void GatherMode()
         {
             Cancel();
-            Bag.SetCollecting(!Bag.Collecting);
-        }
-
-        void BagMode()
-        {
-            Cancel();
-            Bag.SetVisible(!Bag.Visible);
+            Bag.ToggleGather();
         }
 
         void Store(int i, int k = -1)

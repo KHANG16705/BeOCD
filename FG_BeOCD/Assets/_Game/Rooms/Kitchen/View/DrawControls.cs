@@ -1,6 +1,7 @@
 // Vẽ giỏ, nút điều khiển và tiến độ của bếp.
 using System;
 using UnityEngine;
+using BeOCD.Carry;
 using BeOCD.DragDrop;
 using static BeOCD.KitchenV3.KitchenGrid;
 
@@ -12,28 +13,6 @@ namespace BeOCD.KitchenV3
         {
             ui.Card(r, on ? Light : r.Contains(cursor) ? 0x504957 : 0x393844, on ? 0xc88040 : 0x625a64);
             ui.Label(r, t, 15, on ? 0x45261f : 0xffefdc);
-        }
-
-        void DrawBag()
-        {
-            ui.Card(Panel, 0x363440, 0x796258);
-            ui.Label(new Rect(1038, 151, 232, 35), "GIỎ ĐỒ    " + Bag.Count + "/6", 16, Light);
-            for (int k = 0; k < 6; k++)
-            {
-                var r = Slot(k);
-                ui.Card(r, 0x364948, moving && !Tracking && plan.slot == k && plan.p.s == Surface.Basket ? Light : 0x698273);
-                ui.Label(new Rect(r.x + 2, r.y + 2, 18, 18), (k + 1).ToString(), 12, Good);
-                int i = Array.IndexOf(Grid.ids, Bag[k]);
-                if (i < 0 || Hidden(i))
-                    continue;
-                if (i == Selected)
-                    ui.Card(r, 0x705449, Light);
-                var s = Normal(i);
-                ui.Image(BagIcon(i, s, r), s);
-                if (Utensil(i))
-                    ui.Label(new Rect(r.x, r.yMax - 24, r.width, 20), Grid.labels[i], 13, 0xffefdc);
-                Register(i, r, null);
-            }
         }
 
         public bool Sorted(int i)
@@ -49,27 +28,7 @@ namespace BeOCD.KitchenV3
         void Controls()
         {
             Button(Reset, "Chơi lại");
-            Button(Gather, "", Bag.Collecting);
-            Button(Basket, "", Bag.Visible);
-            ui.Label(new Rect(Gather.x, Gather.yMax + 3, Gather.width, 22), Bag.Collecting ? "Dừng [G]" : "Gom [G]", 13, Light);
-            ui.Label(new Rect(Basket.x, Basket.yMax + 3, Basket.width, 22), "Giỏ [B]", 13, Light);
-            int c = Bag.Collecting ? 0x422c29 : Light;
-            for (int k = 0; k < 3; k++)
-            {
-                ui.Fill(new Rect(56 + 16 * k, 626, 8, 8), c);
-                ui.Fill(new Rect(58 + 16 * k, 639, 4, 6), c);
-                ui.Fill(new Rect(56 + 16 * k, 645, 8, 2), c);
-                ui.Fill(new Rect(58 + 16 * k, 647, 4, 2), c);
-            }
-            ui.Fill(new Rect(54, 653, 44, 4), c);
-            c = Bag.Visible ? 0x422c29 : Light;
-            ui.Card(new Rect(137, 636, 33, 20), 0x785044, c);
-            ui.Fill(new Rect(135, 634, 37, 4), c);
-            for (int k = 0; k < 9; k++)
-            {
-                ui.Fill(new Rect(144 + k, 634 - k, 20 - k * 2, 2), c);
-            }
-            ui.Label(new Rect(171, 622, 36, 42), Bag.Count + "/6", 14, c);
+            BasketUI.DrawGatherButton(ui, Bag, cursor);
         }
 
         public void Draw()
@@ -101,8 +60,20 @@ namespace BeOCD.KitchenV3
             Controls();
             if (Bag.Visible)
             {
-                layers.Add((Panel, null, -1));
-                DrawBag();
+                layers.Add((BasketUI.Panel, null, -1));
+                int targetSlot = moving && !Tracking && plan.p.s == Surface.Basket ? plan.slot : -1;
+                BasketUI.DrawPanel(ui, Bag, id =>
+                {
+                    int idx = Array.IndexOf(Grid.ids, id);
+                    if (idx < 0)
+                        return default;
+                    return new BasketUI.SlotView(Normal(idx), Utensil(idx) ? Grid.labels[idx] : null, idx == Selected, Hidden(idx));
+                }, targetSlot, (k, r) =>
+                {
+                    int idx = Array.IndexOf(Grid.ids, Bag[k]);
+                    if (idx >= 0)
+                        Register(idx, r, null);
+                });
             }
             if (ShowGroupScore)
             {

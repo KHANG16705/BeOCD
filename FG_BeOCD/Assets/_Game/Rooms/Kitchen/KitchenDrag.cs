@@ -1,6 +1,7 @@
 // Theo dõi điểm cầm và vẽ món đang kéo trong bếp.
 using System.Collections.Generic;
 using UnityEngine;
+using BeOCD.Carry;
 using P = UnityEngine.Vector2Int;
 using static BeOCD.KitchenV3.KitchenGrid;
 
@@ -17,21 +18,6 @@ namespace BeOCD.KitchenV3
         public bool HasStoragePreview => Tracking && plan.error == null && plan.open == 0 && Owner(plan.p.s) == View;
         public Spot PreviewSpot => plan.p;
 
-        static Rect IconRect(Sprite s, Rect slot)
-        {
-            float scale = Mathf.Min(2f, 86f / Mathf.Max(s.texture.width, s.texture.height));
-            int w = Mathf.RoundToInt(s.texture.width * scale), h = Mathf.RoundToInt(s.texture.height * scale);
-            return new Rect(slot.center.x - w / 2, slot.center.y - h / 2, w, h);
-        }
-
-        Rect BagIcon(int i, Sprite s, Rect slot)
-        {
-            if (!Utensil(i)) return IconRect(s, slot);
-            float scale = 68f / Mathf.Max(s.texture.width, s.texture.height);
-            int w = Mathf.RoundToInt(s.texture.width * scale), h = Mathf.RoundToInt(s.texture.height * scale);
-            return new Rect(slot.center.x - w / 2, slot.y + 41 - h / 2, w, h);
-        }
-
         void BeginGrip(int i)
         {
             var source = Grid.current[i];
@@ -39,7 +25,7 @@ namespace BeOCD.KitchenV3
             if (source.s == Surface.Basket)
             {
                 gripSprite = Normal(i);
-                grip = BagIcon(i, gripSprite, grip);
+                grip = BasketUI.IconRect(gripSprite, grip, Utensil(i));
                 if (!grip.Contains(press))
                     grip.center = press;
             }
@@ -50,7 +36,7 @@ namespace BeOCD.KitchenV3
                     // A lifted dish returns to its free pose. Keep the relative grip point.
                     var anchor = Rect.PointToNormalized(grip, press);
                     gripSprite = Normal(i);
-                    grip = IconRect(gripSprite, grip);
+                    grip = BasketUI.IconRect(gripSprite, grip);
                     grip.position = (Vector2)press - Vector2.Scale(anchor, grip.size);
                     grip.position = P.RoundToInt(grip.position);
                 }
@@ -144,7 +130,7 @@ namespace BeOCD.KitchenV3
                 MarkRail(Grid.rails[RailAt(cursor)], Bad);
             }
             else if (q.s == Surface.Basket)
-                Outline(Slot(plan.slot), valid ? Good : Bad);
+                Outline(BasketUI.SlotRect(plan.slot), valid ? Good : Bad);
             else if (plan.open == 0)
                 RoomMarker(dragLayer, Held, q, valid);
             else if (plan.open > 0)

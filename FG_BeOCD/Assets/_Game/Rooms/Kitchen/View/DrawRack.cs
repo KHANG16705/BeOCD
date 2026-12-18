@@ -43,7 +43,7 @@ namespace BeOCD.KitchenV3
         {
             var r = MountedRect(i, p);
             var s = Art(Grid.fit[i]);
-            var tint = i == hover ? new Color(1, .91f, .69f) :
+            var tint = i == hover ? ItemGuideUI.HoverTint :
                 Grid.Covered(i) ? new Color(.79f, .77f, .81f) : Color.white;
             if (Tray(p.s))
                 ui.Image(new Rect(r.x + 2, r.y + 3, r.width, r.height), s, new Color(.09f, .07f, .1f, .32f));

@@ -537,13 +537,19 @@ namespace BeOCD.KitchenV3
             }
             Verify(true,"58 loose objects dragged with mouse to floor and back");
             foreach(var f in Reset())yield return f;
-            foreach(var f in Click(72,641))yield return f;
+            foreach(var f in Click(P.RoundToInt(BasketUI.GatherButton.center)))yield return f;
             Need(demo.Bag.Collecting,"gather icon");
             foreach(int i in new[]{41,43,44,45,46,47,54})
                 foreach(var f in Click(Hit(i)))yield return f;
             Need(demo.Bag.Count==6&&G.current[54].Equals(start[54]),"six slots");
-            foreach(var f in Click(162,643))yield return f;
-            Need(!demo.Bag.Visible,"hide bag");
+            foreach(var f in Click(P.RoundToInt(BasketUI.GatherButton.center)))yield return f;
+            Need(!demo.Bag.Visible&&!demo.Bag.Collecting&&demo.Bag.Count==6,"hide bag via G button");
+            foreach(var f in Tap(Key.B))yield return f;
+            Need(!demo.Bag.Visible,"B hotkey disabled");
+            foreach(var f in Tap(Key.G))yield return f;
+            Need(demo.Bag.Visible&&demo.Bag.Collecting,"reopen bag via G");
+            foreach(var f in Tap(Key.Escape))yield return f;
+            Need(!demo.Bag.Visible&&!demo.Bag.Collecting,"Esc closes bag");
             foreach(var f in Click(KitchenDemo.Handle(4)))yield return f;
             foreach(var f in Drag(41,demo.RailCenter(25)))yield return f;
             Need(G.current[41].s==Surface.Basket,"wrong lane");
@@ -617,7 +623,7 @@ namespace BeOCD.KitchenV3
             Confirm(33,G.example[33]);
             foreach(var f in Drag(33,demo.RailCenter(13),true))yield return f;
             Confirm(33,G.example[33]);
-            foreach(var f in Drag(33,new P(1092,242)))yield return f;
+            foreach(var f in Drag(33,P.RoundToInt(BasketUI.SlotRect(0).center)))yield return f;
             Need(G.current[33].s==Surface.Basket&&demo.Bag.Count==1,"normal in basket");
             Verify(true,"turning and rollback for both plate sizes, bowl and cup");
             foreach(var f in Reset())yield return f;

@@ -54,7 +54,17 @@ namespace BeOCD
         static Color32 ColorOf(int rgb) => new Color32((byte)(rgb>>16),(byte)(rgb>>8),(byte)rgb,255);
 
         public void Image(Rect r,Sprite sprite,Color? color=null)
-            => Tile(r,sprite?sprite.texture:Texture2D.whiteTexture,new Rect(0,0,1,1),color??Color.white);
+        {
+            if(!sprite)
+            {
+                Tile(r,Texture2D.whiteTexture,new Rect(0,0,1,1),color??Color.white);
+                return;
+            }
+            var t=sprite.texture;
+            var s=sprite.rect;
+            var uv=new Rect(s.x/t.width,s.y/t.height,s.width/t.width,s.height/t.height);
+            Tile(r,t,uv,color??Color.white);
+        }
         public void Tile(Rect r,Texture texture,Rect uv,Color tint)
         {
             var image=Take(images,imageCount++,r);

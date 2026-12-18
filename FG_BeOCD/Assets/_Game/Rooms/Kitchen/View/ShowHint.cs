@@ -1,5 +1,6 @@
 // Vẽ vị trí thả dự kiến và hiện hướng dẫn khi kéo.
 using UnityEngine;
+using BeOCD.Carry;
 
 namespace BeOCD.KitchenV3
 {
@@ -49,17 +50,7 @@ namespace BeOCD.KitchenV3
             var dest = Grid.example[i].s;
             int owner = KitchenGrid.Owner(dest);
             string suggestion = owner > 0 ? Titles[owner] : Grid.names[(int)dest];
-            var s = Normal(i);
-            var card = Focus ? new Rect(1038, 534, 232, 78) : new Rect(40, 234, 204, 212);
-            ui.Card(card, 0x34333e, 0x766353);
-            var art = Focus ? new Rect(card.x + 6, card.y + 6, 62, 66) : new Rect(card.x + 8, card.y + 8, 188, 128);
-            ui.Fill(art, 0x39504d);
-            float scale = Mathf.Min(4f, (art.width - 10) / s.texture.width, (art.height - 10) / s.texture.height);
-            int w = Mathf.RoundToInt(s.texture.width * scale), h = Mathf.RoundToInt(s.texture.height * scale);
-            ui.Image(new Rect(art.center.x - w / 2, art.center.y - h / 2, w, h), s);
-            float x = Focus ? art.xMax : card.x, y = Focus ? card.y + 9 : art.yMax + 6;
-            ui.Label(new Rect(x, y, card.xMax - x, 30), Grid.labels[i], Focus ? 15 : 18, Light);
-            ui.Label(new Rect(x, y + 30, card.xMax - x, 24), suggestion, 13, Good);
+            ItemGuideUI.Draw(ui, Normal(i), Grid.labels[i], suggestion, Focus);
         }
 
         private void DrawHint()
@@ -77,10 +68,8 @@ namespace BeOCD.KitchenV3
                 hint = Grid.labels[Selected] + "   ·   Bấm nơi muốn đặt hoặc bấm lại để hủy";
             if (hotDoor > 0)
                 hint = (View == hotDoor ? "Đóng   ·   " : "Mở   ·   ") + Titles[hotDoor];
-            if (Gather.Contains(cursor))
+            if (BasketUI.OverGather(cursor))
                 hint = Bag.Collecting ? "Dừng gom" : "Gom đồ vào giỏ";
-            if (Basket.Contains(cursor))
-                hint = Bag.Visible ? "Đóng giỏ" : "Mở giỏ";
             if (Message != null)
                 hint = Message;
             if (moving)

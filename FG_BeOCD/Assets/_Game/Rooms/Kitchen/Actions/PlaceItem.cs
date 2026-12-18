@@ -1,5 +1,6 @@
 // Cập nhật khi kéo, tìm chỗ đặt, thả hoặc hủy.
 using UnityEngine;
+using BeOCD.Carry;
 using P = UnityEngine.Vector2Int;
 using static BeOCD.KitchenV3.KitchenGrid;
 
@@ -18,19 +19,17 @@ namespace BeOCD.KitchenV3
         // Thử lần lượt ô giỏ, vùng cận cảnh, tay nắm rồi mới tới bề mặt trong phòng.
         Plan Destination(int i, P p)
         {
-            if (Bag.Visible && Panel.Contains(p))
+            if (BasketUI.OverPanel(Bag, p))
             {
-                for (int k = 0; k < 6; k++)
+                int k = BasketUI.SlotAt(Bag, p);
+                if (k >= 0)
                 {
-                    if (Slot(k).Contains(p))
+                    return new Plan
                     {
-                        return new Plan
-                        {
-                            p = new Spot(Surface.Basket, 0, 0, 0),
-                            slot = k,
-                            error = !Portable(i) ? "Vật lớn, chỉ kéo trong phòng" : Bag.Count >= 6 && Grid.current[i].s != Surface.Basket ? "Giỏ đầy" : null
-                        };
-                    }
+                        p = new Spot(Surface.Basket, 0, 0, 0),
+                        slot = k,
+                        error = !Portable(i) ? "Vật lớn, chỉ kéo trong phòng" : Bag.Count >= 6 && Grid.current[i].s != Surface.Basket ? "Giỏ đầy" : null
+                    };
                 }
                 return new Plan { open = -1, error = "Thả vào ô giỏ" };
             }

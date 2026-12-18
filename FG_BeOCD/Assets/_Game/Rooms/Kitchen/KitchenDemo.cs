@@ -26,10 +26,8 @@ namespace BeOCD.KitchenV3
         public string Message { get; private set; }
         public int Selected { get; private set; } = -1;
         const int Light = 0xffd391, Good = 0xb5dfa6, Bad = 0xff9376;
-        static readonly Rect Gather = new Rect(32, 616, 86, 52), Basket = new Rect(126, 616, 86, 52),
-            Reset = new Rect(1130, 14, 116, 36), Panel = new Rect(1038, 146, 232, 381),
+        static readonly Rect Reset = new Rect(1130, 14, 116, 36),
             Detail = new Rect(16, 119, 566, 448), Exit = new Rect(526, 129, 44, 36);
-        static Rect Slot(int j) => new Rect(1049 + (j % 2) * 108, 192 + j / 2 * 108, 102, 102);
         static readonly string[] Titles = { "", "Bình và ly", "Bát đĩa", "Gia vị và màng bọc", "Dụng cụ ăn", "Dụng cụ nấu", "Đồ vải và miếng lót", "Dưới bồn rửa" };
         static readonly Surface[][] Zones =
         {
@@ -79,12 +77,14 @@ namespace BeOCD.KitchenV3
             BuildPreview();
         }
 
+        public void SetBasket(CarryBasket shared) => Bag = shared ?? new CarryBasket();
+
         public GameObject BuildPreview()
         {
             var data = JObject.Parse(manifest.text);
             drag = new RoomDrag<int, Plan>(Pixel, Destination, Apply, TapItem, Reject, itemName: i => Grid.labels[i]);
             Grid = new KitchenGrid(data);
-            Bag = new CarryBasket();
+            Bag ??= new CarryBasket();
             tilesAt = new Rect[tiles.Length];
             for (int i = 0; i < tiles.Length; i++)
             {
@@ -136,8 +136,7 @@ namespace BeOCD.KitchenV3
             }
             var kb = Keyboard.current;
             bool down = drag.Down, pressed = drag.Pressed;
-            Key key = kb?.gKey.isPressed == true ? Key.G :
-                kb?.bKey.isPressed == true ? Key.B : Key.None;
+            Key key = kb?.gKey.isPressed == true ? Key.G : Key.None;
             bool typed = lastKey != key && key != Key.None;
             lastKey = key;
             if (drag.EscapePressed)
@@ -147,7 +146,10 @@ namespace BeOCD.KitchenV3
                 else if (View != 0)
                     OpenDoor(0);
                 else if (Bag.Visible)
-                    BagMode();
+                {
+                    Cancel();
+                    Bag.SetVisible(false);
+                }
                 Draw();
                 return;
             }
@@ -155,8 +157,6 @@ namespace BeOCD.KitchenV3
             {
                 if (key == Key.G)
                     GatherMode();
-                else if (key == Key.B)
-                    BagMode();
                 Draw();
                 return;
             }

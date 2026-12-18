@@ -25,6 +25,8 @@ namespace BeOCD.Carry
             Visible = enabled;
         }
 
+        public void ToggleGather() => SetCollecting(!Collecting);
+
         public void SetVisible(bool visible)
         {
             Visible = visible;

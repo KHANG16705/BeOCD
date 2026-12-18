@@ -1,5 +1,6 @@
 // Chọn món dưới chuột, kể cả khi có nhiều món che nhau.
 using UnityEngine;
+using BeOCD.Carry;
 using P = UnityEngine.Vector2Int;
 using static BeOCD.KitchenV3.KitchenGrid;
 
@@ -68,14 +69,9 @@ namespace BeOCD.KitchenV3
         {
             Message = null;
             cachedItem = -1;
-            if (Gather.Contains(p))
+            if (BasketUI.OverGather(p))
             {
                 GatherMode();
-                return;
-            }
-            if (Basket.Contains(p))
-            {
-                BagMode();
                 return;
             }
             if (Reset.Contains(p))
@@ -107,7 +103,7 @@ namespace BeOCD.KitchenV3
                 Cancel();
                 return;
             }
-            if (Selected >= 0 && !(Bag.Visible && Panel.Contains(p)))
+            if (Selected >= 0 && !BasketUI.OverPanel(Bag, p))
             {
                 drag.Place(Selected, p);
                 return;
@@ -126,7 +122,7 @@ namespace BeOCD.KitchenV3
                 BeginGrip(item);
                 return;
             }
-            if (View != 0 && !(Focus && (FittedView ? FitArea : Detail).Contains(p)) && !(Bag.Visible && Panel.Contains(p)))
+            if (View != 0 && !(Focus && (FittedView ? FitArea : Detail).Contains(p)) && !BasketUI.OverPanel(Bag, p))
                 OpenDoor(0);
         }
 

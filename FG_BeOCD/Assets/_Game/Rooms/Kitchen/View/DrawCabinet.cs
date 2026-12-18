@@ -160,7 +160,7 @@ namespace BeOCD.KitchenV3
                     ShelfContact(ui, i, p, r, false);
                 else
                     ui.Image(new Rect(r.x + 2, r.y + 3, r.width, r.height), s, new Color(.15f, .06f, .08f, .36f));
-                ui.Image(r, s, i == hover ? new Color(1, .92f, .68f) : Color.white);
+                ui.Image(r, s, i == hover ? ItemGuideUI.HoverTint : Color.white);
                 Register(i, r, s);
             }
         }

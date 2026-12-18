@@ -61,6 +61,10 @@ namespace BeOCD.KitchenV3
                 Bag.SetCollecting(false);
                 Bag.SetVisible(true);
             }
+            else if (n == 0 && Bag.Count == 0)
+            {
+                Bag.SetVisible(false);
+            }
             hover = -1;
             return true;
         }
