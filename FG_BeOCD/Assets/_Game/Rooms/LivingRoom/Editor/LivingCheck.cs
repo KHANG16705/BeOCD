@@ -303,6 +303,54 @@ namespace BeOCD.LivingRoom
             }
             Need(visible>=fraction*total && total>0,id+" visible "+visible+"/"+total);
         }
+
+        static IEnumerable CheckSofa()
+        {
+            // Start with the red cushion on the right. Clear the book and remote like a player.
+            var before = G.Items;
+            G.Bag.SetVisible(true);
+            yield return null;
+            foreach (var f in Move("BK_15", new P(65, 132), Surface.Bag)) yield return f;
+            foreach (var f in Move("Remote", new P(65, 222), Surface.Bag)) yield return f;
+            G.Bag.SetVisible(false);
+            yield return null;
+
+            foreach (var f in Move("Pillow1", Project(220, 224, 46), Surface.Seat)) yield return f;
+            foreach (var f in Move("Pillow0", Project(226, 292, 46), Surface.Seat)) yield return f;
+            foreach (var f in Move("Throw", Project(250, 224, 46), Surface.Seat)) yield return f;
+            int blanket = G.Index("Throw");
+            Need(G.Items[blanket].pose == "drape", "blanket over middle backrest");
+            Validate(G);
+            foreach (var id in new[] { "Pillow0", "Pillow1", "Pillow2", "Throw" })
+                CheckVisible(id, .60f);
+            Capture("Sofa");
+
+            // Leave the blanket in place, then bring the middle cushion back from the bag.
+            G.Bag.SetVisible(true);
+            yield return null;
+            foreach (var f in Move("Pillow1", new P(65, 312), Surface.Bag)) yield return f;
+            foreach (var f in Move("Pillow1", Project(234, 224, 46), Surface.Seat)) yield return f;
+            G.Bag.SetVisible(false);
+            yield return null;
+            Need(G.Items[G.Index("Pillow1")].v == 224 && G.Items[blanket].v == 224, "seat and backrest share a column");
+            Validate(G);
+            // Pick up a cushion and try to drop it too close to its neighbour.
+            foreach (var f in Move("Pillow1", Project(220, 188, 46), Surface.Seat)) yield return f;
+            Need(G.Items[G.Index("Pillow1")].v == 196, "nearest free cushion position");
+            Validate(G);
+            var placed = G.Items;
+            At(Grip(blanket), true); yield return null;
+            At(Project(292, 268, 46), true); yield return null;
+            Need(demo.Drag.Preview.Accepted && demo.Drag.Preview.next[blanket].pose == "drape", "backrest drop zone");
+            At(Project(292, 268, 46), true, key: Key.Escape); yield return null;
+            At(P.zero); yield return null;
+            Verify(G.Items == placed && !demo.Drag.Active, "three cushions plus blanket, snap and Esc");
+
+            G.Bag.Clear();
+            Array.Copy(before, G.Items, before.Length);
+            yield return null;
+        }
+
         static IEnumerator Check()
         {
             yield return null;
@@ -329,6 +377,7 @@ namespace BeOCD.LivingRoom
                 At(p);yield return null;
             }
             Verify(true,"55 named taps, pixel picks, drags and Esc rollbacks");
+            foreach (var f in CheckSofa()) yield return f;
             P shelf=Project(28,91,14)-new P(0,14);
             foreach(var f in Move("BK_02",shelf,Surface.Bottom))yield return f;
             Need(G.Items[G.Index("BK_02")].pose=="upright","automatic upright");

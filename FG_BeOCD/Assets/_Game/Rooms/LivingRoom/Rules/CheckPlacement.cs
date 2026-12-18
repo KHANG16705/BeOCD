@@ -50,10 +50,8 @@ namespace BeOCD.LivingRoom
         {
             if (p.surface != q.surface || p.surface == Surface.Bag)
                 return false;
-            // The fold comes over the backrest onto the seat behind the cushions.
-            if (p.surface == Surface.Seat && (p.pose == "drape" && ids[j].StartsWith("Pillow", StringComparison.Ordinal)
-                || q.pose == "drape" && ids[i].StartsWith("Pillow", StringComparison.Ordinal)))
-                return Math.Abs(p.v - q.v) < 50;
+            // Gối nằm trên đệm, chăn vắt trên tựa lưng. Hai món có thể cùng vị trí
+            // dọc ghế nếu phần chiếm chỗ theo chiều sâu chỉ chạm mép nhau.
             var a = Size(i, p);
             var b = Size(j, q);
             return Math.Abs(p.u - q.u) < a.x + b.x && (p.surface == Surface.Wall || Math.Abs(p.v - q.v) < a.y + b.y) &&

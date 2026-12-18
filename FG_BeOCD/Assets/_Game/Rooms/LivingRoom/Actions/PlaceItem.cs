@@ -136,15 +136,15 @@ namespace BeOCD.LivingRoom
                         continue;
                     P uv = Plane(cursor, b.z);
                     if (uv.x < b.left - 3 || uv.x > b.right + 3 || uv.y < b.back - 3 || uv.y > b.front + 3)
-                        continue;
+                    {
+                        if (b.s != Surface.Seat || id != "Throw" || !TryBackrest(cursor, out int backV))
+                            continue;
+                        uv.y = backV;
+                    }
                     if (b.s == Surface.Seat && id == "Throw")
                         return Put(i, new Spot(b.s, 250, Math.Clamp(Snap(uv.y), 166, 284), 29, "drape"));
                     if (b.s == Surface.Seat && textile)
-                    {
-                        // Keep the cushion's base on the seat, clear of the back and both arms.
-                        uv.x = Math.Clamp(uv.x, 218, 234);
-                        return Fit(i, b.s, uv, 209, 131, 243, 319, b.z, "default", 21);
-                    }
+                        return PlaceCushion(i, uv, b.back, b.front, b.z);
                     string variant = pose;
                     int h = Size(i, new Spot(b.s, 0, 0, b.z, variant)).h;
                     if (b.z + h > b.ceiling)
@@ -154,6 +154,39 @@ namespace BeOCD.LivingRoom
             }
             var floor = Plane(target, 0);
             return Fit(i, Surface.Floor, floor, 4, 4, 320, 448, 0, pose, 9);
+        }
+
+        // Ngoài mặt đệm, cho phép thả chăn trực tiếp lên mặt lưng ghế đang nhìn thấy.
+        static bool TryBackrest(P cursor, out int v)
+        {
+            const int back = 292, top = 76;
+            P rail = Plane(cursor, top);
+            if (rail.x >= 257 && rail.x <= back && rail.y >= 131 && rail.y <= 319)
+            {
+                v = rail.y;
+                return true;
+            }
+            v = Project(back, 0, 0).x - cursor.x;
+            int z = Project(back, v, 0).y - cursor.y;
+            return v >= 114 && v <= 339 && z >= 22 && z <= top;
+        }
+
+        MovePlan PlaceCushion(int i, P uv, int back, int front, int z)
+        {
+            var p = new Spot(Surface.Seat, Math.Clamp(Snap(uv.x), 218, 234), 0, z);
+            int halfWidth = Size(i, p).y;
+            int start = Math.Clamp(Snap(uv.y), back + halfWidth, front - halfWidth);
+            // Tìm ô gần nhất trong một bề ngang gối. Giữ nguyên mọi món đã đặt.
+            for (int delta = 0; delta <= 2 * halfWidth; delta += 2)
+            {
+                p.v = start - delta;
+                if (p.v >= back + halfWidth && Free(Items, i, p))
+                    return Put(i, p);
+                p.v = start + delta;
+                if (delta > 0 && p.v <= front - halfWidth && Free(Items, i, p))
+                    return Put(i, p);
+            }
+            return default;
         }
 
         private MovePlan PlaceInDrawer(int i, string id, P cursor)
