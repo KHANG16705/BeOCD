@@ -1,5 +1,6 @@
 // Tìm vị trí thả theo con trỏ, bề mặt và tư thế món đồ.
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using P = UnityEngine.Vector2Int;
 
@@ -79,7 +80,7 @@ namespace BeOCD.LivingRoom
                 }
             }
             int vShelf = 732 - cursor.x;
-            if (vShelf >= 14 && vShelf <= 114)
+            if (id != "Throw" && vShelf >= 14 && vShelf <= 114)
             {
                 for (Surface s = Surface.Bottom; s <= Surface.Top; s++)
                 {
@@ -112,7 +113,7 @@ namespace BeOCD.LivingRoom
                     _ => "default"
                 };
             bool floorOnly = id == "Rattan" || pose == "down" || id == "Art0" || id == "Art1" || id == "Clock";
-            bool textile = id.StartsWith("Pillow", StringComparison.Ordinal) || id == "Throw";
+            bool textile = SofaTextile(i);
             if (book && manual != false)
             {
                 for (int j = 0; j < Items.Length; j++)
@@ -136,15 +137,9 @@ namespace BeOCD.LivingRoom
                         continue;
                     P uv = Plane(cursor, b.z);
                     if (uv.x < b.left - 3 || uv.x > b.right + 3 || uv.y < b.back - 3 || uv.y > b.front + 3)
-                    {
-                        if (b.s != Surface.Seat || id != "Throw" || !TryBackrest(cursor, out int backV))
-                            continue;
-                        uv.y = backV;
-                    }
-                    if (b.s == Surface.Seat && id == "Throw")
-                        return Put(i, new Spot(b.s, 250, Math.Clamp(Snap(uv.y), 166, 284), 29, "drape"));
+                        continue;
                     if (b.s == Surface.Seat && textile)
-                        return PlaceCushion(i, uv, b.back, b.front, b.z);
+                        return PlaceOnSeat(i, uv, b.back, b.front, b.z);
                     string variant = pose;
                     int h = Size(i, new Spot(b.s, 0, 0, b.z, variant)).h;
                     if (b.z + h > b.ceiling)
@@ -156,37 +151,81 @@ namespace BeOCD.LivingRoom
             return Fit(i, Surface.Floor, floor, 4, 4, 320, 448, 0, pose, 9);
         }
 
-        // Ngoài mặt đệm, cho phép thả chăn trực tiếp lên mặt lưng ghế đang nhìn thấy.
-        static bool TryBackrest(P cursor, out int v)
-        {
-            const int back = 292, top = 76;
-            P rail = Plane(cursor, top);
-            if (rail.x >= 257 && rail.x <= back && rail.y >= 131 && rail.y <= 319)
-            {
-                v = rail.y;
-                return true;
-            }
-            v = Project(back, 0, 0).x - cursor.x;
-            int z = Project(back, v, 0).y - cursor.y;
-            return v >= 114 && v <= 339 && z >= 22 && z <= top;
-        }
+        bool SofaTextile(int i) => ids[i] == "Throw" || ids[i].StartsWith("Pillow", StringComparison.Ordinal);
 
-        MovePlan PlaceCushion(int i, P uv, int back, int front, int z)
+        MovePlan PlaceOnSeat(int i, P uv, int back, int front, int z)
         {
-            var p = new Spot(Surface.Seat, Math.Clamp(Snap(uv.x), 218, 234), 0, z);
-            int halfWidth = Size(i, p).y;
-            int start = Math.Clamp(Snap(uv.y), back + halfWidth, front - halfWidth);
-            // Tìm ô gần nhất trong một bề ngang gối. Giữ nguyên mọi món đã đặt.
-            for (int delta = 0; delta <= 2 * halfWidth; delta += 2)
+            bool blanket = ids[i] == "Throw";
+            int u = blanket ? Math.Clamp(Snap(uv.x), 220, 224) : Math.Clamp(Snap(uv.x), 218, 234);
+            var p = new Spot(Surface.Seat, u, 0, z, blanket ? "fold" : "default");
+            // Mép ghế ở tọa độ lẻ. Chừa thêm 1 đơn vị cho chăn để tâm vẫn khớp lưới 2.
+            int HalfWidth(int j) => Size(j, j == i ? p : Items[j]).y + (ids[j] == "Throw" ? 1 : 0);
+            int halfWidth = HalfWidth(i);
+            int low = back + halfWidth, high = front - halfWidth;
+            p.v = Math.Clamp(Snap(uv.y), low, high);
+            if (Free(Items, i, p))
+                return Put(i, p);
+
+            // Chọn khe theo vị trí chuột trước khi giới hạn tâm món ở hai đầu ghế.
+            var row = new List<int>(4);
+            int index = 0, gapStart = low, gapEnd = high;
+            for (int j = 0; j < Items.Length; j++)
             {
-                p.v = start - delta;
-                if (p.v >= back + halfWidth && Free(Items, i, p))
-                    return Put(i, p);
-                p.v = start + delta;
-                if (delta > 0 && p.v <= front - halfWidth && Free(Items, i, p))
-                    return Put(i, p);
+                if (i == j || Items[j].surface != Surface.Seat || !SofaTextile(j))
+                    continue;
+                row.Add(j);
+                int w = HalfWidth(j);
+                if (Items[j].v <= uv.y)
+                {
+                    index++;
+                    low += 2 * w;
+                    gapStart = Math.Max(gapStart, Items[j].v + w + halfWidth);
+                }
+                else
+                {
+                    high -= 2 * w;
+                    gapEnd = Math.Min(gapEnd, Items[j].v - w - halfWidth);
+                }
             }
-            return default;
+            if (low > high)
+                return default;
+
+            // Ưu tiên khoảng trống sẵn có, không đẩy sách hoặc điều khiển.
+            if (gapStart <= gapEnd)
+            {
+                int start = Math.Clamp(p.v, gapStart, gapEnd);
+                for (int delta = 0; delta <= 2 * halfWidth; delta += 2)
+                {
+                    p.v = start - delta;
+                    if (p.v >= gapStart && Free(Items, i, p))
+                        return Put(i, p);
+                    p.v = start + delta;
+                    if (delta > 0 && p.v <= gapEnd && Free(Items, i, p))
+                        return Put(i, p);
+                }
+                return default;
+            }
+
+            // Khe quá hẹp thì chỉ xích các món liền kề trên bản xem trước.
+            var next = Lift(i);
+            row.Sort((a, b) => next[a].v.CompareTo(next[b].v));
+            row.Insert(index, i);
+            p.v = Math.Clamp(p.v, low, high);
+            next[i] = p;
+            for (int k = index - 1; k >= 0; k--)
+            {
+                int j = row[k], right = row[k + 1];
+                next[j].v = Math.Min(next[j].v, next[right].v - HalfWidth(right) - HalfWidth(j));
+            }
+            for (int k = index + 1; k < row.Count; k++)
+            {
+                int j = row[k], left = row[k - 1];
+                next[j].v = Math.Max(next[j].v, next[left].v + HalfWidth(left) + HalfWidth(j));
+            }
+            foreach (int j in row)
+                if (!Free(next, j, next[j]))
+                    return default;
+            return new MovePlan { next = next };
         }
 
         private MovePlan PlaceInDrawer(int i, string id, P cursor)

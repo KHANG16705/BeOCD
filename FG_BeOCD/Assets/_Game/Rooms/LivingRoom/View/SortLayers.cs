@@ -28,7 +28,7 @@ namespace BeOCD.LivingRoom
                 Surface.TV => 540 + p.v / 3,
                 Surface.Under => 1110 + p.v / 2,
                 Surface.Table => 1310 + depth / 2 + p.z,
-                Surface.Seat => p.pose == "drape" ? 2200 : 1720 + depth / 2,
+                Surface.Seat => 1720 + depth / 2,
                 Surface.End => 2410 + depth / 2 + p.z,
                 Surface.Sill => 510,
                 _ => p.u > 290 || p.v > 435 ? 3000 + depth + p.z :

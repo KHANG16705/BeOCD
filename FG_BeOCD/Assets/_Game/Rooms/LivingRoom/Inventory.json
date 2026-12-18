@@ -2252,15 +2252,15 @@
         ]
       },
       "Throw": {
-        "pose": "drape",
+        "pose": "fold",
         "base": [
-          250,
-          250,
-          29
+          220,
+          244,
+          46
         ],
         "pixel": [
-          704,
-          489
+          680,
+          454
         ]
       },
       "Lamp": {
@@ -2341,7 +2341,7 @@
     "Pillow0": "Gối tựa cam",
     "Pillow1": "Gối tựa vàng",
     "Pillow2": "Gối tựa đỏ",
-    "Throw": "Chăn phủ sofa",
+    "Throw": "Chăn gấp sofa",
     "Plant": "Chậu cây lá xanh",
     "Flowers": "Bình hoa",
     "Pothos": "Trầu bà rủ",

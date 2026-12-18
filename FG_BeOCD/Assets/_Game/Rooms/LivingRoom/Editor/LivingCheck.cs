@@ -260,7 +260,6 @@ namespace BeOCD.LivingRoom
                 P target=Project(u,v,z);
                 if(d>=0)target.x+=38;
                 if(d>=0)target.y+=19;
-                if(entry.Name=="Throw")target=Project(u,v,46);
                 if(pose=="up")target=Project(177,23,30);
                 var plan=g.Resolve(i,target,P.zero,g.Book(i)?pose=="flat":(bool?)null);
                 if(!plan.Accepted){failures.Add(entry.Name+" invalid");continue;}
@@ -304,10 +303,47 @@ namespace BeOCD.LivingRoom
             Need(visible>=fraction*total && total>0,id+" visible "+visible+"/"+total);
         }
 
+        static void CheckSofaOrders()
+        {
+            var layout = new LivingLayout(demo.manifest.text);
+            int[] items = { layout.Index("Pillow0"), layout.Index("Pillow1"), layout.Index("Pillow2"), layout.Index("Throw") };
+            int[] positions = { 292, 224, 158, 224 };
+            for (int i = 0; i < layout.Items.Length; i++)
+                if (layout.Items[i].surface == Surface.Seat || items.Contains(i))
+                    layout.Items[i].surface = Surface.Bag;
+            int count = 0;
+            void PlaceNext(int placed)
+            {
+                if (placed == items.Length)
+                {
+                    Validate(layout);
+                    count++;
+                    return;
+                }
+                var before = (Spot[])layout.Items.Clone();
+                for (int k = 0; k < items.Length; k++)
+                {
+                    int i = items[k];
+                    if (layout.Items[i].surface != Surface.Bag) continue;
+                    var plan = layout.Resolve(i, Project(224, positions[k], 46), P.zero, null);
+                    Need(plan.Accepted && plan.next[i].surface == Surface.Seat, "sofa insertion " + layout.ids[i]);
+                    layout.Commit(i, plan);
+                    PlaceNext(placed + 1);
+                    Array.Copy(before, layout.Items, before.Length);
+                }
+            }
+            PlaceNext(0);
+            Verify(count == 24, "all 24 sofa placement orders");
+        }
+
         static IEnumerable CheckSofa()
         {
+            CheckSofaOrders();
             // Start with the red cushion on the right. Clear the book and remote like a player.
             var before = G.Items;
+            int blanket = G.Index("Throw");
+            var middle = Project(224, 224, 46);
+            Need(!G.Resolve(blanket, middle, P.zero, null).Accepted && G.Items == before, "book and remote block the blanket");
             G.Bag.SetVisible(true);
             yield return null;
             foreach (var f in Move("BK_15", new P(65, 132), Surface.Bag)) yield return f;
@@ -317,12 +353,21 @@ namespace BeOCD.LivingRoom
 
             foreach (var f in Move("Pillow1", Project(220, 224, 46), Surface.Seat)) yield return f;
             foreach (var f in Move("Pillow0", Project(226, 292, 46), Surface.Seat)) yield return f;
-            foreach (var f in Move("Throw", Project(250, 224, 46), Surface.Seat)) yield return f;
-            int blanket = G.Index("Throw");
-            Need(G.Items[blanket].pose == "drape", "blanket over middle backrest");
+            foreach (var f in Move("Throw", middle, Surface.Seat)) yield return f;
+            var folded = G.Items[blanket];
+            Need(folded.pose == "fold" && folded.z == 46, "blanket folded on seat");
+            Need(demo.GetComponentsInChildren<SpriteRenderer>().Single(r => r.name == "Throw").sprite.name == "Throw_fold",
+                "same folded sprite as on floor");
             Validate(G);
             foreach (var id in new[] { "Pillow0", "Pillow1", "Pillow2", "Throw" })
+            {
+                int i = G.Index(id);
+                var p = G.Items[i];
+                var d = G.Size(i, p);
+                Need(p.surface == Surface.Seat && p.z == 46 && p.u - d.x >= 201 && p.u + d.x <= 257 &&
+                    p.v - d.y >= 131 && p.v + d.y <= 319, "fully supported " + id);
                 CheckVisible(id, .60f);
+            }
             Capture("Sofa");
 
             // Leave the blanket in place, then bring the middle cushion back from the bag.
@@ -332,19 +377,21 @@ namespace BeOCD.LivingRoom
             foreach (var f in Move("Pillow1", Project(234, 224, 46), Surface.Seat)) yield return f;
             G.Bag.SetVisible(false);
             yield return null;
-            Need(G.Items[G.Index("Pillow1")].v == 224 && G.Items[blanket].v == 224, "seat and backrest share a column");
-            Validate(G);
-            // Pick up a cushion and try to drop it too close to its neighbour.
-            foreach (var f in Move("Pillow1", Project(220, 188, 46), Surface.Seat)) yield return f;
-            Need(G.Items[G.Index("Pillow1")].v == 196, "nearest free cushion position");
+            Need(G.Items[blanket].Equals(folded), "cushion fits beside folded blanket");
             Validate(G);
             var placed = G.Items;
             At(Grip(blanket), true); yield return null;
-            At(Project(292, 268, 46), true); yield return null;
-            Need(demo.Drag.Preview.Accepted && demo.Drag.Preview.next[blanket].pose == "drape", "backrest drop zone");
-            At(Project(292, 268, 46), true, key: Key.Escape); yield return null;
+            var end = Project(220, 298, 46);
+            At(end, true); yield return null;
+            Need(demo.Drag.Preview.Accepted && demo.Drag.Preview.next[blanket].pose == "fold" &&
+                demo.Drag.Preview.next[G.Index("Pillow0")].v != placed[G.Index("Pillow0")].v, "preview makes room for blanket");
+            At(end, true, key: Key.Escape); yield return null;
             At(P.zero); yield return null;
-            Verify(G.Items == placed && !demo.Drag.Active, "three cushions plus blanket, snap and Esc");
+            Need(G.Items == placed && !demo.Drag.Active, "Esc restores all four items");
+            At(Grip(blanket), true); yield return null;
+            At(Project(292, 268, 46), true); yield return null;
+            At(Project(292, 268, 46)); yield return null;
+            Verify(G.Items == placed && !demo.Drag.Active, "three cushions and folded blanket, reject backrest");
 
             G.Bag.Clear();
             Array.Copy(before, G.Items, before.Length);

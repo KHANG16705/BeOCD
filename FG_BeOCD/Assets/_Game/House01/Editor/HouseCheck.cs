@@ -283,7 +283,6 @@ namespace BeOCD.House01
                 P target=Project(u,v,z);
                 if(d>=0)target.x+=38;
                 if(d>=0)target.y+=19;
-                if(entry.Name=="Throw")target=Project(u,v,46);
                 if(pose=="up")target=Project(177,23,30);
                 var plan=g.Resolve(i,target,P.zero,g.Book(i)?pose=="flat":(bool?)null);
                 if(!plan.Accepted){failures.Add(entry.Name+" invalid");continue;}

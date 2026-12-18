@@ -29,7 +29,7 @@ namespace BeOCD.LivingRoom
                 "Speaker" => (10, 16, 22),
                 "Console" => (11, 21, 13),
                 "Pillow0" or "Pillow1" or "Pillow2" => p.surface == Surface.Seat ? (9, 19, 35) : (16, 20, 17),
-                "Throw" => p.pose == "drape" ? (7, 34, 48) : (17, 28, 14),
+                "Throw" => p.surface == Surface.Seat ? (18, 28, 17) : (17, 28, 14),
                 "Umbrella0" or "Umbrella1" => p.pose == "up" ? (3, 3, 72) : (5, 32, 9),
                 "Rattan" => (12, 12, 40),
                 "Cookies" => (9, 10, 9),
@@ -50,8 +50,6 @@ namespace BeOCD.LivingRoom
         {
             if (p.surface != q.surface || p.surface == Surface.Bag)
                 return false;
-            // Gối nằm trên đệm, chăn vắt trên tựa lưng. Hai món có thể cùng vị trí
-            // dọc ghế nếu phần chiếm chỗ theo chiều sâu chỉ chạm mép nhau.
             var a = Size(i, p);
             var b = Size(j, q);
             return Math.Abs(p.u - q.u) < a.x + b.x && (p.surface == Surface.Wall || Math.Abs(p.v - q.v) < a.y + b.y) &&
