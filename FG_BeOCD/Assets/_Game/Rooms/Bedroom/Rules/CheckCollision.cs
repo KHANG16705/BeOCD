@@ -143,7 +143,7 @@ namespace BeOCD.WarmOak
             var path = drawer < 0 ? TrayPath(0) : DrawerPath(drawer);
             foreach (var d in room.Movable)
             {
-                if (d.zone == 0 && InPath(d, d.location, path))
+                if (!d.inBasket && d.zone == 0 && InPath(d, d.location, path))
                     return false;
             }
             return true;

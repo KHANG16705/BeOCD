@@ -1,4 +1,5 @@
-// Chuẩn bị hình của món đồ và hiện tên khi tương tác.
+// Chuẩn bị hình của món đồ và vẽ giao diện xem trước, giỏ đồ, hướng dẫn.
+using BeOCD.Carry;
 using UnityEngine;
 
 namespace BeOCD.WarmOak
@@ -33,30 +34,77 @@ namespace BeOCD.WarmOak
             return r;
         }
 
-        private void OnGUI()
+        private void DrawUI()
         {
-            if (!Application.IsPlaying(gameObject))
+            if (ui == null || !Application.IsPlaying(gameObject))
                 return;
-            if (held == null || HoverZone < 0)
+            ui.Begin();
+            BasketUI.DrawGatherButton(ui, Bag, cursor);
+            if (Bag.Visible)
             {
-                string text = rack?.Caption ?? drag?.Caption(Time.unscaledTime < until ? message : null);
-                if (!string.IsNullOrEmpty(text))
-                    GUI.Box(new Rect(Screen.width / 2 - 210, Screen.height - 44, 420, 32), text);
-                return;
+                int targetSlot = held != null && BasketUI.OverPanel(Bag, drag.Point) ? drag.Preview.basketSlot : -1;
+                BasketUI.DrawPanel(ui, Bag, id =>
+                {
+                    var d = FindByName(id);
+                    if (d == null)
+                        return default;
+                    return new BasketUI.SlotView(d.item.sprite, null, false, held == d);
+                }, targetSlot);
             }
-            caption ??= new GUIStyle(GUI.skin.box) { alignment = TextAnchor.MiddleCenter };
-            caption.fontSize = Mathf.Clamp(Screen.height / 48, 12, 22);
-            string hint = hoverDrawer >= 0 ? "Giữ để mở ngăn" : Verdict switch
+            if (!Interacting)
             {
-                WarmOakGrid.Result.Ready => grid.surfaces[HoverZone].label,
-                WarmOakGrid.Result.Locked => "Mở hết cửa tủ trước (T)",
-                WarmOakGrid.Result.WrongSurface => "Chọn bề mặt khác",
-                WarmOakGrid.Result.Occupied => "Vướng đồ khác",
-                _ => "Không đủ chỗ"
-            };
-            float width = Mathf.Min(Screen.width - 12, caption.fontSize * 33);
-            GUI.Box(new Rect((Screen.width - width) / 2, Screen.height - caption.fontSize * 2.8f, width, caption.fontSize * 2.2f),
-                drag.Caption(hint), caption);
+                if (hoverDrop != null)
+                    ItemGuideUI.Draw(ui, hoverDrop.item.sprite, hoverDrop.label, hoverDrop.suggestion);
+                else if (hoverShirt >= 0)
+                {
+                    int shirtId = rack.ShirtAt(hoverShirt);
+                    ItemGuideUI.Draw(ui, rack.FrontSprite(shirtId), rack.labels[shirtId], "Thanh treo đồ");
+                }
+            }
+            string hint = null;
+            bool bad = false;
+            if (held != null)
+            {
+                if (BasketUI.OverPanel(Bag, drag.Point))
+                {
+                    var plan = drag.Preview;
+                    bad = !plan.Accepted;
+                    string dest = plan.Accepted ? "Giỏ đồ" :
+                        held.chair ? "Vật lớn, chỉ kéo trong phòng" :
+                        plan.basketSlot < 0 ? "Thả vào ô giỏ" : "Giỏ đầy";
+                    hint = drag.Caption(dest);
+                }
+                else if (HoverZone >= 0)
+                {
+                    bad = Verdict != WarmOakGrid.Result.Ready && hoverDrawer < 0;
+                    string detail = hoverDrawer >= 0 ? "Giữ để mở ngăn" : Verdict switch
+                    {
+                        WarmOakGrid.Result.Ready => grid.surfaces[HoverZone].label,
+                        WarmOakGrid.Result.Locked => "Mở hết cửa tủ trước (T)",
+                        WarmOakGrid.Result.WrongSurface => "Chọn bề mặt khác",
+                        WarmOakGrid.Result.Occupied => "Vướng đồ khác",
+                        _ => "Không đủ chỗ"
+                    };
+                    hint = drag.Caption(detail);
+                }
+            }
+            else
+            {
+                string transient = rack?.Caption ?? drag?.Caption(Time.unscaledTime < until ? message : null);
+                if (!string.IsNullOrEmpty(transient))
+                    hint = transient;
+                else if (BasketUI.OverGather(cursor))
+                    hint = Bag.Collecting ? "Dừng gom" : "Gom đồ vào giỏ";
+                else if (hoverDrop != null)
+                    hint = hoverDrop.label;
+                else if (hoverShirt >= 0)
+                    hint = rack.labels[rack.ShirtAt(hoverShirt)];
+                else if (Bag.Collecting)
+                    hint = "Bấm từng món để gom vào giỏ";
+            }
+            if (!string.IsNullOrEmpty(hint))
+                ui.Label(new Rect(200, 675, 880, 30), hint, 16, bad ? 0xff9376 : 0xffead0);
+            ui.End();
         }
     }
 }

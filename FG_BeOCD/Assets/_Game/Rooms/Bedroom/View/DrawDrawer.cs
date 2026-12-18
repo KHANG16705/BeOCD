@@ -31,7 +31,7 @@ namespace BeOCD.WarmOak
         {
             foreach (var item in scene.drops)
             {
-                if (scene.grid.surfaces[item.zone].drawer != index || scene.IsHeld(item))
+                if (item.inBasket || scene.grid.surfaces[item.zone].drawer != index || scene.IsHeld(item))
                     continue;
                 int left = item.location.x - item.pivot.x - travel;
                 int baseline = item.location.y + item.pivot.y - 1 - travel / 2;
@@ -125,7 +125,7 @@ namespace BeOCD.WarmOak
             {
                 foreach (var a in scene.drops)
                 {
-                    if (scene.grid.surfaces[a.zone].drawer != index || scene.IsHeld(a))
+                    if (a.inBasket || scene.grid.surfaces[a.zone].drawer != index || scene.IsHeld(a))
                         continue;
                     var pos = a.location;
                     int dx = d.depth - depth, left = pos.x - a.pivot.x - dx, baseline = pos.y + a.pivot.y - dx / 2;

@@ -1,4 +1,6 @@
 // Chọn đồ có thể nhặt, bắt đầu kéo và xem trước chỗ thả.
+using BeOCD.Carry;
+using BeOCD.DragDrop;
 using UnityEngine;
 
 namespace BeOCD.WarmOak
@@ -11,16 +13,20 @@ namespace BeOCD.WarmOak
             return (here.id != "Tray" || TrayOpen) && (!here.wardrobe || Open) && (here.drawer < 0 || DrawerReady(here.drawer));
         }
 
-        private bool StartPick(Vector2Int px)
+        private Drop PickDrop(Vector2Int px, bool behind)
         {
+            int slot = BasketUI.SlotAt(Bag, px);
+            if (slot >= 0)
+                return FindByName(Bag[slot]);
+            if (BasketUI.OverPanel(Bag, px))
+                return null;
             // Hit only visible alpha, with a small tolerance for thin objects such as the headphones.
-            bool behind = drag.Shift;
             Drop hit = null;
             for (int radius = 0; radius <= 2 && hit == null; radius++)
             {
                 foreach (var d in Movable)
                 {
-                    if (!d.item.enabled || !Accessible(d))
+                    if (d.inBasket || !d.item.enabled || !Accessible(d))
                         continue;
                     if (hit != null && (behind ? d.item.sortingOrder >= hit.item.sortingOrder :
                         d.item.sortingOrder <= hit.item.sortingOrder))
@@ -45,12 +51,55 @@ namespace BeOCD.WarmOak
                         hit = d;
                 }
             }
+            return hit;
+        }
+
+        private void GatherDrop(Drop hit)
+        {
+            drag.Identify(hit);
+            if (hit.chair)
+            {
+                message = "Vật lớn, chỉ kéo trong phòng";
+                until = Time.unscaledTime + RoomDrag<Drop, Placement>.CaptionSeconds;
+                return;
+            }
+            if (!Bag.TryStore(hit.item.name))
+            {
+                message = "Giỏ đầy";
+                until = Time.unscaledTime + RoomDrag<Drop, Placement>.CaptionSeconds;
+                return;
+            }
+            hit.inBasket = true;
+            hit.item.color = Color.white;
+            hit.item.enabled = false;
+            hit.shadow.enabled = false;
+            if (grid.surfaces[hit.zone].drawer >= 0 && ActiveDrawer >= 0)
+                details.Show(ActiveDrawer, Travel);
+            message = "Đã cho vào giỏ";
+            until = Time.unscaledTime + RoomDrag<Drop, Placement>.CaptionSeconds;
+        }
+
+        private bool StartPick(Vector2Int px)
+        {
+            Drop hit = PickDrop(px, drag.Shift);
             if (hit == null)
                 return false;
-            drag.BeginWorld(hit, hit.item.transform.position);
+            if (Bag.Collecting && !hit.inBasket)
+            {
+                GatherDrop(hit);
+                return true;
+            }
+            if (hit.inBasket)
+            {
+                hit.item.enabled = true;
+                hit.item.transform.position = drag.World;
+                drag.BeginWorld(hit, drag.World);
+            }
+            else
+                drag.BeginWorld(hit, hit.item.transform.position);
             hit.item.sortingOrder = HeldOrder;
             hit.shadow.enabled = false;
-            if (grid.surfaces[hit.zone].drawer >= 0)
+            if (!hit.inBasket && grid.surfaces[hit.zone].drawer >= 0)
                 details.Show(ActiveDrawer, Travel);
             hoverDrawer = -1;
             details.DrawFootprint(hit.support);
@@ -65,15 +114,26 @@ namespace BeOCD.WarmOak
             {
                 if (!drag.Pressed)
                     return;
+                ClearHover();
                 var px = drag.Point;
+                if (BasketUI.OverGather(px))
+                {
+                    Bag.ToggleGather();
+                    return;
+                }
                 if (!StartPick(px))
                 {
+                    if (BasketUI.OverPanel(Bag, px))
+                        return;
                     if (!Open || !rack.Pick(px))
                         ClickFurniture(pointer, px);
                     return;
                 }
+                if (held == null)
+                    return;
             }
-            if (down)
+            bool overBasket = BasketUI.OverPanel(Bag, drag.Point);
+            if (down && !overBasket)
                 HoverHandle(drag.Point);
             // Drawer and tray geometry can change while holding the pointer still.
             drag.Step(geometryChanged: true);
@@ -83,6 +143,13 @@ namespace BeOCD.WarmOak
             Verdict = plan.verdict;
             HoverZone = plan.zone;
             bool ok = plan.Accepted;
+            if (plan.basketSlot >= 0 || BasketUI.OverPanel(Bag, drag.Point))
+            {
+                preview.enabled = false;
+                held.item.transform.position = World(drag.Point.x, drag.Point.y);
+                held.item.color = ok ? new Color(.75f, 1, .83f, .94f) : new Color(1, .45f, .42f, .86f);
+                return;
+            }
             var p = plan.location;
             held.item.transform.position = preview.transform.position = World(p.x, p.y);
             preview.enabled = true;

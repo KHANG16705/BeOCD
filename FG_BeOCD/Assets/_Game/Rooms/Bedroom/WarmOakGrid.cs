@@ -97,6 +97,8 @@ namespace BeOCD.WarmOak
             }
             foreach (var other in room.Movable)
             {
+                if (other.inBasket)
+                    continue;
                 if (Intersects(d, snapped, zone, other, other.location, other.zone, room.TraySlide))
                     return Result.Occupied;
             }

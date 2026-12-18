@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using UnityEditor;
 using Newtonsoft.Json.Linq;
+using BeOCD.Carry;
 using Drop = BeOCD.WarmOak.WarmOakDemo.Drop;
 using Status = BeOCD.WarmOak.WarmOakGrid.Result;
 using UnityEditor.SceneManagement;
@@ -101,7 +102,7 @@ namespace BeOCD.WarmOak
             Debug.Log("WarmOak PASS " + name);
         }
 
-        static void Pointer(Vector3 point, bool down, bool escape = false, bool reset = false, bool toggle = false, bool behind = false)
+        static void Pointer(Vector3 point, bool down, bool escape = false, bool reset = false, bool toggle = false, bool behind = false, Key key = Key.None)
         {
             Vector2 screen = demo.roomCamera.WorldToScreenPoint(point);
             mouse.MakeCurrent();
@@ -109,7 +110,20 @@ namespace BeOCD.WarmOak
             InputSystem.Update();
             InputState.Change(mouse, new MouseState { position = screen }.WithButton(MouseButton.Left, down), InputUpdateType.Manual);
             InputState.Change(keyboard, escape ? new KeyboardState(Key.Escape) :
+                key != Key.None ? new KeyboardState(key) :
                 reset ? new KeyboardState(Key.R) : toggle ? new KeyboardState(Key.T) : behind ? new KeyboardState(Key.LeftShift) : new KeyboardState(), InputUpdateType.Manual);
+        }
+
+        static IEnumerable TapKey(Key key)
+        {
+            Pointer(Away, false, key: key); yield return null;
+            Pointer(Away, false); yield return null;
+        }
+
+        static IEnumerable ClickPoint(Vector3 p)
+        {
+            Pointer(p, true); yield return null;
+            Pointer(p, false); yield return null;
         }
 
         static void Capture(string name)
@@ -447,6 +461,7 @@ namespace BeOCD.WarmOak
             foreach(var f in Drag(Item("BR_12"),994,284,"Wall")) yield return f;
             foreach(var f in Drag(Item("IT_14"),918,246,"Wall")) yield return f;
             foreach(var f in Drag(Item("IT_08"),733,349,"Bed")) yield return f;
+            foreach(var f in TapKey(Key.Escape)) yield return f;
             Capture("13_Rearranged");
 
             // Prove all 50 items can move again after placement, without a preassigned target.
@@ -518,6 +533,60 @@ namespace BeOCD.WarmOak
             foreach(var f in Drag(Item("BR_12"),918,246,null,Status.Occupied)) yield return f;
             foreach(var f in Reset()) yield return f;
             Verify(demo.chair.item.transform.position==demo.chair.start && demo.TraySlide==32,"reset chair and tray");
+
+            // Hover highlight & left item guide for loose item and hanging shirt.
+            Pointer(At(laptop.location)+Solid(laptop),false); yield return null;
+            Verify(demo.HoveredDrop==laptop && laptop.suggestion=="Mặt bàn","hover bedroom laptop");
+            Capture("21_HoverItem");
+            Pointer(At(rail.Hook(0)+new Vector2Int(0,20)),false); yield return null;
+            Verify(demo.HoveredShirt==0,"hover bedroom hanging shirt");
+            Capture("22_HoverShirt");
+            Pointer(Away,false); yield return null;
+            Verify(demo.HoveredDrop==null && demo.HoveredShirt<0,"unhover bedroom");
+
+            // Single-G gather & carry basket in Bedroom.
+            foreach(var f in TapKey(Key.G)) yield return f;
+            Verify(demo.Bag.Collecting && demo.Bag.Visible,"bedroom G on");
+            foreach(var f in ClickPoint(At(demo.chair.location)+Solid(demo.chair))) yield return f;
+            Verify(demo.Bag.Count==0 && !demo.chair.inBasket,"chair rejected from basket");
+            foreach(var d in new[]{laptop,ssd,blue})
+                foreach(var f in ClickPoint(At(d.location)+Solid(d))) yield return f;
+            Verify(demo.Bag.Count==3 && laptop.inBasket && !laptop.item.enabled && ssd.inBasket && blue.inBasket,"gather 3 bedroom items");
+            Capture("23_Basket");
+            foreach(var f in TapKey(Key.B)) yield return f;
+            Verify(demo.Bag.Visible,"bedroom B hotkey disabled");
+            // Swap slot 0 (laptop) with slot 2 (blue)
+            var slot0=At(Vector2Int.RoundToInt(BasketUI.SlotRect(0).center));
+            var slot1=At(Vector2Int.RoundToInt(BasketUI.SlotRect(1).center));
+            var slot2=At(Vector2Int.RoundToInt(BasketUI.SlotRect(2).center));
+            Pointer(slot0,true); yield return null;
+            Pointer(slot2,true); yield return null;
+            Pointer(slot2,false); yield return null;
+            Verify(demo.Bag[2]=="IT_02" && demo.Bag[0]=="IT_13_BLUE","bedroom basket slot swap");
+            // Drag laptop from slot 2 onto Desk
+            Pointer(slot2,true); yield return null;
+            Pointer(At(new Vector2Int(532,231)),true); yield return null;
+            Pointer(At(new Vector2Int(532,231)),false); yield return null;
+            Verify(!laptop.inBasket && laptop.item.enabled && Zone(laptop)=="Desk" && demo.Bag.Count==2,"bedroom basket to desk");
+            // Invalid drop and Esc cancel keep ssd safely in basket
+            Pointer(slot1,true); yield return null;
+            Pointer(At(new Vector2Int(158,241)),true); yield return null;
+            Pointer(At(new Vector2Int(158,241)),false); yield return null;
+            Verify(ssd.inBasket && demo.Bag.Count==2,"bedroom invalid drop restores basket");
+            Pointer(slot1,true); yield return null;
+            Pointer(At(new Vector2Int(532,231)),true); yield return null;
+            Pointer(At(new Vector2Int(532,231)),true,escape:true); yield return null;
+            Pointer(At(new Vector2Int(532,231)),false); yield return null;
+            Verify(ssd.inBasket && demo.Bag.Count==2,"bedroom Esc restores basket");
+            foreach(var f in TapKey(Key.G)) yield return f;
+            Verify(!demo.Bag.Collecting && !demo.Bag.Visible && demo.Bag.Count==2,"bedroom G hides basket");
+            foreach(var f in ClickPoint(At(Vector2Int.RoundToInt(BasketUI.GatherButton.center)))) yield return f;
+            Verify(demo.Bag.Collecting && demo.Bag.Visible,"bedroom gather button reopens basket");
+            foreach(var f in TapKey(Key.Escape)) yield return f;
+            Verify(!demo.Bag.Visible && !demo.Bag.Collecting,"bedroom Esc hides basket");
+            foreach(var f in Reset()) yield return f;
+            Verify(demo.Bag.Count==0 && !demo.Bag.Visible && !ssd.inBasket && !blue.inBasket,"bedroom reset clears basket");
+
             Debug.Log("WarmOak PLAY CHECK COMPLETE");
         }
     }

@@ -128,7 +128,7 @@ namespace BeOCD.WarmOak
             {
                 foreach (var a in scene.drops)
                 {
-                    if (scene.grid.surfaces[a.zone].id != "Tray" || scene.IsHeld(a))
+                    if (a.inBasket || scene.grid.surfaces[a.zone].id != "Tray" || scene.IsHeld(a))
                         continue;
                     int left = a.location.x - a.pivot.x - slide, baseline = a.location.y + a.pivot.y - slide / 2;
                     for (int i = 0; i < a.pixels.Length; i++)

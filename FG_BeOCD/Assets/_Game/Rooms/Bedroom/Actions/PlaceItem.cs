@@ -1,4 +1,5 @@
 // Thử vị trí, đặt đồ hoặc trả về chỗ cũ khi hủy.
+using BeOCD.Carry;
 using UnityEngine;
 
 namespace BeOCD.WarmOak
@@ -7,6 +8,13 @@ namespace BeOCD.WarmOak
     {
         private void Restore(Drop d)
         {
+            if (d.inBasket)
+            {
+                d.item.color = Color.white;
+                d.item.enabled = false;
+                d.shadow.enabled = false;
+                return;
+            }
             var area = grid.surfaces[d.zone];
             bool tray = area.id == "Tray";
             int shift = tray ? TraySlide : 0;
@@ -29,6 +37,18 @@ namespace BeOCD.WarmOak
         // Thử căn vào lưới trước. Chỉ PlaceItem mới ghi vị trí đã được chấp nhận.
         private Placement ResolvePlacement(Drop item, Vector2Int pointer)
         {
+            if (BasketUI.OverPanel(Bag, pointer))
+            {
+                int slot = BasketUI.SlotAt(Bag, pointer);
+                bool canStore = slot >= 0 && !item.chair && (item.inBasket || Bag.Count < Bag.Capacity);
+                return new Placement
+                {
+                    basketSlot = slot,
+                    zone = -1,
+                    verdict = canStore ? WarmOakGrid.Result.Ready :
+                        !item.chair && slot >= 0 ? WarmOakGrid.Result.Occupied : WarmOakGrid.Result.WrongSurface
+                };
+            }
             var p = WarmOakGrid.Snap(item, pointer + drag.Offset);
             p = grid.GuidePicture(item, p);
             if (TrayOpen)
@@ -36,11 +56,26 @@ namespace BeOCD.WarmOak
             if (Open)
                 p = grid.GuideWardrobe(this, item, p);
             var result = grid.Resolve(this, item, p, out int zone);
-            return new Placement { location = p, zone = zone, verdict = result };
+            return new Placement { location = p, zone = zone, basketSlot = -1, verdict = result };
         }
 
         private void PlaceItem(Drop item, Placement plan)
         {
+            if (plan.basketSlot >= 0)
+            {
+                bool wasInDrawer = !item.inBasket && grid.surfaces[item.zone].drawer >= 0;
+                Bag.TryStore(item.item.name, plan.basketSlot);
+                item.inBasket = true;
+                EndPreview(item);
+                if (wasInDrawer && ActiveDrawer >= 0)
+                    details.Show(ActiveDrawer, Travel);
+                return;
+            }
+            if (item.inBasket)
+            {
+                Bag.Remove(item.item.name);
+                item.inBasket = false;
+            }
             item.location = plan.location;
             item.zone = plan.zone;
             EndPreview(item);
@@ -49,14 +84,16 @@ namespace BeOCD.WarmOak
         private void EndPreview(Drop item)
         {
             HoverZone = hoverDrawer = -1;
+            ClearHover();
             Restore(item);
-            if (grid.surfaces[item.zone].drawer >= 0 && ActiveDrawer >= 0)
+            if (!item.inBasket && grid.surfaces[item.zone].drawer >= 0 && ActiveDrawer >= 0)
                 details.Show(ActiveDrawer, Travel);
             preview.enabled = false;
         }
 
         private void Cancel()
         {
+            ClearHover();
             if (pulling)
             {
                 pulling = false;

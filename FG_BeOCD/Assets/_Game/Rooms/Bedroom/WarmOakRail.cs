@@ -30,6 +30,7 @@ namespace BeOCD.WarmOak
         int[] order;
         public bool Active => drag?.Active == true;
         public int ShirtAt(int slot) => order[slot];
+        public Sprite FrontSprite(int shirtId) => frames != null && shirtId >= 0 && shirtId < shirts.Length ? frames[shirtId, shirts.Length] : null;
         public P Hook(int slot) => origin + pitch * slot;
         public static int Order(int slot) => 210 - slot;
         public string Caption => drag?.Caption(Active ? "Kéo dọc thanh để chen áo" : null);
@@ -68,11 +69,13 @@ namespace BeOCD.WarmOak
             Draw();
         }
 
-        internal void Read(Camera camera) => drag.Read(camera);
+        internal bool Read(Camera camera) => drag.Read(camera);
         internal void Cancel() => drag?.Cancel();
 
-        internal bool Pick(P point)
+        public int PickSlot(P point)
         {
+            if (order == null || frames == null)
+                return -1;
             // The left sleeve covers part of its neighbour. Pick the foremost ink.
             for (int slot = 0; slot < order.Length; slot++)
             {
@@ -81,10 +84,28 @@ namespace BeOCD.WarmOak
                 if (x < 0 || y < 0 || x >= Width || y >= Height ||
                     frames[order[slot], slot].texture.GetPixel(slot * Width + x, y).a < .25f)
                     continue;
-                drag.Begin(slot, Hook(slot));
-                return true;
+                return slot;
             }
-            return false;
+            return -1;
+        }
+
+        public void SetHover(int slot)
+        {
+            if (Active || shirts == null || order == null)
+                return;
+            for (int i = 0; i < order.Length; i++)
+            {
+                shirts[order[i]].color = i == slot ? ItemGuideUI.HoverTint : Color.white;
+            }
+        }
+
+        internal bool Pick(P point)
+        {
+            int slot = PickSlot(point);
+            if (slot < 0)
+                return false;
+            drag.Begin(slot, Hook(slot));
+            return true;
         }
 
         Insertion Resolve(int source, P pointer)

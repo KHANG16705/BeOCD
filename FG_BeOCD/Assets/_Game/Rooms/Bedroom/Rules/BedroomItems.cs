@@ -35,6 +35,7 @@ namespace BeOCD.WarmOak
             public SpriteRenderer item;
             public Vector3 start;
             public string label;
+            public string suggestion;
             public Rect support;
             public int height;
             public bool chair;
@@ -44,6 +45,7 @@ namespace BeOCD.WarmOak
 
             [NonSerialized] public Vector2Int location;
             [NonSerialized] public int zone;
+            [NonSerialized] public bool inBasket;
             [NonSerialized] public RectInt ink;
             [NonSerialized] public Vector2Int[] opaque;
             [NonSerialized] public Color32[] pixels;
@@ -86,6 +88,7 @@ namespace BeOCD.WarmOak
         {
             public Vector2Int location;
             public int zone;
+            public int basketSlot;
             public WarmOakGrid.Result verdict;
             public bool Accepted => verdict == WarmOakGrid.Result.Ready;
         }

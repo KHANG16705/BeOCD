@@ -1,5 +1,6 @@
 // Điểm bắt đầu của phòng ngủ. Awake chuẩn bị phòng, Update điều khiển từng khung hình.
 using System;
+using BeOCD.Carry;
 using BeOCD.DragDrop;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -20,6 +21,10 @@ namespace BeOCD.WarmOak
         public WarmOakGrid grid;
         public WarmOakGrid.Result Verdict { get; private set; }
         public int HoverZone { get; private set; } = -1;
+        public CarryBasket Bag { get; private set; }
+        public void SetBasket(CarryBasket shared) => Bag = shared ?? new CarryBasket();
+        public Drop HoveredDrop => hoverDrop;
+        public int HoveredShirt => hoverShirt;
         private float dwell;
         private int hoverDrawer = -1;
         private const int PPU = 128, Closed = 46, HeldOrder = 3000;
@@ -30,10 +35,14 @@ namespace BeOCD.WarmOak
         private RoomDrag<Drop, Placement> drag;
         private Drop held => drag?.Item;
         [NonSerialized] private WarmOakDetails details;
+        [NonSerialized] private RoomCanvas ui;
+        private Drop hoverDrop;
+        private int hoverShirt = -1;
+        private Vector2Int cursor;
         private Vector3 doorOrigin, press;
         private int priorStep;
         private float progress, drawerProgress;
-        private bool doorGrabbed, doorMoved, resetDown, toggleDown;
+        private bool doorGrabbed, doorMoved, resetDown, toggleDown, gDown;
         public int Step { get; private set; }
         public int Goal { get; private set; }
         public int ActiveDrawer { get; private set; } = -1;
@@ -57,6 +66,7 @@ namespace BeOCD.WarmOak
         {
             if (!Application.IsPlaying(gameObject))
                 return;
+            Bag ??= new CarryBasket();
             drag = new RoomDrag<Drop, Placement>(Pixel, ResolvePlacement, PlaceItem, restore: EndPreview, threshold: 0, itemName: d => d.label);
             // The front bed frame occludes wheels parked in the aisle beside the desk.
             transform.Find("Room/FF_BED").GetComponent<SpriteRenderer>().sortingOrder = 1400;
@@ -67,11 +77,18 @@ namespace BeOCD.WarmOak
             foreach (var d in Movable)
             {
                 d.Prepare();
+                if (string.IsNullOrEmpty(d.suggestion))
+                    d.suggestion = d.chair ? grid.surfaces[0].label : grid.surfaces[d.allowed[0]].label;
                 d.shadow = NewSprite("Contact " + d.item.name, d.item.sprite, 0);
                 d.shadow.color = new Color(.11f, .045f, .10f, .29f);
             }
             details = new WarmOakDetails(this);
             rack.Prepare();
+            ui = new RoomCanvas(transform, roomCamera);
+            ui.root.name = "Bedroom • 1280 × 720";
+            var camPos = roomCamera.transform.position;
+            ui.root.position = new Vector3(camPos.x, camPos.y, 0);
+            ui.root.GetComponent<Canvas>().sortingOrder = 5000;
             ResetRoom();
         }
 
@@ -81,10 +98,49 @@ namespace BeOCD.WarmOak
             rack?.Dispose();
         }
 
+        private Drop FindByName(string id)
+        {
+            if (string.IsNullOrEmpty(id) || Movable == null)
+                return null;
+            foreach (var d in Movable)
+            {
+                if (d.item && d.item.name == id)
+                    return d;
+            }
+            return null;
+        }
+
+        private void ClearHover()
+        {
+            if (hoverDrop != null && hoverDrop != held && !hoverDrop.inBasket)
+                hoverDrop.item.color = Color.white;
+            hoverDrop = null;
+            if (hoverShirt >= 0)
+            {
+                hoverShirt = -1;
+                rack?.SetHover(-1);
+            }
+        }
+
+        private void SetHover(Drop drop, int shirt)
+        {
+            if (drop == hoverDrop && shirt == hoverShirt)
+                return;
+            ClearHover();
+            hoverDrop = drop;
+            hoverShirt = shirt;
+            if (hoverDrop != null && !hoverDrop.inBasket)
+                hoverDrop.item.color = ItemGuideUI.HoverTint;
+            else if (hoverShirt >= 0)
+                rack?.SetHover(hoverShirt);
+        }
+
         private void ResetRoom()
         {
             drag.Cancel();
             rack.Reset();
+            Bag?.Clear();
+            ClearHover();
             doorGrabbed = false;
             preview.enabled = false;
             Goal = Travel = 0;
@@ -98,49 +154,74 @@ namespace BeOCD.WarmOak
             SetDoor(0);
             foreach (var d in Movable)
             {
+                d.inBasket = false;
                 d.zone = 0;
                 d.location = Pixel(d.start);
                 Restore(d);
             }
             TraySlide = -1;
             SetSlide(Retracted);
+            DrawUI();
         }
 
         private void Update()
         {
             if (!Application.IsPlaying(gameObject))
                 return;
-            drag.Read(roomCamera);
-            rack.Read(roomCamera);
+            bool cancelled = drag.Read(roomCamera) | rack.Read(roomCamera);
             var keys = Keyboard.current;
             bool down = drag.Down;
             bool reset = keys?.rKey.isPressed == true;
             bool toggle = keys?.tKey.isPressed == true;
-            bool newReset = reset && !resetDown, newToggle = toggle && !toggleDown;
+            bool g = keys?.gKey.isPressed == true;
+            bool newReset = reset && !resetDown, newToggle = toggle && !toggleDown, newG = g && !gDown;
             resetDown = reset;
             toggleDown = toggle;
+            gDown = g;
             if (newReset)
             {
                 ResetRoom();
                 return;
             }
-            if (drag.EscapeHeld)
+            if (cancelled || (drag.EscapeHeld && Interacting))
             {
                 Cancel();
+                DrawUI();
+                return;
+            }
+            if (drag.EscapePressed && !Interacting)
+            {
+                ClearHover();
+                if (Bag.Visible)
+                    Bag.SetVisible(false);
+                DrawUI();
                 return;
             }
             if (rack.Active)
             {
+                ClearHover();
                 rack.Step();
+                DrawUI();
                 return;
             }
             bool key = keys?.kKey.isPressed == true;
-            if (held == null && !doorGrabbed && !pulling)
+            if (!Interacting)
             {
+                if (newG)
+                {
+                    ClearHover();
+                    Bag.ToggleGather();
+                }
                 if (newToggle)
+                {
+                    ClearHover();
                     ToggleDoor();
+                }
                 if (key && !keyDown)
+                {
+                    ClearHover();
                     ToggleTray();
+                }
             }
             keyDown = key;
             UpdateFurniture();
@@ -149,24 +230,35 @@ namespace BeOCD.WarmOak
             {
                 if (!down)
                     Cancel();
+                DrawUI();
                 return;
             }
             Vector3 pointer = drag.World;
             if (pulling)
             {
+                ClearHover();
                 Pull(Pixel(pointer), down);
+                DrawUI();
                 return;
             }
 
             if (doorGrabbed)
             {
+                ClearHover();
                 DragDoor(pointer, down);
+                DrawUI();
                 return;
             }
             DragItem(pointer, down);
+            if (!Interacting && !drag.Pressed && drag.Point != cursor)
+            {
+                Drop over = PickDrop(drag.Point, false);
+                int shirt = over == null && Open && !BasketUI.OverPanel(Bag, drag.Point) ? rack.PickSlot(drag.Point) : -1;
+                SetHover(over, shirt);
+            }
+            cursor = drag.Point;
+            DrawUI();
         }
-
-        private GUIStyle caption;
 
         private void OnApplicationFocus(bool focus)
         {
@@ -174,6 +266,10 @@ namespace BeOCD.WarmOak
                 Cancel();
         }
 
-        private void OnDisable() => Cancel();
+        private void OnDisable()
+        {
+            Cancel();
+            DrawUI();
+        }
     }
 }

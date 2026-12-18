@@ -56,7 +56,7 @@ namespace BeOCD.WarmOak
                 details.Show(i, Travel);
             foreach (var d in Movable)
             {
-                if (grid.surfaces[d.zone].drawer == i && held != d)
+                if (!d.inBasket && grid.surfaces[d.zone].drawer == i && held != d)
                     Restore(d);
             }
         }

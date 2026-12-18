@@ -144,6 +144,7 @@ namespace BeOCD.WarmOak
         private static WarmOakDemo.Drop Bind(JToken item, WarmOakGrid grid, SpriteRenderer renderer) =>
             new WarmOakDemo.Drop {
                 item=renderer, start=At(item["startPx"]??item["positionPx"]), height=(int)item["heightPx"],chair=(string)item["id"]=="FF_CHAIR", label=(string)item["label"],
+                suggestion=item["example"]!=null ? grid.surfaces[Index(grid,(string)item["example"]["surface"])].label : grid.surfaces[0].label,
                 support=Limits(item["support"]), anchor=Pair(item["anchorPx"]),
                 pack=item["pack"]==null ? WarmOakDemo.Pack.Free : (WarmOakDemo.Pack)Enum.Parse(typeof(WarmOakDemo.Pack),(string)item["pack"]),
                 allowed=item["allowed"].Select(id=>Index(grid,(string)id)).ToArray()
