@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using BeOCD.Carry;
 using BeOCD.DragDrop;
 using P = UnityEngine.Vector2Int;
 
@@ -14,16 +15,36 @@ namespace BeOCD.LivingRoom
         public Sprite[] sprites;
         public TextAsset manifest;
         public GameObject preview;
-        public bool ShowGroupScore { get; set; } = true;
+        bool showGroupScore = true;
+        public bool ShowGroupScore
+        {
+            get => showGroupScore;
+            set
+            {
+                showGroupScore = value;
+                if (ui != null)
+                    DrawUI();
+            }
+        }
         public LivingLayout Grid { get; private set; }
         public RoomDrag<int, MovePlan> Drag { get; private set; }
+        public int Hovered => hover;
+        CarryBasket pendingBag;
+        public void SetBasket(CarryBasket shared)
+        {
+            pendingBag = shared;
+            Grid?.SetBasket(shared);
+        }
         readonly Dictionary<string, Sprite> art = new Dictionary<string, Sprite>();
         SpriteRenderer[] props, drawers, lips;
         SpriteRenderer rim;
         readonly List<SpriteRenderer> furniture = new List<SpriteRenderer>();
         readonly List<Sprite> shelfCovers = new List<Sprite>();
+        RoomCanvas ui;
         bool? manual;
-        bool right, gDown, bDown;
+        bool right, gDown;
+        int hover = -1;
+        P cursor;
         string message;
         float until;
         public static Vector3 World(P p) => new Vector3((p.x - 640) / 128f, (360 - p.y) / 128f, 0);
@@ -36,11 +57,20 @@ namespace BeOCD.LivingRoom
             Drag = new RoomDrag<int, MovePlan>(Pixel, (i, p) => Grid.Resolve(i, p, Drag.Offset, manual), Commit,
                 reject: (i, plan) => Note("Không đủ chỗ · Đã trả về vị trí cũ"), itemName: i => Grid.labels[i]);
             BuildPreview();
+            if (pendingBag != null)
+                Grid.SetBasket(pendingBag);
+            ui = new RoomCanvas(transform, roomCamera);
+            ui.root.name = "Living • 1280 × 720";
+            var camPos = roomCamera.transform.position;
+            ui.root.position = new Vector3(camPos.x, camPos.y, 0);
+            ui.root.GetComponent<Canvas>().sortingOrder = 6000;
+            DrawUI();
         }
 
         void Commit(int i, MovePlan plan)
         {
             Grid.Commit(i, plan);
+            hover = -1;
             until = 0;
         }
 
@@ -50,12 +80,25 @@ namespace BeOCD.LivingRoom
             until = Time.unscaledTime + 1.6f;
         }
 
-        void OnDisable() => Drag?.Cancel();
+        void OnDisable()
+        {
+            hover = -1;
+            Drag?.Cancel();
+            if (Grid != null)
+            {
+                Render(false);
+                if (ui != null)
+                    DrawUI();
+            }
+        }
 
         void OnApplicationFocus(bool focused)
         {
             if (!focused)
+            {
+                hover = -1;
                 Drag?.Cancel();
+            }
         }
 
         void Update()
@@ -65,72 +108,92 @@ namespace BeOCD.LivingRoom
             bool rotate = held && !right;
             right = held;
             var kb = Keyboard.current;
-            bool g = kb?.gKey.isPressed == true, b = kb?.bKey.isPressed == true;
-            bool collect = g && !gDown, bag = b && !bDown;
+            bool g = kb?.gKey.isPressed == true;
+            bool collect = g && !gDown;
             gDown = g;
-            bDown = b;
+            if (cancel)
+                hover = -1;
             if (!cancel && !Drag.Active)
             {
                 if (collect)
-                    Grid.Bag.SetCollecting(!Grid.Bag.Collecting);
-                if (bag)
-                    Grid.Bag.SetVisible(!Grid.Bag.Visible);
+                {
+                    hover = -1;
+                    Grid.Bag.ToggleGather();
+                }
                 if (Drag.EscapePressed)
                 {
-                    if (Grid.Bag.Visible)
-                        Grid.Bag.SetVisible(false);
-                    else if (Grid.Open >= 0)
+                    hover = -1;
+                    if (Grid.Open >= 0)
                         Grid.Toggle(Grid.Open);
+                    else if (Grid.Bag.Visible)
+                        Grid.Bag.SetVisible(false);
                 }
                 if (Drag.Pressed)
+                {
+                    hover = -1;
                     Press(Drag.Point);
+                }
+                else if (Drag.Inside && Drag.Point != cursor)
+                {
+                    hover = Pick(Drag.Point);
+                }
             }
             if (Drag.Active)
             {
+                hover = -1;
                 DragItem(rotate);
             }
+            if (Drag.Inside)
+                cursor = Drag.Point;
             Render(false);
+            DrawUI();
         }
 
-        GUIStyle label;
-
-        void OnGUI()
+        void DrawUI()
         {
-            if (Grid == null || Event.current.type != EventType.Repaint)
+            if (ui == null || Grid == null)
                 return;
-            Rect r = roomCamera.pixelRect;
-            var old = GUI.matrix;
-            GUI.matrix = Matrix4x4.TRS(new Vector3(r.x, Screen.height - r.yMax), Quaternion.identity, new Vector3(r.width / 1280, r.height / 720, 1));
-            label ??= new GUIStyle(GUI.skin.label) { fontSize = 15, alignment = TextAnchor.MiddleCenter };
-            void Text(Rect area, string text)
-            {
-                GUI.color = new Color(.11f, .1f, .15f, .91f);
-                GUI.DrawTexture(area, Texture2D.whiteTexture);
-                GUI.color = Color.white;
-                GUI.Label(area, text, label);
-            }
+            ui.Begin();
             if (ShowGroupScore)
-                Text(new Rect(22, 24, 189, 34), "Bốn Mùa   ·   " + Grid.Seasons() + " / 4");
-            Text(new Rect(ShowGroupScore ? 1000 : 472, ShowGroupScore ? 24 : 16, 258, 34),
-                (Grid.Bag.Collecting ? "G  Dừng gom" : "G  Gom đồ") + "     B  Giỏ   " + Grid.Bag.Count + "/6");
+            {
+                ui.Card(new Rect(22, 24, 189, 34), 0x363440, 0x796258);
+                ui.Label(new Rect(22, 24, 189, 34), "Bốn Mùa   ·   " + Grid.Seasons() + " / 4", 15, 0xffd391);
+            }
+            BasketUI.DrawGatherButton(ui, Grid.Bag, cursor);
             if (Grid.Bag.Visible)
-                for (int k = 0; k < Grid.Bag.Capacity; k++)
+            {
+                int targetSlot = Drag.Moving && BasketUI.OverPanel(Grid.Bag, Drag.Point) ? BasketUI.SlotAt(Grid.Bag, Drag.Point) : -1;
+                BasketUI.DrawPanel(ui, Grid.Bag, id =>
                 {
-                    Rect slot = new Rect(24, 90 + 90 * k, 98, 86);
-                    Text(slot, "");
-                    int i = Grid.Index(Grid.Bag[k]);
-                    if (i < 0 || Drag.Moving && Drag.Item == i)
-                        continue;
-                    var texture = art[Grid.Items[i].SpriteName(Grid.ids[i])].texture;
-                    float scale = Math.Min(1, 74f / Math.Max(texture.width, texture.height));
-                    Vector2 size = new Vector2(texture.width, texture.height) * scale;
-                    GUI.DrawTexture(new Rect(slot.center - size / 2, size), texture);
-                }
+                    int idx = Grid.Index(id);
+                    if (idx < 0)
+                        return default;
+                    return new BasketUI.SlotView(art[Grid.Items[idx].SpriteName(Grid.ids[idx])], null, false, Drag.Moving && Drag.Item == idx);
+                }, targetSlot);
+            }
+            if (hover >= 0 && !Drag.Active)
+            {
+                var q = Grid.Items[hover];
+                var sprite = art[q.SpriteName(Grid.ids[hover])];
+                ItemGuideUI.Draw(ui, sprite, Grid.labels[hover], Grid.suggestions[hover]);
+            }
             string detail = Time.unscaledTime < until ? message : Drag.Moving && Grid.Book(Drag.Item) ?
                 "Chuột phải để xoay    ·    Esc để hủy" : null;
-            string hint = Drag.Caption(detail) ?? (Grid.Open >= 0 ? "Nhấn tay nắm để đóng ngăn" : "Kéo bằng chuột trái    ·    Nhấn tay nắm để mở ngăn");
-            Text(new Rect(300, 670, 680, 34), hint);
-            GUI.matrix = old;
+            string hint = Drag.Caption(detail);
+            if (string.IsNullOrEmpty(hint))
+            {
+                if (BasketUI.OverGather(cursor))
+                    hint = Grid.Bag.Collecting ? "Dừng gom" : "Gom đồ vào giỏ";
+                else if (hover >= 0)
+                    hint = Grid.labels[hover];
+                else if (Grid.Bag.Collecting)
+                    hint = "Bấm từng món để gom vào giỏ";
+                else
+                    hint = Grid.Open >= 0 ? "Nhấn tay nắm để đóng ngăn" : "Kéo bằng chuột trái    ·    Nhấn tay nắm để mở ngăn";
+            }
+            int hintColor = Drag.Moving && !Drag.Preview.Accepted ? 0xff9376 : 0xffead0;
+            ui.Label(new Rect(200, 675, 880, 30), hint, 16, hintColor);
+            ui.End();
         }
     }
 }

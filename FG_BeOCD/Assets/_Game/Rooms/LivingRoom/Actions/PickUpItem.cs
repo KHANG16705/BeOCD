@@ -1,6 +1,7 @@
 // Chọn món dưới chuột, nhận biết ngăn kéo và xoay sách khi kéo.
 using System;
 using UnityEngine;
+using BeOCD.Carry;
 using P = UnityEngine.Vector2Int;
 using static BeOCD.LivingRoom.LivingLayout;
 
@@ -30,9 +31,11 @@ namespace BeOCD.LivingRoom
 
         public int Pick(P p)
         {
-            int slot = Slot(p);
-            if (Grid.Bag.Visible && slot >= 0)
+            int slot = BasketUI.SlotAt(Grid.Bag, p);
+            if (slot >= 0)
                 return Grid.Index(Grid.Bag[slot]);
+            if (BasketUI.OverPanel(Grid.Bag, p))
+                return -1;
             int best = -1, order = -1;
             for (int i = 0; i < props.Length; i++)
             {
@@ -71,7 +74,14 @@ namespace BeOCD.LivingRoom
 
         void Press(P p)
         {
+            if (BasketUI.OverGather(p))
+            {
+                Grid.Bag.ToggleGather();
+                return;
+            }
             int i = Pick(p);
+            if (i < 0 && BasketUI.OverPanel(Grid.Bag, p))
+                return;
             if (Grid.Open >= 0 && Face(p, Grid.Open, true) && (i < 0 || !Drawer(Grid.Items[i].surface) ||
                 (p - Handle(Grid.Open, true)).sqrMagnitude < 36))
             {

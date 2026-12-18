@@ -69,7 +69,8 @@ namespace BeOCD.LivingRoom
                 }
                 r.transform.position = World(pixel);
                 r.sortingOrder = bad ? 5000 : Order(q, a);
-                r.color = bad ? new Color(1, .45f, .42f, .86f) : picked ? new Color(.73f, 1, .84f, .94f) : Color.white;
+                r.color = bad ? new Color(1, .45f, .42f, .86f) : picked ? new Color(.73f, 1, .84f, .94f) :
+                    (!initial && !moving && hover == i ? ItemGuideUI.HoverTint : Color.white);
             }
             var holder = props[Grid.stand];
             rim.enabled = holder.enabled;

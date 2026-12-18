@@ -2,13 +2,13 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using BeOCD.Carry;
 using P = UnityEngine.Vector2Int;
 
 namespace BeOCD.LivingRoom
 {
     public sealed partial class LivingLayout
     {
-        public static int Slot(P point) => point.x >= 24 && point.x < 122 && point.y >= 90 && point.y < 630 ? (point.y - 90) / 90 : -1;
         static int Snap(int value, int step = 2) => Mathf.RoundToInt((float)value / step) * step;
 
         public static bool InsideDrawer(int d, P p)
@@ -20,8 +20,11 @@ namespace BeOCD.LivingRoom
         // Mỗi nhánh trả về một phương án đặt. Chỉ Commit mới thay đổi danh sách đồ.
         public MovePlan Resolve(int i, P cursor, P offset, bool? manual)
         {
-            if (Bag.Visible && Slot(cursor) >= 0)
-                return Store(i, Slot(cursor));
+            if (BasketUI.OverPanel(Bag, cursor))
+            {
+                int slot = BasketUI.SlotAt(Bag, cursor);
+                return slot >= 0 ? Store(i, slot) : default;
+            }
             string id = ids[i];
             bool book = Book(i);
             var target = cursor + offset;

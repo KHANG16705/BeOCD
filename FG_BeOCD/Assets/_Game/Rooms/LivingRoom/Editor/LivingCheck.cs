@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using UnityEditor;
 using Newtonsoft.Json.Linq;
+using BeOCD.Carry;
 using static BeOCD.LivingRoom.LivingLayout;
 using System.Collections.Generic;
 using P = UnityEngine.Vector2Int;
@@ -170,7 +171,7 @@ namespace BeOCD.LivingRoom
         static IEnumerable Move(string name,P dest,Surface s,bool rotate=false)
         {
             int i=G.Index(name);
-            var from=G.Items[i].surface==Surface.Bag?new P(60,132+G.Bag.Find(name)*90):Grip(i);
+            var from=G.Items[i].surface==Surface.Bag?P.RoundToInt(BasketUI.SlotRect(G.Bag.Find(name)).center):Grip(i);
             At(from,true);yield return null;
             Need(demo.Drag.Active && demo.Drag.Item==i,"grab "+name+" "+from);
             At(dest,true);yield return null;
@@ -346,8 +347,8 @@ namespace BeOCD.LivingRoom
             Need(!G.Resolve(blanket, middle, P.zero, null).Accepted && G.Items == before, "book and remote block the blanket");
             G.Bag.SetVisible(true);
             yield return null;
-            foreach (var f in Move("BK_15", new P(65, 132), Surface.Bag)) yield return f;
-            foreach (var f in Move("Remote", new P(65, 222), Surface.Bag)) yield return f;
+            foreach (var f in Move("BK_15", P.RoundToInt(BasketUI.SlotRect(0).center), Surface.Bag)) yield return f;
+            foreach (var f in Move("Remote", P.RoundToInt(BasketUI.SlotRect(1).center), Surface.Bag)) yield return f;
             G.Bag.SetVisible(false);
             yield return null;
 
@@ -373,7 +374,7 @@ namespace BeOCD.LivingRoom
             // Leave the blanket in place, then bring the middle cushion back from the bag.
             G.Bag.SetVisible(true);
             yield return null;
-            foreach (var f in Move("Pillow1", new P(65, 312), Surface.Bag)) yield return f;
+            foreach (var f in Move("Pillow1", P.RoundToInt(BasketUI.SlotRect(2).center), Surface.Bag)) yield return f;
             foreach (var f in Move("Pillow1", Project(234, 224, 46), Surface.Seat)) yield return f;
             G.Bag.SetVisible(false);
             yield return null;
@@ -440,17 +441,28 @@ namespace BeOCD.LivingRoom
             At(shelf,true);yield return null;
             At(new P(1210,600));yield return null;
             Verify(G.Items==state,"invalid release rolls back entire preview");
+            int flowers=G.Index("Flowers");
+            At(Grip(flowers));yield return null;
+            Need(demo.Hovered==flowers && G.suggestions[flowers]=="Bàn trà","hover flowers");
+            Capture("06_HoverGuide");
+            At(new P(110,70));yield return null;
+            Need(demo.Hovered==-1,"unhover living");
             At(new P(1020,100),key:Key.G);yield return null;
             At(new P(1020,100));yield return null;
             foreach(var f in Click(Grip(G.Index("BK_05"))))yield return f;
             Need(G.Bag.Count==1,"G collect");
             At(new P(1020,100),key:Key.B);yield return null;
-            Need(!G.Bag.Visible,"hide basket");
+            Need(G.Bag.Visible,"B hotkey disabled");
             At(new P(1020,100));yield return null;
-            At(new P(1020,100),key:Key.B);yield return null;
-            Need(G.Bag.Visible,"show basket");
+            At(new P(1020,100),key:Key.G);yield return null;
+            Need(!G.Bag.Visible&&!G.Bag.Collecting,"G hides basket");
+            At(new P(1020,100));yield return null;
+            foreach(var f in Click(P.RoundToInt(BasketUI.GatherButton.center)))yield return f;
+            Need(G.Bag.Visible&&G.Bag.Collecting,"Gather button reopens basket");
             foreach(var f in Move("BK_05",Project(28,85,55)-new P(0,12),Surface.Second))yield return f;
-            Verify(G.Bag.Count==0,"G/B collect, reopen and drag to stack");
+            At(new P(1020,100),key:Key.G);yield return null;
+            At(new P(1020,100));yield return null;
+            Verify(G.Bag.Count==0&&!G.Bag.Visible&&!G.Bag.Collecting,"Single G collect, reopen and drag to stack");
             var layout=JObject.Parse(demo.manifest.text)["states"]["02_Arranged"];
             for(int d=0;d<4;d++)
             {
@@ -500,7 +512,7 @@ namespace BeOCD.LivingRoom
             int orange=G.Index("DinoOrange");
             G.Bag.SetVisible(true);
             yield return null;
-            foreach(var f in Move("DinoOrange",new P(64,120),Surface.Bag))yield return f;
+            foreach(var f in Move("DinoOrange",P.RoundToInt(BasketUI.SlotRect(0).center),Surface.Bag))yield return f;
             foreach(var f in Move("DinoGreen",Project(28,82,55)-new P(0,10),Surface.Second))yield return f;
             foreach(var f in Move("DinoOrange",crown,Surface.Crown))yield return f;
             G.Bag.SetVisible(false);

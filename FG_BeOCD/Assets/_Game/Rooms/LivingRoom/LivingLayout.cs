@@ -2,6 +2,7 @@
 using System;
 using System.Linq;
 using Newtonsoft.Json.Linq;
+using BeOCD.Carry;
 using BeOCD.DragDrop;
 using P = UnityEngine.Vector2Int;
 
@@ -42,11 +43,12 @@ namespace BeOCD.LivingRoom
 
     public sealed partial class LivingLayout
     {
-        public readonly string[] ids, labels;
+        public readonly string[] ids, labels, suggestions;
         public Spot[] Items { get; private set; }
         public readonly int tray, stand;
         public int Open { get; private set; } = -1;
-        public readonly BeOCD.Carry.CarryBasket Bag = new BeOCD.Carry.CarryBasket();
+        public CarryBasket Bag { get; private set; } = new CarryBasket();
+        public void SetBasket(CarryBasket shared) => Bag = shared ?? new CarryBasket();
         public int Index(string key) => Array.IndexOf(ids, key);
         public bool Book(int i) => ids[i].StartsWith("BK_", StringComparison.Ordinal);
         public static bool Shelf(Surface s) => s >= Surface.Bottom && s <= Surface.Top;
@@ -65,11 +67,40 @@ namespace BeOCD.LivingRoom
 
         public static int Height(Surface s) => s == Surface.Crown ? 180 : 14 + 41 * (s - Surface.Bottom);
 
+        static string Suggest(string id, JToken a)
+        {
+            if (a == null)
+                return "Sàn";
+            if (a["drawer"] != null)
+                return "Ngăn tủ TV";
+            if ((string)a["pose"] == "up")
+                return "Giỏ đựng ô";
+            if (id is "Cup0" or "Cup1" or "Teapot")
+                return "Khay trà";
+            if (id is "Art0" or "Art1" or "Clock")
+                return "Tường";
+            int v = (int)a["base"][1], z = (int)a["base"][2];
+            return z switch
+            {
+                0 => "Sàn",
+                16 => "Hộc tủ TV",
+                55 when v > 120 => "Kệ TV",
+                45 => "Bàn trà",
+                46 or 44 => "Sofa",
+                57 => "Bàn cạnh sofa",
+                80 => "Bệ cửa sổ",
+                >= 180 => "Nóc kệ sách",
+                _ => "Kệ sách"
+            };
+        }
+
         public LivingLayout(string json)
         {
             var data = JObject.Parse(json);
             ids = ((JObject)data["catalog"]).Properties().Select(p => p.Name).ToArray();
             labels = ids.Select(id => (string)data["labels"][id] ?? throw new FormatException("Missing name " + id)).ToArray();
+            var arranged = data["states"]?["02_Arranged"];
+            suggestions = ids.Select(id => Suggest(id, arranged?[id])).ToArray();
             tray = Index("Tray");
             stand = Index("Rattan");
             Items = new Spot[ids.Length];
