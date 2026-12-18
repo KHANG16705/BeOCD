@@ -379,6 +379,7 @@ namespace BeOCD.KitchenV3
             }
             foreach(var f in Click(Hit(52)))yield return f;
             foreach(var f in Click(545,145))yield return f;
+            Need(demo.View==0 && demo.Bag.Visible && !demo.Bag.Collecting,"non-empty bag stays visible on exit");
             foreach(var f in Click(KitchenDemo.Handle(3)))yield return f;
             Need(G.current[52].s==Surface.Basket&&demo.Bounds(48).yMax==top.y+85,"independent ledges after reopen");
             foreach(var f in Drag(48,P.RoundToInt(demo.DetailRect(48,foil).center)))yield return f;
@@ -517,7 +518,7 @@ namespace BeOCD.KitchenV3
                     Need(demo.View==a,"back "+b+" to "+a);
                 }
                 foreach(var f in Click(545,145))yield return f;
-                Need(demo.View==0,"exit");
+                Need(demo.View==0 && !demo.Bag.Visible,"exit collapses empty bag");
             }
             Verify(true,"30 directed switches and all 24 shelf samples via basket");
             foreach(var f in Click(KitchenDemo.Handle(7)))yield return f;
@@ -560,6 +561,7 @@ namespace BeOCD.KitchenV3
             foreach(var f in Drag(52,KitchenDemo.Handle(3)))yield return f;
             Need(demo.Selected==52&&demo.View==3,"drop onto closed cupboard");
             foreach(var f in Click(545,145))yield return f;
+            Need(demo.View==0 && !demo.Bag.Visible,"empty bag collapses on exit");
             Confirm(52,start[52]);Need(demo.Selected<0,"close restores selection");
             foreach(var f in Drag(52,new P(88,120),true))yield return f;
             Confirm(52,start[52]);
@@ -637,6 +639,7 @@ namespace BeOCD.KitchenV3
             foreach(var f in Drag(71,demo.RailCenter(25)))yield return f;
             Need(G.current[67].s==Surface.Basket&&G.current[71].s==Surface.Basket,"no third layer");
             foreach(var f in Click(545,145))yield return f;
+            Need(demo.View==0 && demo.Bag.Visible && !demo.Bag.Collecting,"non-empty bag stays visible on exit");
             foreach(var f in Click(KitchenDemo.Handle(4)))yield return f;
             Need(G.Covered(40)&&G.Covered(42),"stacks survive closing");
             foreach(var f in Click(Hit(40)))yield return f;
@@ -743,6 +746,7 @@ namespace BeOCD.KitchenV3
                     }
                 }
                 foreach(var f in Click(545,145))yield return f;
+                Need(demo.View==0 && !demo.Bag.Visible,"empty bag collapses after rail restore");
             }
             Need(G.current.SequenceEqual(G.example)&&demo.Bag.Count==0,"no missing or duplicate ID");
             Verify(true,"all 43 rack and drawer items picked up and restored by mouse");

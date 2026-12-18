@@ -486,6 +486,17 @@ namespace BeOCD.BathV3
             Capture("03_Vanity");
             foreach(var f in Tap(Key.M))yield return f;
             Capture("04_Mirror");
+            int pads=Id("BT_14");
+            At(Hit(pads),false);yield return null;
+            Need(demo.Hovered==pads,"Hover long label in mirror");
+            Capture("08_CompactGuide");
+            var compactTexts=demo.GetComponentsInChildren<UnityEngine.UI.Text>()
+                .Where(t=>t.enabled && t.rectTransform.anchoredPosition.x>=ItemGuideUI.CompactCard.x &&
+                    (t.text==demo.labels[pads] || t.text=="Tủ gương")).ToArray();
+            Need(compactTexts.Length==2 && compactTexts.All(t=>t.resizeTextForBestFit && t.horizontalOverflow==HorizontalWrapMode.Wrap),
+                "Compact guide text wraps and fits inside card");
+            foreach(var f in Tap(Key.Escape))yield return f;
+            Need(demo.View==0 && !bag.Visible,"Empty bag auto-collapses on cabinet exit");
             foreach(int i in faces)
             {
                 if(demo.View!=(G.personal[i]?1:2))
@@ -493,12 +504,14 @@ namespace BeOCD.BathV3
                 foreach(var f in Click(Hit(i)))yield return f;
                 Need(G.row[i]==0,"Pickup shelf "+i);
                 foreach(var f in Tap(Key.Escape))yield return f;
+                Need(demo.View==0 && bag.Visible && !bag.Collecting,"Non-empty bag stays visible on cabinet exit");
                 foreach(var f in Drag(i,Point(G.spots[i])))yield return f;
                 Need(G.row[i]==BathGrid.InRoom,"Basket to room "+i);
                 Consistent();
             }
-            if(bag.Visible)foreach(var f in Tap(Key.Escape))yield return f;
-            Need(!bag.Visible,"Bag collapsed after return");
+            Need(bag.Visible && bag.Count==0,"Empty bag still open in room until Esc");
+            foreach(var f in Tap(Key.Escape))yield return f;
+            Need(!bag.Visible,"Esc closes empty bag in room");
             At(new P(100,100),false);yield return null;
             Capture("05_Return");
             Verify(File.ReadAllBytes(Folder+"01_Room.png").SequenceEqual(File.ReadAllBytes(Folder+"05_Return.png")),

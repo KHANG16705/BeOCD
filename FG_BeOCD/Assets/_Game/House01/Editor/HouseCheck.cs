@@ -467,9 +467,9 @@ namespace BeOCD.House01
                 Need(g.row[i]==r,"bath shelf "+i);
             }
             foreach(var f in Tap(Key.Escape))yield return f;
+            Need(!d.Bag.Visible,"bath empty bag auto-collapses on cabinet exit");
             foreach(var f in Tap(Key.B))yield return f;
-            if(d.Bag.Visible)foreach(var f in Tap(Key.Escape))yield return f;
-            Need(!d.Bag.Visible,"bath bag closed");
+            Need(!d.Bag.Visible,"bath B hotkey disabled");
             Verify(d.Sorted==28 && demo.Current.Remaining==1,"bath cabinets alone do not finish the room");
             foreach(int i in Enumerable.Range(0,g.row.Length).Where(i=>g.row[i]==BathGrid.InRoom &&
                 g.spots[i].zone==BathGrid.Zone.Floor && demo.Current.left.Contains(d.labels[i])))

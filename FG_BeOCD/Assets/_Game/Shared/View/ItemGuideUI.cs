@@ -23,13 +23,13 @@ namespace BeOCD
             float scale = Mathf.Min(4f, (art.width - 10) / sw, (art.height - 10) / sh);
             int w = Mathf.RoundToInt(sw * scale), h = Mathf.RoundToInt(sh * scale);
             ui.Image(new Rect(art.center.x - w / 2, art.center.y - h / 2, w, h), sprite);
-            float x = compact ? art.xMax + 2 : card.x;
-            float y = compact ? card.y + 10 : art.yMax + 6;
-            float width = card.xMax - x - (compact ? 4 : 0);
+            float x = compact ? art.xMax + 4 : card.x + 6;
+            float width = card.xMax - x - (compact ? 4 : 6);
+            float y = compact ? card.y + 6 : art.yMax + 6;
             if (!string.IsNullOrEmpty(label))
-                ui.Label(new Rect(x, y, width, 30), label, compact ? 14 : 18, Light);
+                ui.Label(new Rect(x, y, width, compact ? 38 : 32), label, compact ? 14 : 18, Light, fit: true);
             if (!string.IsNullOrEmpty(suggestion))
-                ui.Label(new Rect(x, y + (compact ? 28 : 30), width, 24), suggestion, compact ? 12 : 13, Good);
+                ui.Label(new Rect(x, y + (compact ? 38 : 32), width, compact ? 28 : 26), suggestion, compact ? 12 : 13, Good, fit: true);
         }
     }
 }

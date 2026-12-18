@@ -78,15 +78,18 @@ namespace BeOCD
             Fill(r,border);
             Fill(new Rect(r.x+2,r.y+2,r.width-4,r.height-4),color);
         }
-        public void Label(Rect r,string value,int size=15,int color=0xfff1dd, bool paragraph=false)
+        public void Label(Rect r,string value,int size=15,int color=0xfff1dd, bool paragraph=false, bool fit=false)
         {
             var text=Take(texts,textCount++,r);
             text.font=font;
             text.fontSize=size;
             text.alignment=paragraph?TextAnchor.MiddleLeft:TextAnchor.MiddleCenter;
             text.fontStyle=FontStyle.Bold;
-            text.horizontalOverflow=paragraph?HorizontalWrapMode.Wrap:HorizontalWrapMode.Overflow;
-            text.verticalOverflow=VerticalWrapMode.Overflow;
+            text.horizontalOverflow=paragraph||fit?HorizontalWrapMode.Wrap:HorizontalWrapMode.Overflow;
+            text.verticalOverflow=fit?VerticalWrapMode.Truncate:VerticalWrapMode.Overflow;
+            text.resizeTextForBestFit=fit;
+            text.resizeTextMinSize=9;
+            text.resizeTextMaxSize=size;
             text.color=ColorOf(color);
             text.text=value;
         }
