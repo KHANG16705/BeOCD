@@ -232,6 +232,10 @@ namespace BeOCD.BathV3
             Need(bag.TryStore("bath/comb")&&!bag.TryStore("room/book")&&bag.Count==2,"Idempotent add");
             Need(bag.TryStore("bedroom/sock",0)&&bag[1]=="bath/comb","Swap full");
             Need(bag.Remove("bath/comb")&&!bag.Remove("bath/comb")&&bag[0]=="bedroom/sock","Take once");
+            bag.ToggleGather();
+            Need(bag.Collecting&&bag.Visible,"ToggleGather on");
+            bag.ToggleGather();
+            Need(!bag.Collecting&&!bag.Visible,"ToggleGather off");
             Verify(!bag.TryStore("",0)&&!bag.TryStore("book",5),"Shared basket, mixed room keys, duplicate IDs, swap and capacity");
         }
 
@@ -313,6 +317,11 @@ namespace BeOCD.BathV3
 
             int serum=Id("BT_02"),gel=Id("CL_01"),cleaner=Id("CL_04");
             var home=G.spots[serum];
+            At(Hit(serum),false);yield return null;
+            Need(demo.Hovered==serum,"Hover serum");
+            Capture("07_HoverGuide");
+            At(new P(100,100),false);yield return null;
+            Need(demo.Hovered==-1,"Unhover");
             foreach(var f in Click(Hit(serum)))yield return f;
             Need(bag.Count==0&&!bag.Visible,"Normal click should not collect");
             var free=new Spot(Zone.Floor,120,148,0);
@@ -354,19 +363,17 @@ namespace BeOCD.BathV3
             Need(demo.Selected==gel,"2 px movement still selects");
             foreach(var f in Click(Hit(gel)))yield return f;
             At(Hit(gel),true);yield return null;
-            At(new P(BathGrid.TrayX(2),640),true);yield return null;
+            At(P.RoundToInt(BasketUI.SlotRect(2).center),true);yield return null;
             At(new P(1800,640),false);yield return null;
             Verify(bag.Count==6&&bag[0]==demo.ids[gel]&&demo.Held<0,"outside release keeps a full basket intact");
-            foreach(var f in Drag(gel,new P(BathGrid.TrayX(1),640)))yield return f;
+            foreach(var f in Drag(gel,P.RoundToInt(BasketUI.SlotRect(1).center)))yield return f;
             Need(bag[1]==demo.ids[gel]&&bag[0]==demo.ids[cleaner],"Full swap");
             foreach(var f in Tap(Key.G))yield return f;
             Need(!bag.Collecting&&!bag.Visible&&bag.Count==6,"G off");
             foreach(var f in Tap(Key.B))yield return f;
-            Need(bag.Visible&&!bag.Collecting&&demo.Bounds(gel).width>0,"B on");
-            foreach(var f in Tap(Key.B))yield return f;
-            Need(!bag.Visible&&demo.Bounds(gel).width==0&&bag.Count==6,"B off");
-            foreach(var f in Click(220,630))yield return f;
-            Verify(bag.Visible&&bag.Count==6,"Basket hotkeys, mouse button and slot swap");
+            Need(!bag.Visible,"B hotkey disabled");
+            foreach(var f in Click(P.RoundToInt(BasketUI.GatherButton.center)))yield return f;
+            Verify(bag.Visible&&bag.Collecting&&demo.Bounds(gel).width>0&&bag.Count==6,"Single G hotkey, gather button and slot swap");
             foreach(var f in Tap(Key.L))yield return f;
             Need(demo.View==2&&bag.Visible,"Open vanity");
             foreach(var f in Drag(gel,new P(640,202)))yield return f;
@@ -440,15 +447,15 @@ namespace BeOCD.BathV3
             At(hidden,false);yield return null;
             Verify(G.row[jar]==0&&bag.Count==1,"Shift pickup behind tub and at least 75% visible pixels per initial portable item");
             foreach(var f in ResetGame())yield return f;
-            foreach(var f in Tap(Key.B))yield return f;
-            foreach(var f in Drag(serum,new P(BathGrid.TrayX(4),655)))yield return f;
-            Need(bag[4]==demo.ids[serum]&&!bag.Collecting,"Manual bag drop");
+            foreach(var f in Tap(Key.G))yield return f;
+            foreach(var f in Drag(serum,P.RoundToInt(BasketUI.SlotRect(4).center)))yield return f;
+            Need(bag[4]==demo.ids[serum],"Manual bag drop");
             foreach(var f in Drag(serum,Point(G.spots[18])))yield return f;
             Need(bag[4]==demo.ids[serum]&&G.row[serum]==0,"Blocked placement keeps slot");
             foreach(var f in Drag(serum,Point(home),true))yield return f;
             Verify(bag[4]==demo.ids[serum]&&G.row[serum]==0,"Manual drop, blocked drop and Esc preserve slot");
             foreach(var f in ResetGame())yield return f;
-            foreach(var f in Click(99,634))yield return f;
+            foreach(var f in Click(P.RoundToInt(BasketUI.GatherButton.center)))yield return f;
             Need(bag.Collecting,"Collect button");
             foreach(var f in Click(Hit(20)))yield return f;
             Need(bag.Count==1,"Dryer");
@@ -490,7 +497,8 @@ namespace BeOCD.BathV3
                 Need(G.row[i]==BathGrid.InRoom,"Basket to room "+i);
                 Consistent();
             }
-            foreach(var f in Tap(Key.B))yield return f;
+            if(bag.Visible)foreach(var f in Tap(Key.Escape))yield return f;
+            Need(!bag.Visible,"Bag collapsed after return");
             At(new P(100,100),false);yield return null;
             Capture("05_Return");
             Verify(File.ReadAllBytes(Folder+"01_Room.png").SequenceEqual(File.ReadAllBytes(Folder+"05_Return.png")),

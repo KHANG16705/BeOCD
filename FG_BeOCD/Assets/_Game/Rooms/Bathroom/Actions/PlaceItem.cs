@@ -1,5 +1,6 @@
 // Tìm nơi thả và cập nhật vị trí món đồ.
 using UnityEngine;
+using BeOCD.Carry;
 using P = UnityEngine.Vector2Int;
 
 namespace BeOCD.BathV3
@@ -9,13 +10,16 @@ namespace BeOCD.BathV3
         // Hàng 0 là giỏ. Các hàng dương là kệ trong tủ. Vật ở ngoài phòng dùng lưới BathGrid.
         Plan Destination(int i, P p)
         {
-            if (Bag.Visible && Tray.Contains(p))
+            if (BasketUI.OverPanel(Bag, p))
+            {
+                int slot = BasketUI.SlotAt(Bag, p);
                 return new Plan
                 {
                     row = 0,
-                    x = Mathf.Clamp(Mathf.RoundToInt((p.x - 365) / 110f), 0, Bag.Capacity - 1),
-                    error = !IsPortable(i) ? "Vật lớn, chỉ kéo trong phòng" : Grid.row[i] != 0 && Bag.Count >= Bag.Capacity ? "Giỏ đầy" : null
+                    x = slot,
+                    error = slot < 0 ? "Thả vào ô giỏ" : !IsPortable(i) ? "Vật lớn, chỉ kéo trong phòng" : Grid.row[i] != 0 && Bag.Count >= Bag.Capacity ? "Giỏ đầy" : null
                 };
+            }
             if (View != 0)
             {
                 if (!close[i])

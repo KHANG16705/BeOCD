@@ -1,5 +1,6 @@
 // Hiện tên món, hướng dẫn và vị trí thả dự kiến.
 using UnityEngine;
+using BeOCD.Carry;
 
 namespace BeOCD.BathV3
 {
@@ -13,6 +14,11 @@ namespace BeOCD.BathV3
                 hint = "Đang gom   ·   Bấm món muốn nhặt   ·   Shift để nhặt đồ bị che";
             else if (View == 0 && Bag.Visible)
                 hint = "Kéo món ra sàn hoặc chọn tủ để cất đồ";
+            if (hover >= 0 && Held < 0 && Selected < 0)
+            {
+                string suggestion = close[hover] ? (Grid.personal[hover] ? "Tủ gương" : "Tủ lavabo") : BathGrid.Labels[(int)Grid.HomeZone(hover)];
+                ItemGuideUI.Draw(canvas, close[hover] ? close[hover] : props[hover], labels[hover], suggestion, View != 0);
+            }
             if (hover >= 0)
             {
                 hint = labels[hover];
@@ -23,6 +29,8 @@ namespace BeOCD.BathV3
             }
             if (Selected >= 0)
                 hint = labels[Selected] + (View == 0 ? "   ·   Chọn tủ hoặc kéo từ giỏ ra sàn" : "   ·   Bấm lên kệ để đặt   ·   Esc để hủy");
+            if (BasketUI.OverGather(cursor))
+                hint = Bag.Collecting ? "Dừng gom" : "Gom đồ vào giỏ";
             if (Message != null)
                 hint = Message;
             if (Held >= 0 && moved)
@@ -50,10 +58,7 @@ namespace BeOCD.BathV3
                 hint = labels[hover] + "   ·   Kéo đến cánh tủ hoặc nhấn G để gom";
             if (drag.Active || Message != null)
                 hint = drag.Caption(!moved && drag.Active ? null : hint);
-            int hintY = Bag.Visible ? 568 : 620;
-            if (Bag.Visible && View == 0)
-                canvas.Fill(new Rect(306, 574, 668, 16), 0x282734);
-            canvas.Label(new Rect(306, hintY, 668, 26), hint, 15, moved && pending.error != null ? Red : Bag.Collecting ? Mint : 0xffefcf);
+            canvas.Label(new Rect(200, 675, 880, 30), hint, 16, moved && pending.error != null ? Red : Bag.Collecting ? Mint : 0xffefcf);
             if (Bag.Collecting && hover >= 0 && Grid.row[hover] == Room && !moved)
             {
                 // A small pickup indicator follows the pointer without covering the item.

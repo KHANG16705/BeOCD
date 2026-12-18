@@ -1,5 +1,6 @@
 // Xác định món dưới con trỏ, xử lý nhấn, kéo và hủy.
 using UnityEngine;
+using BeOCD.Carry;
 using P = UnityEngine.Vector2Int;
 
 namespace BeOCD.BathV3
@@ -66,17 +67,12 @@ namespace BeOCD.BathV3
                 Inspect();
                 return;
             }
-            if (GatherButton.Contains(p))
+            if (BasketUI.OverGather(p))
             {
                 ToggleCollect();
                 return;
             }
-            if (BagButton.Contains(p))
-            {
-                ToggleBag();
-                return;
-            }
-            if (Selected >= 0 && View != 0 && p.y >= 102 && p.y <= 436 && p.x >= 340 && p.x <= 940)
+            if (Selected >= 0 && View != 0 && !BasketUI.OverPanel(Bag, p) && p.y >= 102 && p.y <= 436 && p.x >= 340 && p.x <= 940)
             {
                 drag.Place(Selected, p);
                 return;
@@ -89,6 +85,8 @@ namespace BeOCD.BathV3
                 drag.Begin(i, anchor);
                 return;
             }
+            if (BasketUI.OverPanel(Bag, p))
+                return;
             if (View == 0)
             {
                 if (OnMirror(p))
@@ -130,7 +128,7 @@ namespace BeOCD.BathV3
             Draw();
         }
 
-        static bool OverButton(P p) => ResetButton.Contains(p) || GatherButton.Contains(p) || BagButton.Contains(p)
+        static bool OverButton(P p) => ResetButton.Contains(p) || BasketUI.OverGather(p)
             || CheckButton.Contains(p) || Nav(0).Contains(p) || Nav(1).Contains(p) || Nav(2).Contains(p);
 
         // Chỉ vẽ lại khi thao tác hoặc thông báo làm thay đổi nội dung hiển thị.

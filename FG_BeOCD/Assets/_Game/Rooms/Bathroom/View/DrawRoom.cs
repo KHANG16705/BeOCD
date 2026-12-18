@@ -73,8 +73,6 @@ namespace BeOCD.BathV3
                 var r = PropRect(i, p);
                 if (lit == i)
                     canvas.Card(r, 0x8f663b, Gold);
-                else if (Bag.Collecting && hover == i && !moved)
-                    canvas.Card(r, 0x394849, IsPortable(i) ? Mint : Red);
                 if (Projecting && i == Held)
                 {
                     var f = Grid.Foot(i, p);
@@ -93,8 +91,10 @@ namespace BeOCD.BathV3
                         }
                     }
                 }
-                canvas.Image(r, props[i], Projecting && i == Held ?
-                    (pending.error == null ? new Color(.65f, 1, .8f, .9f) : new Color(1, .45f, .4f, .9f)) : Color.white);
+                var tint = Projecting && i == Held
+                    ? (pending.error == null ? new Color(.65f, 1, .8f, .9f) : new Color(1, .45f, .4f, .9f))
+                    : (hover == i && Held < 0 ? ItemGuideUI.HoverTint : Color.white);
+                canvas.Image(r, props[i], tint);
                 Register(i, r);
             }
             if (!bath)

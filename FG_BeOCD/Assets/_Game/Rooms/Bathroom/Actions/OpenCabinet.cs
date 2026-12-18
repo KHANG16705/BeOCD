@@ -27,6 +27,10 @@ namespace BeOCD.BathV3
                 Bag.SetCollecting(false);
                 Bag.SetVisible(true);
             }
+            else if (Bag.Count == 0)
+            {
+                Bag.SetVisible(false);
+            }
             Draw();
         }
 

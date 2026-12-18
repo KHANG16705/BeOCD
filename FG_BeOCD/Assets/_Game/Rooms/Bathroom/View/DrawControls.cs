@@ -1,5 +1,7 @@
 // Vẽ các nút, giỏ, đồ trong tủ và tiến độ.
+using System;
 using UnityEngine;
+using BeOCD.Carry;
 using BeOCD.DragDrop;
 
 namespace BeOCD.BathV3
@@ -46,19 +48,7 @@ namespace BeOCD.BathV3
                 Button(Nav(j), Tabs[j], View == j);
             }
             Button(ResetButton, "Chơi lại");
-            Button(GatherButton, Bag.Collecting ? "G   Dừng gom" : "G   Gom đồ", Bag.Collecting);
-            Button(BagButton, "B   Giỏ  " + Bag.Count + "/" + Bag.Capacity, Bag.Visible);
-            if (Bag.Visible)
-            {
-                canvas.Card(Tray, 0x343340, 0x766154);
-                for (int k = 0; k < Bag.Capacity; k++)
-                {
-                    int x = BathGrid.TrayX(k);
-                    bool target = Held >= 0 && moved && pending.row == 0 && pending.x == k;
-                    canvas.Card(new Rect(x - 51, 597, 102, 111), 0x30474b, target ? Gold : 0x577273);
-                    canvas.Label(new Rect(x - 48, 600, 20, 20), (k + 1).ToString(), 11, 0x99c9bf);
-                }
-            }
+            BasketUI.DrawGatherButton(canvas, Bag, cursor);
         }
 
         private void DrawStoredItems()
@@ -71,18 +61,34 @@ namespace BeOCD.BathV3
                     continue;
                 if (Grid.Correct(i))
                     Sorted++;
-                if (row == 0 ? !Bag.Visible : (row + 1) / 2 != View)
+                if (row == 0 || (row + 1) / 2 != View)
                     continue;
                 if (Held == i && moved)
                     continue;
                 var s = close[i] ? close[i] : props[i];
-                int x = row == 0 ? BathGrid.TrayX(Bag.Find(ids[i])) : Grid.slot[i];
-                int y = row == 0 ? 652 - s.texture.height / 2 : BathGrid.Level(row) - s.texture.height + 2;
+                int x = Grid.slot[i];
+                int y = BathGrid.Level(row) - s.texture.height + 2;
                 var rect = new Rect(x - s.texture.width / 2, y, s.texture.width, s.texture.height);
                 if (Selected == i || (Checked && row > 0 && !Grid.Correct(i)))
                     canvas.Card(rect, 0x69483e, Selected == i ? Gold : Red);
-                canvas.Image(rect, s);
-                Register(i, row == 0 ? new Rect(x - 51, 597, 102, 111) : rect);
+                canvas.Image(rect, s, hover == i && Held < 0 ? ItemGuideUI.HoverTint : Color.white);
+                Register(i, rect);
+            }
+            if (Bag.Visible)
+            {
+                int targetSlot = Held >= 0 && moved && pending.row == 0 ? pending.x : -1;
+                BasketUI.DrawPanel(canvas, Bag, id =>
+                {
+                    int idx = Array.IndexOf(ids, id);
+                    if (idx < 0)
+                        return default;
+                    return new BasketUI.SlotView(close[idx] ? close[idx] : props[idx], null, Selected == idx, Held == idx && moved);
+                }, targetSlot, (k, r) =>
+                {
+                    int idx = Array.IndexOf(ids, Bag[k]);
+                    if (idx >= 0)
+                        Register(idx, r);
+                });
             }
             if (View != 0)
             {

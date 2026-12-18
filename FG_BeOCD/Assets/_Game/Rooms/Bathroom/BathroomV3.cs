@@ -31,8 +31,10 @@ namespace BeOCD.BathV3
         public bool Checked { get; private set; }
 
         public CarryBasket Bag { get; private set; }
+        public void SetBasket(CarryBasket shared) => Bag = shared ?? new CarryBasket();
         public bool IsPortable(int i) => !fixedItems.Contains(ids[i]);
         public int Selected { get; private set; } = -1;
+        public int Hovered => hover;
         public const int Shift = 38;
         const int N = BathGrid.Count, Room = BathGrid.InRoom, ToMirror = 5, ToVanity = 6;
         const int Gold = 0xffd394, Mint = 0x9be3c8, Red = 0xff9482;
@@ -65,14 +67,13 @@ namespace BeOCD.BathV3
         static P Pixel(Vector3 p) => new P(Mathf.RoundToInt(p.x * 128) + 640, 360 - Mathf.RoundToInt(p.y * 128));
         static Rect Nav(int i) => new Rect(424 + i * 148, 12, 136, 36);
         static readonly Rect ResetButton = new Rect(1139, 16, 112, 34),
-            GatherButton = new Rect(34, 612, 126, 44), BagButton = new Rect(168, 612, 122, 44),
-            CheckButton = new Rect(1004, 612, 238, 44), Tray = new Rect(302, 590, 676, 126),
+            CheckButton = new Rect(1004, 612, 238, 44),
             PaperDoor = new Rect(847, 182, 82, 92);
 
         void Initialize()
         {
             drag = new RoomDrag<int, Plan>(Pixel, Destination, Apply, TapItem, (i, plan) => Notify(plan.error), itemName: i => labels[i]);
-            Bag = new CarryBasket();
+            Bag ??= new CarryBasket();
             config = JObject.Parse(setup.text);
             // Keep V2's data unchanged. The contact patch is in room axes, not image pixels.
             var room = JObject.Parse(layout.text);
@@ -158,7 +159,7 @@ namespace BeOCD.BathV3
             }
             var kb = Keyboard.current;
             Key key = kb?.gKey.isPressed == true ? Key.G :
-                kb?.bKey.isPressed == true ? Key.B : kb?.mKey.isPressed == true ? Key.M : kb?.lKey.isPressed == true ? Key.L : Key.None;
+                kb?.mKey.isPressed == true ? Key.M : kb?.lKey.isPressed == true ? Key.L : Key.None;
             bool typed = key != lastKey;
             lastKey = key;
             if (drag.EscapePressed)
@@ -169,7 +170,9 @@ namespace BeOCD.BathV3
                     Switch(0);
                 else if (Bag.Visible)
                 {
-                    ToggleBag();
+                    Selected = hover = lit = -1;
+                    Message = null;
+                    Bag.SetVisible(false);
                     Draw();
                 }
                 return;
@@ -178,8 +181,6 @@ namespace BeOCD.BathV3
             {
                 if (key == Key.G)
                     ToggleCollect();
-                else if (key == Key.B)
-                    ToggleBag();
                 else
                 {
                     int next = key == Key.L ? 2 : 1;

@@ -95,6 +95,7 @@ namespace BeOCD.BathV3
         public const int Mat = 28, Stool = 27, Board = 1;
         public readonly Spot[] spots = new Spot[Count];
         public bool Allowed(int i, Zone zone) => (Model[i].mask & (1 << (int)zone)) != 0;
+        public Zone HomeZone(int i) => Model[i].start;
         public static int Parent(Zone zone) => zone == Zone.Tray ? Board : zone == Zone.Seat ? Stool : -1;
         public P Offset(int i, Zone zone) => zone == Zone.Floor && Hangs(Model[i].start)
             ? new P(0, Model[i].h - 3) : P.zero;

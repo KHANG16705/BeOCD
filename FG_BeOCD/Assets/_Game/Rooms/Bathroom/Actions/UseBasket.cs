@@ -28,14 +28,7 @@ namespace BeOCD.BathV3
                 Switch(0);
             Selected = hover = lit = -1;
             Message = null;
-            Bag.SetCollecting(!Bag.Collecting);
-        }
-
-        void ToggleBag()
-        {
-            Selected = hover = lit = -1;
-            Message = null;
-            Bag.SetVisible(!Bag.Visible);
+            Bag.ToggleGather();
         }
     }
 }
