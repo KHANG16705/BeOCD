@@ -1,4 +1,6 @@
-# Đọc code Nhà 01 theo hành động
+# 04 · Đọc code Nhà 01 theo hành động
+
+[Trang chủ](../README.md) · [Cách chơi](01_ThietKeVaCachChoiNha01.md) · [Chuẩn asset](02_QuyChuanAssetIsometric.md) · [Kéo thả](03_KeoThaVaCham.md)
 
 Mở Unity → **Tools → BeOCD → Open House 01** để chạy cả nhà. Nếu chỉ học kéo thả, mở **Open Bedroom Warm Oak** và thử kéo laptop lên bàn. Trong cửa sổ Project, mở `Assets/_Game/Demos` rồi chọn đúng thư mục phòng.
 
@@ -58,4 +60,16 @@ Cùng tên file có thể xuất hiện ở nhiều phòng. Hãy nhìn thư mụ
 - Nếu chỉ đổi cách vẽ, bắt đầu từ `View`. Nếu vật nhìn như còn chỗ nhưng bị từ chối, kiểm tra `Rules` và vị trí đặt thử trong `Actions`.
 - Mỗi phòng cung cấp cách chọn và đặt đồ riêng cho [RoomDrag](../FG_BeOCD/Assets/_Game/Shared/DragDrop/RoomDrag.cs). Chỉ sửa phần dùng chung khi muốn cả bốn phòng cùng đổi cách nhận thao tác.
 - Khi tách thêm một hành động, giữ đúng `namespace` và tên lớp của phòng. Ví dụ `BeOCD.KitchenV3` là tên nhóm mã của bếp. Đặt file mới cạnh các hành động cùng loại và gọi hàm mới từ luồng đang có.
-- Sau khi sửa, thử nhặt, thả hợp lệ, thả sai, hủy và trở lại phòng từ sảnh. Xem thêm [kéo thả dùng chung](04_KeoThaDungChung.md) và [luồng Nhà 01](05_LuongChoi_Nha01.md).
+- Sau khi sửa, thử nhặt, thả hợp lệ, thả sai, hủy và trở lại phòng từ sảnh.
+
+## 5. Tìm bài kiểm tra trong Unity
+
+Mỗi bộ có hàm `Run` trong thư mục `Editor`. Bấm vào tên để xem các tình huống được thử. Nếu sửa `RoomDrag`, kiểm tra cả bốn phòng và cả lượt chơi Nhà 01.
+
+| Bộ kiểm tra | Tình huống nên đọc trước |
+| --- | --- |
+| [HouseCheck](../FG_BeOCD/Assets/_Game/Demos/House01/Editor/HouseCheck.cs) | Di chuyển, cầu thang, chuyển phòng, bàn giao, chơi lại |
+| [WarmOakPlayCheck](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/Editor/WarmOakPlayCheck.cs) | Tủ áo, kệ bàn phím, ghế và va chạm |
+| [BathV3PlayCheck](../FG_BeOCD/Assets/_Game/Demos/BathroomV3/Editor/BathV3PlayCheck.cs) | Giỏ, kệ tủ, vùng ống nước |
+| [KitchenPlayCheck](../FG_BeOCD/Assets/_Game/Demos/KitchenV3/Editor/KitchenPlayCheck.cs) | Rãnh, ngăn kéo, xoay và xếp lồng |
+| [LivingCheck](../FG_BeOCD/Assets/_Game/Demos/LivingRoom55/Editor/LivingCheck.cs) | Sách, ngăn TV và thứ tự lớp che |

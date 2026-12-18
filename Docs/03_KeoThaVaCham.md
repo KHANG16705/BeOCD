@@ -1,0 +1,46 @@
+# 03 · Kéo thả và va chạm
+
+[Trang chủ](../README.md) · [Cách chơi](01_ThietKeVaCachChoiNha01.md) · [Đo đáy và pivot](02_QuyChuanAssetIsometric.md) · [Tìm file C#](04_DocCodeTheoHanhDong.md)
+
+Cả bốn phòng dùng [RoomDrag.cs](../FG_BeOCD/Assets/_Game/Shared/DragDrop/RoomDrag.cs) để theo dõi chuột. Mỗi phòng tự chọn món, tìm mặt đặt, vẽ thử và ghi kết quả. [CarryBasket.cs](../FG_BeOCD/Assets/_Game/Shared/Carry/CarryBasket.cs) quản lý giỏ sáu ô cho phòng tắm, bếp và khách. Mỗi phòng có giỏ riêng.
+
+## Một lần kéo diễn ra thế nào?
+
+| Bước | Hàm | Việc cần giữ |
+| --- | --- | --- |
+| Đọc | `Read(camera)` | Đọc một lần đầu khung hình. Bấm ngoài vùng chơi rồi rê vào khi vẫn giữ chuột sẽ không nhấc đồ. |
+| Nhặt | `Begin` hoặc `BeginWorld` | Ghi ID, tên món và độ lệch từ chuột tới điểm neo. `BeginWorld` tính độ lệch trước khi làm tròn tọa độ. |
+| Rê | `Step` | Tính lại khi chuột di chuyển, khi bề mặt đổi hoặc khi nhả. Dùng `geometryChanged: true` khi ngăn kéo vẫn trượt dù chuột đứng yên. |
+| Thử | `Resolve` hoặc `Destination` của phòng | Tính chỗ đặt thử. Giữ nguyên dữ liệu gốc, cả thứ tự sách, áo và ô giỏ, cho tới khi thả. |
+| Thả | `Finish` | Nếu `Accepted` đúng, gọi hàm ghi vị trí của phòng. Nếu sai, khôi phục hình và báo lý do theo cách của phòng. Bấm để đặt bằng `Place` cũng đi qua bước này. |
+| Hủy | `Cancel` | Xóa hình xem trước, khôi phục món khi bấm Esc, thả ngoài vùng chơi hoặc khi phòng hủy lượt kéo. |
+
+Đồ rời phòng ngủ nhấc ngay khi bấm. Áo treo và ba phòng kia dùng ngưỡng 3 px. Khi chưa vượt ngưỡng, thao tác có thể là chọn, gom hoặc xem tên. Truyền tên món qua `itemName`, gọi `Identify` khi gom trực tiếp và dùng `Caption` cho dòng dưới cùng. Tên còn hiện tối đa 2,1 giây sau khi nhả.
+
+## Phân biệt vật bị che với vật bị chắn
+
+- **Nhặt vật** dựa vào phần hình nhìn thấy và thứ tự vẽ. Phòng ngủ và tắm hỗ trợ Shift để chọn phía sau. Trong bếp có thể bấm lại chỗ có nhiều món. Ở phòng khách, [SortLayers](../FG_BeOCD/Assets/_Game/Demos/LivingRoom55/View/SortLayers.cs) và [PickUpItem](../FG_BeOCD/Assets/_Game/Demos/LivingRoom55/Actions/PickUpItem.cs) xử lý lớp che và điểm bấm.
+- **Đặt vật** dựa vào đáy, chiều cao và mặt đỡ. Toàn bộ đáy phải nằm trong mép sử dụng. Kiểm tra khoảng trống bên trên và giao nhau theo cả ba chiều. Hai hình có thể che nhau trên màn hình mà vẫn đứng cách nhau. Bóng, viền trong suốt và hiệu ứng kéo không chiếm ô.
+- **Di chuyển cả cụm** cần tính lại vật đi cùng. Xem [khay trà và giỏ ô](../FG_BeOCD/Assets/_Game/Demos/LivingRoom55/Rules/CheckPlacement.cs) hoặc [ghế và khay bồn tắm](../FG_BeOCD/Assets/_Game/Demos/BathroomV2/Rules/CheckPlacement.cs). Khi mở ngăn kéo, kiểm tra cả đường trượt.
+
+## Lưới từng phòng
+
+U và V là hai trục sàn. Z là độ cao. Bước 4 theo một trục sàn dịch hình 4 px ngang và 2 px dọc. Mỗi phòng có gốc riêng, vì thế hãy gọi hàm của phòng khi đổi tọa độ.
+
+| Phòng | Gốc và cách căn | Trường hợp riêng |
+| --- | --- | --- |
+| [Ngủ](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/WarmOakGrid.cs) | (640, 610), bước 4. Cộng `anchor`, căn lưới rồi trừ `anchor`. | [GuideWardrobe](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/Rules/SnapToSurface.cs) căn đồ gấp vào kệ. [WarmOakRail](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/WarmOakRail.cs) chèn áo theo vị trí móc khi cửa mở hết. |
+| [Tắm](../FG_BeOCD/Assets/_Game/Demos/BathroomV2/BathGrid.cs) | (672, 318), bước 4. [V3](../FG_BeOCD/Assets/_Game/Demos/BathroomV3/Actions/PlaceItem.cs) cộng lại độ dịch 38 px lúc đổi từ chuột sang lưới. | Hàng 0 là giỏ, hàng 1–2 thuộc tủ gương, 3–4 thuộc tủ lavabo. [ShelfError](../FG_BeOCD/Assets/_Game/Demos/BathroomV2/Rules/StoreInCabinet.cs) kiểm tra chiều cao, khoảng trống và ống nước. |
+| [Bếp](../FG_BeOCD/Assets/_Game/Demos/KitchenV3/KitchenGrid.cs) | (608, 302), bước 4. Các rãnh hẹp có thể chung điểm lưới, phân biệt bằng `slot`. | [FindStorageSlot](../FG_BeOCD/Assets/_Game/Demos/KitchenV3/Rules/FindStorageSlot.cs) tìm chỗ gần chuột. [KitchenStorage](../FG_BeOCD/Assets/_Game/Demos/KitchenV3/KitchenStorage.cs) xử lý đĩa nghiêng, cốc úp và xếp lồng. Mỗi cột thìa hoặc nĩa chứa tối đa hai chiếc cùng loại. |
+| [Khách](../FG_BeOCD/Assets/_Game/Demos/LivingRoom55/LivingLayout.cs) | (704, 268), hàm `Snap` mặc định bước 2. Hàng sách có bước riêng theo bề dày gáy. | [PlaceItem](../FG_BeOCD/Assets/_Game/Demos/LivingRoom55/Actions/PlaceItem.cs) chọn ngăn, tường, khay, giá, mặt bàn hoặc sàn theo điểm thả. |
+
+## Sách Bốn Mùa
+
+Trong [ArrangeBooks.cs](../FG_BeOCD/Assets/_Game/Demos/LivingRoom55/Actions/ArrangeBooks.cs), nhấc sách khỏi hàng cũ trên bản thử trước khi tính chỗ mới. Hai nửa gáy xác định bên chèn. Dịch các cuốn bên cạnh vừa đủ, giữ thứ tự và chặn nếu không còn bề rộng cho thêm một gáy. Rê vào chồng nằm để tự chọn tư thế nằm. Chuột phải khi kéo ưu tiên tư thế người chơi chọn. Rút cuốn giữa chồng thì hạ các cuốn phía trên. Esc khôi phục cả hàng.
+
+## Thử lại sau khi sửa
+
+1. Nhặt lệch tâm, kéo sát mép rồi nhả nhanh. Kiểm tra điểm cầm, kích thước, tên món và khả năng nhặt lại.
+2. Thả sai, bấm Esc, thả ngoài khung. Mỗi ID phải còn đúng một chỗ. Thử cả khi giỏ đầy hoặc ngăn đang trượt.
+3. Đổi phòng rồi quay lại. Tiến độ chỉ tính đồ đã đặt xong. Chạy lại [HouseCheck](../FG_BeOCD/Assets/_Game/Demos/House01/Editor/HouseCheck.cs) nếu sửa điều kiện hoàn thành.
+4. Khi thêm phòng, tham khảo [mẫu kết nối RoomDrag và kiểm thử](https://github.com/KHANG16705/BeOCD/blob/f911aa07b45bca07524742c9a293aba1aa0c802e/Docs/04_KeoThaDungChung.md). Giữ quy tắc từng phòng cạnh dữ liệu của phòng đó.
