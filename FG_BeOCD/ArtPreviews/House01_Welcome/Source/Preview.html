@@ -1,0 +1,318 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BeOCD • Đơn hàng bí mật</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#171620;color:#ffebc3;font-family:Tahoma,'Segoe UI',sans-serif;user-select:none}body{display:grid;place-items:center;overflow:hidden}
+#stage{width:1280px;height:720px;position:absolute;overflow:hidden;isolation:isolate;background-color:#292731}
+canvas,#ui{position:absolute;inset:0;image-rendering:pixelated}img{image-rendering:pixelated}
+#ui{pointer-events:none}button{pointer-events:auto;font:700 18px Tahoma;color:#fff1cf;border:2px solid #251c29;padding:12px 21px;background:#3d3640;box-shadow:inset 0 0 0 2px #645050,0 4px #1b1621;cursor:pointer;line-height:1.3}
+button:hover,button:focus-visible{filter:brightness(1.22);outline:2px solid #ffc970;outline-offset:3px}button:active{transform:translateY(3px)}
+.gold{color:#522c29;background:#ffc571;box-shadow:inset 0 0 0 2px #ffe49d,0 4px #a55334,0 6px #251c29}
+.mint{background:#80bca4;color:#243635;box-shadow:inset 0 0 0 2px #bbe0bd,0 4px #386164,0 6px #251c29}
+.eyebrow{letter-spacing:3px;font-weight:700;font-size:15px;color:#f4b968;text-transform:uppercase}
+.title{position:absolute;top:133px;left:38px;width:363px}
+.title img{display:block;width:358px;margin:10px -3px 12px}.title p{font-size:21px;margin:12px 0 46px;color:#f3d6ad}
+.title button{width:300px;margin:0 0 15px 0;font-size:21px;text-align:left}.title button span{float:right;color:#853d30}
+.footer{position:absolute;bottom:23px;left:38px;right:38px;display:flex;justify-content:space-between;font-size:15px;color:#bcaeaa}
+.panel{position:absolute;top:126px;left:255px;width:770px;padding:39px 44px;background:#ffebc8;border:4px solid #3d2025;color:#472733;box-shadow:inset 0 0 0 4px #b57047,inset 0 0 0 7px #ffcf88,0 9px #6a3631,0 15px #221823}
+.panel .eyebrow{color:#9b503e}.panel h1{margin:10px 0 6px;font-size:36px}.panel p{line-height:1.5;margin:5px 0 16px;font-size:19px}
+.choice{display:flex;align-items:center;text-align:left;gap:20px;background:#f8d4a0;color:#472733;padding:14px 16px;width:100%;margin:19px 0 30px;box-shadow:0 4px #c48a5f;border:2px solid #ac6948}
+.choice img{width:154px;background:#332d34}.choice b{font-size:24px}.choice small{font-weight:400;font-size:17px;display:block;margin-top:8px}
+.row{display:flex;align-items:center;gap:16px}.row button{flex:1}.worker{display:flex;gap:17px;align-items:center}.worker img{width:96px}.worker.mint:after{content:"✓";margin-left:auto}
+.bar{position:absolute;left:24px;top:24px}.bar.right{right:24px;left:auto;text-align:right}.bar h2{margin:6px 0 0;font-size:28px}
+.help{position:absolute;bottom:18px;text-align:center;left:15px;right:15px;color:#eee0c9;font-size:16px}
+.dlg{position:absolute;top:17px;left:150px;width:980px;height:133px;pointer-events:auto;cursor:pointer;display:flex;align-items:center;padding:12px 18px;background:#ffebc8;border:3px solid #38202a;box-shadow:inset 0 0 0 3px #be7951,inset 0 0 0 6px #ffcf85,0 5px #713c34,0 8px #291d26;gap:20px}
+.dlg img{width:102px;height:108px;background:#f7c378;border:3px solid #783628}.dlg article{flex:1;color:#44272a;font-size:20px;line-height:1.44}.dlg strong{display:inline-block;font-size:17px;padding:3px 13px;background:#33625b;color:#fff6ce;margin-bottom:5px}
+.dlg button{font-size:16px;min-width:112px;padding:11px}.action{position:absolute;bottom:30px;right:32px;text-align:right}
+.note{display:inline-block;padding:7px 12px;background:#211e2be8;color:#f4ddc2;font-size:15px}
+.door{font-size:15px;padding:6px 10px;position:absolute;white-space:nowrap;margin-left:-51px;min-width:102px}
+.done{text-align:center;position:absolute;inset:58px 0 auto}.done h1{font:bold 43px Tahoma;color:#ffd387;text-shadow:0 4px #9b4728;margin:20px 0 12px}.done img{width:288px;margin-top:35px;filter:drop-shadow(0 8px #1c1924)}.done p{font-size:22px;margin-top:12px;margin-bottom:34px}
+@keyframes reveal{from{transform:scale(.94)}to{transform:scale(1)}}.done img{animation:reveal .18s steps(3,end)}
+</style><main id="stage"><canvas width="1280" height="720"></canvas><div id="ui"></div></main>
+<script>
+const data=__DATA__,story=data.story,H=data.hall,rooms=story.rooms,art={}
+const nav=(__NAVIGATION__)(H,data.cast)
+const stage=document.querySelector('#stage'),ui=document.querySelector('#ui'),canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d')
+ctx.imageSmoothingEnabled=false
+function resize(){stage.style.transform='scale('+Math.min(innerWidth/1280,innerHeight/720)+')'}
+resize();onresize=resize
+let mode='menu',player='An',level=0,finished=new Set(),pos=[72,248],dir=0,openDoor='',route=[],queue=null,stairs=0,room='',textNo=0,running=false,timer=0,started=false,seen=new Set(),keys=new Set(),clock=0
+const P=([u,v],z=0)=>[544+u-v,259+(u+v)/2-z]
+const label=name=>name=='$'?player:name
+function img(key,x,y,w,h){let a=art[key];ctx.drawImage(a,Math.round(x),Math.round(y),w||a.width,h||a.height)}
+function set(n){mode=n;timer=0;keys.clear();ui.innerHTML=layout();stage.dataset.mode=n;stage.dataset.floor=level}
+function button(t,action,cls=''){return '<button class="'+cls+'" data-go="'+action+'">'+t+'</button>'}
+function pic(n){return '<img data-art="'+n+'" src="'+data.png[n]+'" alt="">'}
+function dialogue(){
+ let lines=mode=='intro'?story.opening:mode=='outro'?story.closing:rooms[room].lines.map(t=>['$','neutral',t])
+ let [id,mood,t]=lines[textNo]
+ // Only the results screen can call for a comic portrait.
+ if(id==='$'||!['neutral','warm','concern'].includes(mood))mood='neutral'
+ let tip=textNo<lines.length-1?'Tiếp ▸':mode=='intro'?'Vào nhà ▸':mode=='outro'?'Rời đi ▸':'Dọn thôi ▸'
+ return '<div class="dlg" data-go="next">'+pic(label(id)+'_'+mood)+'<article><strong>'+label(id)+(id=='$'?' · BeOCD':'')+'</strong><br>'+t+'</article>'+button(tip,'next','gold')+'</div>'
+}
+function layout(){
+ let play=button('Chơi <span>▶</span>','level','gold')
+ if(mode=='menu')return '<div class="title"><div class="eyebrow">Dịch vụ dọn nhà</div>'+pic('Wordmark')+'<p>Mọi thứ về đúng chỗ.</p>'+play+(started?button('Chơi tiếp · '+finished.size+'/4','continue','mint'):'')+button('Cách chơi','how')+'</div><div class="footer"><span>NHÀ 01 &nbsp; / &nbsp; MINH & LAN</span><span>Bản duyệt luồng chơi</span></div>'
+ if(mode=='how')return '<div class="panel"><div class="eyebrow">Sổ tay nhân viên</div><h1>Một nhà, bốn phòng</h1><p>Nhấn Tiếp hoặc Space để đọc thoại. Bấm vào cửa để tự đi tới, hoặc dùng W A S D và E. Bấm vào cầu thang để đổi tầng.</p><p>Khi hết thoại trong phòng, nhân viên sẽ ẩn đi. Trong game, hãy dùng chuột cất hết đồ rải rác. Xếp đúng bộ là tùy chọn.</p><p><b>Bản duyệt</b> dùng ảnh phòng. Nút “Mô phỏng dọn xong” thay cho phần kéo thả Unity.</p>'+button('Đã hiểu','menu','gold')+'</div>'
+ if(mode=='level')return '<div class="panel" style="top:173px"><div class="eyebrow">Bảng đơn hàng</div><h1>Chọn màn chơi</h1><button class="choice" data-go="pick">'+pic('Ground')+'<div><b>01 &nbsp; Đơn hàng bí mật</b><small>Nhà của Minh & Lan · 2 tầng · 4 phòng</small><small>Chồng sắp về, căn nhà vẫn còn ngổn ngang!</small></div><span style="margin-left:auto">▶</span></button>'+button('Quay lại','menu')+'</div>'
+ if(mode=='pick')return '<div class="panel"><div class="eyebrow">Đơn 01 &nbsp; / &nbsp; Đơn hàng bí mật</div><h1>Chọn nhân viên</h1><p>Dọn xong cả bốn phòng để bàn giao nhà. Bạn có thể vào phòng nào trước cũng được.</p><div class="row">'+story.characters.map(n=>button(pic(n+'_neutral')+n,'choose'+n,'worker '+(player==n?'mint':''))).join('')+'</div><p style="margin-top:25px;font-size:16px">'+(started?'Nhận lại đơn sẽ bắt đầu lượt mới.':'Chọn An hoặc Nhi theo ý thích.')+'</p><div class="row">'+button('Quay lại','level')+button('Nhận đơn','start','gold')+'</div></div>'
+ if(['intro','speech','outro'].includes(mode))return dialogue()
+ if(mode=='hall'){
+  let s='<div class="bar"><div class="eyebrow">Nhà 01</div><h2>'+(level?'Tầng trên':'Tầng trệt')+'</h2></div><div class="bar right"><div class="eyebrow">Đã dọn</div><h2>'+finished.size+' / 4 phòng</h2></div>'
+  for(let [id,[floor]] of Object.entries(H.doors))if(id!='Entry'&&level==floor){
+   let [x,y]=H.layers[id+'Closed']
+   s+='<button class="door '+(finished.has(id)?'mint':'')+'" style="left:'+(x+60)+'px;top:'+(y-30)+'px" data-go="'+id+'">'+(finished.has(id)?'✓ ':'')+rooms[id].label+'</button>'
+  }
+  return s+'<div style="position:absolute;bottom:25px;left:24px">'+button('☰  Menu','menu')+'</div><div class="action">'+button(level?'↙  Xuống trệt':'↗  Lên tầng','stairs','gold')+'</div><div class="help">Bấm cửa để đi tới  ·  WASD di chuyển  ·  E tương tác  ·  Chạm vào cầu thang để đổi tầng</div>'
+ }
+ if(mode=='clean')return '<div class="bar"><div class="eyebrow">Nhà 01</div><h2>'+rooms[room].label+'</h2></div><div class="action"><p class="note">Bản duyệt · Ảnh phòng tĩnh</p><br>'+button('Ra sảnh','back')+' '+button(finished.has(room)?'Đã dọn ✓':'Mô phỏng dọn xong','complete','gold')+'</div>'
+ if(mode=='tidy')return '<div class="action"><div class="note">✓ '+finished.size+' / 4 phòng</div> '+button(finished.size==4?'Bàn giao nhà':'Trở về sảnh','back','mint')+'</div>'
+ if(mode=='done')return '<div class="done"><div class="eyebrow">Đơn 01 &nbsp; · &nbsp; Đã bàn giao 4/4 phòng</div>'+pic(player+'_wink')+'<h1>'+story.final+'</h1><p>“Lần đầu đi dọn nhà mà kiêm luôn giao hàng…”</p>'+button('Chơi lại','pick','gold')+' &nbsp; '+button('Về menu','menu')+'</div>'
+ return ''
+}
+function action(id){
+ if(id=='start'){finished.clear();seen.clear();started=true;textNo=0;level=0;pos=[65,253];dir=0;set('intro');return}
+ if(id=='continue'){set('hall');return}
+ if(id=='next'){
+  if(!['intro','speech','outro'].includes(mode))return
+  let n=mode=='speech'?rooms[room].lines.length:mode=='intro'?story.opening.length:story.closing.length
+  if(++textNo<n){set(mode);return}
+  textNo=0
+  if(mode=='speech'){seen.add(room);set('clean')}else if(mode=='intro')set('hall')
+  else{started=false;set('exit')}
+  return
+ }
+ if(id=='complete'){finished.add(room);set('tidy');return}
+ if(id=='back'){
+  if(finished.size===4){level=0;pos=[105,222];textNo=0;set('outro')}
+  else{pos=rooms[room].spawn.slice();dir=rooms[room].spawn[0]==64?0:1;set('hall')}
+  return
+ }
+ if(id.startsWith('choose')){player=id.slice(6);set('pick');return}
+ if(id in rooms||id=='stairs'){if(mode=='hall')go(id);return}
+ route=[];queue=null;set(id)
+}
+ui.onclick=e=>{let b=e.target.closest('[data-go]');if(b)action(b.dataset.go)}
+function go(id,dest){
+ const wanted=dest||(id==='stairs'?nav.stairs[level]:rooms[id].spawn)
+ route=nav.path(level,pos,wanted,!!id)
+ queue=route.length?id:null
+ keys.clear()
+}
+const pixels=new Map()
+function artHit(name,x,y){
+ const [a,b,w,h]=H.layers[name],u=Math.floor(x-a),v=Math.floor(y-b)
+ if(u<0||u>=w||v<0||v>=h)return false
+ if(!pixels.has(name)){
+  const mask=document.createElement('canvas');mask.width=w;mask.height=h
+  const c=mask.getContext('2d');c.drawImage(art[name],0,0)
+  pixels.set(name,c.getImageData(0,0,w,h).data)
+ }
+ return pixels.get(name)[4*(v*w+u)+3]>127
+}
+function near(){
+ let best='stairs',dist=Math.hypot(pos[0]-nav.stairs[level][0],pos[1]-nav.stairs[level][1])
+ for(let [id,q] of Object.entries(rooms))if(H.doors[id][0]==level){
+  let d=Math.hypot(pos[0]-q.spawn[0],pos[1]-q.spawn[1]);if(d<dist){best=id;dist=d}
+ }
+ if(dist<95&&nav.free(level,pos,best==='stairs'?nav.stairs[level]:rooms[best].spawn))go(best)
+}
+const point=e=>{let b=canvas.getBoundingClientRect();return [(e.clientX-b.x)*1280/b.width,(e.clientY-b.y)*720/b.height]}
+canvas.onclick=e=>{
+ if(['intro','outro','speech'].includes(mode)){action('next');return}
+ if(mode!='hall')return
+ let [x,y]=point(e)
+ const u=y-H.origin[1]+(x-H.origin[0])/2,v=u-x+H.origin[0]
+ for(const k of Object.keys(rooms))if(level===H.doors[k][0]&&artHit(k+'Closed',x,y)){go(k);return}
+ const stairHit=level?(u>=214&&u<=438&&v>=7&&v<=134)||artHit('Balustrade',x,y)
+  :artHit('StairRail',x,y)||artHit('StairFlight',x,y)
+ if(stairHit){go('stairs');return}
+ if(u>=0&&v>=0&&u<=512&&v<=320)go(null,[u,v])
+}
+onkeydown=e=>{
+ if(e.repeat)return
+ let k=keyOf(e)
+ if(k==' '||k=='enter'){if(['intro','outro','speech'].includes(mode)){e.preventDefault();action('next')}return}
+ if(k=='escape'){if(mode=='hall')action('menu');else if(mode=='clean'||mode=='tidy')action('back');else if(['how','level','pick'].includes(mode))action('menu');return}
+ if(mode!='hall')return
+ if(k=='e')near()
+ if(['w','a','s','d'].includes(k)){route=[];queue=null;keys.add(k)}
+}
+function keyOf(e){return ({ArrowLeft:'a',ArrowRight:'d',ArrowUp:'w',ArrowDown:'s'})[e.key]||e.key.toLowerCase()}
+onkeyup=e=>keys.delete(keyOf(e))
+onblur=()=>keys.clear()
+
+function stamp(name,dy=0){let [x,y]=H.layers[name];img(name,x,y+dy)}
+const {frame:[fw,fh],feet:[fx,fy],columns,direction}=data.cast
+function footShadow(x,y,wide=false){
+ ctx.fillStyle='#40233051'
+ for(let i=-8;i<=8;i++){
+  const w=Math.round((wide?34:18)*Math.sqrt(1-i*i/81))
+  ctx.fillRect(Math.round(x)-w,Math.round(y)+i-2,w*2+1,1)
+ }
+}
+function playerAt(x,y,d=0,walk=false){
+ const blink=clock%3.8>3.68,idle=blink?3:Math.floor(clock*2)%3
+ const frame=walk?Math.floor(clock*10)%columns:idle
+ footShadow(x,y)
+ ctx.drawImage(art[player],frame*fw,((walk?direction.length:0)+d)*fh,fw,fh,Math.round(x)-fx,Math.round(y)-fy,fw,fh)
+}
+function actor(n,u,v){
+ let [x,y]=P([u,v]);footShadow(x,y,n==='Hug')
+ img(n,x-art[n].width/2,y-fy)
+}
+function walls(f,open,dy){
+ stamp(f?'Upper':'Ground',dy)
+ for(let [id,[k]] of Object.entries(H.doors))if(k===f)stamp(id+(open===id?'Open':'Closed'),dy)
+}
+function base(f,open='',dy=0){
+ walls(f,open,dy)
+ for(const [id] of H.navigation.obstacles[f])if(id!=='Balustrade')stamp(id,dy)
+}
+function drawHall(){
+ walls(level,openDoor,0)
+ const after=[]
+ for(const [id] of H.navigation.obstacles[level]){
+  const front=nav.inFront(level,pos,id)
+  const names=id==='StairFlight'?[id,'StairRail']:[id]
+  for(const name of names)if(front)after.push(name);else stamp(name)
+ }
+ playerAt(...P(pos),dir,running)
+ // If a foreground object covers the head, keep the silhouette visible.
+ // The collision footprint never changes when the art becomes translucent.
+ const [x,y]=P(pos),headY=y-data.cast.height+data.cast.headHeight/2
+ const obscures=name=>[headY,y-50].some(h=>[-9,0,9].some(dx=>artHit(name,x+dx,h)))
+ const hideStair=after.includes('StairFlight')&&obscures('StairFlight')
+ for(const name of after){
+  ctx.save()
+  if(obscures(name)||(hideStair&&name==='StairRail'))ctx.globalAlpha=.30
+  stamp(name);ctx.restore()
+ }
+}
+function bg(){
+ ctx.fillStyle='#292731';ctx.fillRect(0,0,1280,720);ctx.fillStyle='#312e39'
+ for(let i=0;i<34;i++)for(let j=0;j<17;j++){
+  let x=i*40+(j%2)*20,y=j*46
+  ctx.fillRect(x-2,y,5,1);ctx.fillRect(x,y-2,1,5)
+ }
+}
+function update(dt){
+ timer+=dt;clock+=dt;running=false
+ if(mode=='hall'){
+  if(keys.size){
+   const u=Number(keys.has('d'))-Number(keys.has('a')),v=Number(keys.has('s'))-Number(keys.has('w'))
+   const speed=150*dt/(Math.hypot(u,v)||1)
+   const n=nav.move(level,pos,[u*speed,v*speed])
+   const du=n[0]-pos[0],dv=n[1]-pos[1]
+   running=du!==0||dv!==0
+   if(running)dir=Math.abs(du)>Math.abs(dv)?du>0?0:3:dv>0?1:2
+   pos=n
+  }else if(route.length){
+   const target=route[0],u=target[0]-pos[0],v=target[1]-pos[1],dist=Math.hypot(u,v)
+   if(!nav.free(level,pos,target)){route=[];queue=null;return}
+   if(dist<=dt*150)pos=route.shift().slice()
+   else{dir=Math.abs(u)>Math.abs(v)?u>0?0:3:v>0?1:2;pos=[pos[0]+dt*150*u/dist,pos[1]+dt*150*v/dist]}
+   running=dist>0
+   if(!route.length&&queue){
+    const id=queue;queue=null
+    if(id==='stairs')set('stairs')
+    else{openDoor=room=id;dir=H.doors[id][1]===0?3:2;set('door')}
+   }
+  }
+ }else if(mode==='stairs'&&timer>1.85){level=1-level;pos=nav.stairs[level].slice();dir=level?3:0;set('hall')}
+ else if(mode=='door'&&timer>.46){openDoor='';textNo=0;set(seen.has(room)?'clean':'speech')}
+ else if(mode=='exit'&&timer>1.55)set('done')
+}
+function draw(){
+ bg()
+ if(['menu','level','pick','how'].includes(mode)){
+  ctx.save();ctx.translate(190,0);base(0);stamp('StairRail');playerAt(...P([114,220]),0);ctx.restore()
+  if(mode!='menu'){ctx.fillStyle='#191724b5';ctx.fillRect(0,0,1280,720)}
+  return
+ }
+ if(mode=='done'){
+  for(let j=0;j<40;j++){let a=j*2.4,x=640+Math.cos(a)*(226+(j%4)*36),y=311+Math.sin(a)*(174+(j%5)*15);ctx.fillStyle=['#ffcd77','#81c4af','#ef8a66'][j%3];ctx.fillRect(x-6,y,12,3);ctx.fillRect(x-2,y-4,4,11)}
+  return
+ }
+ if(['speech','clean','tidy'].includes(mode)){
+  let q=rooms[room],full=finished.has(room),photo=art[room+(full?'After':'Before')]
+  ctx.save()
+  // The worker and the room share one integer pixel grid during and after dialogue.
+  // Room studies already have old interface bars. Show only the room in the review.
+  ctx.fillStyle='#292731';ctx.fillRect(0,0,1280,720)
+  ctx.save()
+  if(room=='Kitchen'){ctx.beginPath();ctx.rect(262,56,735,615);ctx.clip()}
+  if(room=='Bath'){ctx.beginPath();ctx.rect(330,57,628,530);ctx.clip()}
+  ctx.drawImage(photo,0,0,1280,720)
+  // Reuse the unobstructed edge of the same floor under the old tray.
+  if(room=='Bath'&&full)ctx.drawImage(art.BathBefore,330,564,628,23,330,564,628,23)
+  ctx.restore()
+  const [x,y]=q.entry
+  if(room=='Bedroom')img('Threshold',x-70,y-38)
+  if(mode=='speech'){
+   // Existing room photos have a different camera scale from the hall.
+   // Keep the same foot origin and a single uniform scale for both axes.
+   ctx.save();ctx.translate(x,y);ctx.scale(q.entryScale,q.entryScale)
+   playerAt(0,0,room=='Living'?1:0)
+   ctx.restore()
+   // The tap and tub are closer to the camera than the bathroom threshold.
+   if(room=='Bath'){
+    ctx.save();ctx.beginPath();ctx.moveTo(449,355);ctx.lineTo(460,353);ctx.lineTo(484,364)
+    ctx.lineTo(487,377);ctx.lineTo(525,392);ctx.lineTo(525,423);ctx.lineTo(449,423)
+    ctx.closePath();ctx.clip();ctx.drawImage(photo,0,0,1280,720);ctx.restore()
+   }
+  }
+  ctx.restore();return
+ }
+ if(mode=='stairs'){
+  let t=Math.min(1,timer/1.85);if(level)t=1-t
+  let climb=Math.max(0,Math.min(1,(t-.08)/.82)),lead=Math.max(0,1-t/.08),end=Math.max(0,(t-.90)/.10)
+  const {treads,run,rise,foot}=H.stairs
+  const s=climb*treads,whole=Math.floor(s)
+  const z=rise*(whole+Math.max(0,(s-whole-.6)/.4))
+  const x=foot[0]-s*run+26*lead-38*end,y=foot[1]+20*lead+4*end
+  const dy=H.rise*Math.max(0,Math.min(1,(climb-.42)/.52))
+  let fade=Math.min(1,Math.max(0,(climb-.78)/.22))
+  let [X,Y]=P([x,y],z)
+  if(fade<1)base(0,'',dy)
+  if(fade>0){ctx.globalAlpha=fade;base(1,'',dy-224);ctx.globalAlpha=1}
+  playerAt(X,Y+dy,level?0:3,true)
+  if(fade<1){ctx.globalAlpha=1-fade;stamp('StairRail',dy)}
+  if(fade>0){ctx.globalAlpha=fade;stamp('Balustrade',dy-224)}
+  ctx.globalAlpha=1
+  return
+ }
+ if(mode=='intro'||mode=='outro'||mode=='exit'){
+  let ending=mode!='intro',hug=mode=='exit'||ending&&textNo>=3
+  ctx.save()
+  base(0,mode=='intro'||mode=='exit'||ending&&textNo==1?'Entry':'');stamp('StairRail')
+  if(!ending){
+   playerAt(...P([62,249]),0);actor('Lan',155,211)
+  }else{
+   if(!hug){
+    let arrive=textNo==0?Math.min(1,timer/.6):1
+    actor('Lan',135+31*arrive,112+91*arrive)
+    if(textNo>=1){
+     let enter=textNo==1?Math.min(1,timer/.58):1
+     ctx.globalAlpha=Math.min(1,enter*3);actor('Minh',15+72*enter,251);ctx.globalAlpha=1
+    }
+   }else{
+    actor('Hug',171,210)
+    let [x,y]=P([171,210]);img('Heart',x-13,y-136+Math.sin(clock*4)*3,28,26)
+   }
+   let t=mode=='exit'?Math.min(1,timer/.94):0
+   if(t<1)playerAt(...P([238-225*t,164+87*t+78*Math.sin(t*Math.PI)]),t>.27?3:1,!!t)
+  }
+  ctx.restore()
+  if(mode=='exit'&&timer>.87){
+   let e=Math.min(1,(timer-.87)/.60)
+   ctx.globalAlpha=e;ctx.fillStyle='#292731';ctx.fillRect(0,0,1280,720)
+   let s=48+240*e;img(player+'_neutral',300+340*e-s/2,373-64*e-s*.53,s,s*68/64);ctx.globalAlpha=1
+  }
+  return
+ }
+ drawHall()
+}
+let last=0
+function frame(ms){let dt=Math.min(.05,(ms-last)/1000);last=ms;update(dt);draw();requestAnimationFrame(frame)}
+Promise.all(Object.entries(data.png).map(([k,url])=>new Promise((ok,no)=>{let a=new Image();a.onload=ok;a.onerror=no;a.src=url;art[k]=a}))).then(()=>{set('menu');requestAnimationFrame(frame)})
+</script></html>

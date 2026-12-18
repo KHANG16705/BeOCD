@@ -1,5 +1,7 @@
 # BeOCD (v3.1 / Art v6 — Connected House Isometric & 3-Tier *Unpacking* OCD)
 
+**[Đọc code theo hành động](Docs/06_DocCodeTheoHanhDong.md)** · Tìm file theo phòng, theo dõi một lần kéo laptop và tra cứu cách mở tủ, xếp sách, đi lại trong [Nhà 01](Docs/05_LuongChoi_Nha01.md).
+
 **[Kéo thả dùng chung trong FG_BeOCD](Docs/04_KeoThaDungChung.md)** · Bedroom 36 Warm Oak, Bathroom V3, Kitchen V3 và Living Room 55 · [Kết quả Play Mode bốn phòng](FG_BeOCD/ArtPreviews/LivingRoom_DenimWalnut/06_Unity55/PlayMode.txt)
 
 **[Demo phòng khách 55 món](FG_BeOCD/ArtPreviews/LivingRoom_DenimWalnut/06_Unity55/README.md)** · Tools → BeOCD → Open Living Room 55 · [Asset, lưới và pivot](Docs/02_HuongDan_ThietKe_Asset_Isometric.md#phong-khach) · [Xếp sách Bốn Mùa](Docs/02_HuongDan_ThietKe_Asset_Isometric.md#sach-bon-mua) · [Che khuất](Docs/02_HuongDan_ThietKe_Asset_Isometric.md#khach-che-khuat)

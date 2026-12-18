@@ -2,7 +2,7 @@
 
 **Cập nhật 16/12/2026** · [Phòng khách 55 món](#phong-khach) · [Sách Bốn Mùa](#sach-bon-mua) · [Che khuất](#khach-che-khuat) · [Kéo thả bốn phòng](04_KeoThaDungChung.md)
 
-**Bản chốt ngày 14/12/2026** · [Scene phòng ngủ](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/Scenes/Bedroom_36_WarmOak_Demo.unity) · [Dữ liệu gốc](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/Layout.json) · [Ảnh và biên bản Play Mode](../FG_BeOCD/ArtPreviews/WarmOak36/VolumePlacement/PlayCheck.md)
+**Cập nhật ngày 18/12/2026** · [Scene phòng ngủ](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/Scenes/Bedroom_36_WarmOak_Demo.unity) · [Dữ liệu gốc](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/Layout.json) · [Ảnh và biên bản Play Mode](../FG_BeOCD/ArtPreviews/WarmOak36/VolumePlacement/PlayCheck.md)
 
 BeOCD dùng **pixel art 2D đổ bóng phẳng (flat-shaded), chiếu song song isometric 2:1**. Sprite giữ nguyên kích thước khi di chuyển. Lưới 128×64 px định tỷ lệ căn phòng, lưới 8×4 px căn đáy đồ. Khi hai món che nhau, xét phần không gian mỗi món chiếm. Bóng không chiếm chỗ.
 
@@ -13,15 +13,15 @@ BeOCD dùng **pixel art 2D đổ bóng phẳng (flat-shaded), chiếu song song 
 | Vẽ hoặc sửa đồ phòng tắm | [Bố cục và asset](#phong-tam) · [Lưới và mặt đặt](#tam-luoi) · [Logic kéo thả](#tam-keo) · [Tra đủ 65 món](#tam-danh-muc) · [Kiểm thử](#tam-test) |
 | Vẽ một món mới, chọn màu và chất liệu | [Mẫu tham khảo](#mau) · [Nét vẽ](#net) · [Bảng màu](#mau-sac) |
 | Dựng phòng khác cùng phong cách | [Bố cục cả nhà](#bo-cuc) · [Tỷ lệ và lưới](#luoi) · [Đóng gói](#dong-goi) |
-| Căn vật vào bàn, kệ, tủ | [Đo đáy và tính va chạm](#hinh-hoc) · [Bảng mặt đỡ](#mat-do) · [Tra 36 món và ghế](#danh-muc) |
+| Căn vật vào bàn, kệ, tủ | [Đo đáy và tính va chạm](#hinh-hoc) · [Bảng mặt đỡ](#mat-do) · [Tra 50 món, áo treo và ghế](#danh-muc) |
 | Sửa kéo thả, che khuất, cửa hoặc khay | [Thao tác và thứ tự vẽ](#tuong-tac) · [Cơ cấu chuyển động](#co-cau) |
 | Đưa thay đổi vào Unity | [Tệp cần sửa](#du-lieu) · [Nghiệm thu](#nghiem-thu) · [Chẩn đoán](#chan-doan) |
 
 Mục 1–7 dùng phòng ngủ Warm Oak làm mẫu. Mục 8–9 mô tả phòng tắm V2 và V3. Mục 10 ghi thông số phòng khách Denim & Walnut. Mỗi phòng dùng gốc tọa độ, bước căn đồ nhỏ và cách mở tủ riêng. Xem [cách tích hợp bếp V3 và các phòng khác](04_KeoThaDungChung.md).
 
-![Phòng ngủ mẫu trong Unity sau khi xếp 36 món, tủ mở](../FG_BeOCD/ArtPreviews/WarmOak36/VolumePlacement/02_Open.png)
+![Phòng ngủ mẫu trong Unity sau khi xếp 50 món và 8 áo treo, tủ mở](../FG_BeOCD/ArtPreviews/WarmOak36/VolumePlacement/02_Open.png)
 
-[Bản mỹ thuật gốc 1×](../FG_BeOCD/ArtPreviews/WarmOak36/Bedroom_Open_1x.png) · [Bản mỹ thuật gốc 1920×1080](../FG_BeOCD/ArtPreviews/WarmOak36/Bedroom_Open_1920x1080.png) · [36 món nhìn gần](../FG_BeOCD/ArtPreviews/WarmOak36/Inventory_36_Detail.png) · [Ba trạng thái cửa](../FG_BeOCD/ArtPreviews/WarmOak36/Wardrobe_Open_Half_Closed.png)
+[Bản mỹ thuật gốc 1×](../FG_BeOCD/ArtPreviews/WarmOak36/Bedroom_Open_1x.png) · [Bản mỹ thuật gốc 1920×1080](../FG_BeOCD/ArtPreviews/WarmOak36/Bedroom_Open_1920x1080.png) · [36 món ban đầu](../FG_BeOCD/ArtPreviews/WarmOak36/Inventory_36_Detail.png) · [Ba trạng thái cửa bản gốc](../FG_BeOCD/ArtPreviews/WarmOak36/Wardrobe_Open_Half_Closed.png)
 
 <a id="mau"></a>
 ## 1. Cách đọc mẫu và nguồn tham khảo
@@ -154,9 +154,9 @@ Các tọa độ dưới đây dùng để kiểm tra một bố cục đã xế
 | Món | PNG | Pivot dưới trái | Điểm xuất phát | Ví dụ đặt |
 |---|---:|---:|---:|---:|
 | Laptop `IT_02` | 88×74 | (44,6) | (455,593) | (571,215) trên bàn |
-| Áo xanh lam `IT_13_BLUE` | 46×36 | (22,6) | (368,553) | (440,301) sát phải ngăn trên |
-| Áo rêu `IT_13_SAGE` | 46×36 | (22,6) | (468,455) | (400,321) bên trái ngăn trên |
-| Quần jeans `IT_13_JEANS` | 46×36 | (22,6) | (492,530) | (440,336) bên phải ngăn dưới |
+| Áo xanh lam `IT_13_BLUE` | 46×36 | (22,6) | (368,553) | (444,299) sát phải ngăn trên |
+| Áo rêu `IT_13_SAGE` | 46×36 | (22,6) | (468,455) | (420,311) ở giữa ngăn trên |
+| Quần jeans `IT_13_JEANS` | 46×36 | (22,6) | (492,530) | (424,344) ở giữa ngăn dưới |
 | Chăn gấp `BR_01` | 92×46 | (46,6) | (529,622) | (709,388) ở chân giường |
 
 <a id="hinh-hoc"></a>
@@ -200,7 +200,7 @@ P_đặt = O + (U − V, (U + V)/2) − A
 
 Đáy nằm trong lòng bàn. Đỉnh khối cao 82 + 47 = 129. Nếu khối khác chỉ chạm một mặt thì có thể đặt. Nếu cả ba khoảng cùng giao nhau với độ dài dương thì từ chối. Lần thử thực tế còn xét phần bị che bởi vách cố định và các món đang có trong phòng.
 
-**Ví dụ hai áo trên một kệ.** Áo lam tại (440,301) và áo rêu tại (400,321) có cùng u = 521. Cả hai đáy cùng chiếm u từ 505 đến 523, đúng mép trước kệ trên. Khoảng v của hai áo lần lượt là 59 đến 82 và 99 đến 122. Chúng nằm trên cùng một hàng và còn khe giữa. Khi cần dịch sang bên, giữ u cố định và đi từng bước (±4,∓2). Tọa độ quần ở kệ dưới có thể lệch 1 px so với phép cộng đơn giản 36 px vì đáy và điểm bắt lưới của quần khác áo.
+**Ba áo trên một kệ.** Từ phải sang trái, pivot của áo lam, rêu và san hô lần lượt ở (444,299), (420,311), (396,323). Cả ba có u = 521 và đáy u từ 505 đến 523. Các khoảng v là [55,78], [79,102], [103,126]. Hai đáy kề nhau cách 1 px theo trục v. Ba quần jeans bên dưới dùng (448,332), (424,344), (400,356). Đo theo đáy riêng của từng mẫu khi đổi kệ.
 
 <a id="mat-do"></a>
 ### 5.2. Mặt đỡ và khối cản của phòng mẫu
@@ -214,14 +214,14 @@ Bảng dưới là số liệu riêng của phòng ngủ trong `surfaces`. Mỗi
 | Khay bàn phím | `Tray` | `[529, 578, -95, -29]` | 58 |
 | Móc tai nghe | `Hook` | `[545, 576, -136, -98]` | 44 |
 | Tủ đầu giường | `Nightstand` | `[613, 659, -151, -99]` | 67 |
-| Kệ tủ áo trên | `UpperShelf` | `[498, 523, 58, 146]` | 82 |
-| Kệ tủ áo dưới | `LowerShelf` | `[534, 559, 94, 182]` | 46 |
+| Kệ tủ áo trên | `UpperShelf` | `[498, 523, 50, 146]` | 82 |
+| Kệ tủ áo dưới | `LowerShelf` | `[534, 559, 86, 182]` | 46 |
 | Giường | `Bed` | `[689, 807, -77, 46]` | 50 |
 | Nóc kệ sách | `Hutch` | `[372, 394.5, -275, -94]` | 166 |
 | Nóc tủ áo | `WardrobeTopBoard` | `[347, 387, -56, 85]` | 220 |
 | Tường | `Wall` | `[600, 920, -288, -98]` | Theo vị trí treo |
-| Ngăn kéo tủ áo trên | `WardrobeTop` | `[566, 614, 98, 182]` | 42 |
-| Ngăn kéo tủ áo dưới | `WardrobeBottom` | `[584, 632, 116, 200]` | 24 |
+| Ngăn kéo tủ áo trên | `WardrobeTop` | `[574, 622, 106, 190]` | 34 |
+| Ngăn kéo tủ áo dưới | `WardrobeBottom` | `[592, 640, 124, 208]` | 16 |
 | Ngăn bàn 1 | `Desk1` | `[535, 573, -22.5, 10]` | 77 |
 | Ngăn bàn 2 | `Desk2` | `[553, 591, -4.5, 28]` | 59 |
 | Ngăn bàn 3 | `Desk3` | `[571, 609, 13.5, 46]` | 41 |
@@ -231,7 +231,7 @@ Bảng dưới là số liệu riêng của phòng ngủ trong `surfaces`. Mỗi
 
 - **Sàn.** Thảm chiếm u từ 546 đến 930, v từ −94 đến 290. Lối vào nối tiếp tới v = 418 trong dải u từ 674 đến 930. Vật bắc qua đường ghép được chấp nhận khi toàn bộ đáy còn trong sàn. Kiểm tra tiếp các khối cản cố định, vật rời và đường chạy đang sử dụng.
 - **Bàn và tủ nhỏ.** Phần đáy chiếu theo x chạy từ `uMin−vMax` đến `uMax−vMin`. Bàn cho phép từ 478 đến 706, mép hình trái từ 477. Tủ đầu giường cho phép đáy từ 711 đến 816. Các giới hạn bổ sung này chừa khoảng cho vách bên.
-- **Kệ áo.** Cửa phải mở hết. Ngoài đáy, kiểm tra từng pixel có hình nằm trong x từ 380 đến 467 và u từ `uMax−35` đến `uMax` của ngăn. Điều này giữ mép vải trong thành tủ và dưới ván phía trên. Cách xếp áo trên, quần dưới là bố cục mẫu. Người chơi vẫn có thể đổi ngăn.
+- **Kệ áo.** Cửa phải mở hết. Ngoài đáy, kiểm tra từng pixel có hình nằm trong x từ 380 đến 468 và u từ `uMax−35` đến `uMax` của ngăn. Điều này giữ mép vải trong thành tủ và dưới ván phía trên. Cách xếp áo trên, quần dưới là bố cục mẫu. Người chơi vẫn có thể đổi ngăn.
 - **Kệ bàn và móc.** `Hutch` chỉ phần nóc kệ sách. Sách, chậu cây và khung nhỏ ở hai tầng trong đã nằm trong sprite bàn. Mép hình trên của đồ trên nóc phải từ y = 31 trở xuống. Móc tai nghe cho pivot cách (669,236) tối đa 3 px trên mỗi trục.
 - **Tường.** Khung treo có bề rộng theo tường, độ dày 3 đơn vị và đáy cao `−94−vMax`. Giới hạn hình là x từ 790 đến 1020, v từ −285 đến −191 ở phía đầu giường và tới −100 nếu x từ 954 trở đi. Với pivot x từ 994 đến 1030, `GuidePicture` có thể căn sang cột hợp lệ gần nhất, tối đa 4 bước theo tường. Sau khi căn vẫn phải kiểm tra trùng tranh.
 - **Khay và ngăn.** Chỉ nhận đồ khi đã mở hết. `GuideTray` căn đáy vào các ô còn đủ bề rộng khi tâm đã vào vùng khay. Vật trong ngăn kéo còn phải lọt mép trước và cạnh gần. Vật cao quá khe khay được loại khỏi `allowed` khi thiết kế dữ liệu.
@@ -298,6 +298,27 @@ Với đồ rời thông thường, bóng dùng bản sao sprite lệch (+1,+2) 
 ### 5.4. Cửa, ngăn kéo, khay và ghế
 
 **Cửa trượt.** Tách ba lá 48×206 px có pivot (0,206). Gốc ray ở (331,233). Một bước `s` dịch (+2,−1) px trên ảnh. Lá sau giữ nguyên, lá giữa đi `max(0,s−23)` bước, lá trước đi `s` bước. Mở ở 0, nửa ở 23, kín ở 46. Kiểm tra khe ráp, tay nắm và miệng giỏ. Lớp áo dưới lá cửa và giỏ ở trước cửa. Chỉ cho lấy hoặc đặt áo vào ngăn khi cửa đã mở hết. [Tham khảo chuyển động ngăn tủ](https://img.itch.zone/aW1hZ2UvMTg0NDkxNC8yNDExOTY5MS5naWY=/original/50Npt8.gif).
+
+**Tủ áo tương tác**
+
+Mở hết cửa trượt. Giữ chuột trái trên một áo rồi rê đến móc muốn chen. Áo đang cầm nhô lên 5 px, các áo ở giữa dạt đúng một móc. Thả chuột để chốt. Nhấn Esc hoặc thả xa thanh để hoàn tác. Thứ tự màu do người chơi chọn. Cửa đóng hoặc mở dở sẽ chặn lấy áo.
+
+| Vị trí | Gợi ý xếp từ trái sang phải |
+|---|---|
+| Thanh treo | 8 áo từ đỏ gạch, san hô, cam, vàng mật đến xanh lá, xanh ngọc, xanh lam, chàm |
+| Kệ trên | Áo gấp san hô, rêu, xanh lam |
+| Kệ dưới | Jeans xanh đá, chàm, xanh nhạt |
+| Ngăn trên | Hàng sau 3 thắt lưng, hàng trước 3 đôi tất gấp |
+| Ngăn dưới | Hàng sau 3 quần lót, hàng trước 3 khăn gấp |
+
+Kéo từng món vào gần ô trống. Cả hai kệ đều nhận áo và jeans, hai ngăn đều nhận các phụ kiện nhỏ. Hàng và màu chỉ gợi ý bố cục. Đồ trên thanh đã ở trong tủ nên không tăng số món cần dọn trong Nhà 01.
+
+![Cùng tủ áo lúc mới mở, sau khi xếp và khi kéo từng ngăn](../FG_BeOCD/ArtPreviews/WarmOak36/VolumePlacement/Wardrobe_Compare.png)
+
+- [Nguồn pixel](../FG_BeOCD/ArtPreviews/WarmOak36/Source/Wardrobe.cjs) dựng 23 PNG bằng Node và pngjs. Tách vùng áo nghiêng từ FF_WARDROBE. Mỗi màu có một dải 288×68 px, gồm tám khung theo phần vải lộ ra tại từng móc và một khung nhấc áo. Mỗi khung 32×68 px dùng pivot (16,62). Móc đầu ở (390,235), bước (+10,−5). Lớp RailOak chỉ che phần cần thay trong chế độ chơi. Áo xếp theo thứ tự gốc phải khớp từng pixel với hình tủ ban đầu. Thứ tự hiển thị bằng 210 trừ số thứ tự móc, dưới ba lá cửa.
+- [WarmOakRail](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/WarmOakRail.cs) dùng RoomDrag. Thứ tự trộn ban đầu theo mã màu là 5, 1, 7, 3, 0, 6, 2, 4. Xem trước chỉ dịch hình. Chỉ ghi thứ tự sau khi thả hợp lệ.
+- GuideWardrobe trong [WarmOakGrid](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/WarmOakGrid.cs) căn điểm tiếp xúc vào cột cách 24 đơn vị v trên kệ, 28 trong ngăn. Hai hàng trong ngăn cách 24 đơn vị u. Tủ vẫn xét biên, pixel, thể tích và độ mở sau khi căn. Đồ trên sàn và các mặt khác dùng lưới tự do như trước.
+- Đáy ngăn nằm dưới miệng 8 px. Cạnh gỗ trước và hông che chân món đồ. Bóng tiếp xúc được tính từ pixel đặc thấp nhất của mỗi cột, di chuyển cùng đáy ngăn, biến mất khi nhấc đồ và không tham gia tính va chạm. Thân ngăn vẫn kiểm tra hành trình theo độ cao khung.
 
 **Ngăn kéo.** Chỉ một trong sáu ngăn mở tại mỗi thời điểm. Hai ngăn tủ áo cần cửa mở hết. Bấm mặt trước để đóng. Khi kéo một món vào vùng tay nắm của ngăn tương thích, giữ 0,28 giây để yêu cầu mở. Kiểm tra vật cản trước khi cho ngăn đi ra. Khi đóng cửa tủ áo, ngăn của tủ thu vào trước. Trạng thái đóng vẫn giữ món và tọa độ đã chọn.
 
@@ -373,7 +394,7 @@ Với đồ rời thông thường, bóng dùng bản sao sprite lệch (+1,+2) 
 
 **Thay món trong phòng hiện tại.** Giữ bản sao scene trước khi dựng lại. Nếu chỉ chỉnh nét, giữ khung và pivot cũ, rà lại `bounds`, chân đế và chiều cao. Nếu đổi kích thước có chủ đích, cập nhật cả dữ liệu tham chiếu và các ca kiểm tra liên quan. Nếu dời nội thất, sửa ảnh phòng, mặt đỡ, khối cản, đường chuyển động và các giới hạn riêng trong mã. Rà lại vị trí đầu và mẫu của tất cả món bị ảnh hưởng.
 
-**Tạo phòng mới.** Dùng thư mục riêng cho scene, bản vẽ và manifest. Có thể dùng chung quy tắc mỹ thuật và công thức chiếu. Trình dựng hiện kiểm tra đúng 36 món, 3 lá cửa, 6 ngăn kéo và kích thước canvas của phòng này. Một số tên như `Room/FF_BED`, `FF_CHAIR`, thứ tự lớp, biên sàn, vùng kệ, móc và đường ray còn nằm trong C#. Khi thay đổi số lượng hoặc cấu trúc phòng, cần cập nhật trình dựng và bộ kiểm tra, hoặc tách các giới hạn này thành dữ liệu từng phòng trước khi tái sử dụng.
+**Tạo phòng mới.** Dùng thư mục riêng cho scene, bản vẽ và manifest. Có thể dùng chung quy tắc mỹ thuật và công thức chiếu. Trình dựng hiện kiểm tra đúng 50 món rời, 8 áo treo, 3 lá cửa, 6 ngăn kéo và kích thước canvas của phòng này. Một số tên như `Room/FF_BED`, `FF_CHAIR`, thứ tự lớp, biên sàn, vùng kệ, móc và đường ray còn nằm trong C#. Khi thay đổi số lượng hoặc cấu trúc phòng, cần cập nhật trình dựng và bộ kiểm tra, hoặc tách các giới hạn này thành dữ liệu từng phòng trước khi tái sử dụng.
 
 <a id="danh-muc"></a>
 ### 6.2. Sổ vật dụng phòng ngủ
@@ -385,11 +406,12 @@ Với đồ rời thông thường, bóng dùng bản sao sprite lệch (+1,+2) 
 | Thùng 3 | 5 | Sổ kem, sổ nâu vàng, nhật ký, khung bằng, tranh lá |
 | Có sẵn | 11 | Màn hình CRT, đồng hồ, áo rêu, túi vải, bốt thứ nhất, giỏ mây, gối chàm thứ nhất, heo bông, sổ xanh, thảm yoga, hộp phụ kiện |
 | Chuyển về | 3 | Tai nghe, bốt thứ hai và gối chàm thứ hai |
+| Tủ áo mở rộng | 14 | 1 áo san hô, 2 jeans, 2 thắt lưng, 3 đôi tất, 3 quần lót và 3 khăn gấp |
 
-**36 instance dùng 34 PNG** vì hai chiếc bốt dùng chung hình, hai gối chàm cũng vậy. Cây máy tính dưới bàn thuộc lớp nội thất. Tên thùng mô tả nguồn vật dụng theo thiết kế. Cả 36 món đều kéo được. Bản demo hiện dùng [jeans chàm của dự án](../Assets/_Game/Sprites/Bedroom_HD/Closet_Folded_Socks_Shoes/CL_Pants_01_IndigoJeans.png) thay chồng áo đỏ đất. Hình jeans được đặt trong khung của `IT_13_RUST` bằng lề trong suốt. Mã này được giữ để so kích thước và pivot với catalog cũ. PNG áo cũ vẫn có trong thư mục để đối chiếu.
+**50 món rời dùng 48 PNG** vì hai chiếc bốt dùng chung hình, hai gối chàm cũng vậy. Tám áo treo và ghế xoay có cơ chế riêng. Bổ sung 14 món trên sàn so với bản 36 món. Giữ nguyên ảnh jeans chàm IT_13_JEANS và hai áo lam, rêu. Jeans xanh nhạt và xanh đá đổi màu vải từ jeans chàm. Áo san hô dùng mẫu áo lam. Ba biến thể giữ đường bao, nếp gấp, khung 46×36 và pivot (22,6) của mẫu gốc.
 
 <details>
-<summary>Tra kích thước, pivot, đáy va chạm và chiều cao của 36 món cùng ghế</summary>
+<summary>Tra kích thước, pivot, đáy va chạm và chiều cao của 50 món cùng ghế</summary>
 
 Bấm tên món để mở PNG gốc. Dòng ghế thuộc nhóm nội thất. Chiều cao là số dùng khi kiểm tra thể tích. Các kích thước tính bằng pixel tại 1×.
 
@@ -407,7 +429,7 @@ Bấm tên món để mở PNG gốc. Dòng ghế thuộc nhóm nội thất. Ch
 | [Sạc laptop](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/Sprites/Items/BR_05.png) | `BR_05` | 42×30 | (20,6) | (3,-8) | `[-15,6,-21,6]` | 10 |
 | [Đồng hồ báo thức](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/Sprites/Items/IT_07.png) | `IT_07` | 46×44 | (18,6) | (4,-10) | `[-18,2,-25,1]` | 23 |
 | [Áo gấp xanh lam](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/Sprites/Items/IT_13_BLUE.png) | `IT_13_BLUE` | 46×36 | (22,6) | (4,-9) | `[-16,2,-22,1]` | 17 |
-| [Quần jeans gấp](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/Sprites/Items/IT_13_JEANS.png) | `IT_13_JEANS` | 46×36 | (22,6) | (0,-10) | `[-20,-1,-22,2]` | 11 |
+| [Quần jeans chàm](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/Sprites/Items/IT_13_JEANS.png) | `IT_13_JEANS` | 46×36 | (22,6) | (0,-10) | `[-20,-1,-22,2]` | 11 |
 | [Áo gấp xanh rêu](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/Sprites/Items/IT_13_SAGE.png) | `IT_13_SAGE` | 46×36 | (22,6) | (4,-9) | `[-16,2,-22,1]` | 17 |
 | [Mũ và hộp](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/Sprites/Items/IT_17.png) | `IT_17` | 58×36 | (28,6) | (0,-6) | `[-20,7,-19,6]` | 16 |
 | [Túi vải](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/Sprites/Items/IT_11.png) | `IT_11` | 46×66 | (4,6) | (19,-13) | `[-9,2,-37,-8]` | 34 |
@@ -431,6 +453,20 @@ Bấm tên món để mở PNG gốc. Dòng ghế thuộc nhóm nội thất. Ch
 | [Tạ tay](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/Sprites/Items/IT_10.png) | `IT_10` | 52×38 | (26,6) | (-1,-9) | `[-23,3,-21,4]` | 14 |
 | [Dây kháng lực](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/Sprites/Items/BR_11.png) | `BR_11` | 44×28 | (22,6) | (-1,-3) | `[-12,5,-15,10]` | 9 |
 | [Gạch yoga](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/Sprites/Items/BR_10.png) | `BR_10` | 44×30 | (22,6) | (-1,-7) | `[-17,2,-17,5]` | 12 |
+| [Áo gấp san hô](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/Sprites/Wardrobe/FoldCoral.png) | `FoldCoral` | 46×36 | (22,6) | (4,-9) | `[-16,2,-22,1]` | 17 |
+| [Quần jeans xanh nhạt](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/Sprites/Wardrobe/DenimBlue.png) | `DenimBlue` | 46×36 | (22,6) | (0,-10) | `[-20,-1,-22,2]` | 11 |
+| [Quần jeans xanh đá](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/Sprites/Wardrobe/DenimSlate.png) | `DenimSlate` | 46×36 | (22,6) | (0,-10) | `[-20,-1,-22,2]` | 11 |
+| [Thắt lưng da nâu](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/Sprites/Wardrobe/BeltCocoa.png) | `BeltCocoa` | 36×28 | (18,6) | (0,-4) | `[-12,4,-12,4]` | 10 |
+| [Thắt lưng xanh đen](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/Sprites/Wardrobe/BeltNavy.png) | `BeltNavy` | 36×28 | (18,6) | (0,-4) | `[-12,4,-12,4]` | 10 |
+| [Tất gấp kem](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/Sprites/Wardrobe/Socks0.png) | `Socks0` | 36×28 | (18,6) | (0,-4) | `[-12,4,-12,4]` | 10 |
+| [Tất gấp xanh lam](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/Sprites/Wardrobe/Socks1.png) | `Socks1` | 36×28 | (18,6) | (0,-4) | `[-12,4,-12,4]` | 10 |
+| [Tất gấp san hô](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/Sprites/Wardrobe/Socks2.png) | `Socks2` | 36×28 | (18,6) | (0,-4) | `[-12,4,-12,4]` | 10 |
+| [Quần lót chàm](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/Sprites/Wardrobe/Briefs0.png) | `Briefs0` | 36×28 | (18,6) | (0,-4) | `[-12,4,-12,4]` | 10 |
+| [Quần lót xanh ngọc](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/Sprites/Wardrobe/Briefs1.png) | `Briefs1` | 36×28 | (18,6) | (0,-4) | `[-12,4,-12,4]` | 10 |
+| [Quần lót xanh lam](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/Sprites/Wardrobe/Briefs2.png) | `Briefs2` | 36×28 | (18,6) | (0,-4) | `[-12,4,-12,4]` | 10 |
+| [Khăn gấp hồng](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/Sprites/Wardrobe/Towel0.png) | `Towel0` | 36×28 | (18,6) | (0,-4) | `[-12,4,-12,4]` | 10 |
+| [Khăn gấp kem](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/Sprites/Wardrobe/Towel1.png) | `Towel1` | 36×28 | (18,6) | (0,-4) | `[-12,4,-12,4]` | 10 |
+| [Khăn gấp xanh ngọc](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/Sprites/Wardrobe/Towel2.png) | `Towel2` | 36×28 | (18,6) | (0,-4) | `[-12,4,-12,4]` | 10 |
 | [Ghế xoay](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/Sprites/Room/FF_CHAIR.png) | `FF_CHAIR` | 89×119 | (0,0) | (43,-27) | `[-26,15,-69,-28]` | 94 |
 
 </details>
@@ -451,11 +487,11 @@ Tất cả các dòng đều cho phép sàn. Cột bên phải liệt kê các m
 | Bảng vẽ điện tử | Giường, Mặt bàn, Tủ đầu giường |
 | Ổ SSD, Sạc laptop, Nhật ký | Giường, Mặt bàn, Ngăn bàn 1, Ngăn bàn 2, Ngăn bàn 3, Ngăn bàn 4, Nóc kệ sách, Kệ tủ áo dưới, Tủ đầu giường, Khay bàn phím, Kệ tủ áo trên, Nóc tủ áo |
 | Thẻ màu | Giường, Mặt bàn, Ngăn bàn 1, Ngăn bàn 2, Ngăn bàn 3, Ngăn bàn 4, Nóc kệ sách, Tủ đầu giường, Nóc tủ áo |
-| Áo gấp xanh lam, Quần jeans gấp, Áo gấp xanh rêu | Giường, Kệ tủ áo dưới, Kệ tủ áo trên, Nóc tủ áo |
+| 3 áo gấp, 3 quần jeans | Giường, Kệ tủ áo dưới, Kệ tủ áo trên, Nóc tủ áo |
+| 3 thắt lưng, 3 đôi tất, 3 quần lót, 3 khăn gấp | Kệ trên, kệ dưới, cả hai ngăn tủ áo, giường, nóc tủ áo |
 | Mũ và hộp, Khăn len | Giường, Ngăn kéo tủ áo dưới, Ngăn kéo tủ áo trên, Nóc tủ áo |
 | Túi vải | Giường, Nóc tủ áo |
 | Bốt 1, Bốt 2, Giỏ mây, Thảm yoga, Tạ tay, Gạch yoga, Ghế xoay | Chỉ dùng sàn |
-| Thắt lưng | Giường, Kệ tủ áo dưới, Kệ tủ áo trên, Ngăn kéo tủ áo dưới, Ngăn kéo tủ áo trên, Nóc tủ áo |
 | Chăn gấp, Gối chàm 1, Gối chàm 2 | Giường |
 | Heo bông, Hộp phụ kiện | Giường, Mặt bàn, Tủ đầu giường, Nóc tủ áo |
 | Sổ xanh, Sổ kem, Sổ nâu vàng | Giường, Mặt bàn, Nóc kệ sách, Kệ tủ áo dưới, Tủ đầu giường, Khay bàn phím, Kệ tủ áo trên, Nóc tủ áo |
@@ -469,16 +505,17 @@ Tất cả các dòng đều cho phép sàn. Cột bên phải liệt kê các m
 <a id="nghiem-thu"></a>
 ## 7. Mở scene và nghiệm thu
 
-Trong FG_BeOCD chọn **Tools → BeOCD → Open Bedroom 36 Warm Oak** hoặc mở [Bedroom_36_WarmOak_Demo.unity](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/Scenes/Bedroom_36_WarmOak_Demo.unity). Nhấn Play, bấm trong tab Game. Cả 36 món bắt đầu trên sàn. Khi nhấc, xem tên món và trạng thái ở cạnh dưới màn hình. Bắt chuột theo phần có hình với dung sai 2 px cho chi tiết mảnh. Có thể nhấc lại từng món, kể cả từng chiếc bốt hoặc gối. Kéo ghế bằng chuột trái. Khi hai món che nhau, giữ Shift lúc bấm để chọn món ở sau.
+Trong FG_BeOCD chọn **Tools → BeOCD → Open Bedroom Warm Oak** hoặc mở [Bedroom_36_WarmOak_Demo.unity](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/Scenes/Bedroom_36_WarmOak_Demo.unity). Nhấn Play, bấm trong tab Game. Có 50 món bắt đầu trên sàn và 8 áo treo lộn màu trong tủ. Khi nhấc, xem tên món và trạng thái ở cạnh dưới màn hình. Bắt chuột theo phần có hình với dung sai 2 px cho chi tiết mảnh. Có thể nhấc lại từng món, kể cả từng chiếc bốt hoặc gối. Kéo ghế bằng chuột trái. Khi hai món che nhau, giữ Shift lúc bấm để chọn món ở sau.
 
 [Trên sàn](../FG_BeOCD/ArtPreviews/WarmOak36/VolumePlacement/01_Floor.png) · [Đã đặt](../FG_BeOCD/ArtPreviews/WarmOak36/VolumePlacement/02_Open.png) · [Đổi cách xếp](../FG_BeOCD/ArtPreviews/WarmOak36/VolumePlacement/13_Rearranged.png) · [Trượt nửa chừng](../FG_BeOCD/ArtPreviews/WarmOak36/VolumePlacement/03_Half.png) · [Đóng kín](../FG_BeOCD/ArtPreviews/WarmOak36/VolumePlacement/04_Closed.png) · [Biên bản kiểm thử](../FG_BeOCD/ArtPreviews/WarmOak36/VolumePlacement/PlayCheck.md)
 
-- [ ] Chạy **Tools → BeOCD → Validate Bedroom 36 Warm Oak**. Đối chiếu số món, PPU, kích thước và pivot của từng PNG với [Layout.json](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/Layout.json) và catalog phòng cũ.
+- [ ] Chạy **Tools → BeOCD → Validate Bedroom Warm Oak**. Đối chiếu số món, PPU, kích thước và pivot của từng PNG với [Layout.json](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/Layout.json) và catalog phòng cũ.
 - [ ] Nhấc từng món. Điểm bấm không nhảy, hình không đổi kích thước, bóng không lưu lại ở đích cũ. Thả sai, bấm Esc và thử nhấc lại sau khi đặt.
 - [ ] Đặt laptop cạnh bảng vẽ, bàn phím trên khay, áo lam bên phải áo rêu, quần ở ngăn dưới và chăn ở chân giường. Quan sát chân laptop, mép áo, tua chăn và bóng ở 1×.
-- [ ] Kéo tay nắm theo ray, dừng giữa đường, đóng và mở hết. Bấm cánh hoặc phím T để tự trượt. Thử lấy và đặt áo xuyên cửa đóng. Mở lại và kiểm tra vị trí áo. Phím R trả 36 món và ghế về vị trí đầu, đóng ngăn, thu khay và mở cửa trượt.
+- [ ] Kéo tay nắm theo ray, dừng giữa đường, đóng và mở hết. Bấm cánh hoặc phím T để tự trượt. Thử lấy và đặt áo xuyên cửa đóng. Mở lại và kiểm tra vị trí áo. Phím R trả 50 món, 8 áo treo và ghế về vị trí đầu, đóng ngăn, thu khay và mở cửa trượt.
 - [ ] Bấm tay nắm để kéo ngăn ra, bấm mặt trước để đóng. Trong lúc kéo món phù hợp, giữ chuột trên tay nắm 0,28 giây để mở. Chờ khay ra hết rồi thả. Chỉ một ngăn được mở mỗi lần. Tủ áo phải mở hết cửa trượt. Khi đóng cửa, ngăn tủ áo phải thu vào trước.
-- [ ] Ví dụ xếp đồ trong [ngăn tủ áo trên](../FG_BeOCD/ArtPreviews/WarmOak36/VolumePlacement/05_WardrobeTop.png) gồm khăn và thắt lưng. [Ngăn dưới](../FG_BeOCD/ArtPreviews/WarmOak36/VolumePlacement/06_WardrobeBottom.png) đựng mũ và hộp. Bốn ngăn bàn từ trên xuống đựng SSD, sạc, thẻ màu và nhật ký. Kéo mép khay bàn phím chéo xuống phải hoặc nhấn K. Thả bàn phím khi khay mở hết, đẩy lên trái rồi kéo ra lại.
+- [ ] Xếp 3 thắt lưng và 3 đôi tất vào [ngăn tủ áo trên](../FG_BeOCD/ArtPreviews/WarmOak36/VolumePlacement/05_WardrobeTop.png), 3 quần lót và 3 khăn vào [ngăn dưới](../FG_BeOCD/ArtPreviews/WarmOak36/VolumePlacement/06_WardrobeBottom.png). Thử thả vào ô đã có đồ, lấy món hàng sau rồi đóng và mở lại. Thử chen áo từ đầu sang cuối thanh, đổi chiều và hủy bằng Esc.
+- [ ] Bốn ngăn bàn từ trên xuống đựng SSD, sạc, thẻ màu và nhật ký. Kéo mép khay bàn phím chéo xuống phải hoặc nhấn K. Thả bàn phím khi khay mở hết, đẩy lên trái rồi kéo ra lại.
 - [ ] Thử đặt laptop ở hai đầu bàn rồi chuyển lên giường. Thử thả bảng vẽ trùng laptop, đặt áo vượt thành tủ, kéo bốt lên bàn và đưa áo vào sau cửa đóng. Kiểm tra từng món trở về đúng vị trí trước lần kéo. Lặp lại sau khi đổi thứ tự xếp.
 - [ ] Thử gối chàm ở chân tủ, tranh lá trên phần tường trống bên phải, ghế trên sàn và hai món có hình chiếu che nhau. Xem [các ảnh kiểm tra](../FG_BeOCD/ArtPreviews/WarmOak36/VolumePlacement/PlayCheck.md).
 - [ ] Kiểm tra màu ảnh tại 1×, góc nhìn 16:9, vùng đen ngoài khung và độ rõ của vật nhỏ ở 1920×1080. Lưu ảnh đối chiếu cùng bộ tài liệu.
@@ -486,6 +523,8 @@ Trong FG_BeOCD chọn **Tools → BeOCD → Open Bedroom 36 Warm Oak** hoặc m�
 ### 7.1. Dựng lại và chạy kiểm tra sau khi sửa
 
 Mở scene đã lưu để chơi thử. Sau khi chỉnh JSON, cần chạy `WarmOakScene.Build` để ghi lại dữ liệu vào scene. Lệnh **Validate** chỉ kiểm tra dữ liệu và ảnh nhập. `Build` nhập lại texture, có thể sửa `.meta` và ghi đè scene cùng tên. Lưu các chỉnh sửa trong Editor trước và dùng bản sao dự án khi thử dựng lại.
+
+Để dựng cả phòng riêng và prefab Nhà 01 trong cùng lượt, chạy `BeOCD.House01.HouseCheck.BedroomBuild` trong Unity batch mode. Lệnh này gọi `WarmOakScene.Build` rồi `HouseScene.Build` để đồng bộ cả bốn prefab. Tên file scene vẫn giữ số 36 để các đường dẫn đã có tiếp tục hoạt động.
 
 Chạy từng khối PowerShell từ thư mục gốc của bản sao FG_BeOCD đã đóng Editor. Sửa đường dẫn Unity nếu máy khác. Lệnh đầu dành cho lúc cần dựng lại. Có thể chỉ chạy khối thứ hai để kiểm tra scene đã lưu, sau khi đặt biến `$unity` và `$project`. Bài kiểm tra dùng thiết bị đồ họa để chụp ảnh.
 
@@ -520,10 +559,10 @@ if ($check.ExitCode -ne 0 -or !(Select-String -LiteralPath "$project\WarmOakChec
 
 | Phép thử | Kết quả ở bản chốt |
 |---|---|
-| Hình học | 73 vị trí đầu và mẫu gồm 36 × 2 và ghế. Đã so 2.572 cặp vị trí. |
-| Mặt ngoài sàn | 137 cặp món và bề mặt có tổng 25.859 vị trí đạt kiểm tra hình học khi chưa đặt đồ rời khác. |
+| Hình học | 101 vị trí đầu và mẫu gồm 50 × 2 và ghế. Đã so 4.910 cặp vị trí. |
+| Mặt ngoài sàn | 215 cặp món và bề mặt có tổng 42.589 vị trí đạt kiểm tra hình học khi chưa đặt đồ rời khác. |
 | Thay thứ tự | [Xếp xuôi](../FG_BeOCD/ArtPreviews/WarmOak36/VolumePlacement/02_Open.png) và [xếp ngược](../FG_BeOCD/ArtPreviews/WarmOak36/VolumePlacement/11_Reverse.png) trùng SHA-256. |
-| Đặt lại sau nhiều lượt | [Bố cục thứ hai](../FG_BeOCD/ArtPreviews/WarmOak36/VolumePlacement/13_Rearranged.png) và [sau khi đưa cả 36 món xuống sàn rồi trả lại](../FG_BeOCD/ArtPreviews/WarmOak36/VolumePlacement/14_RoundTrip.png) trùng SHA-256. |
+| Đặt lại sau nhiều lượt | [Bố cục thứ hai](../FG_BeOCD/ArtPreviews/WarmOak36/VolumePlacement/13_Rearranged.png) và [sau khi đưa cả 50 món xuống sàn rồi trả lại](../FG_BeOCD/ArtPreviews/WarmOak36/VolumePlacement/14_RoundTrip.png) trùng SHA-256. |
 | Hai vị trí từng bị chặn | [Gối ở (488,393) và tranh lá ở (1014,318)](../FG_BeOCD/ArtPreviews/WarmOak36/VolumePlacement/17_ReportedSpots.png) đều đặt được. Ngăn dưới vẫn mở qua gối. |
 | Lớp che và va chạm | [Laptop che CRT](../FG_BeOCD/ArtPreviews/WarmOak36/VolumePlacement/18_Occlusion.png) vẫn đặt được và Shift lấy được CRT. Hai đáy lấn nhau hoặc hai tranh trùng vị trí đều bị chặn. |
 

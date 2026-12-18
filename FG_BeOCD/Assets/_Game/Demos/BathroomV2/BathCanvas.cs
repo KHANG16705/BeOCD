@@ -54,10 +54,13 @@ namespace BeOCD.BathV2
         static Color32 ColorOf(int rgb) => new Color32((byte)(rgb>>16),(byte)(rgb>>8),(byte)rgb,255);
 
         public void Image(Rect r,Sprite sprite,Color? color=null)
+            => Tile(r,sprite?sprite.texture:Texture2D.whiteTexture,new Rect(0,0,1,1),color??Color.white);
+        public void Tile(Rect r,Texture texture,Rect uv,Color tint)
         {
             var image=Take(images,imageCount++,r);
-            image.texture=sprite?sprite.texture:Texture2D.whiteTexture;
-            image.color=color??Color.white;
+            image.texture=texture;
+            image.uvRect=uv;
+            image.color=tint;
         }
         public void Fill(Rect r,int rgb)=>Image(r,null,ColorOf(rgb));
         public void Card(Rect r,int color,int border)
@@ -65,14 +68,14 @@ namespace BeOCD.BathV2
             Fill(r,border);
             Fill(new Rect(r.x+2,r.y+2,r.width-4,r.height-4),color);
         }
-        public void Label(Rect r,string value,int size=15,int color=0xfff1dd)
+        public void Label(Rect r,string value,int size=15,int color=0xfff1dd, bool paragraph=false)
         {
             var text=Take(texts,textCount++,r);
             text.font=font;
             text.fontSize=size;
-            text.alignment=TextAnchor.MiddleCenter;
+            text.alignment=paragraph?TextAnchor.MiddleLeft:TextAnchor.MiddleCenter;
             text.fontStyle=FontStyle.Bold;
-            text.horizontalOverflow=HorizontalWrapMode.Overflow;
+            text.horizontalOverflow=paragraph?HorizontalWrapMode.Wrap:HorizontalWrapMode.Overflow;
             text.verticalOverflow=VerticalWrapMode.Overflow;
             text.color=ColorOf(color);
             text.text=value;

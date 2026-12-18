@@ -1,0 +1,121 @@
+// Chọn món dưới chuột, nhận biết ngăn kéo và xoay sách khi kéo.
+using System;
+using UnityEngine;
+using P = UnityEngine.Vector2Int;
+using static BeOCD.LivingRoom.LivingLayout;
+
+namespace BeOCD.LivingRoom
+{
+    public sealed partial class LivingDemo
+    {
+        public RectInt Bounds(int i) => Bounds(props[i]);
+
+        static RectInt Bounds(SpriteRenderer r)
+        {
+            var s = r.sprite;
+            P p = Pixel(r.transform.position);
+            return new RectInt(p.x - Mathf.RoundToInt(r.flipX ? s.rect.width - s.pivot.x : s.pivot.x), p.y - Mathf.RoundToInt(s.rect.height - s.pivot.y),
+                (int)s.rect.width, (int)s.rect.height);
+        }
+
+        static bool Opaque(SpriteRenderer r, P p)
+        {
+            if (!r.enabled || !r.sprite)
+                return false;
+            var b = Bounds(r);
+            if (!b.Contains(p))
+                return false;
+            return r.sprite.texture.GetPixel(r.flipX ? b.xMax - 1 - p.x : p.x - b.x, b.yMax - 1 - p.y).a > .2f;
+        }
+
+        public int Pick(P p)
+        {
+            int slot = Slot(p);
+            if (Grid.Bag.Visible && slot >= 0)
+                return Grid.Index(Grid.Bag[slot]);
+            int best = -1, order = -1;
+            for (int i = 0; i < props.Length; i++)
+            {
+                var r = props[i];
+                if (!r.enabled || r.sortingOrder <= order)
+                    continue;
+                if (!Opaque(r, p))
+                    continue;
+                order = r.sortingOrder;
+                best = i;
+            }
+            if (best < 0)
+                return -1;
+            // Resolve the same occluders as the renderer. The basket rim itself selects the basket.
+            foreach (var layer in furniture)
+            {
+                if (layer.sortingOrder > order && Opaque(layer, p))
+                {
+                    if (layer == rim)
+                    {
+                        best = Grid.stand;
+                        order = layer.sortingOrder;
+                    }
+                    else
+                        return -1;
+                }
+            }
+            return best;
+        }
+
+        static bool Face(P p, int d, bool open)
+        {
+            P delta = p - Handle(d, open);
+            return Math.Abs(delta.x) <= 25 && Math.Abs(delta.y + delta.x * .5f) <= 9;
+        }
+
+        void Press(P p)
+        {
+            int i = Pick(p);
+            if (Grid.Open >= 0 && Face(p, Grid.Open, true) && (i < 0 || !Drawer(Grid.Items[i].surface) ||
+                (p - Handle(Grid.Open, true)).sqrMagnitude < 36))
+            {
+                Grid.Toggle(Grid.Open);
+                return;
+            }
+            if (i < 0)
+            {
+                for (int d = 0; d < 4; d++)
+                {
+                    if (Face(p, d, false))
+                    {
+                        Grid.Toggle(d);
+                        return;
+                    }
+                }
+                return;
+            }
+            Drag.Identify(i);
+            until = 0;
+            var q = Grid.Items[i];
+            if (Grid.Bag.Collecting && q.surface != Surface.Bag)
+            {
+                var plan = Grid.Store(i);
+                if (plan.Accepted)
+                    Commit(i, plan);
+                else
+                    Note("Giỏ đầy hoặc cần lấy đồ bên trong ra trước");
+                return;
+            }
+            manual = null;
+            Drag.Begin(i, q.surface == Surface.Bag ? p + new P(0, 6) : q.Pixel);
+        }
+
+        // Chuột phải đảo hướng so với tư thế đang xem trước.
+        private void DragItem(bool rotate)
+        {
+            int i = Drag.Item;
+            if (rotate && Grid.Book(i))
+            {
+                var predicted = Grid.Resolve(i, Drag.Point, Drag.Offset, manual);
+                manual = !(manual ?? ((predicted.next ?? Grid.Items)[i].pose == "flat"));
+            }
+            Drag.Step(rotate);
+        }
+    }
+}

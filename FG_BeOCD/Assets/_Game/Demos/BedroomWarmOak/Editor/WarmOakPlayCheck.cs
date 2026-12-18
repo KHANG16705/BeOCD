@@ -38,7 +38,7 @@ namespace BeOCD.WarmOak
         static void Register()
         {
             if (!Application.isBatchMode || !SessionState.GetBool(KeyName, false)) return;
-            timeout = EditorApplication.timeSinceStartup + 65;
+            timeout = EditorApplication.timeSinceStartup + 150;
             EditorApplication.update -= Tick;
             EditorApplication.update += Tick;
         }
@@ -49,7 +49,7 @@ namespace BeOCD.WarmOak
             {
                 if (EditorApplication.timeSinceStartup > timeout) throw new TimeoutException("Play mode check timed out.");
                 if (EditorApplication.isCompiling || EditorApplication.isUpdating ||
-                    EditorApplication.timeSinceStartup < timeout - 62) return;
+                    EditorApplication.timeSinceStartup < timeout - 147) return;
                 if (!EditorApplication.isPlayingOrWillChangePlaymode)
                 {
                     EditorApplication.EnterPlaymode();
@@ -231,6 +231,45 @@ namespace BeOCD.WarmOak
             Verify(open ? demo.TrayOpen : demo.TraySlide==32,"keyboard shelf "+(open?"extended":"retracted"));
         }
 
+        static IEnumerable Insert(int from,int to,bool escape=false)
+        {
+            var rack=demo.rack;
+            var ids=Enumerable.Range(0,8).Select(rack.ShirtAt).ToList();
+            var src=At(rack.Hook(from)+new Vector2Int(0,20));
+            var dst=to<0 ? Away : At(rack.Hook(to)+new Vector2Int(0,20));
+            int id=ids[from];
+            Pointer(src,true); yield return null;
+            Verify(rack.Active && demo.Interacting,"picked hanging shirt "+from);
+            Pointer(dst,true); yield return null;
+            Verify(ids.SequenceEqual(Enumerable.Range(0,8).Select(rack.ShirtAt)),"preview never commits");
+            if(from==0 && to==7 && !escape) Capture("20_Insertion");
+            if(to>=0)
+            {
+                Verify(WarmOakDemo.Pixel(rack.shirts[id].transform.position)==rack.Hook(to)+new Vector2Int(0,-5),
+                    "correct sleeve picked "+from+" to "+to);
+                if(!escape)
+                {
+                    ids.RemoveAt(from);
+                    ids.Insert(to,id);
+                }
+            }
+            if(escape) { Pointer(dst,true,escape:true); yield return null; }
+            Pointer(dst,false); yield return null;
+            Verify(!demo.Interacting && Enumerable.Range(0,8).All(i=>rack.ShirtAt(i)==ids[i] &&
+                WarmOakDemo.Pixel(rack.shirts[ids[i]].transform.position)==rack.Hook(i)),
+                $"rail insertion {from} to {to}, escape {escape}");
+        }
+
+        static IEnumerable SortShirts()
+        {
+            for(int i=0;i<8;i++)
+            {
+                int slot=Enumerable.Range(i,8-i).Single(k=>demo.rack.ShirtAt(k)==i);
+                if(slot!=i) foreach(var f in Insert(slot,i)) yield return f;
+            }
+            Verify(Enumerable.Range(0,8).All(i=>demo.rack.ShirtAt(i)==i),"full sorted rail");
+        }
+
         static IEnumerable Arrange(bool reverse)
         {
             foreach(var f in Slide(true,!reverse)) yield return f;
@@ -258,7 +297,7 @@ namespace BeOCD.WarmOak
         static IEnumerator Check()
         {
             yield return null;
-            Verify(demo && demo.drops.Length==36 && demo.drawers.Length==6,"scene bindings");
+            Verify(demo && demo.drops.Length==50 && demo.drawers.Length==6,"scene bindings");
             InputSystem.settings.editorInputBehaviorInPlayMode =
                 InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
             InputSystem.settings.updateMode=InputSettings.UpdateMode.ProcessEventsManually;
@@ -267,6 +306,16 @@ namespace BeOCD.WarmOak
             Pointer(Away,false); yield return null;
 
             Capture("01_Floor");
+            var rail=demo.rack;
+            Verify(!rail.initial.SequenceEqual(Enumerable.Range(0,8)),"mixed colours at start");
+            for(int slot=0;slot<8;slot++)
+                foreach(var f in Insert(slot,(slot+1)%8,true)) yield return f;
+            foreach(var f in Insert(0,7)) yield return f;
+            foreach(var f in Insert(7,3)) yield return f;
+            foreach(var f in Insert(2,6,true)) yield return f;
+            foreach(var f in Insert(5,-1)) yield return f;
+            foreach(var f in Reset()) yield return f;
+            Verify(rail.initial.SequenceEqual(Enumerable.Range(0,8).Select(rail.ShirtAt)),"reset shirts");
             var laptop=Item("IT_02");
             // Releasing outside the camera must discard a perfectly valid desk preview.
             var grab=Solid(laptop);
@@ -289,11 +338,11 @@ namespace BeOCD.WarmOak
             foreach(var f in Drag(laptop,532,231,"Desk")) yield return f;
             foreach(var f in Drag(Item("BR_02"),537,225,null,Status.Occupied)) yield return f;
             foreach(var f in Drag(Item("BOOT_LOCAL"),550,210,null,Status.WrongSurface)) yield return f;
-            foreach(var f in Drag(blue,400,321,"UpperShelf")) yield return f;
-            foreach(var f in Drag(blue,456,293,null,Status.Edge)) yield return f;
-            foreach(var f in Drag(blue,440,301,"UpperShelf")) yield return f;
+            foreach(var f in Drag(blue,400,321,"UpperShelf",guided:new Vector2Int(396,323))) yield return f;
+            foreach(var f in Drag(blue,460,291,null,Status.Edge)) yield return f;
+            foreach(var f in Drag(blue,444,299,"UpperShelf")) yield return f;
             foreach(var f in Drag(jeans,400,356,"LowerShelf")) yield return f;
-            foreach(var f in Drag(Item("IT_13_SAGE"),440,301,null,Status.Occupied)) yield return f;
+            foreach(var f in Drag(Item("IT_13_SAGE"),444,299,null,Status.Occupied)) yield return f;
             foreach(var f in Drag(Item("IT_07"),776,262,"Nightstand")) yield return f;
             foreach(var f in Drag(Item("IT_15"),745,260,"Nightstand")) yield return f;
             Capture("12_Choices");
@@ -320,8 +369,30 @@ namespace BeOCD.WarmOak
             foreach(var f in Drag(ssd,560,314,"Desk3")) yield return f;
             foreach(var f in Reset()) yield return f;
 
+            // A loose drop close to a cell must centre on it, including the back row.
+            // A second object at that cell must be rejected and stay on the floor.
+            foreach(var f in Drawer(0)) yield return f;
+            foreach(var f in Drag(Item("BeltNavy"),460,360,"WardrobeTop",guided:new Vector2Int(468,356))) yield return f;
+            foreach(var f in Drag(Item("Socks0"),468,356,null,Status.Occupied)) yield return f;
+            foreach(var f in Drag(Item("Socks0"),484,364,"WardrobeTop",guided:new Vector2Int(492,368))) yield return f;
+            foreach(var f in Drawer(0)) yield return f;
+            foreach(var f in Drawer(1)) yield return f;
+            foreach(var f in Drag(Item("Towel0"),488,390,"WardrobeBottom",guided:new Vector2Int(496,386))) yield return f;
+            foreach(var f in Drag(Item("Briefs0"),464,370,"WardrobeBottom",guided:new Vector2Int(472,374))) yield return f;
+            foreach(var f in Reset()) yield return f;
+
             foreach(var f in Arrange(false)) yield return f;
+            foreach(var f in SortShirts()) yield return f;
             Capture("02_Open");
+            // Compare the composited rack with the original artwork in the same
+            // camera. Only switch off the live layers, never redraw the reference.
+            rail.lining.enabled=false;
+            foreach(var r in rail.shirts) r.enabled=false;
+            Capture("19_OriginalRail");
+            rail.lining.enabled=true;
+            foreach(var r in rail.shirts) r.enabled=true;
+            Verify(File.ReadAllBytes(Folder+"02_Open.png").SequenceEqual(File.ReadAllBytes(Folder+"19_OriginalRail.png")),
+                "sorted shirts reproduce the entire original wardrobe rail pixel for pixel");
             for(int i=0;i<demo.drawers.Length;i++)
             {
                 foreach(var f in Drawer(i)) yield return f;
@@ -340,6 +411,12 @@ namespace BeOCD.WarmOak
             Pointer(handle+2*(half-handle),false); yield return null;
             Verify(demo.Step==46,"slide closed");
             Capture("04_Closed");
+            Pointer(At(rail.Hook(3)+new Vector2Int(0,20)),true); yield return null;
+            Verify(!rail.Active,"no hanger through closed panels");
+            Pointer(At(rail.Hook(3)+new Vector2Int(0,20)),false); yield return null;
+            wait=Time.realtimeSinceStartupAsDouble;
+            while(!demo.Open && !Expired(wait)) yield return null;
+            foreach(var f in Toggle()) yield return f;
             Pointer(At(blue.location)+Solid(blue),true); yield return null;
             Verify(!demo.IsHeld(blue),"no grabbing through the door");
             Pointer(At(blue.location)+Solid(blue),false); yield return null;
@@ -351,14 +428,15 @@ namespace BeOCD.WarmOak
             Verify(demo.ActiveDrawer<0 && demo.Step==46,"retract drawer before closing wardrobe");
             foreach(var f in Reset()) yield return f;
             foreach(var f in Arrange(true)) yield return f;
+            foreach(var f in SortShirts()) yield return f;
             Capture("11_Reverse");
             Verify(File.ReadAllBytes(Folder+"02_Open.png").SequenceEqual(File.ReadAllBytes(Folder+"11_Reverse.png")),
                 "identical final render in reverse order");
             // Make a second arrangement with the exact same items. Use the floor temporarily
             // whenever the new position is occupied, just as a player would.
-            foreach(var f in Drag(blue,400,357,"LowerShelf")) yield return f;
-            foreach(var f in Drag(Item("IT_13_SAGE"),440,301,"UpperShelf")) yield return f;
-            foreach(var f in Drag(blue,400,321,"UpperShelf")) yield return f;
+            foreach(var f in Drag(blue,368,553,"Floor")) yield return f;
+            foreach(var f in Drag(Item("IT_13_SAGE"),444,299,"UpperShelf")) yield return f;
+            foreach(var f in Drag(blue,420,311,"UpperShelf")) yield return f;
             foreach(var f in Drag(Item("IT_07"),456,594,"Floor")) yield return f;
             foreach(var f in Drag(Item("IT_06"),772,262,"Nightstand")) yield return f;
             foreach(var f in Drag(Item("IT_07"),676,184,"Desk")) yield return f;
@@ -371,7 +449,7 @@ namespace BeOCD.WarmOak
             foreach(var f in Drag(Item("IT_08"),733,349,"Bed")) yield return f;
             Capture("13_Rearranged");
 
-            // Prove all 36 items can move again after placement, without a preassigned target.
+            // Prove all 50 items can move again after placement, without a preassigned target.
             foreach(var d in demo.drops)
             {
                 int index=demo.grid.surfaces[d.zone].drawer;
@@ -397,7 +475,7 @@ namespace BeOCD.WarmOak
             }
             Capture("14_RoundTrip");
             Verify(File.ReadAllBytes(Folder+"13_Rearranged.png").SequenceEqual(File.ReadAllBytes(Folder+"14_RoundTrip.png")),
-                "all 36 moved to alternate floor positions and back without drift");
+                "all 50 moved to alternate floor positions and back without drift");
             var keyboardItem=Item("IT_04");
             var before=keyboardItem.location;
             foreach(var f in Slide(false,true)) yield return f;

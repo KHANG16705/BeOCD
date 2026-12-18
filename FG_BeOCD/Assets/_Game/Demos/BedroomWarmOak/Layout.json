@@ -113,6 +113,14 @@
       "pivotPx": [0, 0],
       "positionPx": [381, 335],
       "order": -1989
+    },
+    {
+      "id": "RailOak",
+      "file": "Sprites/Wardrobe/RailOak.png",
+      "sizePx": [94, 112],
+      "pivotPx": [0, 0],
+      "positionPx": [378, 301],
+      "order": 150
     }
   ],
   "doors": [
@@ -450,9 +458,10 @@
       ],
       "example": {
         "surface": "UpperShelf",
-        "pivotPx": [440, 301]
+        "pivotPx": [444, 299]
       },
-      "heightPx": 17
+      "heightPx": 17,
+      "pack": "Fold"
     },
     {
       "instanceId": "IT_13_JEANS",
@@ -460,11 +469,10 @@
       "source": "box-2",
       "sizePx": [46, 36],
       "pivotPx": [22, 6],
-      "label": "Quần jeans gấp",
+      "label": "Quần jeans chàm",
       "bounds": [2, 4, 41, 26],
       "file": "Sprites/Items/IT_13_JEANS.png",
       "startPx": [492, 530],
-      "variantOf": "IT_13_RUST",
       "support": [-20, -1, -22, 2],
       "anchorPx": [0, -10],
       "allowed": [
@@ -476,9 +484,10 @@
       ],
       "example": {
         "surface": "LowerShelf",
-        "pivotPx": [440, 336]
+        "pivotPx": [424, 344]
       },
-      "heightPx": 11
+      "heightPx": 11,
+      "pack": "Fold"
     },
     {
       "instanceId": "IT_13_SAGE",
@@ -501,9 +510,10 @@
       ],
       "example": {
         "surface": "UpperShelf",
-        "pivotPx": [400, 321]
+        "pivotPx": [420, 311]
       },
-      "heightPx": 17
+      "heightPx": 17,
+      "pack": "Fold"
     },
     {
       "instanceId": "IT_17",
@@ -525,8 +535,8 @@
         "Floor"
       ],
       "example": {
-        "surface": "WardrobeBottom",
-        "pivotPx": [448, 396]
+        "surface": "WardrobeTopBoard",
+        "pivotPx": [396, 174]
       },
       "heightPx": 16
     },
@@ -639,9 +649,10 @@
       ],
       "example": {
         "surface": "WardrobeTop",
-        "pivotPx": [464, 366]
+        "pivotPx": [412, 384]
       },
-      "heightPx": 10
+      "heightPx": 10,
+      "pack": "Small"
     },
     {
       "instanceId": "BR_01",
@@ -685,8 +696,8 @@
         "Floor"
       ],
       "example": {
-        "surface": "WardrobeTop",
-        "pivotPx": [427, 388]
+        "surface": "WardrobeTopBoard",
+        "pivotPx": [351, 194]
       },
       "heightPx": 15
     },
@@ -910,7 +921,7 @@
       "label": "Tranh lá",
       "bounds": [4, 4, 64, 72],
       "file": "Sprites/Items/BR_12.png",
-      "startPx": [666, 448],
+      "startPx": [670, 446],
       "support": [-56, 2, -5, 4],
       "anchorPx": [-26, -14],
       "allowed": [
@@ -1035,6 +1046,378 @@
         "pivotPx": [829, 463]
       },
       "heightPx": 12
+    },
+    {
+      "instanceId": "FoldCoral",
+      "source": "wardrobe",
+      "label": "Áo gấp san hô",
+      "file": "Sprites/Wardrobe/FoldCoral.png",
+      "pack": "Fold",
+      "sizePx": [46, 36],
+      "pivotPx": [22, 6],
+      "allowed": [
+        "UpperShelf",
+        "LowerShelf",
+        "Bed",
+        "WardrobeTopBoard",
+        "Floor"
+      ],
+      "support": [-16, 2, -22, 1],
+      "anchorPx": [4, -9],
+      "heightPx": 17,
+      "bounds": [8, 0, 37, 31],
+      "example": {
+        "surface": "UpperShelf",
+        "pivotPx": [396, 323]
+      },
+      "startPx": [544, 469]
+    },
+    {
+      "instanceId": "DenimBlue",
+      "source": "wardrobe",
+      "label": "Quần jeans xanh nhạt",
+      "file": "Sprites/Wardrobe/DenimBlue.png",
+      "pack": "Fold",
+      "sizePx": [46, 36],
+      "pivotPx": [22, 6],
+      "allowed": [
+        "UpperShelf",
+        "LowerShelf",
+        "Bed",
+        "WardrobeTopBoard",
+        "Floor"
+      ],
+      "support": [-20, -1, -22, 2],
+      "anchorPx": [0, -10],
+      "heightPx": 11,
+      "bounds": [2, 4, 41, 26],
+      "example": {
+        "surface": "LowerShelf",
+        "pivotPx": [448, 332]
+      },
+      "startPx": [588, 434]
+    },
+    {
+      "instanceId": "DenimSlate",
+      "source": "wardrobe",
+      "label": "Quần jeans xanh đá",
+      "file": "Sprites/Wardrobe/DenimSlate.png",
+      "pack": "Fold",
+      "sizePx": [46, 36],
+      "pivotPx": [22, 6],
+      "allowed": [
+        "UpperShelf",
+        "LowerShelf",
+        "Bed",
+        "WardrobeTopBoard",
+        "Floor"
+      ],
+      "support": [-20, -1, -22, 2],
+      "anchorPx": [0, -10],
+      "heightPx": 11,
+      "bounds": [2, 4, 41, 26],
+      "example": {
+        "surface": "LowerShelf",
+        "pivotPx": [400, 356]
+      },
+      "startPx": [436, 534]
+    },
+    {
+      "instanceId": "BeltCocoa",
+      "source": "wardrobe",
+      "label": "Thắt lưng da nâu",
+      "file": "Sprites/Wardrobe/BeltCocoa.png",
+      "pack": "Small",
+      "sizePx": [36, 28],
+      "pivotPx": [18, 6],
+      "support": [-12, 4, -12, 4],
+      "anchorPx": [0, -4],
+      "heightPx": 10,
+      "allowed": [
+        "UpperShelf",
+        "LowerShelf",
+        "Bed",
+        "WardrobeTopBoard",
+        "WardrobeTop",
+        "WardrobeBottom",
+        "Floor"
+      ],
+      "bounds": [7, 6, 30, 23],
+      "example": {
+        "surface": "WardrobeTop",
+        "pivotPx": [440, 370]
+      },
+      "startPx": [396, 540]
+    },
+    {
+      "instanceId": "BeltNavy",
+      "source": "wardrobe",
+      "label": "Thắt lưng xanh đen",
+      "file": "Sprites/Wardrobe/BeltNavy.png",
+      "pack": "Small",
+      "sizePx": [36, 28],
+      "pivotPx": [18, 6],
+      "support": [-12, 4, -12, 4],
+      "anchorPx": [0, -4],
+      "heightPx": 10,
+      "allowed": [
+        "UpperShelf",
+        "LowerShelf",
+        "Bed",
+        "WardrobeTopBoard",
+        "WardrobeTop",
+        "WardrobeBottom",
+        "Floor"
+      ],
+      "bounds": [7, 6, 30, 23],
+      "example": {
+        "surface": "WardrobeTop",
+        "pivotPx": [468, 356]
+      },
+      "startPx": [692, 580]
+    },
+    {
+      "instanceId": "Socks0",
+      "source": "wardrobe",
+      "label": "Tất gấp kem",
+      "file": "Sprites/Wardrobe/Socks0.png",
+      "pack": "Small",
+      "sizePx": [36, 28],
+      "pivotPx": [18, 6],
+      "support": [-12, 4, -12, 4],
+      "anchorPx": [0, -4],
+      "heightPx": 10,
+      "allowed": [
+        "UpperShelf",
+        "LowerShelf",
+        "Bed",
+        "WardrobeTopBoard",
+        "WardrobeTop",
+        "WardrobeBottom",
+        "Floor"
+      ],
+      "bounds": [8, 6, 29, 21],
+      "example": {
+        "surface": "WardrobeTop",
+        "pivotPx": [492, 368]
+      },
+      "startPx": [400, 438]
+    },
+    {
+      "instanceId": "Socks1",
+      "source": "wardrobe",
+      "label": "Tất gấp xanh lam",
+      "file": "Sprites/Wardrobe/Socks1.png",
+      "pack": "Small",
+      "sizePx": [36, 28],
+      "pivotPx": [18, 6],
+      "support": [-12, 4, -12, 4],
+      "anchorPx": [0, -4],
+      "heightPx": 10,
+      "allowed": [
+        "UpperShelf",
+        "LowerShelf",
+        "Bed",
+        "WardrobeTopBoard",
+        "WardrobeTop",
+        "WardrobeBottom",
+        "Floor"
+      ],
+      "bounds": [8, 6, 29, 21],
+      "example": {
+        "surface": "WardrobeTop",
+        "pivotPx": [464, 382]
+      },
+      "startPx": [636, 484]
+    },
+    {
+      "instanceId": "Socks2",
+      "source": "wardrobe",
+      "label": "Tất gấp san hô",
+      "file": "Sprites/Wardrobe/Socks2.png",
+      "pack": "Small",
+      "sizePx": [36, 28],
+      "pivotPx": [18, 6],
+      "support": [-12, 4, -12, 4],
+      "anchorPx": [0, -4],
+      "heightPx": 10,
+      "allowed": [
+        "UpperShelf",
+        "LowerShelf",
+        "Bed",
+        "WardrobeTopBoard",
+        "WardrobeTop",
+        "WardrobeBottom",
+        "Floor"
+      ],
+      "bounds": [8, 6, 29, 21],
+      "example": {
+        "surface": "WardrobeTop",
+        "pivotPx": [436, 396]
+      },
+      "startPx": [636, 464]
+    },
+    {
+      "instanceId": "Briefs0",
+      "source": "wardrobe",
+      "label": "Quần lót chàm",
+      "file": "Sprites/Wardrobe/Briefs0.png",
+      "pack": "Small",
+      "sizePx": [36, 28],
+      "pivotPx": [18, 6],
+      "support": [-12, 4, -12, 4],
+      "anchorPx": [0, -4],
+      "heightPx": 10,
+      "allowed": [
+        "UpperShelf",
+        "LowerShelf",
+        "Bed",
+        "WardrobeTopBoard",
+        "WardrobeTop",
+        "WardrobeBottom",
+        "Floor"
+      ],
+      "bounds": [5, 5, 30, 22],
+      "example": {
+        "surface": "WardrobeBottom",
+        "pivotPx": [472, 374]
+      },
+      "startPx": [376, 434]
+    },
+    {
+      "instanceId": "Briefs1",
+      "source": "wardrobe",
+      "label": "Quần lót xanh ngọc",
+      "file": "Sprites/Wardrobe/Briefs1.png",
+      "pack": "Small",
+      "sizePx": [36, 28],
+      "pivotPx": [18, 6],
+      "support": [-12, 4, -12, 4],
+      "anchorPx": [0, -4],
+      "heightPx": 10,
+      "allowed": [
+        "UpperShelf",
+        "LowerShelf",
+        "Bed",
+        "WardrobeTopBoard",
+        "WardrobeTop",
+        "WardrobeBottom",
+        "Floor"
+      ],
+      "bounds": [5, 5, 30, 22],
+      "example": {
+        "surface": "WardrobeBottom",
+        "pivotPx": [444, 388]
+      },
+      "startPx": [960, 446]
+    },
+    {
+      "instanceId": "Briefs2",
+      "source": "wardrobe",
+      "label": "Quần lót xanh lam",
+      "file": "Sprites/Wardrobe/Briefs2.png",
+      "pack": "Small",
+      "sizePx": [36, 28],
+      "pivotPx": [18, 6],
+      "support": [-12, 4, -12, 4],
+      "anchorPx": [0, -4],
+      "heightPx": 10,
+      "allowed": [
+        "UpperShelf",
+        "LowerShelf",
+        "Bed",
+        "WardrobeTopBoard",
+        "WardrobeTop",
+        "WardrobeBottom",
+        "Floor"
+      ],
+      "bounds": [5, 5, 30, 22],
+      "example": {
+        "surface": "WardrobeBottom",
+        "pivotPx": [416, 402]
+      },
+      "startPx": [348, 460]
+    },
+    {
+      "instanceId": "Towel0",
+      "source": "wardrobe",
+      "label": "Khăn gấp hồng",
+      "file": "Sprites/Wardrobe/Towel0.png",
+      "pack": "Small",
+      "sizePx": [36, 28],
+      "pivotPx": [18, 6],
+      "support": [-12, 4, -12, 4],
+      "anchorPx": [0, -4],
+      "heightPx": 10,
+      "allowed": [
+        "UpperShelf",
+        "LowerShelf",
+        "Bed",
+        "WardrobeTopBoard",
+        "WardrobeTop",
+        "WardrobeBottom",
+        "Floor"
+      ],
+      "bounds": [5, 5, 30, 22],
+      "example": {
+        "surface": "WardrobeBottom",
+        "pivotPx": [496, 386]
+      },
+      "startPx": [784, 478]
+    },
+    {
+      "instanceId": "Towel1",
+      "source": "wardrobe",
+      "label": "Khăn gấp kem",
+      "file": "Sprites/Wardrobe/Towel1.png",
+      "pack": "Small",
+      "sizePx": [36, 28],
+      "pivotPx": [18, 6],
+      "support": [-12, 4, -12, 4],
+      "anchorPx": [0, -4],
+      "heightPx": 10,
+      "allowed": [
+        "UpperShelf",
+        "LowerShelf",
+        "Bed",
+        "WardrobeTopBoard",
+        "WardrobeTop",
+        "WardrobeBottom",
+        "Floor"
+      ],
+      "bounds": [5, 5, 30, 22],
+      "example": {
+        "surface": "WardrobeBottom",
+        "pivotPx": [468, 400]
+      },
+      "startPx": [804, 524]
+    },
+    {
+      "instanceId": "Towel2",
+      "source": "wardrobe",
+      "label": "Khăn gấp xanh ngọc",
+      "file": "Sprites/Wardrobe/Towel2.png",
+      "pack": "Small",
+      "sizePx": [36, 28],
+      "pivotPx": [18, 6],
+      "support": [-12, 4, -12, 4],
+      "anchorPx": [0, -4],
+      "heightPx": 10,
+      "allowed": [
+        "UpperShelf",
+        "LowerShelf",
+        "Bed",
+        "WardrobeTopBoard",
+        "WardrobeTop",
+        "WardrobeBottom",
+        "Floor"
+      ],
+      "bounds": [5, 5, 30, 22],
+      "example": {
+        "surface": "WardrobeBottom",
+        "pivotPx": [440, 414]
+      },
+      "startPx": [908, 472]
     }
   ],
   "drawers": [
@@ -1114,12 +1497,12 @@
     },
     "UpperShelf": {
       "name": "Kệ tủ áo trên",
-      "limits": [498, 523, 58, 146],
+      "limits": [498, 523, 50, 146],
       "elevation": 82
     },
     "LowerShelf": {
       "name": "Kệ tủ áo dưới",
-      "limits": [534, 559, 94, 182],
+      "limits": [534, 559, 86, 182],
       "elevation": 46
     },
     "Bed": {
@@ -1144,15 +1527,15 @@
     },
     "WardrobeTop": {
       "name": "Ngăn kéo tủ áo trên",
-      "limits": [566, 614, 98, 182],
+      "limits": [574, 622, 106, 190],
       "drawer": 0,
-      "elevation": 42
+      "elevation": 34
     },
     "WardrobeBottom": {
       "name": "Ngăn kéo tủ áo dưới",
-      "limits": [584, 632, 116, 200],
+      "limits": [592, 640, 124, 208],
       "drawer": 1,
-      "elevation": 24
+      "elevation": 16
     },
     "Desk1": {
       "name": "Ngăn bàn 1",
@@ -1208,5 +1591,68 @@
       "id": "Nightstand",
       "box": [678, 732, -94, -35, 0, 67]
     }
-  ]
+  ],
+  "rail": {
+    "originPx": [390, 235],
+    "stepPx": [10, -5],
+    "initial": [5, 1, 7, 3, 0, 6, 2, 4],
+    "shirts": [
+      {
+        "id": "Hang0",
+        "label": "Áo treo đỏ gạch",
+        "file": "Sprites/Wardrobe/Hang0.png",
+        "sizePx": [288, 68],
+        "pivotPx": [16, 62]
+      },
+      {
+        "id": "Hang1",
+        "label": "Áo treo san hô",
+        "file": "Sprites/Wardrobe/Hang1.png",
+        "sizePx": [288, 68],
+        "pivotPx": [16, 62]
+      },
+      {
+        "id": "Hang2",
+        "label": "Áo treo cam",
+        "file": "Sprites/Wardrobe/Hang2.png",
+        "sizePx": [288, 68],
+        "pivotPx": [16, 62]
+      },
+      {
+        "id": "Hang3",
+        "label": "Áo treo vàng mật",
+        "file": "Sprites/Wardrobe/Hang3.png",
+        "sizePx": [288, 68],
+        "pivotPx": [16, 62]
+      },
+      {
+        "id": "Hang4",
+        "label": "Áo treo xanh lá",
+        "file": "Sprites/Wardrobe/Hang4.png",
+        "sizePx": [288, 68],
+        "pivotPx": [16, 62]
+      },
+      {
+        "id": "Hang5",
+        "label": "Áo treo xanh ngọc",
+        "file": "Sprites/Wardrobe/Hang5.png",
+        "sizePx": [288, 68],
+        "pivotPx": [16, 62]
+      },
+      {
+        "id": "Hang6",
+        "label": "Áo treo xanh lam",
+        "file": "Sprites/Wardrobe/Hang6.png",
+        "sizePx": [288, 68],
+        "pivotPx": [16, 62]
+      },
+      {
+        "id": "Hang7",
+        "label": "Áo treo chàm",
+        "file": "Sprites/Wardrobe/Hang7.png",
+        "sizePx": [288, 68],
+        "pivotPx": [16, 62]
+      }
+    ]
+  }
 }

@@ -19,7 +19,7 @@ namespace BeOCD.WarmOak
         private static Vector2Int Pair(JToken xy) => new Vector2Int((int)xy[0], (int)xy[1]);
         private static Vector3 At(JToken xy) => new Vector3((int)xy[0] - 640, 610 - (int)xy[1], 0) / PPU;
 
-        [MenuItem("Tools/BeOCD/Open Bedroom 36 Warm Oak")]
+        [MenuItem("Tools/BeOCD/Open Bedroom Warm Oak")]
         private static void Open()
         {
             if (EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
@@ -33,9 +33,15 @@ namespace BeOCD.WarmOak
             if ((int)g["pixelsPerUnit"] != PPU || Pair(l["canvas"]) != new Vector2Int(1280,720) ||
                 Pair(g["macroTilePx"]) != new Vector2Int(128,64) || Pair(g["subgridTilePx"]) != new Vector2Int(64,32) ||
                 Pair(g["originFromTopLeftPx"]) != new Vector2Int(640,610) || (int)g["heightStepPx"] != 16 ||
-                Pair(g["snapTilePx"])!=new Vector2Int(8,4) || l["items"].Count() != 36 || l["items"].Select(i => (string)i["instanceId"]).Distinct().Count() != 36 ||
-                l["doors"].Count() != 3 || l["items"].Count(i => i["startPx"] != null) != 36 || l["drawers"].Count()!=6)
+                Pair(g["snapTilePx"])!=new Vector2Int(8,4) || l["items"].Count() != 50 || l["items"].Select(i => (string)i["instanceId"]).Distinct().Count() != 50 ||
+                l["doors"].Count() != 3 || l["items"].Count(i => i["startPx"] != null) != 50 || l["drawers"].Count()!=6)
                 throw new InvalidDataException("Invalid bedroom grid, inventory or demo bindings.");
+            var rail=l["rail"];
+            var ids=rail["initial"].Values<int>().OrderBy(n=>n);
+            if(rail["shirts"].Count()!=8 || !ids.SequenceEqual(Enumerable.Range(0,8)) ||
+                rail["shirts"].Select(s=>(string)s["id"]).Distinct().Count()!=8 ||
+                Pair(rail["stepPx"])!=new Vector2Int(10,-5))
+                throw new InvalidDataException("Expected eight separate shirts and a complete rail permutation.");
             return l;
         }
 
@@ -64,7 +70,7 @@ namespace BeOCD.WarmOak
                 s.npotScale = TextureImporterNPOTScale.None;
                 s.alphaIsTransparency = true;
                 s.sRGBTexture = true;
-                s.readable = spec["instanceId"]!=null || (string)spec["id"]=="FF_CHAIR";
+                s.readable = spec["instanceId"]!=null || (string)spec["id"]=="FF_CHAIR" || spec.Parent==spec.Root["rail"]["shirts"];
                 importer.SetTextureSettings(s);
                 importer.textureCompression = TextureImporterCompression.Uncompressed;
                 importer.crunchedCompression = false;
@@ -80,13 +86,13 @@ namespace BeOCD.WarmOak
             return sprite;
         }
 
-        [MenuItem("Tools/BeOCD/Validate Bedroom 36 Warm Oak")]
+        [MenuItem("Tools/BeOCD/Validate Bedroom Warm Oak")]
         public static void Validate()
         {
             var l = Layout();
             var catalog = JObject.Parse(File.ReadAllText("Assets/_Game/Rooms/Bedroom128/Data/AssetCatalog.json"));
             var refById = catalog["sprites"].ToDictionary(s => (string)s["id"]);
-            foreach (var spec in l["room"].Concat(l["doors"]).Concat(l["items"]))
+            foreach (var spec in l["room"].Concat(l["doors"]).Concat(l["items"]).Concat(l["rail"]["shirts"]))
             {
                 Load(spec, false);
 
@@ -96,7 +102,7 @@ namespace BeOCD.WarmOak
                     throw new InvalidDataException("Mismatched item " + spec["instanceId"]);
             }
             ValidatePlacements(l);
-            Debug.Log("Warm Oak: validated 36 item sizes, pivots, grid, room layers and three tracks.");
+            Debug.Log("Warm Oak: validated 50 movable items and 8 hanging shirts, sizes, pivots, grid, room layers and three tracks.");
         }
 
         private static Rect Limits(JToken b) =>
@@ -139,6 +145,7 @@ namespace BeOCD.WarmOak
             new WarmOakDemo.Drop {
                 item=renderer, start=At(item["startPx"]??item["positionPx"]), height=(int)item["heightPx"],chair=(string)item["id"]=="FF_CHAIR", label=(string)item["label"],
                 support=Limits(item["support"]), anchor=Pair(item["anchorPx"]),
+                pack=item["pack"]==null ? WarmOakDemo.Pack.Free : (WarmOakDemo.Pack)Enum.Parse(typeof(WarmOakDemo.Pack),(string)item["pack"]),
                 allowed=item["allowed"].Select(id=>Index(grid,(string)id)).ToArray()
             };
 
@@ -219,7 +226,7 @@ namespace BeOCD.WarmOak
         {
             var l = Layout();
             var textures = new Dictionary<string, Sprite>();
-            foreach (var s in l["room"].Concat(l["doors"]).Concat(l["items"]))
+            foreach (var s in l["room"].Concat(l["doors"]).Concat(l["items"]).Concat(l["rail"]["shirts"]))
             {
                 string file = (string)s["file"];
                 if (!textures.ContainsKey(file)) textures[file] = Load(s, true);
@@ -242,7 +249,7 @@ namespace BeOCD.WarmOak
                 Transform Group(string name) => new GameObject(name).transform;
                 var fixedRoom = Group("Room");
                 var furniture = Group("Wardrobe tracks");
-                var items = Group("Items (36)");
+                var items = Group("Items (50)");
 
                 var camera = new GameObject("Main Camera").AddComponent<Camera>();
                 camera.tag = "MainCamera";
@@ -282,6 +289,25 @@ namespace BeOCD.WarmOak
                     if ((string)s["id"]=="FF_CHAIR") driver.chair=Bind(s,driver.grid,r);
                 }
                 driver.panels = l["doors"].Select(s => Make(s, furniture)).ToArray();
+                var rail=l["rail"];
+                var rack=driver.rack=new WarmOakRail {
+                    origin=Pair(rail["originPx"]), pitch=Pair(rail["stepPx"]),
+                    lining=fixedRoom.Find("RailOak").GetComponent<SpriteRenderer>(),
+                    initial=rail["initial"].Values<int>().ToArray(),
+                    labels=rail["shirts"].Select(t=>(string)t["label"]).ToArray()
+                };
+                // Leave the original, complete wardrobe visible in Edit Mode.
+                rack.lining.enabled=false;
+                rack.shirts=rail["shirts"].Select((t,id)=>{
+                    int slot=Array.IndexOf(rack.initial,id);
+                    var point=rack.Hook(slot);
+                    var spec=(JObject)t.DeepClone();
+                    spec["positionPx"]=new JArray(point.x,point.y);
+                    spec["order"]=WarmOakRail.Order(slot);
+                    var shirt=Make(spec,furniture);
+                    shirt.enabled=false;
+                    return shirt;
+                }).ToArray();
                 foreach (var s in l["items"])
                 {
                     var item = Make(s, items);

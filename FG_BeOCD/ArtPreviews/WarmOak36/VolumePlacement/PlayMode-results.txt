@@ -1,6 +1,60 @@
-WarmOak PASS 25859 usable anchors across 137 item/surface pairs above the floor
-WarmOak PASS 2572 mixed layout checks, 73 on-grid footprints
+WarmOak PASS 42589 usable anchors across 215 item/surface pairs above the floor
+WarmOak PASS 4910 mixed layout checks, 101 on-grid footprints
+WarmOak PASS 42589 usable anchors across 215 item/surface pairs above the floor
+WarmOak PASS 4910 mixed layout checks, 101 on-grid footprints
 WarmOak PASS scene bindings
+WarmOak PASS mixed colours at start
+WarmOak PASS picked hanging shirt 0
+WarmOak PASS preview never commits
+WarmOak PASS correct sleeve picked 0 to 1
+WarmOak PASS rail insertion 0 to 1, escape True
+WarmOak PASS picked hanging shirt 1
+WarmOak PASS preview never commits
+WarmOak PASS correct sleeve picked 1 to 2
+WarmOak PASS rail insertion 1 to 2, escape True
+WarmOak PASS picked hanging shirt 2
+WarmOak PASS preview never commits
+WarmOak PASS correct sleeve picked 2 to 3
+WarmOak PASS rail insertion 2 to 3, escape True
+WarmOak PASS picked hanging shirt 3
+WarmOak PASS preview never commits
+WarmOak PASS correct sleeve picked 3 to 4
+WarmOak PASS rail insertion 3 to 4, escape True
+WarmOak PASS picked hanging shirt 4
+WarmOak PASS preview never commits
+WarmOak PASS correct sleeve picked 4 to 5
+WarmOak PASS rail insertion 4 to 5, escape True
+WarmOak PASS picked hanging shirt 5
+WarmOak PASS preview never commits
+WarmOak PASS correct sleeve picked 5 to 6
+WarmOak PASS rail insertion 5 to 6, escape True
+WarmOak PASS picked hanging shirt 6
+WarmOak PASS preview never commits
+WarmOak PASS correct sleeve picked 6 to 7
+WarmOak PASS rail insertion 6 to 7, escape True
+WarmOak PASS picked hanging shirt 7
+WarmOak PASS preview never commits
+WarmOak PASS correct sleeve picked 7 to 0
+WarmOak PASS rail insertion 7 to 0, escape True
+WarmOak PASS picked hanging shirt 0
+WarmOak PASS preview never commits
+WarmOak PASS correct sleeve picked 0 to 7
+WarmOak PASS rail insertion 0 to 7, escape False
+WarmOak PASS picked hanging shirt 7
+WarmOak PASS preview never commits
+WarmOak PASS correct sleeve picked 7 to 3
+WarmOak PASS rail insertion 7 to 3, escape False
+WarmOak PASS picked hanging shirt 2
+WarmOak PASS preview never commits
+WarmOak PASS correct sleeve picked 2 to 6
+WarmOak PASS rail insertion 2 to 6, escape True
+WarmOak PASS picked hanging shirt 5
+WarmOak PASS preview never commits
+WarmOak PASS rail insertion 5 to -1, escape False
+WarmOak PASS reset
+WarmOak PASS reset shirts
+WarmOak PASS drag session has a valid desk preview
+WarmOak PASS outside release restores laptop and shadow
 WarmOak PASS IT_02 Desk (531, 231) Ready
 WarmOak PASS IT_02 Desk (627, 183) Ready
 WarmOak PASS IT_02 Desk (627, 183) Edge
@@ -9,9 +63,9 @@ WarmOak PASS IT_02 Bed (727, 369) Escape
 WarmOak PASS IT_02 Desk (531, 231) Ready
 WarmOak PASS BR_02 Floor (545, 521) Occupied
 WarmOak PASS BOOT_LOCAL Floor (463, 640) WrongSurface
-WarmOak PASS IT_13_BLUE UpperShelf (400, 321) Ready
-WarmOak PASS IT_13_BLUE UpperShelf (400, 321) Edge
-WarmOak PASS IT_13_BLUE UpperShelf (440, 301) Ready
+WarmOak PASS IT_13_BLUE UpperShelf (396, 323) Ready
+WarmOak PASS IT_13_BLUE UpperShelf (396, 323) Edge
+WarmOak PASS IT_13_BLUE UpperShelf (444, 299) Ready
 WarmOak PASS IT_13_JEANS LowerShelf (400, 356) Ready
 WarmOak PASS IT_13_SAGE Floor (468, 455) Occupied
 WarmOak PASS IT_07 Nightstand (776, 262) Ready
@@ -29,6 +83,15 @@ WarmOak PASS BR_03 Floor (628, 508) Ready
 WarmOak PASS Desk2 closed
 WarmOak PASS Desk3 opened
 WarmOak PASS BR_03 Desk3 (560, 314) Ready
+WarmOak PASS reset
+WarmOak PASS WardrobeTop opened
+WarmOak PASS BeltNavy WardrobeTop (468, 356) Ready
+WarmOak PASS Socks0 Floor (400, 438) Occupied
+WarmOak PASS Socks0 WardrobeTop (492, 368) Ready
+WarmOak PASS WardrobeTop closed
+WarmOak PASS WardrobeBottom opened
+WarmOak PASS Towel0 WardrobeBottom (496, 386) Ready
+WarmOak PASS Briefs0 WardrobeBottom (472, 374) Ready
 WarmOak PASS reset
 WarmOak PASS keyboard shelf extended
 WarmOak PASS IT_02 Floor (455, 593) Edge
@@ -94,26 +157,24 @@ WarmOak PASS IT_07 snaps from 1px away
 WarmOak PASS IT_07 Nightstand (760, 270) Edge
 WarmOak PASS IT_13_BLUE Floor (368, 553) Edge
 WarmOak PASS IT_13_BLUE Floor (368, 553) Escape
-WarmOak PASS IT_13_BLUE UpperShelf (440, 301) Ready
+WarmOak PASS IT_13_BLUE UpperShelf (444, 299) Ready
 WarmOak PASS IT_13_BLUE snaps from 1px away
-WarmOak PASS IT_13_BLUE UpperShelf (440, 301) Edge
+WarmOak PASS IT_13_BLUE UpperShelf (444, 299) Edge
 WarmOak PASS IT_13_JEANS Floor (492, 530) Edge
 WarmOak PASS IT_13_JEANS Floor (492, 530) Escape
-WarmOak PASS IT_13_JEANS LowerShelf (440, 336) Ready
+WarmOak PASS IT_13_JEANS LowerShelf (424, 344) Ready
 WarmOak PASS IT_13_JEANS snaps from 1px away
-WarmOak PASS IT_13_JEANS LowerShelf (440, 336) Edge
+WarmOak PASS IT_13_JEANS LowerShelf (424, 344) Edge
 WarmOak PASS IT_13_SAGE Floor (468, 455) Edge
 WarmOak PASS IT_13_SAGE Floor (468, 455) Escape
-WarmOak PASS IT_13_SAGE UpperShelf (400, 321) Ready
+WarmOak PASS IT_13_SAGE UpperShelf (420, 311) Ready
 WarmOak PASS IT_13_SAGE snaps from 1px away
-WarmOak PASS IT_13_SAGE UpperShelf (400, 321) Edge
-WarmOak PASS WardrobeBottom opened
+WarmOak PASS IT_13_SAGE UpperShelf (420, 311) Edge
 WarmOak PASS IT_17 Floor (504, 660) Edge
 WarmOak PASS IT_17 Floor (504, 660) Escape
-WarmOak PASS IT_17 WardrobeBottom (448, 396) Ready
+WarmOak PASS IT_17 WardrobeTopBoard (396, 174) Ready
 WarmOak PASS IT_17 snaps from 1px away
-WarmOak PASS IT_17 WardrobeBottom (448, 396) Edge
-WarmOak PASS WardrobeBottom closed
+WarmOak PASS IT_17 WardrobeTopBoard (396, 174) Edge
 WarmOak PASS IT_11 Floor (309, 563) Edge
 WarmOak PASS IT_11 Floor (309, 563) Escape
 WarmOak PASS IT_11 Floor (545, 453) Ready
@@ -137,22 +198,20 @@ WarmOak PASS IT_18 Floor (400, 524) Edge
 WarmOak PASS WardrobeTop opened
 WarmOak PASS BR_07 Floor (340, 576) Edge
 WarmOak PASS BR_07 Floor (340, 576) Escape
-WarmOak PASS BR_07 WardrobeTop (464, 366) Ready
+WarmOak PASS BR_07 WardrobeTop (412, 384) Ready
 WarmOak PASS BR_07 snaps from 1px away
-WarmOak PASS BR_07 WardrobeTop (464, 366) Edge
+WarmOak PASS BR_07 WardrobeTop (412, 384) Edge
 WarmOak PASS WardrobeTop closed
 WarmOak PASS BR_01 Floor (529, 622) Edge
 WarmOak PASS BR_01 Floor (529, 622) Escape
 WarmOak PASS BR_01 Bed (709, 388) Ready
 WarmOak PASS BR_01 snaps from 1px away
 WarmOak PASS BR_01 Bed (709, 388) Edge
-WarmOak PASS WardrobeTop opened
 WarmOak PASS BR_09 Floor (871, 442) Edge
 WarmOak PASS BR_09 Floor (871, 442) Escape
-WarmOak PASS BR_09 WardrobeTop (427, 388) Ready
+WarmOak PASS BR_09 WardrobeTopBoard (351, 194) Ready
 WarmOak PASS BR_09 snaps from 1px away
-WarmOak PASS BR_09 WardrobeTop (427, 388) Edge
-WarmOak PASS WardrobeTop closed
+WarmOak PASS BR_09 WardrobeTopBoard (351, 194) Edge
 WarmOak PASS PILLOW_LOCAL Floor (508, 439) Edge
 WarmOak PASS PILLOW_LOCAL Floor (508, 439) Escape
 WarmOak PASS PILLOW_LOCAL Bed (784, 365) Ready
@@ -195,8 +254,8 @@ WarmOak PASS IT_14 Floor (638, 570) Escape
 WarmOak PASS IT_14 Wall (994, 284) Ready
 WarmOak PASS IT_14 snaps from 1px away
 WarmOak PASS IT_14 Wall (994, 284) Edge
-WarmOak PASS BR_12 Floor (666, 448) Edge
-WarmOak PASS BR_12 Floor (666, 448) Escape
+WarmOak PASS BR_12 Floor (670, 446) Edge
+WarmOak PASS BR_12 Floor (670, 446) Escape
 WarmOak PASS BR_12 Wall (918, 246) Ready
 WarmOak PASS BR_12 snaps from 1px away
 WarmOak PASS BR_12 Wall (918, 246) Edge
@@ -225,6 +284,124 @@ WarmOak PASS BR_10 Floor (553, 645) Escape
 WarmOak PASS BR_10 Floor (829, 463) Ready
 WarmOak PASS BR_10 snaps from 1px away
 WarmOak PASS BR_10 Floor (829, 463) Edge
+WarmOak PASS FoldCoral Floor (544, 469) Edge
+WarmOak PASS FoldCoral Floor (544, 469) Escape
+WarmOak PASS FoldCoral UpperShelf (396, 323) Ready
+WarmOak PASS FoldCoral snaps from 1px away
+WarmOak PASS FoldCoral UpperShelf (396, 323) Edge
+WarmOak PASS DenimBlue Floor (588, 434) Edge
+WarmOak PASS DenimBlue Floor (588, 434) Escape
+WarmOak PASS DenimBlue LowerShelf (448, 332) Ready
+WarmOak PASS DenimBlue snaps from 1px away
+WarmOak PASS DenimBlue LowerShelf (448, 332) Edge
+WarmOak PASS DenimSlate Floor (436, 534) Edge
+WarmOak PASS DenimSlate Floor (436, 534) Escape
+WarmOak PASS DenimSlate LowerShelf (400, 356) Ready
+WarmOak PASS DenimSlate snaps from 1px away
+WarmOak PASS DenimSlate LowerShelf (400, 356) Edge
+WarmOak PASS WardrobeTop opened
+WarmOak PASS BeltCocoa Floor (396, 540) Edge
+WarmOak PASS BeltCocoa Floor (396, 540) Escape
+WarmOak PASS BeltCocoa WardrobeTop (440, 370) Ready
+WarmOak PASS BeltCocoa snaps from 1px away
+WarmOak PASS BeltCocoa WardrobeTop (440, 370) Edge
+WarmOak PASS WardrobeTop closed
+WarmOak PASS WardrobeTop opened
+WarmOak PASS BeltNavy Floor (692, 580) Edge
+WarmOak PASS BeltNavy Floor (692, 580) Escape
+WarmOak PASS BeltNavy WardrobeTop (468, 356) Ready
+WarmOak PASS BeltNavy snaps from 1px away
+WarmOak PASS BeltNavy WardrobeTop (468, 356) Edge
+WarmOak PASS WardrobeTop closed
+WarmOak PASS WardrobeTop opened
+WarmOak PASS Socks0 Floor (400, 438) Edge
+WarmOak PASS Socks0 Floor (400, 438) Escape
+WarmOak PASS Socks0 WardrobeTop (492, 368) Ready
+WarmOak PASS Socks0 snaps from 1px away
+WarmOak PASS Socks0 WardrobeTop (492, 368) Edge
+WarmOak PASS WardrobeTop closed
+WarmOak PASS WardrobeTop opened
+WarmOak PASS Socks1 Floor (636, 484) Edge
+WarmOak PASS Socks1 Floor (636, 484) Escape
+WarmOak PASS Socks1 WardrobeTop (464, 382) Ready
+WarmOak PASS Socks1 snaps from 1px away
+WarmOak PASS Socks1 WardrobeTop (464, 382) Edge
+WarmOak PASS WardrobeTop closed
+WarmOak PASS WardrobeTop opened
+WarmOak PASS Socks2 Floor (636, 464) Edge
+WarmOak PASS Socks2 Floor (636, 464) Escape
+WarmOak PASS Socks2 WardrobeTop (436, 396) Ready
+WarmOak PASS Socks2 snaps from 1px away
+WarmOak PASS Socks2 WardrobeTop (436, 396) Edge
+WarmOak PASS WardrobeTop closed
+WarmOak PASS WardrobeBottom opened
+WarmOak PASS Briefs0 Floor (376, 434) Edge
+WarmOak PASS Briefs0 Floor (376, 434) Escape
+WarmOak PASS Briefs0 WardrobeBottom (472, 374) Ready
+WarmOak PASS Briefs0 snaps from 1px away
+WarmOak PASS Briefs0 WardrobeBottom (472, 374) Edge
+WarmOak PASS WardrobeBottom closed
+WarmOak PASS WardrobeBottom opened
+WarmOak PASS Briefs1 Floor (960, 446) Edge
+WarmOak PASS Briefs1 Floor (960, 446) Escape
+WarmOak PASS Briefs1 WardrobeBottom (444, 388) Ready
+WarmOak PASS Briefs1 snaps from 1px away
+WarmOak PASS Briefs1 WardrobeBottom (444, 388) Edge
+WarmOak PASS WardrobeBottom closed
+WarmOak PASS WardrobeBottom opened
+WarmOak PASS Briefs2 Floor (348, 460) Edge
+WarmOak PASS Briefs2 Floor (348, 460) Escape
+WarmOak PASS Briefs2 WardrobeBottom (416, 402) Ready
+WarmOak PASS Briefs2 snaps from 1px away
+WarmOak PASS Briefs2 WardrobeBottom (416, 402) Edge
+WarmOak PASS WardrobeBottom closed
+WarmOak PASS WardrobeBottom opened
+WarmOak PASS Towel0 Floor (784, 478) Edge
+WarmOak PASS Towel0 Floor (784, 478) Escape
+WarmOak PASS Towel0 WardrobeBottom (496, 386) Ready
+WarmOak PASS Towel0 snaps from 1px away
+WarmOak PASS Towel0 WardrobeBottom (496, 386) Edge
+WarmOak PASS WardrobeBottom closed
+WarmOak PASS WardrobeBottom opened
+WarmOak PASS Towel1 Floor (804, 524) Edge
+WarmOak PASS Towel1 Floor (804, 524) Escape
+WarmOak PASS Towel1 WardrobeBottom (468, 400) Ready
+WarmOak PASS Towel1 snaps from 1px away
+WarmOak PASS Towel1 WardrobeBottom (468, 400) Edge
+WarmOak PASS WardrobeBottom closed
+WarmOak PASS WardrobeBottom opened
+WarmOak PASS Towel2 Floor (908, 472) Edge
+WarmOak PASS Towel2 Floor (908, 472) Escape
+WarmOak PASS Towel2 WardrobeBottom (440, 414) Ready
+WarmOak PASS Towel2 snaps from 1px away
+WarmOak PASS Towel2 WardrobeBottom (440, 414) Edge
+WarmOak PASS WardrobeBottom closed
+WarmOak PASS picked hanging shirt 4
+WarmOak PASS preview never commits
+WarmOak PASS correct sleeve picked 4 to 0
+WarmOak PASS rail insertion 4 to 0, escape False
+WarmOak PASS picked hanging shirt 2
+WarmOak PASS preview never commits
+WarmOak PASS correct sleeve picked 2 to 1
+WarmOak PASS rail insertion 2 to 1, escape False
+WarmOak PASS picked hanging shirt 6
+WarmOak PASS preview never commits
+WarmOak PASS correct sleeve picked 6 to 2
+WarmOak PASS rail insertion 6 to 2, escape False
+WarmOak PASS picked hanging shirt 5
+WarmOak PASS preview never commits
+WarmOak PASS correct sleeve picked 5 to 3
+WarmOak PASS rail insertion 5 to 3, escape False
+WarmOak PASS picked hanging shirt 7
+WarmOak PASS preview never commits
+WarmOak PASS correct sleeve picked 7 to 4
+WarmOak PASS rail insertion 7 to 4, escape False
+WarmOak PASS picked hanging shirt 7
+WarmOak PASS preview never commits
+WarmOak PASS correct sleeve picked 7 to 6
+WarmOak PASS rail insertion 7 to 6, escape False
+WarmOak PASS full sorted rail
+WarmOak PASS sorted shirts reproduce the entire original wardrobe rail pixel for pixel
 WarmOak PASS WardrobeTop opened
 WarmOak PASS WardrobeTop closed
 WarmOak PASS WardrobeBottom opened
@@ -239,6 +416,8 @@ WarmOak PASS Desk4 opened
 WarmOak PASS Desk4 closed
 WarmOak PASS slide halfway
 WarmOak PASS slide closed
+WarmOak PASS no hanger through closed panels
+WarmOak PASS door step 46
 WarmOak PASS no grabbing through the door
 WarmOak PASS tap to reopen
 WarmOak PASS WardrobeTop opened
@@ -246,6 +425,56 @@ WarmOak PASS door step 46
 WarmOak PASS retract drawer before closing wardrobe
 WarmOak PASS reset
 WarmOak PASS keyboard shelf extended
+WarmOak PASS WardrobeBottom opened
+WarmOak PASS Towel2 WardrobeBottom (440, 414) Ready
+WarmOak PASS Towel2 snaps from 1px away
+WarmOak PASS WardrobeBottom closed
+WarmOak PASS WardrobeBottom opened
+WarmOak PASS Towel1 WardrobeBottom (468, 400) Ready
+WarmOak PASS Towel1 snaps from 1px away
+WarmOak PASS WardrobeBottom closed
+WarmOak PASS WardrobeBottom opened
+WarmOak PASS Towel0 WardrobeBottom (496, 386) Ready
+WarmOak PASS Towel0 snaps from 1px away
+WarmOak PASS WardrobeBottom closed
+WarmOak PASS WardrobeBottom opened
+WarmOak PASS Briefs2 WardrobeBottom (416, 402) Ready
+WarmOak PASS Briefs2 snaps from 1px away
+WarmOak PASS WardrobeBottom closed
+WarmOak PASS WardrobeBottom opened
+WarmOak PASS Briefs1 WardrobeBottom (444, 388) Ready
+WarmOak PASS Briefs1 snaps from 1px away
+WarmOak PASS WardrobeBottom closed
+WarmOak PASS WardrobeBottom opened
+WarmOak PASS Briefs0 WardrobeBottom (472, 374) Ready
+WarmOak PASS Briefs0 snaps from 1px away
+WarmOak PASS WardrobeBottom closed
+WarmOak PASS WardrobeTop opened
+WarmOak PASS Socks2 WardrobeTop (436, 396) Ready
+WarmOak PASS Socks2 snaps from 1px away
+WarmOak PASS WardrobeTop closed
+WarmOak PASS WardrobeTop opened
+WarmOak PASS Socks1 WardrobeTop (464, 382) Ready
+WarmOak PASS Socks1 snaps from 1px away
+WarmOak PASS WardrobeTop closed
+WarmOak PASS WardrobeTop opened
+WarmOak PASS Socks0 WardrobeTop (492, 368) Ready
+WarmOak PASS Socks0 snaps from 1px away
+WarmOak PASS WardrobeTop closed
+WarmOak PASS WardrobeTop opened
+WarmOak PASS BeltNavy WardrobeTop (468, 356) Ready
+WarmOak PASS BeltNavy snaps from 1px away
+WarmOak PASS WardrobeTop closed
+WarmOak PASS WardrobeTop opened
+WarmOak PASS BeltCocoa WardrobeTop (440, 370) Ready
+WarmOak PASS BeltCocoa snaps from 1px away
+WarmOak PASS WardrobeTop closed
+WarmOak PASS DenimSlate LowerShelf (400, 356) Ready
+WarmOak PASS DenimSlate snaps from 1px away
+WarmOak PASS DenimBlue LowerShelf (448, 332) Ready
+WarmOak PASS DenimBlue snaps from 1px away
+WarmOak PASS FoldCoral UpperShelf (396, 323) Ready
+WarmOak PASS FoldCoral snaps from 1px away
 WarmOak PASS BR_10 Floor (829, 463) Ready
 WarmOak PASS BR_10 snaps from 1px away
 WarmOak PASS BR_11 Floor (949, 411) Ready
@@ -276,14 +505,12 @@ WarmOak PASS PILLOW_RETURN Bed (836, 391) Ready
 WarmOak PASS PILLOW_RETURN snaps from 1px away
 WarmOak PASS PILLOW_LOCAL Bed (784, 365) Ready
 WarmOak PASS PILLOW_LOCAL snaps from 1px away
-WarmOak PASS WardrobeTop opened
-WarmOak PASS BR_09 WardrobeTop (427, 388) Ready
+WarmOak PASS BR_09 WardrobeTopBoard (351, 194) Ready
 WarmOak PASS BR_09 snaps from 1px away
-WarmOak PASS WardrobeTop closed
 WarmOak PASS BR_01 Bed (709, 388) Ready
 WarmOak PASS BR_01 snaps from 1px away
 WarmOak PASS WardrobeTop opened
-WarmOak PASS BR_07 WardrobeTop (464, 366) Ready
+WarmOak PASS BR_07 WardrobeTop (412, 384) Ready
 WarmOak PASS BR_07 snaps from 1px away
 WarmOak PASS WardrobeTop closed
 WarmOak PASS IT_18 Floor (400, 524) Ready
@@ -294,15 +521,13 @@ WarmOak PASS BOOT_LOCAL Floor (467, 502) Ready
 WarmOak PASS BOOT_LOCAL snaps from 1px away
 WarmOak PASS IT_11 Floor (545, 453) Ready
 WarmOak PASS IT_11 snaps from 1px away
-WarmOak PASS WardrobeBottom opened
-WarmOak PASS IT_17 WardrobeBottom (448, 396) Ready
+WarmOak PASS IT_17 WardrobeTopBoard (396, 174) Ready
 WarmOak PASS IT_17 snaps from 1px away
-WarmOak PASS WardrobeBottom closed
-WarmOak PASS IT_13_SAGE UpperShelf (400, 321) Ready
+WarmOak PASS IT_13_SAGE UpperShelf (420, 311) Ready
 WarmOak PASS IT_13_SAGE snaps from 1px away
-WarmOak PASS IT_13_JEANS LowerShelf (440, 336) Ready
+WarmOak PASS IT_13_JEANS LowerShelf (424, 344) Ready
 WarmOak PASS IT_13_JEANS snaps from 1px away
-WarmOak PASS IT_13_BLUE UpperShelf (440, 301) Ready
+WarmOak PASS IT_13_BLUE UpperShelf (444, 299) Ready
 WarmOak PASS IT_13_BLUE snaps from 1px away
 WarmOak PASS IT_07 Nightstand (760, 270) Ready
 WarmOak PASS IT_07 snaps from 1px away
@@ -332,10 +557,35 @@ WarmOak PASS IT_03 Desk (508, 248) Ready
 WarmOak PASS IT_03 snaps from 1px away
 WarmOak PASS IT_02 Desk (571, 215) Ready
 WarmOak PASS IT_02 snaps from 1px away
+WarmOak PASS picked hanging shirt 4
+WarmOak PASS preview never commits
+WarmOak PASS correct sleeve picked 4 to 0
+WarmOak PASS rail insertion 4 to 0, escape False
+WarmOak PASS picked hanging shirt 2
+WarmOak PASS preview never commits
+WarmOak PASS correct sleeve picked 2 to 1
+WarmOak PASS rail insertion 2 to 1, escape False
+WarmOak PASS picked hanging shirt 6
+WarmOak PASS preview never commits
+WarmOak PASS correct sleeve picked 6 to 2
+WarmOak PASS rail insertion 6 to 2, escape False
+WarmOak PASS picked hanging shirt 5
+WarmOak PASS preview never commits
+WarmOak PASS correct sleeve picked 5 to 3
+WarmOak PASS rail insertion 5 to 3, escape False
+WarmOak PASS picked hanging shirt 7
+WarmOak PASS preview never commits
+WarmOak PASS correct sleeve picked 7 to 4
+WarmOak PASS rail insertion 7 to 4, escape False
+WarmOak PASS picked hanging shirt 7
+WarmOak PASS preview never commits
+WarmOak PASS correct sleeve picked 7 to 6
+WarmOak PASS rail insertion 7 to 6, escape False
+WarmOak PASS full sorted rail
 WarmOak PASS identical final render in reverse order
-WarmOak PASS IT_13_BLUE LowerShelf (400, 357) Ready
-WarmOak PASS IT_13_SAGE UpperShelf (440, 301) Ready
-WarmOak PASS IT_13_BLUE UpperShelf (400, 321) Ready
+WarmOak PASS IT_13_BLUE Floor (368, 553) Ready
+WarmOak PASS IT_13_SAGE UpperShelf (444, 299) Ready
+WarmOak PASS IT_13_BLUE UpperShelf (420, 311) Ready
 WarmOak PASS IT_07 Floor (456, 594) Ready
 WarmOak PASS IT_06 Nightstand (772, 262) Ready
 WarmOak PASS IT_07 Desk (676, 184) Ready
@@ -375,15 +625,13 @@ WarmOak PASS Desk2 closed
 WarmOak PASS IT_07 Floor (372, 556) Ready
 WarmOak PASS IT_07 Desk (676, 184) Ready
 WarmOak PASS IT_13_BLUE Floor (368, 557) Ready
-WarmOak PASS IT_13_BLUE UpperShelf (400, 321) Ready
+WarmOak PASS IT_13_BLUE UpperShelf (420, 311) Ready
 WarmOak PASS IT_13_JEANS Floor (368, 556) Ready
-WarmOak PASS IT_13_JEANS LowerShelf (440, 336) Ready
+WarmOak PASS IT_13_JEANS LowerShelf (424, 344) Ready
 WarmOak PASS IT_13_SAGE Floor (368, 557) Ready
-WarmOak PASS IT_13_SAGE UpperShelf (440, 301) Ready
-WarmOak PASS WardrobeBottom opened
+WarmOak PASS IT_13_SAGE UpperShelf (444, 299) Ready
 WarmOak PASS IT_17 Floor (368, 556) Ready
-WarmOak PASS IT_17 WardrobeBottom (448, 396) Ready
-WarmOak PASS WardrobeBottom closed
+WarmOak PASS IT_17 WardrobeTopBoard (396, 174) Ready
 WarmOak PASS IT_11 Floor (369, 557) Ready
 WarmOak PASS IT_11 Floor (545, 453) Ready
 WarmOak PASS BOOT_LOCAL Floor (367, 556) Ready
@@ -394,14 +642,12 @@ WarmOak PASS IT_18 Floor (480, 556) Ready
 WarmOak PASS IT_18 Floor (400, 524) Ready
 WarmOak PASS WardrobeTop opened
 WarmOak PASS BR_07 Floor (372, 556) Ready
-WarmOak PASS BR_07 WardrobeTop (464, 366) Ready
+WarmOak PASS BR_07 WardrobeTop (412, 384) Ready
 WarmOak PASS WardrobeTop closed
 WarmOak PASS BR_01 Floor (373, 556) Ready
 WarmOak PASS BR_01 Bed (709, 388) Ready
-WarmOak PASS WardrobeTop opened
 WarmOak PASS BR_09 Floor (371, 556) Ready
-WarmOak PASS BR_09 WardrobeTop (427, 388) Ready
-WarmOak PASS WardrobeTop closed
+WarmOak PASS BR_09 WardrobeTopBoard (351, 194) Ready
 WarmOak PASS PILLOW_LOCAL Floor (400, 557) Ready
 WarmOak PASS PILLOW_LOCAL Bed (784, 365) Ready
 WarmOak PASS PILLOW_RETURN Floor (400, 557) Ready
@@ -432,7 +678,57 @@ WarmOak PASS BR_11 Floor (369, 557) Ready
 WarmOak PASS BR_11 Floor (949, 411) Ready
 WarmOak PASS BR_10 Floor (369, 557) Ready
 WarmOak PASS BR_10 Floor (829, 463) Ready
-WarmOak PASS all 36 moved to alternate floor positions and back without drift
+WarmOak PASS FoldCoral Floor (368, 557) Ready
+WarmOak PASS FoldCoral UpperShelf (396, 323) Ready
+WarmOak PASS DenimBlue Floor (368, 556) Ready
+WarmOak PASS DenimBlue LowerShelf (448, 332) Ready
+WarmOak PASS DenimSlate Floor (368, 556) Ready
+WarmOak PASS DenimSlate LowerShelf (400, 356) Ready
+WarmOak PASS WardrobeTop opened
+WarmOak PASS BeltCocoa Floor (372, 556) Ready
+WarmOak PASS BeltCocoa WardrobeTop (440, 370) Ready
+WarmOak PASS WardrobeTop closed
+WarmOak PASS WardrobeTop opened
+WarmOak PASS BeltNavy Floor (372, 556) Ready
+WarmOak PASS BeltNavy WardrobeTop (468, 356) Ready
+WarmOak PASS WardrobeTop closed
+WarmOak PASS WardrobeTop opened
+WarmOak PASS Socks0 Floor (372, 556) Ready
+WarmOak PASS Socks0 WardrobeTop (492, 368) Ready
+WarmOak PASS WardrobeTop closed
+WarmOak PASS WardrobeTop opened
+WarmOak PASS Socks1 Floor (372, 556) Ready
+WarmOak PASS Socks1 WardrobeTop (464, 382) Ready
+WarmOak PASS WardrobeTop closed
+WarmOak PASS WardrobeTop opened
+WarmOak PASS Socks2 Floor (372, 556) Ready
+WarmOak PASS Socks2 WardrobeTop (436, 396) Ready
+WarmOak PASS WardrobeTop closed
+WarmOak PASS WardrobeBottom opened
+WarmOak PASS Briefs0 Floor (372, 556) Ready
+WarmOak PASS Briefs0 WardrobeBottom (472, 374) Ready
+WarmOak PASS WardrobeBottom closed
+WarmOak PASS WardrobeBottom opened
+WarmOak PASS Briefs1 Floor (372, 556) Ready
+WarmOak PASS Briefs1 WardrobeBottom (444, 388) Ready
+WarmOak PASS WardrobeBottom closed
+WarmOak PASS WardrobeBottom opened
+WarmOak PASS Briefs2 Floor (372, 556) Ready
+WarmOak PASS Briefs2 WardrobeBottom (416, 402) Ready
+WarmOak PASS WardrobeBottom closed
+WarmOak PASS WardrobeBottom opened
+WarmOak PASS Towel0 Floor (372, 556) Ready
+WarmOak PASS Towel0 WardrobeBottom (496, 386) Ready
+WarmOak PASS WardrobeBottom closed
+WarmOak PASS WardrobeBottom opened
+WarmOak PASS Towel1 Floor (372, 556) Ready
+WarmOak PASS Towel1 WardrobeBottom (468, 400) Ready
+WarmOak PASS WardrobeBottom closed
+WarmOak PASS WardrobeBottom opened
+WarmOak PASS Towel2 Floor (372, 556) Ready
+WarmOak PASS Towel2 WardrobeBottom (440, 414) Ready
+WarmOak PASS WardrobeBottom closed
+WarmOak PASS all 50 moved to alternate floor positions and back without drift
 WarmOak PASS keyboard shelf retracted
 WarmOak PASS keyboard follows retracted shelf
 WarmOak PASS keyboard shelf extended

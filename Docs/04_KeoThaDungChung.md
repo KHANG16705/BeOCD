@@ -1,13 +1,15 @@
 # Kéo thả dùng chung trong FG_BeOCD
 
+Xem [bản đồ code theo hành động](06_DocCodeTheoHanhDong.md) để tìm nhanh file xử lý nhặt, thả, mở ngăn kéo và kiểm tra vị trí trong từng phòng.
+
 Mở project `FG_BeOCD`, vào **Tools → BeOCD**, chọn một trong bốn lệnh dưới đây rồi bấm **Play**. Mỗi scene tạo một phiên [RoomDrag](../FG_BeOCD/Assets/_Game/Shared/DragDrop/RoomDrag.cs) riêng. Dữ liệu đồ vật và giỏ thuộc về phiên chơi của phòng.
 
 | Mở demo | Cách thử | Phần phòng tự xử lý |
 | --- | --- | --- |
-| [Open Bedroom 36 Warm Oak](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/Scenes/Bedroom_36_WarmOak_Demo.unity) | Kéo laptop lên bàn, áo lên kệ, thử di chuyển ghế và kéo khay bàn phím | [WarmOakDemo](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/WarmOakDemo.cs) nhấc ngay lúc bấm. Vùng đỡ, thứ tự che khuất, cửa trượt, ngăn kéo và khay vẫn dùng hình học phòng ngủ. |
+| [Open Bedroom Warm Oak](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/Scenes/Bedroom_36_WarmOak_Demo.unity) | Kéo laptop lên bàn, áo lên kệ, thử di chuyển ghế và kéo khay bàn phím | [WarmOakDemo](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/WarmOakDemo.cs) nhấc ngay lúc bấm. Vùng đỡ, thứ tự che khuất, cửa trượt, ngăn kéo và khay vẫn dùng hình học phòng ngủ. |
 | [Open Bathroom V3](../FG_BeOCD/Assets/_Game/Demos/BathroomV3/Scenes/Bathroom_V3_Demo.unity) | Nhấn G, bấm món cần gom, dùng B mở giỏ. Kéo mỹ phẩm lên tủ gương và đồ vệ sinh vào tủ lavabo | [BathroomV3](../FG_BeOCD/Assets/_Game/Demos/BathroomV3/BathroomV3.cs) xử lý đồ đi theo ghế hoặc khay, ống thoát nước, tủ giấy, hai khoang cận cảnh và chức năng kiểm tra phân loại. |
-| [Open Kitchen V3](../FG_BeOCD/Assets/_Game/Demos/KitchenV3/Scenes/Kitchen_V3_Demo.unity) | Kéo đĩa qua hai rãnh, kéo cốc vào giá inox rồi thử cất cốc ở tủ bình | [KitchenDemo](../FG_BeOCD/Assets/_Game/Demos/KitchenV3/KitchenDemo.cs) chọn mặt phẳng hoặc rãnh. [KitchenDrag](../FG_BeOCD/Assets/_Game/Demos/KitchenV3/KitchenDrag.cs) tìm ô trống và vẽ lớp kéo. [KitchenStorage](../FG_BeOCD/Assets/_Game/Demos/KitchenV3/KitchenStorage.cs) xử lý xoay, úp và xếp lồng. |
-| [Open Living Room 55](../FG_BeOCD/Assets/_Game/Demos/LivingRoom55/Scenes/LivingRoom_55_Demo.unity) | Nhấn món để xem tên, kéo vào giá và dùng chuột phải để xoay sách | [LivingDemo](../FG_BeOCD/Assets/_Game/Demos/LivingRoom55/LivingDemo.cs) xử lý lớp che và chọn theo pixel. LivingLayout quản lý các hàng sách, vật đặt trên khay và bốn ngăn kéo. |
+| [Open Kitchen V3](../FG_BeOCD/Assets/_Game/Demos/KitchenV3/Scenes/Kitchen_V3_Demo.unity) | Kéo đĩa qua hai rãnh, kéo cốc vào giá inox rồi thử cất cốc ở tủ bình | [PlaceItem](../FG_BeOCD/Assets/_Game/Demos/KitchenV3/Actions/PlaceItem.cs) chọn mặt phẳng hoặc rãnh. [FindStorageSlot](../FG_BeOCD/Assets/_Game/Demos/KitchenV3/Rules/FindStorageSlot.cs) tìm ô trống. [KitchenDrag](../FG_BeOCD/Assets/_Game/Demos/KitchenV3/KitchenDrag.cs) vẽ lớp kéo. [KitchenStorage](../FG_BeOCD/Assets/_Game/Demos/KitchenV3/KitchenStorage.cs) xử lý xoay, úp và xếp lồng. |
+| [Open Living Room 55](../FG_BeOCD/Assets/_Game/Demos/LivingRoom55/Scenes/LivingRoom_55_Demo.unity) | Nhấn món để xem tên, kéo vào giá và dùng chuột phải để xoay sách | [SortLayers](../FG_BeOCD/Assets/_Game/Demos/LivingRoom55/View/SortLayers.cs) xếp lớp che, [PickUpItem](../FG_BeOCD/Assets/_Game/Demos/LivingRoom55/Actions/PickUpItem.cs) chọn theo pixel. [ArrangeBooks](../FG_BeOCD/Assets/_Game/Demos/LivingRoom55/Actions/ArrangeBooks.cs) xử lý các hàng sách. |
 
 ## Thao tác và khác biệt giữa bốn phòng
 
@@ -15,7 +17,7 @@ Giữ chuột trái để kéo trong tab Game. Đưa vật qua đích để xem 
 
 | Phòng | Nguồn và cách nhặt | Đích đặc biệt | Thử tình huống dễ lỗi |
 |---|---|---|---|
-| Ngủ Warm Oak | 36 món và ghế. Nhấc ngay khi bấm, Shift ưu tiên vật phía sau | Mặt bàn, ray bàn phím, kệ áo, ngăn kéo, giường. Ghế di chuyển trên sàn | Kéo bàn phím vào khay, đẩy vào rồi kéo ra. Kiểm tra vị trí, bóng và khả năng nhặt lại |
+| Ngủ Warm Oak | 50 món, 8 áo trên thanh và ghế. Nhấc đồ rời ngay khi bấm, Shift ưu tiên vật phía sau | Mặt bàn, ray bàn phím, kệ áo, ngăn kéo, giường. Ghế di chuyển trên sàn | Kéo bàn phím vào khay, đẩy vào rồi kéo ra. Kiểm tra vị trí, bóng và khả năng nhặt lại |
 | Tắm V3 | 65 món, 58 món vào được giỏ. Shift giúp nhặt phía sau. Bấm G rồi bấm từng món hoặc kéo trực tiếp | 28 món cất trong tủ. Chọn tủ gương hoặc lavabo rồi đặt trên kệ, chừa vùng ống nước | Thử vị trí vướng ống, đổi tủ khi giỏ còn đồ, hủy và kiểm tra lại ô nguồn |
 | Bếp V3 | 82 ID gồm 24 món mẫu và 58 món ngoài phòng. Bấm lại để chọn phía sau. G/B có nút chuột tương ứng | Ba tủ và ba ngăn. Giữ trên mặt tủ khoảng 0,35 giây để mở. Đĩa nghiêng, cốc úp, mỗi cột thìa hoặc nĩa chứa tối đa hai chiếc cùng loại | Rê qua rãnh đúng rồi ra ngoài. Thử nhấc chiếc dưới trước, sau đó lấy chiếc trên. [Ảnh từng bước](../FG_BeOCD/ArtPreviews/Kitchen_SageOak/08_UnityV3/README.md) |
 | Khách 55 | Bấm để xem tên. G gom từng món, B mở giỏ. Nhấn phải khi đang kéo sách để đổi tư thế | [Giá Bốn Mùa](02_HuongDan_ThietKe_Asset_Isometric.md#sach-bon-mua), bốn ngăn TV, khay trà, giỏ ô và sofa. Giữ toàn cảnh khi thao tác | Chèn vào cả hai nửa gáy, hủy khi hàng đã dạt sang bên, rút giữa chồng và mở lại ngăn có remote |
@@ -32,7 +34,7 @@ Trong phòng khách, chọn món theo pixel hiện ra sau khi vẽ các lớp ph
 
 - `Read(camera)` đọc chuột trái, Shift, Esc và vùng hiển thị. Vị trí chuột được đổi sang pixel bằng hàm của từng phòng. Nhấn bên ngoài rồi rê vào phòng khi còn giữ chuột sẽ không nhấc đồ.
 - `Begin(item, anchor)` giữ khoảng cách từ con trỏ đến điểm neo. Với SpriteRenderer, dùng `BeginWorld` để cộng độ lệch trước khi làm tròn. Cách này giữ đúng ô khi điểm cầm ở giữa hai pixel.
-- Phòng tắm, bếp và khách dùng ngưỡng 3 px của khung logic. Bấm nhẹ gọi thao tác chọn, gom hoặc xem tên tùy phòng. Phòng ngủ đặt ngưỡng 0 để nhấc ngay. Sau khi vượt ngưỡng, rê ngược về điểm cũ vẫn là kéo.
+- Phòng tắm, bếp và khách dùng ngưỡng 3 px của khung logic. Bấm nhẹ gọi thao tác chọn, gom hoặc xem tên tùy phòng. Ở phòng ngủ, đồ rời dùng ngưỡng 0, áo treo dùng ngưỡng 3 px. [WarmOakRail](../FG_BeOCD/Assets/_Game/Demos/BedroomWarmOak/WarmOakRail.cs) dùng cùng RoomDrag, giữ thứ tự cũ khi hủy và chỉ chen áo khi thả trên thanh. Cửa phải mở hết. Một lần bấm chỉ bắt một món. Sau khi vượt ngưỡng, rê ngược về điểm cũ vẫn là kéo.
 - `Step()` tính đích xem trước khi bắt đầu kéo, khi con trỏ đổi vị trí và ngay khi nhả. Nếu bề mặt thay đổi dưới con trỏ đứng yên, dùng `Step(geometryChanged:true)`. Hoạt ảnh riêng như xoay đĩa vẫn cần cập nhật khung hình khi chuột đứng yên.
 - Khi nhả, chỉ phương án có `Accepted` mới gọi `commit`. Bấm chọn rồi bấm nơi đặt dùng `Place` với cùng quy tắc. Esc, mất tiêu điểm, tắt component và nhả ngoài vùng camera phải trả vật về nguồn. Thả sai gọi `restore` rồi `reject` nếu phòng khai báo các hàm này.
 - Giữ nguyên dữ liệu vị trí và ô giỏ trong quá trình xem trước. Nếu dùng [CarryBasket](../FG_BeOCD/Assets/_Game/Shared/Carry/CarryBasket.cs), chỉ bỏ ID khỏi giỏ sau khi đặt thành công. Chuyển cảnh và lưu trạng thái là chức năng riêng.

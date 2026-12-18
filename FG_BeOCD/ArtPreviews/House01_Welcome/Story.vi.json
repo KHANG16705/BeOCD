@@ -1,0 +1,131 @@
+{
+  "name": "Đơn hàng bí mật",
+  "characters": [
+    "An",
+    "Nhi"
+  ],
+  "rooms": {
+    "Living": {
+      "label": "Phòng khách",
+      "before": "LivingRoom_DenimWalnut/06_Unity55/01_Start",
+      "after": "LivingRoom_DenimWalnut/06_Unity55/04_Arranged",
+      "entry": [
+        914,
+        385
+      ],
+      "spawn": [
+        64,
+        80
+      ],
+      "lines": [
+        "Ơ, bộ ấm chén đang chơi trốn tìm à? Ấm một nơi, chén một nẻo.",
+        "Mình gom cả bộ lên khay trước. Còn sách thì… bốn mùa trong một ngày luôn!"
+      ],
+      "entryScale": 1.5
+    },
+    "Kitchen": {
+      "label": "Phòng bếp",
+      "before": "Kitchen_SageOak/08_UnityV3/01_Room",
+      "after": "Kitchen_SageOak/08_UnityV3/Complete",
+      "entry": [
+        320,
+        462
+      ],
+      "spawn": [
+        96,
+        64
+      ],
+      "lines": [
+        "Ủa, ai bày tiệc mà mời cả nồi niêu xuống sàn thế này?",
+        "Để mình thử cái giá inox kia. Xếp đĩa vào rãnh nghe «keng» một cái là mê!"
+      ],
+      "entryScale": 1.5
+    },
+    "Bedroom": {
+      "label": "Phòng ngủ",
+      "before": "WarmOak36/VolumePlacement/01_Floor",
+      "after": "WarmOak36/VolumePlacement/02_Open",
+      "entry": [
+        256,
+        514
+      ],
+      "spawn": [
+        64,
+        96
+      ],
+      "lines": [
+        "Chỗ này là phòng ngủ hay phòng trưng bày… những thứ chưa kịp gấp?",
+        "Cứu cái laptop trước đã. Nó sắp thành thảm chùi chân rồi!"
+      ],
+      "entryScale": 1.5
+    },
+    "Bath": {
+      "label": "Phòng tắm",
+      "before": "Bathroom_MintOak/07_UnityV3/01_Room",
+      "after": "Bathroom_MintOak/05_UnityV2/08_Tidy",
+      "entry": [
+        496,
+        380
+      ],
+      "spawn": [
+        96,
+        64
+      ],
+      "lines": [
+        "Chà, thơm thế! Khoan… chai nào là dầu gội, chai nào là nước giặt vậy?",
+        "Thôi, nhặt mấy cuộn giấy lên chỗ khô trước. Còn vịt thì cứ việc bơi nhé!"
+      ],
+      "entryScale": 1.375
+    }
+  },
+  "opening": [
+    [
+      "Lan",
+      "concern",
+      "Ôi, may quá, cậu tới rồi! Chiều nay chồng tôi đi công tác về, mà nhà cửa còn bừa bộn quáaaa!"
+    ],
+    [
+      "Lan",
+      "concern",
+      "Cậu giúp tôi dọn cho ngăn nắp thật nhanh nhé. Anh ấy mà thấy cảnh này thì gia đình tôi tan nát mất, hu hu…"
+    ],
+    [
+      "$",
+      "neutral",
+      "Chị yên tâm! Em sẽ cho ngôi nhà này… BIẾN HÌNHHHH!"
+    ]
+  ],
+  "closing": [
+    [
+      "Lan",
+      "warm",
+      "Trời ơi, sạch quá! Cảm ơn cậu, cảm ơn cậu nhiều lắm! Ơ… tiếng chìa khóa!",
+      "thanks"
+    ],
+    [
+      "Minh",
+      "concern",
+      "Anh về rồi đây! Ủa… em ơi, ai đây?",
+      "arrive"
+    ],
+    [
+      "Lan",
+      "concern",
+      "À… bạn giao hàng ấy mà anh!",
+      "cover"
+    ],
+    [
+      "Minh",
+      "warm",
+      "Nhà mình đẹp quá! Em vất vả rồi. Lại đây anh ôm cái nào!",
+      "hug"
+    ],
+    [
+      "$",
+      "neutral",
+      "Dạ, em vừa giao xong… một căn nhà sạch bong. Em xin phép ạ!",
+      "leave"
+    ]
+  ],
+  "final": "Nhiệm vụ hoàn thànhhhhhh!"
+}

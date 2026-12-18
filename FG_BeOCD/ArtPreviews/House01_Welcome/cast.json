@@ -1,0 +1,68 @@
+{
+  "frame": [
+    96,
+    128
+  ],
+  "feet": [
+    48,
+    120
+  ],
+  "direction": [
+    "SE",
+    "SW",
+    "NE",
+    "NW"
+  ],
+  "states": [
+    "Idle",
+    "Walk",
+    "CarryWalk"
+  ],
+  "columns": 4,
+  "rows": 12,
+  "ppu": 128,
+  "height": 96,
+  "headHeight": 38,
+  "footprint": [
+    32,
+    32
+  ],
+  "portraits": {
+    "An": [
+      "neutral",
+      "wink"
+    ],
+    "Nhi": [
+      "neutral",
+      "wink"
+    ],
+    "Lan": [
+      "neutral",
+      "concern",
+      "warm"
+    ],
+    "Minh": [
+      "neutral",
+      "concern",
+      "warm"
+    ]
+  },
+  "portraitSizes": {
+    "An": [
+      96,
+      102
+    ],
+    "Nhi": [
+      96,
+      102
+    ],
+    "Lan": [
+      96,
+      102
+    ],
+    "Minh": [
+      96,
+      102
+    ]
+  }
+}
