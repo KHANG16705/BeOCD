@@ -9,7 +9,7 @@
 1. **Nhận đơn.** Mở [House01](../FG_BeOCD/Assets/_Game/House01/Scenes/House01.unity), bấm Play trong Unity, chọn **Chơi → Đơn hàng bí mật → An hoặc Nhi → Nhận đơn**. Hai nhân vật dùng chung cách điều khiển.
 2. **Đi trong sảnh.** Bấm vào sàn để đi, bấm cửa hoặc cầu thang để đi tới và tương tác. Có thể dùng WASD hoặc phím mũi tên rồi nhấn **E** khi đứng gần. Nhân vật đi vòng qua vật cản và chỉ mở cửa khi đến nơi.
 3. **Vào phòng.** Lần đầu ghé, bấm **Tiếp**, Enter hoặc Space để nghe hai câu của nhân viên và một lời nhắc của Lan. Bấm **Dọn thôi** rồi nhả chuột hoặc phím để bắt đầu. Khi quay lại phòng trong cùng lượt, bạn có thể dọn tiếp ngay.
-4. **Dọn từng khu.** Giữ chuột trái để kéo, nhả để đặt, nhấn **Esc** khi đang kéo để hủy. Ở phòng có giỏ, bấm **G** rồi bấm từng món muốn gom. Bấm G lần nữa để dừng. **B** mở hoặc đóng giỏ. Mỗi phòng giữ giỏ riêng.
+4. **Dọn từng khu.** Giữ chuột trái để kéo, nhả để đặt, nhấn **Esc** khi đang kéo để hủy. Rê chuột lên bất kỳ món nào ở cả bốn phòng để làm sáng vật và xem ảnh lớn, tên cùng gợi ý chỗ cất ở mép trái. Bấm **G** (hoặc nút `Gom [G]` ở góc dưới trái) để mở giỏ 6 ô và bật chế độ gom — bấm từng món muốn nhặt; bấm **G** lần nữa (hoặc **Esc**) để dừng và đóng giỏ. Mở tủ ở bếp hoặc tắm sẽ tự hiện giỏ để xếp đồ vào kệ. Mỗi phòng giữ giỏ riêng.
 5. **Đổi phòng.** Bấm **Ra sảnh** khi đã nhả đồ. Esc ưu tiên hủy thao tác hoặc đóng phần đang xem. Trở vào phòng sẽ giữ nguyên bố cục trong lượt chơi và bỏ qua thoại đã nghe. **Chơi tiếp** ở menu dùng lại lượt đang mở. Nhận đơn mới sẽ dọn lại từ đầu.
 6. **Bàn giao.** Khi đủ **4/4** và không cầm đồ, sau khoảng 1,35 giây sảnh trệt hiện lại. Lan cảm ơn, Minh trở về và hai người ôm nhau. Nhân viên bước ra, lúc này mới có cảnh cận mặt hài hước và thông báo hoàn thành.
 

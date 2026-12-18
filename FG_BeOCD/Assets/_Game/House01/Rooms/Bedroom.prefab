@@ -302,6 +302,7 @@ MonoBehaviour:
   - item: {fileID: 2104381359911037104}
     start: {x: -1.4453125, y: 0.1328125, z: 0}
     label: Laptop
+    suggestion: "M\u1EB7t b\xE0n"
     support:
       serializedVersion: 2
       x: -30
@@ -316,6 +317,7 @@ MonoBehaviour:
   - item: {fileID: 1329922444319724427}
     start: {x: -0.3125, y: 0.90625, z: 0}
     label: "M\xE0n h\xECnh CRT"
+    suggestion: "M\u1EB7t b\xE0n"
     support:
       serializedVersion: 2
       x: -22
@@ -330,6 +332,7 @@ MonoBehaviour:
   - item: {fileID: 6578191792802812567}
     start: {x: -0.8984375, y: 0.359375, z: 0}
     label: "B\xE0n ph\xEDm v\xE0 chu\u1ED9t"
+    suggestion: "Khay b\xE0n ph\xEDm"
     support:
       serializedVersion: 2
       x: -37
@@ -344,6 +347,7 @@ MonoBehaviour:
   - item: {fileID: 1318634168408824003}
     start: {x: 0.109375, y: 0.28125, z: 0}
     label: Tai nghe
+    suggestion: "M\xF3c tai nghe"
     support:
       serializedVersion: 2
       x: -15
@@ -358,6 +362,7 @@ MonoBehaviour:
   - item: {fileID: 3954929884082750278}
     start: {x: -0.34375, y: -0.03125, z: 0}
     label: "\u0110\xE8n b\xE0n"
+    suggestion: "M\u1EB7t b\xE0n"
     support:
       serializedVersion: 2
       x: -7
@@ -372,6 +377,7 @@ MonoBehaviour:
   - item: {fileID: 8624121795732499922}
     start: {x: -0.3671875, y: 1.609375, z: 0}
     label: "\u1ED0ng \u0111\u1EF1ng b\xFAt"
+    suggestion: "M\u1EB7t b\xE0n"
     support:
       serializedVersion: 2
       x: -10
@@ -386,6 +392,7 @@ MonoBehaviour:
   - item: {fileID: 805974141170161400}
     start: {x: -0.7421875, y: 0.6953125, z: 0}
     label: "B\u1EA3ng v\u1EBD \u0111i\u1EC7n t\u1EED"
+    suggestion: "M\u1EB7t b\xE0n"
     support:
       serializedVersion: 2
       x: -21
@@ -400,6 +407,7 @@ MonoBehaviour:
   - item: {fileID: 5829774612001506599}
     start: {x: -0.09375, y: 0.796875, z: 0}
     label: "\u1ED4 SSD"
+    suggestion: "Ng\u0103n b\xE0n 1"
     support:
       serializedVersion: 2
       x: -13
@@ -414,6 +422,7 @@ MonoBehaviour:
   - item: {fileID: 1347137173712299657}
     start: {x: 1.0625, y: 0.8203125, z: 0}
     label: "Th\u1EBB m\xE0u"
+    suggestion: "Ng\u0103n b\xE0n 3"
     support:
       serializedVersion: 2
       x: -12
@@ -428,6 +437,7 @@ MonoBehaviour:
   - item: {fileID: 578197856453511855}
     start: {x: -2.7734375, y: 0.46875, z: 0}
     label: "S\u1EA1c laptop"
+    suggestion: "Ng\u0103n b\xE0n 2"
     support:
       serializedVersion: 2
       x: -15
@@ -442,6 +452,7 @@ MonoBehaviour:
   - item: {fileID: 1341599640764785149}
     start: {x: 1.8125, y: 1.0625, z: 0}
     label: "\u0110\u1ED3ng h\u1ED3 b\xE1o th\u1EE9c"
+    suggestion: "T\u1EE7 \u0111\u1EA7u gi\u01B0\u1EDDng"
     support:
       serializedVersion: 2
       x: -18
@@ -456,6 +467,7 @@ MonoBehaviour:
   - item: {fileID: 1301041689474980808}
     start: {x: -2.125, y: 0.4453125, z: 0}
     label: "\xC1o g\u1EA5p xanh lam"
+    suggestion: "K\u1EC7 t\u1EE7 \xE1o tr\xEAn"
     support:
       serializedVersion: 2
       x: -16
@@ -470,6 +482,7 @@ MonoBehaviour:
   - item: {fileID: 5521337021667599626}
     start: {x: -1.15625, y: 0.625, z: 0}
     label: "Qu\u1EA7n jeans ch\xE0m"
+    suggestion: "K\u1EC7 t\u1EE7 \xE1o d\u01B0\u1EDBi"
     support:
       serializedVersion: 2
       x: -20
@@ -484,6 +497,7 @@ MonoBehaviour:
   - item: {fileID: 5966763631334259106}
     start: {x: -1.34375, y: 1.2109375, z: 0}
     label: "\xC1o g\u1EA5p xanh r\xEAu"
+    suggestion: "K\u1EC7 t\u1EE7 \xE1o tr\xEAn"
     support:
       serializedVersion: 2
       x: -16
@@ -498,6 +512,7 @@ MonoBehaviour:
   - item: {fileID: 7688819203296401766}
     start: {x: -1.0625, y: -0.390625, z: 0}
     label: "M\u0169 v\xE0 h\u1ED9p"
+    suggestion: "N\xF3c t\u1EE7 \xE1o"
     support:
       serializedVersion: 2
       x: -20
@@ -512,6 +527,7 @@ MonoBehaviour:
   - item: {fileID: 3788196284690110899}
     start: {x: -2.5859375, y: 0.3671875, z: 0}
     label: "T\xFAi v\u1EA3i"
+    suggestion: "S\xE0n"
     support:
       serializedVersion: 2
       x: -9
@@ -526,6 +542,7 @@ MonoBehaviour:
   - item: {fileID: 1121520930186660613}
     start: {x: -1.3828125, y: -0.234375, z: 0}
     label: "B\u1ED1t 1"
+    suggestion: "S\xE0n"
     support:
       serializedVersion: 2
       x: -15
@@ -540,6 +557,7 @@ MonoBehaviour:
   - item: {fileID: 7324042688183042833}
     start: {x: 2.6796875, y: 1.421875, z: 0}
     label: "B\u1ED1t 2"
+    suggestion: "S\xE0n"
     support:
       serializedVersion: 2
       x: -15
@@ -554,6 +572,7 @@ MonoBehaviour:
   - item: {fileID: 7607626718339463259}
     start: {x: 0.4375, y: 0.609375, z: 0}
     label: "Gi\u1ECF m\xE2y"
+    suggestion: "S\xE0n"
     support:
       serializedVersion: 2
       x: -47
@@ -568,6 +587,7 @@ MonoBehaviour:
   - item: {fileID: 4331803664831987270}
     start: {x: -2.34375, y: 0.265625, z: 0}
     label: "Th\u1EAFt l\u01B0ng"
+    suggestion: "Ng\u0103n k\xE9o t\u1EE7 \xE1o tr\xEAn"
     support:
       serializedVersion: 2
       x: -13
@@ -582,6 +602,7 @@ MonoBehaviour:
   - item: {fileID: 4993869454125996389}
     start: {x: -0.8671875, y: -0.09375, z: 0}
     label: "Ch\u0103n g\u1EA5p"
+    suggestion: "Gi\u01B0\u1EDDng"
     support:
       serializedVersion: 2
       x: -37
@@ -596,6 +617,7 @@ MonoBehaviour:
   - item: {fileID: 383848986825975388}
     start: {x: 1.8046875, y: 1.3125, z: 0}
     label: "Kh\u0103n len"
+    suggestion: "N\xF3c t\u1EE7 \xE1o"
     support:
       serializedVersion: 2
       x: -14
@@ -610,6 +632,7 @@ MonoBehaviour:
   - item: {fileID: 6628692252073659773}
     start: {x: -1.03125, y: 1.3359375, z: 0}
     label: "G\u1ED1i ch\xE0m 1"
+    suggestion: "Gi\u01B0\u1EDDng"
     support:
       serializedVersion: 2
       x: -28
@@ -624,6 +647,7 @@ MonoBehaviour:
   - item: {fileID: 8346976953382362092}
     start: {x: 0.46875, y: 0.3046875, z: 0}
     label: "G\u1ED1i ch\xE0m 2"
+    suggestion: "Gi\u01B0\u1EDDng"
     support:
       serializedVersion: 2
       x: -28
@@ -638,6 +662,7 @@ MonoBehaviour:
   - item: {fileID: 392558198524426007}
     start: {x: 0.9765625, y: 0.6015625, z: 0}
     label: "Heo b\xF4ng"
+    suggestion: "Gi\u01B0\u1EDDng"
     support:
       serializedVersion: 2
       x: -24
@@ -652,6 +677,7 @@ MonoBehaviour:
   - item: {fileID: 268173686072298494}
     start: {x: 2.21875, y: 1.234375, z: 0}
     label: "S\u1ED5 xanh"
+    suggestion: "N\xF3c k\u1EC7 s\xE1ch"
     support:
       serializedVersion: 2
       x: -18
@@ -666,6 +692,7 @@ MonoBehaviour:
   - item: {fileID: 4785411035020885281}
     start: {x: -0.75, y: 0.203125, z: 0}
     label: "S\u1ED5 kem"
+    suggestion: "N\xF3c k\u1EC7 s\xE1ch"
     support:
       serializedVersion: 2
       x: -16
@@ -680,6 +707,7 @@ MonoBehaviour:
   - item: {fileID: 5751617375209161008}
     start: {x: -0.71875, y: 1.703125, z: 0}
     label: "S\u1ED5 n\xE2u v\xE0ng"
+    suggestion: "N\xF3c k\u1EC7 s\xE1ch"
     support:
       serializedVersion: 2
       x: -18
@@ -694,6 +722,7 @@ MonoBehaviour:
   - item: {fileID: 3023674376963203967}
     start: {x: -0.0078125, y: 0.0625, z: 0}
     label: "Nh\u1EADt k\xFD"
+    suggestion: "Ng\u0103n b\xE0n 4"
     support:
       serializedVersion: 2
       x: -14
@@ -708,6 +737,7 @@ MonoBehaviour:
   - item: {fileID: 6678434952649681476}
     start: {x: -0.015625, y: 0.3125, z: 0}
     label: "Khung b\u1EB1ng"
+    suggestion: "T\u01B0\u1EDDng"
     support:
       serializedVersion: 2
       x: -56
@@ -722,6 +752,7 @@ MonoBehaviour:
   - item: {fileID: 471788170474962234}
     start: {x: 0.234375, y: 1.28125, z: 0}
     label: "Tranh l\xE1"
+    suggestion: "T\u01B0\u1EDDng"
     support:
       serializedVersion: 2
       x: -56
@@ -736,6 +767,7 @@ MonoBehaviour:
   - item: {fileID: 7156959065029295095}
     start: {x: 1.4765625, y: 0.8515625, z: 0}
     label: "Th\u1EA3m yoga"
+    suggestion: "S\xE0n"
     support:
       serializedVersion: 2
       x: -22
@@ -750,6 +782,7 @@ MonoBehaviour:
   - item: {fileID: 5766628482329128784}
     start: {x: -2.0078125, y: 0.1171875, z: 0}
     label: "H\u1ED9p ph\u1EE5 ki\u1EC7n"
+    suggestion: "N\xF3c t\u1EE7 \xE1o"
     support:
       serializedVersion: 2
       x: -20
@@ -764,6 +797,7 @@ MonoBehaviour:
   - item: {fileID: 7422479992488709995}
     start: {x: -1.7109375, y: -0.0859375, z: 0}
     label: "T\u1EA1 tay"
+    suggestion: "S\xE0n"
     support:
       serializedVersion: 2
       x: -23
@@ -778,6 +812,7 @@ MonoBehaviour:
   - item: {fileID: 8792910704802757458}
     start: {x: 2.3203125, y: 1.6015625, z: 0}
     label: "D\xE2y kh\xE1ng l\u1EF1c"
+    suggestion: "S\xE0n"
     support:
       serializedVersion: 2
       x: -12
@@ -792,6 +827,7 @@ MonoBehaviour:
   - item: {fileID: 4177581541974939743}
     start: {x: -0.6796875, y: -0.2734375, z: 0}
     label: "G\u1EA1ch yoga"
+    suggestion: "S\xE0n"
     support:
       serializedVersion: 2
       x: -17
@@ -806,6 +842,7 @@ MonoBehaviour:
   - item: {fileID: 2361706198157677968}
     start: {x: -0.75, y: 1.1015625, z: 0}
     label: "\xC1o g\u1EA5p san h\xF4"
+    suggestion: "K\u1EC7 t\u1EE7 \xE1o tr\xEAn"
     support:
       serializedVersion: 2
       x: -16
@@ -820,6 +857,7 @@ MonoBehaviour:
   - item: {fileID: 6556260167872668323}
     start: {x: -0.40625, y: 1.375, z: 0}
     label: "Qu\u1EA7n jeans xanh nh\u1EA1t"
+    suggestion: "K\u1EC7 t\u1EE7 \xE1o d\u01B0\u1EDBi"
     support:
       serializedVersion: 2
       x: -20
@@ -834,6 +872,7 @@ MonoBehaviour:
   - item: {fileID: 2036869209539518508}
     start: {x: -1.59375, y: 0.59375, z: 0}
     label: "Qu\u1EA7n jeans xanh \u0111\xE1"
+    suggestion: "K\u1EC7 t\u1EE7 \xE1o d\u01B0\u1EDBi"
     support:
       serializedVersion: 2
       x: -20
@@ -848,6 +887,7 @@ MonoBehaviour:
   - item: {fileID: 7397639498139875561}
     start: {x: -1.90625, y: 0.546875, z: 0}
     label: "Th\u1EAFt l\u01B0ng da n\xE2u"
+    suggestion: "Ng\u0103n k\xE9o t\u1EE7 \xE1o tr\xEAn"
     support:
       serializedVersion: 2
       x: -12
@@ -862,6 +902,7 @@ MonoBehaviour:
   - item: {fileID: 8413436864331994139}
     start: {x: 0.40625, y: 0.234375, z: 0}
     label: "Th\u1EAFt l\u01B0ng xanh \u0111en"
+    suggestion: "Ng\u0103n k\xE9o t\u1EE7 \xE1o tr\xEAn"
     support:
       serializedVersion: 2
       x: -12
@@ -876,6 +917,7 @@ MonoBehaviour:
   - item: {fileID: 980210496901549915}
     start: {x: -1.875, y: 1.34375, z: 0}
     label: "T\u1EA5t g\u1EA5p kem"
+    suggestion: "Ng\u0103n k\xE9o t\u1EE7 \xE1o tr\xEAn"
     support:
       serializedVersion: 2
       x: -12
@@ -890,6 +932,7 @@ MonoBehaviour:
   - item: {fileID: 24334454738784337}
     start: {x: -0.03125, y: 0.984375, z: 0}
     label: "T\u1EA5t g\u1EA5p xanh lam"
+    suggestion: "Ng\u0103n k\xE9o t\u1EE7 \xE1o tr\xEAn"
     support:
       serializedVersion: 2
       x: -12
@@ -904,6 +947,7 @@ MonoBehaviour:
   - item: {fileID: 7189129833492598867}
     start: {x: -0.03125, y: 1.140625, z: 0}
     label: "T\u1EA5t g\u1EA5p san h\xF4"
+    suggestion: "Ng\u0103n k\xE9o t\u1EE7 \xE1o tr\xEAn"
     support:
       serializedVersion: 2
       x: -12
@@ -918,6 +962,7 @@ MonoBehaviour:
   - item: {fileID: 4392867346129915945}
     start: {x: -2.0625, y: 1.375, z: 0}
     label: "Qu\u1EA7n l\xF3t ch\xE0m"
+    suggestion: "Ng\u0103n k\xE9o t\u1EE7 \xE1o d\u01B0\u1EDBi"
     support:
       serializedVersion: 2
       x: -12
@@ -932,6 +977,7 @@ MonoBehaviour:
   - item: {fileID: 8831880444289549830}
     start: {x: 2.5, y: 1.28125, z: 0}
     label: "Qu\u1EA7n l\xF3t xanh ng\u1ECDc"
+    suggestion: "Ng\u0103n k\xE9o t\u1EE7 \xE1o d\u01B0\u1EDBi"
     support:
       serializedVersion: 2
       x: -12
@@ -946,6 +992,7 @@ MonoBehaviour:
   - item: {fileID: 4485993998072255882}
     start: {x: -2.28125, y: 1.171875, z: 0}
     label: "Qu\u1EA7n l\xF3t xanh lam"
+    suggestion: "Ng\u0103n k\xE9o t\u1EE7 \xE1o d\u01B0\u1EDBi"
     support:
       serializedVersion: 2
       x: -12
@@ -960,6 +1007,7 @@ MonoBehaviour:
   - item: {fileID: 533300177612942684}
     start: {x: 1.125, y: 1.03125, z: 0}
     label: "Kh\u0103n g\u1EA5p h\u1ED3ng"
+    suggestion: "Ng\u0103n k\xE9o t\u1EE7 \xE1o d\u01B0\u1EDBi"
     support:
       serializedVersion: 2
       x: -12
@@ -974,6 +1022,7 @@ MonoBehaviour:
   - item: {fileID: 5347900834048993381}
     start: {x: 1.28125, y: 0.671875, z: 0}
     label: "Kh\u0103n g\u1EA5p kem"
+    suggestion: "Ng\u0103n k\xE9o t\u1EE7 \xE1o d\u01B0\u1EDBi"
     support:
       serializedVersion: 2
       x: -12
@@ -988,6 +1037,7 @@ MonoBehaviour:
   - item: {fileID: 5015733971962017915}
     start: {x: 2.09375, y: 1.078125, z: 0}
     label: "Kh\u0103n g\u1EA5p xanh ng\u1ECDc"
+    suggestion: "Ng\u0103n k\xE9o t\u1EE7 \xE1o d\u01B0\u1EDBi"
     support:
       serializedVersion: 2
       x: -12
@@ -1003,6 +1053,7 @@ MonoBehaviour:
     item: {fileID: 983853550742431352}
     start: {x: -0.3984375, y: 1.7265625, z: 0}
     label: "Gh\u1EBF xoay"
+    suggestion: "S\xE0n"
     support:
       serializedVersion: 2
       x: -26

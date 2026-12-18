@@ -90,15 +90,21 @@ namespace BeOCD.WarmOak
             }
             else
             {
-                string transient = rack?.Caption ?? drag?.Caption(Time.unscaledTime < until ? message : null);
-                if (!string.IsNullOrEmpty(transient))
-                    hint = transient;
+                bool hasMessage = Time.unscaledTime < until && !string.IsNullOrEmpty(message);
+                if (hasMessage)
+                    hint = drag?.Caption(message) ?? message;
+                else if (rack != null && rack.Active)
+                    hint = rack.Caption;
                 else if (BasketUI.OverGather(cursor))
                     hint = Bag.Collecting ? "Dừng gom" : "Gom đồ vào giỏ";
                 else if (hoverDrop != null)
                     hint = hoverDrop.label;
                 else if (hoverShirt >= 0)
                     hint = rack.labels[rack.ShirtAt(hoverShirt)];
+                else if (!string.IsNullOrEmpty(rack?.Caption))
+                    hint = rack.Caption;
+                else if (!string.IsNullOrEmpty(drag?.ItemName))
+                    hint = drag.ItemName;
                 else if (Bag.Collecting)
                     hint = "Bấm từng món để gom vào giỏ";
             }

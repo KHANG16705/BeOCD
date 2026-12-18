@@ -2,16 +2,18 @@
 
 [Trang chủ](../README.md) · [Cách chơi](01_ThietKeVaCachChoiNha01.md) · [Đo đáy và pivot](02_QuyChuanAssetIsometric.md) · [Tìm file C#](04_DocCodeTheoHanhDong.md)
 
-Cả bốn phòng dùng [RoomDrag.cs](../FG_BeOCD/Assets/_Game/Shared/DragDrop/RoomDrag.cs) để theo dõi chuột. Mỗi phòng tự chọn món, tìm mặt đặt, vẽ thử và ghi kết quả. [CarryBasket.cs](../FG_BeOCD/Assets/_Game/Shared/Carry/CarryBasket.cs) quản lý giỏ sáu ô cho phòng tắm, bếp và khách. Mỗi phòng có giỏ riêng.
+Cả bốn phòng dùng [RoomDrag.cs](../FG_BeOCD/Assets/_Game/Shared/DragDrop/RoomDrag.cs) để theo dõi chuột, [ItemGuideUI.cs](../FG_BeOCD/Assets/_Game/Shared/View/ItemGuideUI.cs) để làm sáng món đang rê chuột và hiện thẻ xem trước bên trái, cùng [CarryBasket.cs](../FG_BeOCD/Assets/_Game/Shared/Carry/CarryBasket.cs) và [BasketUI.cs](../FG_BeOCD/Assets/_Game/Shared/Carry/BasketUI.cs) cho nút `Gom [G]` duy nhất và bảng giỏ 6 ô bên phải. Mỗi phòng tự chọn món, tìm mặt đặt, vẽ thử và ghi kết quả.
 
 ## Phần dùng chung nằm ở đâu?
 
 | File trong `Assets/_Game/Shared` | Trách nhiệm | Nơi sử dụng |
 | --- | --- | --- |
 | [DragDrop/RoomDrag.cs](../FG_BeOCD/Assets/_Game/Shared/DragDrop/RoomDrag.cs) | Đọc chuột, giữ điểm cầm, phân biệt bấm với kéo, tính lại lúc nhả, hủy và hiện tên. | Cả bốn phòng. Thanh áo có phiên kéo riêng cùng loại. |
-| [Carry/CarryBasket.cs](../FG_BeOCD/Assets/_Game/Shared/Carry/CarryBasket.cs) | Chứa ID từng món, đổi ô, lấy ra, bật chế độ gom và mở giỏ. Giỏ đầy vẫn đổi chỗ được hai món bên trong. | Tắm, bếp, khách. Mỗi phòng tạo một giỏ khi khởi tạo. |
+| [Carry/CarryBasket.cs](../FG_BeOCD/Assets/_Game/Shared/Carry/CarryBasket.cs) | Chứa ID từng món, đổi ô, lấy ra, bật/tắt gom bằng `ToggleGather()`. Giỏ đầy vẫn đổi chỗ được hai món bên trong. | Cả bốn phòng (tắm, bếp, khách, ngủ). Mỗi phòng tạo giỏ riêng và hỗ trợ `SetBasket` để dùng chung giữa các phòng. |
+| [Carry/BasketUI.cs](../FG_BeOCD/Assets/_Game/Shared/Carry/BasketUI.cs) | Vẽ nút `Gom [G]` kèm số lượng `X/6` ở góc dưới trái và bảng giỏ `2 × 3` bên phải (`1062..1270`). | Cả bốn phòng. |
+| [View/ItemGuideUI.cs](../FG_BeOCD/Assets/_Game/Shared/View/ItemGuideUI.cs) | Màu làm sáng `HoverTint` và thẻ xem trước món đồ bên trái (tự thu gọn dưới giỏ khi mở cận cảnh tủ). | Cả bốn phòng. |
 | [View/RoomCamera.cs](../FG_BeOCD/Assets/_Game/Shared/View/RoomCamera.cs) | Giữ khung 16:9 ở giữa màn hình. Vùng nhận chuột căn theo khung camera. | Sảnh và cả bốn phòng. |
-| [View/RoomCanvas.cs](../FG_BeOCD/Assets/_Game/Shared/View/RoomCanvas.cs) | Vẽ ảnh, chữ, thẻ và lớp xem trước theo tọa độ 1280 × 720. Các lệnh vẽ nằm giữa `Begin` và `End`. | Sảnh, tắm và bếp. |
+| [View/RoomCanvas.cs](../FG_BeOCD/Assets/_Game/Shared/View/RoomCanvas.cs) | Vẽ ảnh (cắt đúng UV `sprite.rect`), chữ, thẻ và lớp xem trước theo tọa độ 1280 × 720. Các lệnh vẽ nằm giữa `Begin` và `End`. | Sảnh và cả bốn phòng. |
 
 **Khi sửa một lỗi**, hãy xác định phạm vi trước. Nếu chỉ có đĩa xoay sai, xem `KitchenStorage.cs`. Nếu mọi phòng đều lệch điểm nhấc, bắt đầu ở `RoomDrag.Begin` và `BeginWorld`. Các file `Actions/PickUpItem.cs` và `Actions/PlaceItem.cs` của từng phòng giữ cách chọn món và chỗ thả riêng. Luật mở tủ, va chạm và chồng đồ phụ thuộc hình học phòng.
 

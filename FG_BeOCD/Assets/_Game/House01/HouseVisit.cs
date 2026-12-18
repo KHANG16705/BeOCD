@@ -68,6 +68,7 @@ namespace BeOCD.House01
 
         // Escape belongs to a local drag / drawer / cabinet / bag before it means leave.
         public bool InDetail => living ? living.Grid.Open >= 0 || living.Grid.Bag.Visible :
+            bedroom ? bedroom.Bag.Visible :
             kitchen ? kitchen.View != 0 || kitchen.Bag.Visible :
             bath && (bath.View != 0 || bath.Bag.Visible);
 
@@ -133,6 +134,11 @@ namespace BeOCD.House01
         {
             foreach (var d in bedroom.drops)
             {
+                if (d.inBasket)
+                {
+                    left.Add(d.label);
+                    continue;
+                }
                 if (d.zone != 0)
                     continue;
                 // Only the main floor can park these items. The unpacking strip starts at v=290.
@@ -144,6 +150,7 @@ namespace BeOCD.House01
                 if (!park || d.location == WarmOakDemo.Pixel(d.start) || WarmOakGrid.Foot(d, d.location).yMax > edge)
                     left.Add(d.label);
             }
+            CheckBasket(bedroom.Bag.Count);
         }
 
         private void CheckBathroom()

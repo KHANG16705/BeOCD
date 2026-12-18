@@ -12,6 +12,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
 
+using BeOCD.Carry;
 using BeOCD.LivingRoom;
 using BeOCD.BathV3;
 using BeOCD.WarmOak;
@@ -401,6 +402,19 @@ namespace BeOCD.House01
         {
             var d=(WarmOakDemo)demo.Current.driver;
             V Screen(Vector3 w)=>new V(640+w.x*128,610-w.y*128);
+            // Verify Bedroom single-G basket is counted by HouseVisit and Esc closes basket before leaving.
+            var sampleItem=d.drops.Single(x=>x.item.name=="IT_02");
+            foreach(var f in Tap(Key.G))yield return f;
+            Need(d.Bag.Visible && d.Bag.Collecting,"bedroom G opens bag");
+            foreach(var f in Click(Screen(sampleItem.item.transform.position+Solid(sampleItem))))yield return f;
+            Need(d.Bag.Count==1 && sampleItem.inBasket && demo.Current.left.Contains(sampleItem.label),"bedroom bag counted in HouseVisit");
+            foreach(var f in Tap(Key.Escape))yield return f;
+            Need(demo.State==Phase.Clean && !d.Bag.Visible,"Esc closes bedroom bag before leaving");
+            foreach(var f in Tap(Key.G))yield return f;
+            var slotCenter=BasketUI.SlotRect(0).center;
+            foreach(var f in Drag(slotCenter,Screen(sampleItem.start)))yield return f;
+            Need(d.Bag.Count==0 && !sampleItem.inBasket,"bedroom bag unpacks");
+            foreach(var f in Tap(Key.G))yield return f;
             foreach(var f in Tap(Key.K))yield return f;
             foreach(var f in Wait(()=>d.TrayOpen,"tray"))yield return f;
             int first=d.rack.ShirtAt(0);
@@ -453,7 +467,9 @@ namespace BeOCD.House01
                 Need(g.row[i]==r,"bath shelf "+i);
             }
             foreach(var f in Tap(Key.Escape))yield return f;
-            if(d.Bag.Visible)foreach(var f in Tap(Key.B))yield return f;
+            foreach(var f in Tap(Key.B))yield return f;
+            if(d.Bag.Visible)foreach(var f in Tap(Key.Escape))yield return f;
+            Need(!d.Bag.Visible,"bath bag closed");
             Verify(d.Sorted==28 && demo.Current.Remaining==1,"bath cabinets alone do not finish the room");
             foreach(int i in Enumerable.Range(0,g.row.Length).Where(i=>g.row[i]==BathGrid.InRoom &&
                 g.spots[i].zone==BathGrid.Zone.Floor && demo.Current.left.Contains(d.labels[i])))

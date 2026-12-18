@@ -179,13 +179,15 @@ namespace BeOCD.LivingRoom
             }
             string detail = Time.unscaledTime < until ? message : Drag.Moving && Grid.Book(Drag.Item) ?
                 "Chuột phải để xoay    ·    Esc để hủy" : null;
-            string hint = Drag.Caption(detail);
+            string hint = Drag.Active || Time.unscaledTime < until ? Drag.Caption(detail) : null;
             if (string.IsNullOrEmpty(hint))
             {
                 if (BasketUI.OverGather(cursor))
                     hint = Grid.Bag.Collecting ? "Dừng gom" : "Gom đồ vào giỏ";
                 else if (hover >= 0)
                     hint = Grid.labels[hover];
+                else if (!string.IsNullOrEmpty(Drag.ItemName))
+                    hint = Drag.ItemName;
                 else if (Grid.Bag.Collecting)
                     hint = "Bấm từng món để gom vào giỏ";
                 else
