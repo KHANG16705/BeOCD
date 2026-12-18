@@ -27,10 +27,12 @@ namespace BeOCD.House01
                 }
             }
             shadow.Apply();
+            InitMenuArt();
         }
 
         void OnDestroy()
         {
+            DisposeMenuArt();
             if (shadow)
                 Destroy(shadow);
             foreach (var v in visits)
