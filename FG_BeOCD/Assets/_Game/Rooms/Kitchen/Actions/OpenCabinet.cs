@@ -60,10 +60,31 @@ namespace BeOCD.KitchenV3
                 focusTime = Time.unscaledTime;
                 Bag.SetCollecting(false);
                 Bag.SetVisible(true);
+                if (View == 2)
+                    tips.ShowOnce("kitchen_dishes", 4.5f,
+                        new KeyHint("Bát và cốc ở trên  ·  Đĩa lớn bên trái, đĩa nhỏ bên phải"),
+                        new KeyHint("Esc", "Đóng"));
+                else if (View == 4)
+                    tips.ShowOnce("kitchen_cutlery", 4.5f,
+                        new KeyHint("Mỗi rãnh muỗng hoặc nĩa xếp lồng được hai chiếc"),
+                        new KeyHint("Esc", "Đóng"));
+                else
+                    tips.ShowOnce("kitchen_cabinet", 4.2f,
+                        new KeyHint("Kéo", "Xếp vào ngăn"),
+                        new KeyHint("Bấm", "Cho vào giỏ"),
+                        new KeyHint("Esc", "Đóng"));
             }
-            else if (n == 0 && Bag.Count == 0)
+            else if (n == 7)
             {
-                Bag.SetVisible(false);
+                tips.ShowOnce("kitchen_sink", 3.8f,
+                    new KeyHint("Kéo", "Xếp đồ dưới bồn rửa"),
+                    new KeyHint("Bấm cửa", "Đóng tủ"));
+            }
+            else if (n == 0)
+            {
+                tips.Dismiss();
+                if (Bag.Count == 0)
+                    Bag.SetVisible(false);
             }
             hover = -1;
             return true;

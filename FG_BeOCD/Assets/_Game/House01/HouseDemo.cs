@@ -48,6 +48,7 @@ namespace BeOCD.House01
         readonly Rect[] labels = new Rect[4];
         readonly string[] names = new string[4];
         readonly List<(Rect area, string id)> buttons = new();
+        readonly TutorialHintUI hallTips = new();
         JObject script, plan, model;
         RoomCanvas ui;
         Canvas overlay;
@@ -95,6 +96,13 @@ namespace BeOCD.House01
             timer = 0;
             walking = false;
             buttons.Clear();
+            if (phase == Phase.Hall)
+                hallTips.ShowOnce("hall_move", 4.8f,
+                    new KeyHint(new[] { "W", "A", "S", "D" }, "Di chuyển"),
+                    new KeyHint("E", "Tương tác"),
+                    new KeyHint("Chuột trái", "Bấm sàn / cửa"));
+            else
+                hallTips.Dismiss();
         }
 
         // Mỗi khung hình chỉ xử lý trạng thái hiện tại. Xem EnterRoom.cs để theo dõi lúc đổi phòng.

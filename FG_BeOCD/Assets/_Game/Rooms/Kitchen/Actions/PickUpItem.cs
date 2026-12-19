@@ -79,6 +79,7 @@ namespace BeOCD.KitchenV3
                 Cancel();
                 Grid.Reset();
                 Bag.Clear();
+                tips.Reset();
                 Grid.Show(0);
                 large = false;
                 lastItem = -1;
@@ -143,7 +144,7 @@ namespace BeOCD.KitchenV3
         // Nếu chỉ bấm thì xử lý tay nắm. Khi kéo qua ngưỡng, chuyển sang di chuyển đồ.
         private void UpdatePointer(bool down, bool pressed)
         {
-            bool dirty = !Tracking && Focus && Time.unscaledTime - focusTime < .22f;
+            bool dirty = tips.Tick() || (!Tracking && Focus && Time.unscaledTime - focusTime < .22f);
             if (Message != null && Time.unscaledTime > until)
             {
                 Message = null;

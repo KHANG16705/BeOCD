@@ -29,6 +29,13 @@ namespace BeOCD.BathV3
             Selected = hover = lit = -1;
             Message = null;
             Bag.ToggleGather();
+            if (Bag.Collecting)
+                tips.ShowOnce("bath_gather", 3.8f,
+                    new KeyHint("Bấm món", "Gom vào giỏ"),
+                    new KeyHint("Shift", "Nhặt đồ bị che"),
+                    new KeyHint("G", "Dừng"));
+            else
+                tips.Dismiss("bath_gather");
         }
     }
 }

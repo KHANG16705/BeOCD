@@ -41,6 +41,7 @@ namespace BeOCD.LivingRoom
         readonly List<SpriteRenderer> furniture = new List<SpriteRenderer>();
         readonly List<Sprite> shelfCovers = new List<Sprite>();
         RoomCanvas ui;
+        readonly TutorialHintUI tips = new TutorialHintUI();
         bool? manual;
         bool right, gDown;
         int hover = -1;
@@ -74,6 +75,29 @@ namespace BeOCD.LivingRoom
             until = 0;
         }
 
+        void ToggleGather()
+        {
+            hover = -1;
+            Grid.Bag.ToggleGather();
+            if (Grid.Bag.Collecting)
+                tips.ShowOnce("living_gather", 3.6f,
+                    new KeyHint("Bấm món", "Gom vào giỏ"),
+                    new KeyHint("G", "Dừng"),
+                    new KeyHint("Esc", "Đóng giỏ"));
+            else
+                tips.Dismiss("living_gather");
+        }
+
+        void ToggleDrawer(int d)
+        {
+            Grid.Toggle(d);
+            if (Grid.Open >= 0)
+                tips.ShowOnce("living_drawer", 3.8f,
+                    new KeyHint(new[] { "Tay nắm", "Esc" }, "Đóng ngăn kéo", orKeys: true));
+            else
+                tips.Dismiss("living_drawer");
+        }
+
         void Note(string value)
         {
             message = value;
@@ -83,6 +107,7 @@ namespace BeOCD.LivingRoom
         void OnDisable()
         {
             hover = -1;
+            tips.Dismiss();
             Drag?.Cancel();
             if (Grid != null)
             {
@@ -116,17 +141,17 @@ namespace BeOCD.LivingRoom
             if (!cancel && !Drag.Active)
             {
                 if (collect)
-                {
-                    hover = -1;
-                    Grid.Bag.ToggleGather();
-                }
+                    ToggleGather();
                 if (Drag.EscapePressed)
                 {
                     hover = -1;
                     if (Grid.Open >= 0)
-                        Grid.Toggle(Grid.Open);
+                        ToggleDrawer(Grid.Open);
                     else if (Grid.Bag.Visible)
+                    {
                         Grid.Bag.SetVisible(false);
+                        tips.Dismiss("living_gather");
+                    }
                 }
                 if (Drag.Pressed)
                 {
@@ -177,8 +202,7 @@ namespace BeOCD.LivingRoom
                 var sprite = art[q.SpriteName(Grid.ids[hover])];
                 ItemGuideUI.Draw(ui, sprite, Grid.labels[hover], Grid.suggestions[hover]);
             }
-            string detail = Time.unscaledTime < until ? message : Drag.Moving && Grid.Book(Drag.Item) ?
-                "Chuột phải để xoay    ·    Esc để hủy" : null;
+            string detail = Time.unscaledTime < until ? message : null;
             string hint = Drag.Active || Time.unscaledTime < until ? Drag.Caption(detail) : null;
             if (string.IsNullOrEmpty(hint))
             {
@@ -188,13 +212,11 @@ namespace BeOCD.LivingRoom
                     hint = Grid.labels[hover];
                 else if (!string.IsNullOrEmpty(Drag.ItemName))
                     hint = Drag.ItemName;
-                else if (Grid.Bag.Collecting)
-                    hint = "Bấm từng món để gom vào giỏ";
-                else
-                    hint = Grid.Open >= 0 ? "Nhấn tay nắm để đóng ngăn" : "Kéo bằng chuột trái    ·    Nhấn tay nắm để mở ngăn";
             }
             int hintColor = Drag.Moving && !Drag.Preview.Accepted ? 0xff9376 : 0xffead0;
-            ui.Label(new Rect(200, 675, 880, 30), hint, 16, hintColor);
+            if (!string.IsNullOrEmpty(hint))
+                ui.Label(new Rect(200, 675, 880, 30), hint, 16, hintColor);
+            tips.Draw(ui, y: 620f, height: 44f);
             ui.End();
         }
     }

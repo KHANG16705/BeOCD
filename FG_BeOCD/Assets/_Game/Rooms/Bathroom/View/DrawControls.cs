@@ -91,10 +91,7 @@ namespace BeOCD.BathV3
                 });
             }
             if (View != 0)
-            {
                 canvas.Label(new Rect(230, 451, 820, 33), View == 1 ? "MỸ PHẨM & CHĂM SÓC CÁ NHÂN" : "DỤNG CỤ VỆ SINH", 17, Gold);
-                canvas.Label(new Rect(230, 486, 820, 24), View == 1 ? "Chọn kệ trên hoặc kệ dưới" : "Chừa chỗ cho ống nước ở giữa kệ trên", 14, Mint);
-            }
             if (ShowGroupScore)
             {
                 Button(CheckButton, "Kiểm tra    " + Sorted + " / 28");

@@ -103,7 +103,12 @@ namespace BeOCD.WarmOak
                 return;
             dwell += Time.unscaledDeltaTime;
             if (dwell >= .28f && CanOpen(hovered))
+            {
                 DrawerGoal = hovered;
+                tips.ShowOnce("bed_drawer", 4.0f,
+                    new KeyHint("Bấm ngăn", "Đóng ngăn"),
+                    new KeyHint("Giữ tay nắm", "Mở khi kéo đồ"));
+            }
         }
 
         private void ClickFurniture(Vector3 pointer, Vector2Int px)
@@ -111,6 +116,7 @@ namespace BeOCD.WarmOak
             if (details.Hit(px.x, px.y))
             {
                 DrawerGoal = -1;
+                tips.Dismiss("bed_drawer");
                 return;
             }
             if (details.HitTray(px))
@@ -119,6 +125,8 @@ namespace BeOCD.WarmOak
                 trayMoved = false;
                 oldSlide = TraySlide;
                 press = pointer;
+                tips.ShowOnce("bed_tray", 3.5f,
+                    new KeyHint(new[] { "Kéo khay", "K" }, "Đóng / mở khay bàn phím", orKeys: true));
                 return;
             }
             if (OnDoor(pointer))
@@ -132,6 +140,8 @@ namespace BeOCD.WarmOak
                 priorStep = Step;
                 doorMoved = false;
                 doorGrabbed = true;
+                tips.ShowOnce("bed_door", 3.6f,
+                    new KeyHint(new[] { "Kéo cửa", "T" }, "Đóng / mở cửa tủ", orKeys: true));
                 return;
             }
             for (int i = 0; i < drawers.Length; i++)
@@ -140,9 +150,17 @@ namespace BeOCD.WarmOak
                 if (dr.wardrobe && !Open || !dr.Hit(px))
                     continue;
                 if (DrawerGoal == i)
+                {
                     DrawerGoal = -1;
+                    tips.Dismiss("bed_drawer");
+                }
                 else if (CanOpen(i))
+                {
                     DrawerGoal = i;
+                    tips.ShowOnce("bed_drawer", 4.0f,
+                        new KeyHint("Bấm ngăn", "Đóng ngăn"),
+                        new KeyHint("Giữ tay nắm", "Mở khi kéo đồ"));
+                }
                 return;
             }
         }

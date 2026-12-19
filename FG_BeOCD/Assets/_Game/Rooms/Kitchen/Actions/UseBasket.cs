@@ -9,6 +9,13 @@ namespace BeOCD.KitchenV3
         {
             Cancel();
             Bag.ToggleGather();
+            if (Bag.Collecting)
+                tips.ShowOnce("kitchen_gather", 3.6f,
+                    new KeyHint("Bấm món", "Gom vào giỏ"),
+                    new KeyHint("G", "Dừng"),
+                    new KeyHint("Esc", "Đóng giỏ"));
+            else
+                tips.Dismiss("kitchen_gather");
         }
 
         void Store(int i, int k = -1)

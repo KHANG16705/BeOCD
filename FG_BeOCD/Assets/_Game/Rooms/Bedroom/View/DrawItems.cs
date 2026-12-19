@@ -105,11 +105,10 @@ namespace BeOCD.WarmOak
                     hint = rack.Caption;
                 else if (!string.IsNullOrEmpty(drag?.ItemName))
                     hint = drag.ItemName;
-                else if (Bag.Collecting)
-                    hint = "Bấm từng món để gom vào giỏ";
             }
             if (!string.IsNullOrEmpty(hint))
                 ui.Label(new Rect(200, 675, 880, 30), hint, 16, bad ? 0xff9376 : 0xffead0);
+            tips.Draw(ui, y: 620f, height: 44f);
             ui.End();
         }
     }

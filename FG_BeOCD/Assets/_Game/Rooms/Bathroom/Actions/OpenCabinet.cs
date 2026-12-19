@@ -26,10 +26,21 @@ namespace BeOCD.BathV3
             {
                 Bag.SetCollecting(false);
                 Bag.SetVisible(true);
+                if (view == 1)
+                    tips.ShowOnce("bath_mirror", 4.2f,
+                        new KeyHint("Kéo", "Từ giỏ lên kệ"),
+                        new KeyHint("Bấm", "Lấy xuống"),
+                        new KeyHint("Esc", "Về phòng"));
+                else
+                    tips.ShowOnce("bath_vanity", 4.5f,
+                        new KeyHint("Chừa chỗ cho ống nước ở giữa kệ trên"),
+                        new KeyHint("Esc", "Về phòng"));
             }
-            else if (Bag.Count == 0)
+            else
             {
-                Bag.SetVisible(false);
+                tips.Dismiss();
+                if (Bag.Count == 0)
+                    Bag.SetVisible(false);
             }
             Draw();
         }

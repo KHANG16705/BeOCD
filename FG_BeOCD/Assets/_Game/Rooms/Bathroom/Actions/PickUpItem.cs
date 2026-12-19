@@ -134,7 +134,7 @@ namespace BeOCD.BathV3
         // Chỉ vẽ lại khi thao tác hoặc thông báo làm thay đổi nội dung hiển thị.
         private void UpdatePointer()
         {
-            bool dirty = false;
+            bool dirty = tips.Tick();
             if (Message != null && Time.unscaledTime > until)
             {
                 Message = null;

@@ -36,6 +36,7 @@ namespace BeOCD.WarmOak
         private Drop held => drag?.Item;
         [NonSerialized] private WarmOakDetails details;
         [NonSerialized] private RoomCanvas ui;
+        [NonSerialized] private readonly TutorialHintUI tips = new TutorialHintUI();
         private Drop hoverDrop;
         private int hoverShirt = -1;
         private Vector2Int cursor;
@@ -135,11 +136,25 @@ namespace BeOCD.WarmOak
                 rack?.SetHover(hoverShirt);
         }
 
+        private void ToggleGather()
+        {
+            ClearHover();
+            Bag.ToggleGather();
+            if (Bag.Collecting)
+                tips.ShowOnce("bed_gather", 3.6f,
+                    new KeyHint("Bấm món", "Gom vào giỏ"),
+                    new KeyHint("G", "Dừng"),
+                    new KeyHint("Esc", "Đóng giỏ"));
+            else
+                tips.Dismiss("bed_gather");
+        }
+
         private void ResetRoom()
         {
             drag.Cancel();
             rack.Reset();
             Bag?.Clear();
+            tips.Reset();
             ClearHover();
             doorGrabbed = false;
             preview.enabled = false;
@@ -192,6 +207,7 @@ namespace BeOCD.WarmOak
             if (drag.EscapePressed && !Interacting)
             {
                 ClearHover();
+                tips.Dismiss();
                 if (Bag.Visible)
                     Bag.SetVisible(false);
                 DrawUI();
@@ -201,6 +217,8 @@ namespace BeOCD.WarmOak
             {
                 ClearHover();
                 rack.Step();
+                if (!rack.Active)
+                    tips.Dismiss("bed_rail");
                 DrawUI();
                 return;
             }
@@ -208,19 +226,20 @@ namespace BeOCD.WarmOak
             if (!Interacting)
             {
                 if (newG)
-                {
-                    ClearHover();
-                    Bag.ToggleGather();
-                }
+                    ToggleGather();
                 if (newToggle)
                 {
                     ClearHover();
                     ToggleDoor();
+                    tips.ShowOnce("bed_door", 3.6f,
+                        new KeyHint(new[] { "Kéo cửa", "T" }, "Đóng / mở cửa tủ", orKeys: true));
                 }
                 if (key && !keyDown)
                 {
                     ClearHover();
                     ToggleTray();
+                    tips.ShowOnce("bed_tray", 3.5f,
+                        new KeyHint(new[] { "Kéo khay", "K" }, "Đóng / mở khay bàn phím", orKeys: true));
                 }
             }
             keyDown = key;
@@ -268,6 +287,7 @@ namespace BeOCD.WarmOak
 
         private void OnDisable()
         {
+            tips.Dismiss();
             Cancel();
             DrawUI();
         }

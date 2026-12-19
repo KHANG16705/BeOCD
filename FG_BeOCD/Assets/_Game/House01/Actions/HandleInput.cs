@@ -62,6 +62,7 @@ namespace BeOCD.House01
                     started = true;
                     route.Clear();
                     queued = -1;
+                    hallTips.Reset();
                     Set(Phase.Intro);
                     break;
                 case "menu":

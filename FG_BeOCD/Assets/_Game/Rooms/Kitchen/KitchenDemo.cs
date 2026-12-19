@@ -51,6 +51,7 @@ namespace BeOCD.KitchenV3
         readonly List<int> order = new List<int>();
         Rect[] tilesAt;
         RoomCanvas ui;
+        readonly TutorialHintUI tips = new TutorialHintUI();
         P cursor;
         P press => drag.Origin;
         bool moving => drag.Moving;
@@ -110,6 +111,7 @@ namespace BeOCD.KitchenV3
 
         void OnDisable()
         {
+            tips.Dismiss();
             if (Held >= 0 || pressedDoor != 0)
             {
                 Cancel();
@@ -149,6 +151,7 @@ namespace BeOCD.KitchenV3
                 {
                     Cancel();
                     Bag.SetVisible(false);
+                    tips.Dismiss("kitchen_gather");
                 }
                 Draw();
                 return;

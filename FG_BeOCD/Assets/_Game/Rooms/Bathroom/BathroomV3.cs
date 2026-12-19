@@ -46,6 +46,7 @@ namespace BeOCD.BathV3
         readonly List<int> stacking = new List<int>(N);
         Color32[] bathInk;
         RoomCanvas canvas;
+        readonly TutorialHintUI tips = new TutorialHintUI();
         JObject config;
         int lit = -1, hover = -1;
         P cursor;
@@ -123,6 +124,7 @@ namespace BeOCD.BathV3
         {
             Grid.Reset();
             Bag.Clear();
+            tips.Reset();
             for (int i = 0; i < N; i++)
             {
                 var entry = config["scatter"][ids[i]];
@@ -146,6 +148,7 @@ namespace BeOCD.BathV3
 
         void OnDisable()
         {
+            tips.Dismiss();
             if (Held >= 0)
                 Cancel();
         }
@@ -173,6 +176,7 @@ namespace BeOCD.BathV3
                     Selected = hover = lit = -1;
                     Message = null;
                     Bag.SetVisible(false);
+                    tips.Dismiss("bath_gather");
                     Draw();
                 }
                 return;

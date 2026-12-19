@@ -55,11 +55,7 @@ namespace BeOCD.KitchenV3
 
         private void DrawHint()
         {
-            string hint = Bag.Collecting ? "Bấm từng món để gom vào giỏ" :
-                Focus ? "Kéo vào đúng ngăn   ·   Bấm món trong ngăn để cho vào giỏ   ·   Bấm ngoài để đóng" :
-                "Bấm vào tủ hoặc ngăn kéo để mở   ·   Giữ và kéo món đồ để xếp";
-            if (FittedView && !Bag.Collecting)
-                hint = View == 2 ? "Bát và cốc ở trên   ·   Đĩa lớn bên trái, đĩa nhỏ bên phải" : "Mỗi rãnh muỗng hoặc nĩa xếp lồng được hai chiếc";
+            string hint = null;
             if (hover >= 0 && Held < 0 && Selected < 0 && hotDoor == 0)
                 ItemGuide(hover);
             if (hover >= 0)
@@ -79,7 +75,9 @@ namespace BeOCD.KitchenV3
             }
             if (drag.Active || Message != null)
                 hint = drag.Caption(!moving && drag.Active ? null : hint);
-            ui.Label(new Rect(200, 675, 880, 30), hint, 16, moving && plan.error != null ? Bad : 0xffead0);
+            if (!string.IsNullOrEmpty(hint))
+                ui.Label(new Rect(200, 675, 880, 30), hint, 16, moving && plan.error != null ? Bad : 0xffead0);
+            tips.Draw(ui, y: 620f, height: 44f);
         }
     }
 }

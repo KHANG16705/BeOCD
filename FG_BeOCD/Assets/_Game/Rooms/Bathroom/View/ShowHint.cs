@@ -8,12 +8,7 @@ namespace BeOCD.BathV3
     {
         private void DrawHint()
         {
-            string hint = View == 0 ? "Kéo đồ để xếp   ·   Nhấn G rồi bấm từng món để gom vào giỏ" :
-                "Kéo từ giỏ lên kệ   ·   Bấm để lấy xuống   ·   Esc về phòng";
-            if (Bag.Collecting)
-                hint = "Đang gom   ·   Bấm món muốn nhặt   ·   Shift để nhặt đồ bị che";
-            else if (View == 0 && Bag.Visible)
-                hint = "Kéo món ra sàn hoặc chọn tủ để cất đồ";
+            string hint = null;
             if (hover >= 0 && Held < 0 && Selected < 0)
             {
                 string suggestion = close[hover] ? (Grid.personal[hover] ? "Tủ gương" : "Tủ lavabo") : BathGrid.Labels[(int)Grid.HomeZone(hover)];
@@ -58,7 +53,9 @@ namespace BeOCD.BathV3
                 hint = labels[hover] + "   ·   Kéo đến cánh tủ hoặc nhấn G để gom";
             if (drag.Active || Message != null)
                 hint = drag.Caption(!moved && drag.Active ? null : hint);
-            canvas.Label(new Rect(200, 675, 880, 30), hint, 16, moved && pending.error != null ? Red : Bag.Collecting ? Mint : 0xffefcf);
+            if (!string.IsNullOrEmpty(hint))
+                canvas.Label(new Rect(200, 675, 880, 30), hint, 16, moved && pending.error != null ? Red : Bag.Collecting ? Mint : 0xffefcf);
+            tips.Draw(canvas, y: 620f, height: 44f);
             if (Bag.Collecting && hover >= 0 && Grid.row[hover] == Room && !moved)
             {
                 // A small pickup indicator follows the pointer without covering the item.

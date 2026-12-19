@@ -68,7 +68,7 @@ namespace BeOCD.House01
             }
             Button(new Rect(24, 646, 132, 46), "menu", "Menu");
             Button(new Rect(1080, 642, 176, 50), "stairs", Floor == 0 ? "Lên tầng" : "Xuống trệt", Honey);
-            ui.Label(new Rect(180, 682, 920, 32), "Bấm sàn để đi   ·   Bấm cửa để vào phòng   ·   WASD di chuyển   ·   E tương tác", 15, Paper);
+            hallTips.Draw(ui, y: 644f, height: 48f);
         }
 
         void RoomBar()

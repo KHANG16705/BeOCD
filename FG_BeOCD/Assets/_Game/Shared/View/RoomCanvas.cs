@@ -51,7 +51,7 @@ namespace BeOCD
             for(int i=imageCount;i<images.Count;i++)images[i].enabled=false;
             for(int i=textCount;i<texts.Count;i++)texts[i].enabled=false;
         }
-        static Color32 ColorOf(int rgb) => new Color32((byte)(rgb>>16),(byte)(rgb>>8),(byte)rgb,255);
+        static Color32 ColorOf(int rgb,float alpha=1f)=>new Color32((byte)(rgb>>16),(byte)(rgb>>8),(byte)rgb,(byte)Mathf.Clamp(Mathf.RoundToInt(alpha*255f),0,255));
 
         public void Image(Rect r,Sprite sprite,Color? color=null)
         {
@@ -72,13 +72,13 @@ namespace BeOCD
             image.uvRect=uv;
             image.color=tint;
         }
-        public void Fill(Rect r,int rgb)=>Image(r,null,ColorOf(rgb));
-        public void Card(Rect r,int color,int border)
+        public void Fill(Rect r,int rgb,float alpha=1f)=>Image(r,null,ColorOf(rgb,alpha));
+        public void Card(Rect r,int color,int border,float alpha=1f)
         {
-            Fill(r,border);
-            Fill(new Rect(r.x+2,r.y+2,r.width-4,r.height-4),color);
+            Fill(r,border,alpha);
+            Fill(new Rect(r.x+2,r.y+2,r.width-4,r.height-4),color,alpha);
         }
-        public void Label(Rect r,string value,int size=15,int color=0xfff1dd, bool paragraph=false, bool fit=false)
+        public void Label(Rect r,string value,int size=15,int color=0xfff1dd, bool paragraph=false, bool fit=false, float alpha=1f)
         {
             var text=Take(texts,textCount++,r);
             text.font=font;
@@ -90,7 +90,7 @@ namespace BeOCD
             text.resizeTextForBestFit=fit;
             text.resizeTextMinSize=9;
             text.resizeTextMaxSize=size;
-            text.color=ColorOf(color);
+            text.color=ColorOf(color,alpha);
             text.text=value;
         }
     }

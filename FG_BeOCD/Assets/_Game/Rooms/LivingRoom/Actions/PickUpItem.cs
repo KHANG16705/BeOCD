@@ -76,7 +76,7 @@ namespace BeOCD.LivingRoom
         {
             if (BasketUI.OverGather(p))
             {
-                Grid.Bag.ToggleGather();
+                ToggleGather();
                 return;
             }
             int i = Pick(p);
@@ -85,7 +85,7 @@ namespace BeOCD.LivingRoom
             if (Grid.Open >= 0 && Face(p, Grid.Open, true) && (i < 0 || !Drawer(Grid.Items[i].surface) ||
                 (p - Handle(Grid.Open, true)).sqrMagnitude < 36))
             {
-                Grid.Toggle(Grid.Open);
+                ToggleDrawer(Grid.Open);
                 return;
             }
             if (i < 0)
@@ -94,7 +94,7 @@ namespace BeOCD.LivingRoom
                 {
                     if (Face(p, d, false))
                     {
-                        Grid.Toggle(d);
+                        ToggleDrawer(d);
                         return;
                     }
                 }
@@ -126,6 +126,12 @@ namespace BeOCD.LivingRoom
                 manual = !(manual ?? ((predicted.next ?? Grid.Items)[i].pose == "flat"));
             }
             Drag.Step(rotate);
+            if (!Drag.Active)
+                tips.Dismiss("living_book");
+            else if (Drag.Moving && Grid.Book(i))
+                tips.ShowOnce("living_book", 3.8f,
+                    new KeyHint("Chuột phải", "Xoay sách"),
+                    new KeyHint("Esc", "Hủy kéo"));
         }
     }
 }

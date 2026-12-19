@@ -23,7 +23,10 @@ namespace BeOCD.WarmOak
         private void ToggleTray()
         {
             if (trayGoal == 0)
+            {
                 trayGoal = Retracted;
+                tips.Dismiss("bed_tray");
+            }
             else if (CanOpen(-1))
                 trayGoal = 0;
         }
@@ -39,7 +42,11 @@ namespace BeOCD.WarmOak
                 return;
             pulling = false;
             if (trayMoved)
+            {
                 trayGoal = TraySlide < Retracted / 2 ? 0 : Retracted;
+                if (trayGoal == Retracted)
+                    tips.Dismiss("bed_tray");
+            }
             else
                 ToggleTray();
         }

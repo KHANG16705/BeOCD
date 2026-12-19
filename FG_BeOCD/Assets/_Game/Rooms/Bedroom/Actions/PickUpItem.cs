@@ -118,14 +118,18 @@ namespace BeOCD.WarmOak
                 var px = drag.Point;
                 if (BasketUI.OverGather(px))
                 {
-                    Bag.ToggleGather();
+                    ToggleGather();
                     return;
                 }
                 if (!StartPick(px))
                 {
                     if (BasketUI.OverPanel(Bag, px))
                         return;
-                    if (!Open || !rack.Pick(px))
+                    if (Open && rack.Pick(px))
+                        tips.ShowOnce("bed_rail", 3.8f,
+                            new KeyHint("Kéo ngang", "Chen áo dọc thanh treo"),
+                            new KeyHint("Esc", "Hủy"));
+                    else
                         ClickFurniture(pointer, px);
                     return;
                 }
