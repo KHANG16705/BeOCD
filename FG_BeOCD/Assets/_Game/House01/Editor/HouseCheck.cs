@@ -506,11 +506,11 @@ namespace BeOCD.House01
             At(new V(30,90));yield return null;
             Navigation();
             Capture("01_Menu");
-            foreach(var f in Click(new V(205,390)))yield return f;
-            foreach(var f in Click(new V(675,328)))yield return f;
-            foreach(var f in Click(new V(765,310)))yield return f;
+            foreach(var f in Click(new V(236,390)))yield return f;
+            foreach(var f in Click(new V(428,350)))yield return f;
+            foreach(var f in Click(new V(818,330)))yield return f;
             yield return null;Capture("02_Choose");
-            foreach(var f in Click(new V(775,525)))yield return f;
+            foreach(var f in Click(new V(781,552)))yield return f;
             Need(demo.State==Phase.Intro&&demo.Player=="Nhi","selected Nhi");
             Capture("03_Intro");
             for(int i=0;i<3;i++)foreach(var f in Tap(Key.Space))yield return f;
@@ -523,7 +523,7 @@ namespace BeOCD.House01
             Need(demo.Floor==0 && demo.State==Phase.Hall,"cancel stale action");
             foreach(var f in Tap(Key.Escape))yield return f;
             Need(demo.State==Phase.Menu,"pause");
-            foreach(var f in Click(new V(210,460)))yield return f;
+            foreach(var f in Click(new V(236,418)))yield return f;
             Need(demo.State==Phase.Hall && demo.Position.x==30,"resume");
             foreach(var f in Click(demo.Map.ScreenPoint(new V(48,96))))yield return f;
             foreach(var f in Wait(()=>V.Distance(demo.Position,new V(48,96))<1,"go around bench"))yield return f;
@@ -585,8 +585,8 @@ namespace BeOCD.House01
             foreach(var f in Await(Phase.Done))yield return f;
             Capture("08_Done");
             foreach(var f in Click(new V(510,638)))yield return f;
-            foreach(var f in Click(new V(480,302)))yield return f;
-            foreach(var f in Click(new V(781,528)))yield return f;
+            foreach(var f in Click(new V(462,330)))yield return f;
+            foreach(var f in Click(new V(781,552)))yield return f;
             Verify(demo.State==Phase.Intro && demo.Player=="An" && demo.Completed==0,"fresh replay as An");
             for(int j=0;j<3;j++)foreach(var f in Tap(Key.Enter))yield return f;
             foreach(var f in Await(Phase.Hall))yield return f;
