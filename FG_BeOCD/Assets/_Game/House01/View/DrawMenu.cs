@@ -309,7 +309,7 @@ namespace BeOCD.House01
             string[] bodies = {
                 "Bấm sàn, cửa hoặc cầu thang để đi tới — hoặc dùng WASD / mũi tên rồi nhấn E.",
                 "Giữ chuột trái kéo đồ lên bề mặt vừa chỗ, nhấn Esc để hủy kéo. Không cần xếp đúng bộ.",
-                "Bấm G để gom đồ vào giỏ, B mở giỏ. Rê chuột lên số món còn lại để xem gợi ý."
+                "Bấm G để mở giỏ gom đồ (bấm lại hoặc Esc để đóng). Rê chuột lên món đồ hoặc số món còn lại để xem gợi ý."
             };
             for (int i = 0; i < 3; i++)
             {
