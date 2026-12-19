@@ -49,6 +49,13 @@ U và V là hai trục sàn. Z là độ cao. Bước 4 theo một trục sàn d
 | [Bếp](../FG_BeOCD/Assets/_Game/Rooms/Kitchen/KitchenGrid.cs) | (608, 302), bước 4. Tủ bình và tủ gia vị có thêm điểm sát mép. Các rãnh hẹp có thể chung điểm lưới, phân biệt bằng `slot`. | [FindStorageSlot](../FG_BeOCD/Assets/_Game/Rooms/Kitchen/Rules/FindStorageSlot.cs) tìm chỗ gần chuột. [KitchenStorage](../FG_BeOCD/Assets/_Game/Rooms/Kitchen/KitchenStorage.cs) xử lý đĩa nghiêng, cốc úp và xếp lồng. Mỗi cột muỗng hoặc nĩa chứa tối đa hai chiếc cùng loại. |
 | [Khách](../FG_BeOCD/Assets/_Game/Rooms/LivingRoom/LivingLayout.cs) | (704, 268), hàm `Snap` mặc định bước 2. Hàng sách có bước riêng theo bề dày gáy. | [PlaceItem](../FG_BeOCD/Assets/_Game/Rooms/LivingRoom/Actions/PlaceItem.cs) chọn ngăn, tường, khay, giá, mặt bàn hoặc sàn theo điểm thả. |
 
+### Tủ giấy treo trên bồn cầu
+
+- [Khi mở](../FG_BeOCD/ArtPreviews/Bathroom_MintOak/07_UnityV3/Paper_Open_4x.png), cả hai kệ đều nhận giấy. [Khi đóng](../FG_BeOCD/ArtPreviews/Bathroom_MintOak/07_UnityV3/Paper_Closed_4x.png), ngăn dưới vẫn dùng được. Bấm vào cánh bên phải để đóng. Bấm vào khoảng trống trên kệ sẽ giữ nguyên trạng thái tủ.
+- `BathGrid.Project` chiếu nóc tủ từ (204, 0, 210). Mặt kệ trên ở Z = 174, kệ dưới ở Z = 144. Cả hai hàng có V = 16. Hai cuộn rời đặt tại U = 216 và 232. Đáy cuộn thứ hai lệch sang phải 16 px và xuống 8 px so với cuộn thứ nhất.
+- Bộ ba cuộn `BTH_15` vẫn là một món. Khi đặt vào tủ, ba cuộn đứng liền nhau quanh U = 224, chiếm vùng 36 × 12 và cao 13. Người chơi có thể nắm bất kỳ cuộn nào để nhấc cả bộ. Ra ngoài tủ, bộ giấy trở về dáng xếp chồng. Va chạm kiểm tra khối tương ứng với từng dáng.
+- [PaperCabinet.cjs](../FG_BeOCD/ArtPreviews/Bathroom_MintOak/08_RealScale/PaperCabinet.cjs) tạo hai trạng thái cùng kích thước và pivot. [BathV3PlayCheck](../FG_BeOCD/Assets/_Game/Rooms/Bathroom/Editor/BathV3PlayCheck.cs) kiểm tra hai tầng, giấy bị che, thả trùng chỗ và hủy thao tác.
+
 ### Hai tủ bếp xếp tự do
 
 - **Bình và ly** dùng chung nhóm bình, cốc và hũ ở hai tầng. Chiều cao ngăn quyết định món nào vừa. **Gia vị và màng bọc** nhận gia vị, gạo và ngũ cốc ở dưới.

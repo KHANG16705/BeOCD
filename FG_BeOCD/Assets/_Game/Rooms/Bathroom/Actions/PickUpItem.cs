@@ -15,6 +15,15 @@ namespace BeOCD.BathV3
             stacking.Add(i);
         }
 
+        bool OnSprite(int i, Rect r, P p)
+        {
+            if (!r.Contains(p)) return false;
+            var tex = props[i].texture;
+            int x = (int)((p.x - r.x + .5f) * tex.width / r.width);
+            int y = tex.height - 1 - (int)((p.y - r.y + .5f) * tex.height / r.height);
+            return x >= 0 && x < tex.width && y >= 0 && y < tex.height && ink[i][y * tex.width + x].a >= 64;
+        }
+
         public int Pick(P p, bool behind = false)
         {
             int result = -1;
@@ -30,10 +39,15 @@ namespace BeOCD.BathV3
                 {
                     if (underBath && Depth(i) < 1400 && !behind)
                         continue;
-                    var tex = props[i].texture;
-                    int x = (int)((p.x - r.x + .5f) * tex.width / r.width);
-                    int y = tex.height - 1 - (int)((p.y - r.y + .5f) * tex.height / r.height);
-                    if (x < 0 || x >= tex.width || y < 0 || y >= tex.height || ink[i][y * tex.width + x].a < 64)
+                    var spot = Grid.spots[i];
+                    if (BathGrid.Unfolded(i, spot))
+                    {
+                        bool hit = false;
+                        for (int roll = -1; roll <= 1; roll++)
+                            hit |= OnSprite(BathGrid.PaperRoll, RollRect(spot, roll), p);
+                        if (!hit) continue;
+                    }
+                    else if (!OnSprite(i, r, p))
                         continue;
                 }
                 if (behind && i == BathGrid.Mat && result >= 0)
@@ -49,6 +63,7 @@ namespace BeOCD.BathV3
         {
             Message = null;
             lit = hover = -1;
+            hotDoor = 0;
             for (int j = 0; j < 3; j++)
             {
                 if (Nav(j).Contains(p))
@@ -99,8 +114,11 @@ namespace BeOCD.BathV3
                     Navigate(2);
                     return;
                 }
-                if (PaperDoor.Contains(p))
+                if (OnPaperDoor(p))
+                {
                     Grid.paperOpen = !Grid.paperOpen;
+                    hotDoor = 0;
+                }
             }
             Selected = -1;
         }
@@ -124,6 +142,7 @@ namespace BeOCD.BathV3
         {
             drag.Cancel();
             Selected = hover = lit = -1;
+            hotDoor = 0;
             Message = null;
             Draw();
         }
@@ -158,9 +177,15 @@ namespace BeOCD.BathV3
             else if (!drag.Pressed && p != cursor)
             {
                 int i = Pick(p);
+                int nextDoor = i < 0 ? HoverDoor(p) : 0;
                 if (i != hover || Bag.Collecting && i >= 0)
                 {
                     hover = i;
+                    dirty = true;
+                }
+                if (nextDoor != hotDoor)
+                {
+                    hotDoor = nextDoor;
                     dirty = true;
                 }
                 if (OverButton(cursor) || OverButton(p))

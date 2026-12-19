@@ -2,9 +2,12 @@ BathV3 PASS 39 native room sizes, contact patches, Z limits, pivots and pixel im
 BathV3 PASS 5 L detergent washer to floor, collision and exact return
 BathV3 PASS Shared basket, mixed room keys, duplicate IDs, swap and capacity
 BathV3 PASS 65 native placements and 2080 volume pairs, basket initially collapsed
+BathV3 PASS paper cabinet 2:1, all five rolls, swap tiers, hidden door, collision and reset
+BathV3 PASS outside release restores serum
 BathV3 PASS Normal placement, overlap and Esc rollback
 BathV3 PASS G picks six, blocks bulky and seventh, no loss
-BathV3 PASS Basket hotkeys, mouse button and slot swap
+BathV3 PASS outside release keeps a full basket intact
+BathV3 PASS Single G hotkey, gather button and slot swap
 BathV3 PASS Pipe, edge, overlap, wrong cabinet, transfer via basket
 BathV3 PASS Direct to cabinets, cancel, retry and commit
 BathV3 PASS All 58 portable items to bag and exact starting anchor, 7 bulky items stay in room

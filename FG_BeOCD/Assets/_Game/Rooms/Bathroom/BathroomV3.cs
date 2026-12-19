@@ -19,7 +19,7 @@ namespace BeOCD.BathV3
         public TextAsset layout, setup;
         public Sprite[] props, close;
         public string[] ids, labels;
-        public Sprite back, tub, mirror, vanity, wall;
+        public Sprite back, tub, mirror, vanity, wall, wallOpen;
         public GameObject editPreview;
         public BathGrid Grid { get; private set; }
         public int View { get; private set; }
@@ -48,7 +48,7 @@ namespace BeOCD.BathV3
         RoomCanvas canvas;
         readonly TutorialHintUI tips = new TutorialHintUI();
         JObject config;
-        int lit = -1, hover = -1;
+        int lit = -1, hover = -1, hotDoor;
         P cursor;
         bool moved => drag.Moving;
         Key lastKey;
@@ -68,8 +68,7 @@ namespace BeOCD.BathV3
         static P Pixel(Vector3 p) => new P(Mathf.RoundToInt(p.x * 128) + 640, 360 - Mathf.RoundToInt(p.y * 128));
         static Rect Nav(int i) => new Rect(424 + i * 148, 12, 136, 36);
         static readonly Rect ResetButton = new Rect(1139, 16, 112, 34),
-            CheckButton = new Rect(1004, 612, 238, 44),
-            PaperDoor = new Rect(847, 182, 82, 92);
+            CheckButton = new Rect(1004, 612, 238, 44);
 
         void Initialize()
         {
@@ -148,6 +147,7 @@ namespace BeOCD.BathV3
 
         void OnDisable()
         {
+            hotDoor = 0;
             tips.Dismiss();
             if (Held >= 0)
                 Cancel();

@@ -33,21 +33,39 @@ namespace BeOCD.BathV3
                 sprite.texture.width, sprite.texture.height);
         }
 
+        Rect RollRect(Spot p, int n)
+        {
+            p.u += n * BathGrid.RollWidth;
+            return PropRect(BathGrid.PaperRoll, p);
+        }
+
+        void DrawPaper(int i, Spot p, Color tint)
+        {
+            bool pack = BathGrid.Unfolded(i, p);
+            int radius = pack ? 1 : 0;
+            Rect bounds = default;
+            for (int n = -radius; n <= radius; n++)
+            {
+                int id = pack ? BathGrid.PaperRoll : i;
+                var r = pack ? RollRect(p, n) : PropRect(id, p);
+                float x = r.center.x, y = r.yMax - props[id].pivot.y;
+                canvas.Image(new Rect(x - 7, y - 1, 14, 5), null, new Color(.22f, .07f, .02f, .28f));
+                canvas.Image(new Rect(x - 5, y + 2, 10, 2), null, new Color(.22f, .07f, .02f, .35f));
+                canvas.Image(r, props[id], tint);
+                bounds = n == -radius ? r : Rect.MinMaxRect(bounds.xMin, bounds.yMin, r.xMax, r.yMax);
+            }
+            Register(i, bounds);
+        }
+
         void DrawRoom()
         {
             var layer = new Rect(0, -Shift, 1280, 720);
             canvas.Image(layer, back);
-            canvas.Image(new Rect(846, 218 - Shift, wall.texture.width, wall.texture.height), wall);
-            if (Grid.paperOpen)
-            {
-                for (int i = 0; i < 12; i++)
-                {
-                    canvas.Fill(new Rect(854 + 4 * i, 233 - Shift + i, 4, 33), 0x603425);
-                    canvas.Fill(new Rect(854 + 4 * i, 263 - Shift + i, 4, 3), 0xf3ac57);
-                }
-                canvas.Card(new Rect(905, 245 - Shift, 19, 43), 0xcf7e41, 0x743525);
-                canvas.Fill(new Rect(911, 251 - Shift, 6, 30), Gold);
-            }
+            var cabinet = Grid.paperOpen ? wallOpen : wall;
+            var anchor = BathGrid.CabinetAnchor;
+            canvas.Image(new Rect(anchor.x - Mathf.Round(cabinet.pivot.x),
+                anchor.y - Shift + Mathf.Round(cabinet.pivot.y) - cabinet.texture.height,
+                cabinet.texture.width, cabinet.texture.height), cabinet);
             order.Clear();
             for (int i = 0; i < N; i++)
             {
@@ -94,11 +112,19 @@ namespace BeOCD.BathV3
                 var tint = Projecting && i == Held
                     ? (pending.error == null ? new Color(.65f, 1, .8f, .9f) : new Color(1, .45f, .4f, .9f))
                     : (hover == i && Held < 0 ? ItemGuideUI.HoverTint : Color.white);
+                if (BathGrid.PaperShelf(p.zone))
+                {
+                    DrawPaper(i, p, tint);
+                    continue;
+                }
                 canvas.Image(r, props[i], tint);
                 Register(i, r);
             }
             if (!bath)
                 canvas.Image(layer, tub);
+            int highlight = Held >= 0 && moved ? (pending.row == ToMirror ? 1 : pending.row == ToVanity ? 2 : 0) : hotDoor;
+            if (highlight > 0)
+                DrawDoorHighlight(highlight);
             // Keep the locator visible even when the tub occludes the entire sprite.
             if (lit >= 0 && hits.TryGetValue(lit, out var mark))
             {

@@ -38,7 +38,7 @@ namespace BeOCD.WarmOak
         [NonSerialized] private RoomCanvas ui;
         [NonSerialized] private readonly TutorialHintUI tips = new TutorialHintUI();
         private Drop hoverDrop;
-        private int hoverShirt = -1;
+        private int hoverShirt = -1, hotFurniture;
         private Vector2Int cursor;
         private Vector3 doorOrigin, press;
         private int priorStep;
@@ -116,6 +116,7 @@ namespace BeOCD.WarmOak
             if (hoverDrop != null && hoverDrop != held && !hoverDrop.inBasket)
                 hoverDrop.item.color = Color.white;
             hoverDrop = null;
+            hotFurniture = 0;
             if (hoverShirt >= 0)
             {
                 hoverShirt = -1;
@@ -274,6 +275,7 @@ namespace BeOCD.WarmOak
                 Drop over = PickDrop(drag.Point, false);
                 int shirt = over == null && Open && !BasketUI.OverPanel(Bag, drag.Point) ? rack.PickSlot(drag.Point) : -1;
                 SetHover(over, shirt);
+                hotFurniture = over == null && shirt < 0 ? HoverFurniture(pointer, drag.Point) : 0;
             }
             cursor = drag.Point;
             DrawUI();

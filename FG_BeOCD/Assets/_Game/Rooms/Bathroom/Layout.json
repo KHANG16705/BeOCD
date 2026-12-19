@@ -134,7 +134,7 @@
       "Tank",
       216,
       20,
-      "Tank Washer Top Lower Seat Paper"
+      "Tank Washer Top Lower Seat Paper Reserve"
     ],
     [
       6,
@@ -143,16 +143,16 @@
       "Tank",
       232,
       20,
-      "Tank Washer Top Lower Seat Paper"
+      "Tank Washer Top Lower Seat Paper Reserve"
     ],
     [
       12,
       10,
       24,
       "Reserve",
-      216,
+      224,
       16,
-      "Washer Seat Reserve"
+      "Washer Seat Reserve Paper"
     ],
     [
       3,
@@ -714,7 +714,7 @@
         },
         "15": {
           "z": "Reserve",
-          "u": 216,
+          "u": 224,
           "v": 16
         },
         "16": {
@@ -1000,7 +1000,7 @@
         },
         "15": {
           "z": "Reserve",
-          "u": 216,
+          "u": 224,
           "v": 16
         },
         "16": {
@@ -1312,17 +1312,17 @@
         },
         "13": {
           "z": "Paper",
-          "u": 204,
-          "v": 8
+          "u": 216,
+          "v": 16
         },
         "14": {
           "z": "Paper",
-          "u": 224,
-          "v": 8
+          "u": 232,
+          "v": 16
         },
         "15": {
           "z": "Reserve",
-          "u": 216,
+          "u": 224,
           "v": 16
         },
         "16": {

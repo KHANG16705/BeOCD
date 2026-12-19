@@ -39,6 +39,9 @@ namespace BeOCD.WarmOak
             if (ui == null || !Application.IsPlaying(gameObject))
                 return;
             ui.Begin();
+            int furnitureLit = held != null && hoverDrawer >= 0 ? hoverDrawer + 1 : (!Interacting ? hotFurniture : 0);
+            if (furnitureLit != 0)
+                DrawFurnitureHighlight(furnitureLit);
             BasketUI.DrawGatherButton(ui, Bag, cursor);
             if (Bag.Visible)
             {
@@ -101,6 +104,8 @@ namespace BeOCD.WarmOak
                     hint = hoverDrop.label;
                 else if (hoverShirt >= 0)
                     hint = rack.labels[rack.ShirtAt(hoverShirt)];
+                else if (hotFurniture != 0)
+                    hint = FurnitureHint(hotFurniture);
                 else if (!string.IsNullOrEmpty(rack?.Caption))
                     hint = rack.Caption;
                 else if (!string.IsNullOrEmpty(drag?.ItemName))

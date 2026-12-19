@@ -1770,19 +1770,37 @@
   "fixtures": [
     {
       "id": "FIX_1",
-      "name": "Tủ giấy",
+      "name": "Tủ giấy đóng",
       "file": "Fixtures/FIX_1_Wall.png",
       "sizePx": [
-        77,
-        92
+        86,
+        116
       ],
       "artSizePx": [
-        73,
-        88
+        81,
+        114
       ],
       "pivotPx": [
-        38,
-        2
+        26,
+        114
+      ],
+      "entity": "FIX_1"
+    },
+    {
+      "id": "FIX_1_Open",
+      "name": "Tủ giấy mở",
+      "file": "Fixtures/FIX_1_Open.png",
+      "sizePx": [
+        86,
+        116
+      ],
+      "artSizePx": [
+        81,
+        114
+      ],
+      "pivotPx": [
+        26,
+        114
       ],
       "entity": "FIX_1"
     }

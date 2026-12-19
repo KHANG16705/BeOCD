@@ -115,6 +115,7 @@ namespace BeOCD.BathV3
             d.mirror=Full("Mirror_Open");
             d.vanity=Full("Vanity_Open");
             d.wall=Load(manifest["fixtures"][0]);
+            d.wallOpen=Load(manifest["fixtures"][1]);
 
             d.editPreview=d.BuildPreview();
             if(!EditorSceneManager.SaveScene(scene,PathToScene))throw new IOException(PathToScene);

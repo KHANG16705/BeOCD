@@ -37,14 +37,14 @@ namespace BeOCD.BathV3
                 this.z = z;
             }
 
-            public P Pixel => zone == Zone.Reserve ? new P(878, 272) : zone == Zone.Paper ?
-                new P(867 + u - 204, 289 + Mathf.RoundToInt((u - 204) * .34f)) : Project(u, v, z);
+            public P Pixel => Project(u, v, z);
         }
 
         public readonly struct Area
         {
             public readonly RectInt bounds;
             public readonly int z;
+            public P Center => P.RoundToInt(bounds.center);
 
             public Area(int left, int near, int right, int far, int height)
             {
@@ -87,6 +87,11 @@ namespace BeOCD.BathV3
 
         readonly Shape[] Model = new Shape[Count];
         public bool paperOpen;
+        public const int PaperRoll = 12, PaperPack = 14, RollWidth = 12;
+        public static bool PaperShelf(Zone z) => z == Zone.Paper || z == Zone.Reserve;
+        public static bool Unfolded(int i, Spot p) => i == PaperPack && PaperShelf(p.zone);
+        // Mép sau trái của nóc tủ, sát tường. Hai kệ và cánh cửa cùng dùng phép chiếu này.
+        public static P CabinetAnchor => Project(204, 0, 210);
         public const int InRoom = -2, Carton = -1, TrayRow = 0;
         // A single location record per physical object even when two sprites share its ID.
         public readonly int[] row = new int[Count], slot = new int[Count];
@@ -103,6 +108,8 @@ namespace BeOCD.BathV3
 
         public RectInt Foot(int i, Spot p)
         {
+            if (Unfolded(i, p))
+                return new RectInt(p.u - 3 * RollWidth / 2, p.v - RollWidth / 2, 3 * RollWidth, RollWidth);
             var s = Model[i];
             return new RectInt(p.u - s.a, p.v - s.b, s.a * 2, s.b * 2);
         }
@@ -162,7 +169,18 @@ namespace BeOCD.BathV3
                 P anchor = raw + Offset(i, zone);
                 P uv = Axes(anchor, s.z);
                 int u = uv.x, v = uv.y;
-                if (zone != Zone.Floor)
+                if (PaperShelf(zone))
+                {
+                    // Đo theo đường xiên của mặt kệ để hai đầu hàng đều nhận đúng tầng.
+                    int center = s.Center.x;
+                    v = s.Center.y;
+                    P delta = anchor - Project(center, v, s.z);
+                    int height = delta.y - delta.x / 2;
+                    if (Mathf.Abs(delta.x) > s.bounds.width / 2 + Step || height < -18 || height > 10)
+                        continue;
+                    u = i == PaperPack ? center : center + (delta.x < 0 ? -8 : 8);
+                }
+                else if (zone != Zone.Floor)
                 {
                     var r = s.bounds;
                     var model = Model[i];
@@ -173,20 +191,10 @@ namespace BeOCD.BathV3
                     u = Mathf.Clamp(u, minU, maxU);
                     v = Mathf.Clamp(v, minV, maxV);
                 }
-                if (zone == Zone.Paper)
-                {
-                    u = raw.x < 877 ? 204 : 224;
-                    v = 8;
-                }
-                if (zone == Zone.Reserve)
-                {
-                    u = 216;
-                    v = 16;
-                }
                 var candidate = new Spot(zone, u, v, s.z);
                 float dist = (anchor - candidate.Pixel).sqrMagnitude;
-                bool guide = zone == Zone.Rim || Hangs(zone) || zone == Zone.Reserve || zone == Zone.Paper;
-                if (zone != Zone.Floor && dist > (guide ? 18 * 18 : 8 * 8))
+                bool guide = zone == Zone.Rim || Hangs(zone);
+                if (zone != Zone.Floor && !PaperShelf(zone) && dist > (guide ? 18 * 18 : 8 * 8))
                     continue;
                 // At a shared pixel, the higher support (e.g. seat) wins over floor.
                 float score = zone == Zone.Floor ? 10000 : dist - s.z * .01f;

@@ -16,9 +16,8 @@ namespace BeOCD.BathV3
                 case Zone.Extra:
                     return new Area(0, 72, 18, 136, 135);
                 case Zone.Reserve:
-                    return new Area(200, 4, 232, 28, 163);
                 case Zone.Paper:
-                    return new Area(196, 0, 232, 16, 131);
+                    return new Area(204, 8, 244, 24, zone == Zone.Reserve ? 174 : 144);
                 case Zone.Washer:
                     return new Area(5, 66, 59, 128, 89);
                 case Zone.Basin:
@@ -59,6 +58,10 @@ namespace BeOCD.BathV3
                 return false;
             switch (p.zone)
             {
+                case Zone.Paper:
+                case Zone.Reserve:
+                    int distance = Mathf.Abs(p.u - surface.Center.x);
+                    return p.v == surface.Center.y && distance == (i == PaperPack ? 0 : 8);
                 case Zone.Floor:
                     return !Obstacle(r, 0, 64, 61, 66) && !Obstacle(r, 65, 0, 106, 54)
                         && !Obstacle(r, 202, 0, 39, 74) && !Obstacle(r, 36, 211, 212, 97);
@@ -101,7 +104,9 @@ namespace BeOCD.BathV3
                 return false; // A textile floor covering.
             int lowP = p.z - (Hangs(p.zone) ? Model[i].h : 0);
             int lowQ = q.z - (Hangs(q.zone) ? Model[j].h : 0);
-            return lowP < lowQ + Model[j].h && lowQ < lowP + Model[i].h && Foot(i, p).Overlaps(Foot(j, q));
+            int heightP = Model[Unfolded(i, p) ? PaperRoll : i].h;
+            int heightQ = Model[Unfolded(j, q) ? PaperRoll : j].h;
+            return lowP < lowQ + heightQ && lowQ < lowP + heightP && Foot(i, p).Overlaps(Foot(j, q));
         }
 
         // Preview is transactional. Test the moving support and every passenger together.
@@ -122,6 +127,8 @@ namespace BeOCD.BathV3
 
         public Result Check(int moving, Spot target)
         {
+            if (target.zone == Zone.Reserve && !paperOpen)
+                return Result.Blocked;
             if (!Allowed(moving, target.zone))
                 return Result.Wrong;
             if (!Fits(moving, target))

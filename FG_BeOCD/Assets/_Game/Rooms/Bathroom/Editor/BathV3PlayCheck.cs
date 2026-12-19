@@ -132,6 +132,20 @@ namespace BeOCD.BathV3
                 image.ReadPixels(new Rect(0,0,1280,720),0,0);
                 image.Apply();
                 File.WriteAllBytes(Folder + name + ".png",image.EncodeToPNG());
+                if(name.StartsWith("Paper_",StringComparison.Ordinal))
+                {
+                    const int width=180,height=208,zoom=4;
+                    var crop=image.GetPixels(764,720-332,width,height);
+                    var enlarged=new Color[width*height*zoom*zoom];
+                    for(int y=0;y<height*zoom;y++)
+                    for(int x=0;x<width*zoom;x++)
+                        enlarged[y*width*zoom+x]=crop[y/zoom*width+x/zoom];
+                    var detail=new Texture2D(width*zoom,height*zoom,TextureFormat.RGBA32,false);
+                    detail.SetPixels(enlarged);
+                    detail.Apply();
+                    File.WriteAllBytes(Folder+name+"_4x.png",detail.EncodeToPNG());
+                    UnityEngine.Object.DestroyImmediate(detail);
+                }
                 if(name=="01_Room")
                 {
                     // Magnify the captured native pixels for inspection, without moving the game camera.
@@ -279,6 +293,58 @@ namespace BeOCD.BathV3
             Verify(G.spots[i].Equals(washer)&&demo.Bounds(i)==start,"5 L detergent washer to floor, collision and exact return");
         }
 
+        static IEnumerable CheckPaperCabinet()
+        {
+            var pack=G.spots[14];
+            var first=G.spots[12];var second=G.spots[13];
+            Spot Shelf(Zone zone,int u)=>new Spot(zone,u,16,G.Surface(zone).z);
+            var left=Shelf(Zone.Paper,216);var right=Shelf(Zone.Paper,232);
+            var lower=Shelf(Zone.Paper,224);var upper=Shelf(Zone.Reserve,216);
+            Need(!G.paperOpen&&demo.Bounds(14)==default&&G.Check(12,upper)==Result.Blocked,"closed shelf blocked");
+            foreach(var f in Click(880,211))yield return f;
+            Need(G.paperOpen&&G.Resolve(14,pack.Pixel,out var q)==Result.Ready&&q.Equals(pack),"open and resolve pack");
+            foreach(var shelf in new[]{pack,lower})
+            foreach(int dx in new[]{-20,0,20})
+            foreach(int dy in new[]{-12,0,6})
+            {
+                var aim=shelf.Pixel+new P(dx,dx/2+dy);
+                Need(G.Resolve(14,aim,out var target)==Result.Ready&&target.Equals(shelf),"wrong height near shelf edge");
+            }
+            foreach(int n in new[]{-1,0,1})
+                Need(demo.Pick(Point(pack)+new P(n*12,n*6-6))==14,"pick each visible roll "+n);
+            foreach(var f in RoomMove(12,left))yield return f;
+            foreach(var f in RoomMove(13,left))yield return f;
+            Need(G.spots[12].Equals(left)&&G.spots[13].Equals(second),"roll collision");
+            foreach(var f in RoomMove(13,right))yield return f;
+            Need(G.spots[13].Equals(right)&&right.Pixel-left.Pixel==new P(16,8),"shelf slope and return");
+            At(new P(100,100),false);yield return null;Capture("Paper_Open");
+            foreach(var f in RoomMove(14,lower))yield return f;
+            Need(G.spots[14].Equals(pack),"pack overlaps occupied shelf");
+            foreach(var f in Click(918,246))yield return f;
+            Need(!G.paperOpen&&demo.Bounds(14)==default&&demo.Pick(Point(pack))<0,"hidden paper not selectable");
+            Hit(12);Hit(13);
+            At(new P(100,100),false);yield return null;Capture("Paper_Closed");
+            foreach(var f in RoomMove(12,upper))yield return f;
+            Need(G.spots[12].Equals(left),"closed door rejects drop");
+            foreach(var f in RoomMove(12,first))yield return f;
+            foreach(var f in RoomMove(13,second))yield return f;
+            foreach(var f in Click(880,258))yield return f;
+            Need(!G.paperOpen,"empty cubby is not a door");
+            foreach(var f in Click(880,211))yield return f;
+            foreach(var f in RoomMove(14,lower,true))yield return f;
+            Need(G.spots[14].Equals(pack),"pack escape");
+            foreach(var f in RoomMove(14,lower))yield return f;
+            foreach(var f in RoomMove(12,upper))yield return f;
+            Need(G.spots[14].Equals(lower)&&G.spots[12].Equals(upper),"swap tiers");
+            foreach(var f in Tap(Key.G))yield return f;
+            foreach(var f in Click(Hit(14)))yield return f;
+            Need(demo.Bag.Count==1,"pick pack from lower shelf");
+            foreach(var f in Drag(14,Point(lower)+new P(-20,-18)))yield return f;
+            Need(demo.Bag.Count==0&&G.spots[14].Equals(lower),"basket to left end of lower shelf");
+            foreach(var f in ResetGame())yield return f;
+            Verify(!G.paperOpen&&G.spots[14].Equals(pack),"paper cabinet 2:1, all five rolls, swap tiers, hidden door, collision and reset");
+        }
+
         static IEnumerator Check()
         {
             yield return null;
@@ -310,10 +376,7 @@ namespace BeOCD.BathV3
                 }
             }
             Verify(pairs==2080&&!bag.Visible&&!bag.Collecting,"65 native placements and 2080 volume pairs, basket initially collapsed");
-            foreach(var f in Click(880,211))yield return f;
-            Need(G.paperOpen,"Reserve");
-            Hit(14);
-            foreach(var f in Click(918,215))yield return f;
+            foreach(var f in CheckPaperCabinet())yield return f;
 
             int serum=Id("BT_02"),gel=Id("CL_01"),cleaner=Id("CL_04");
             var home=G.spots[serum];
@@ -413,15 +476,20 @@ namespace BeOCD.BathV3
                 var start=G.spots[i];
                 var bounds=demo.Bounds(i);
                 int visible=0,total=0;
-                var tex=demo.props[i].texture;
+                // Đo đúng hình đang vẽ. Bộ giấy ở kệ trải thành ba cuộn theo trục 2:1.
+                bool row=BathGrid.Unfolded(i,start);
+                var tex=demo.props[row?BathGrid.PaperRoll:i].texture;
+                for(int n=0;n<(row?3:1);n++)
                 for(int y=0;y<tex.height;y++)
                 for(int x=0;x<tex.width;x++)
                 {
                     if(tex.GetPixel(x,tex.height-1-y).a<.25f)continue;
                     total++;
-                    if(demo.Pick(new P((int)bounds.x+x,(int)bounds.y+y))==i)visible++;
+                    int dx=n*BathGrid.RollWidth;
+                    if(demo.Pick(new P((int)bounds.x+x+dx,(int)bounds.y+y+dx/2))==i)visible++;
                 }
-                if(demo.IsPortable(i))Need(visible*4>=total*3,$"Hard to see {demo.ids[i]} {visible}/{total}");
+                if(demo.IsPortable(i))Need(total>0&&visible*4>=total*3,$"Hard to see {demo.ids[i]} {visible}/{total}");
+                if(row)Need(visible==total,"All three paper rolls should be fully clickable");
                 foreach(var f in Click(Hit(i)))yield return f;
                 if(!demo.IsPortable(i))
                 {

@@ -72,6 +72,23 @@ namespace BeOCD.LivingRoom
             return Math.Abs(delta.x) <= 25 && Math.Abs(delta.y + delta.x * .5f) <= 9;
         }
 
+        int HoverDrawer(P p, int picked)
+        {
+            if (BasketUI.OverPanel(Grid.Bag, p))
+                return -1;
+            if (Grid.Open >= 0 && Face(p, Grid.Open, true) && (picked < 0 || !Drawer(Grid.Items[picked].surface) ||
+                (p - Handle(Grid.Open, true)).sqrMagnitude < 36))
+                return Grid.Open;
+            if (picked >= 0)
+                return -1;
+            for (int d = 0; d < 4; d++)
+            {
+                if (Face(p, d, false))
+                    return d;
+            }
+            return -1;
+        }
+
         void Press(P p)
         {
             if (BasketUI.OverGather(p))

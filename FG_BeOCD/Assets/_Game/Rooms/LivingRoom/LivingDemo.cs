@@ -44,7 +44,7 @@ namespace BeOCD.LivingRoom
         readonly TutorialHintUI tips = new TutorialHintUI();
         bool? manual;
         bool right, gDown;
-        int hover = -1;
+        int hover = -1, hotDrawer = -1;
         P cursor;
         string message;
         float until;
@@ -77,7 +77,7 @@ namespace BeOCD.LivingRoom
 
         void ToggleGather()
         {
-            hover = -1;
+            hover = hotDrawer = -1;
             Grid.Bag.ToggleGather();
             if (Grid.Bag.Collecting)
                 tips.ShowOnce("living_gather", 3.6f,
@@ -106,7 +106,7 @@ namespace BeOCD.LivingRoom
 
         void OnDisable()
         {
-            hover = -1;
+            hover = hotDrawer = -1;
             tips.Dismiss();
             Drag?.Cancel();
             if (Grid != null)
@@ -121,7 +121,7 @@ namespace BeOCD.LivingRoom
         {
             if (!focused)
             {
-                hover = -1;
+                hover = hotDrawer = -1;
                 Drag?.Cancel();
             }
         }
@@ -137,14 +137,14 @@ namespace BeOCD.LivingRoom
             bool collect = g && !gDown;
             gDown = g;
             if (cancel)
-                hover = -1;
+                hover = hotDrawer = -1;
             if (!cancel && !Drag.Active)
             {
                 if (collect)
                     ToggleGather();
                 if (Drag.EscapePressed)
                 {
-                    hover = -1;
+                    hover = hotDrawer = -1;
                     if (Grid.Open >= 0)
                         ToggleDrawer(Grid.Open);
                     else if (Grid.Bag.Visible)
@@ -155,17 +155,20 @@ namespace BeOCD.LivingRoom
                 }
                 if (Drag.Pressed)
                 {
-                    hover = -1;
+                    hover = hotDrawer = -1;
                     Press(Drag.Point);
                 }
                 else if (Drag.Inside && Drag.Point != cursor)
                 {
                     hover = Pick(Drag.Point);
+                    hotDrawer = HoverDrawer(Drag.Point, hover);
+                    if (hotDrawer >= 0 && Grid.Open == hotDrawer)
+                        hover = -1;
                 }
             }
             if (Drag.Active)
             {
-                hover = -1;
+                hover = hotDrawer = -1;
                 DragItem(rotate);
             }
             if (Drag.Inside)
@@ -179,6 +182,8 @@ namespace BeOCD.LivingRoom
             if (ui == null || Grid == null)
                 return;
             ui.Begin();
+            if (hotDrawer >= 0 && !Drag.Active)
+                CabinetHoverUI.DrawCentered(ui, LivingLayout.Handle(hotDrawer, Grid.Open == hotDrawer), 25, 9, -0.5f);
             if (ShowGroupScore)
             {
                 ui.Card(new Rect(22, 24, 189, 34), 0x363440, 0x796258);
@@ -210,6 +215,8 @@ namespace BeOCD.LivingRoom
                     hint = Grid.Bag.Collecting ? "Dừng gom" : "Gom đồ vào giỏ";
                 else if (hover >= 0)
                     hint = Grid.labels[hover];
+                else if (hotDrawer >= 0)
+                    hint = (Grid.Open == hotDrawer ? "Đóng   ·   " : "Mở   ·   ") + "Ngăn kéo " + (hotDrawer + 1);
                 else if (!string.IsNullOrEmpty(Drag.ItemName))
                     hint = Drag.ItemName;
             }

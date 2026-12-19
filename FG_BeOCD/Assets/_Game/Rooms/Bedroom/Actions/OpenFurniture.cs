@@ -1,4 +1,5 @@
 // Xử lý tay nắm, cửa trượt và ngăn kéo.
+using BeOCD.Carry;
 using UnityEngine;
 
 namespace BeOCD.WarmOak
@@ -30,6 +31,58 @@ namespace BeOCD.WarmOak
         }
 
         private bool WardrobeDrawer => ActiveDrawer >= 0 && drawers[ActiveDrawer].wardrobe;
+
+        private int HoverFurniture(Vector3 pointer, Vector2Int px)
+        {
+            if (BasketUI.OverPanel(Bag, px))
+                return 0;
+            if (ActiveDrawer >= 0 && details.Hit(px.x, px.y))
+                return ActiveDrawer + 1;
+            if (details.HitTray(px))
+                return -2;
+            if (OnDoor(pointer))
+                return -1;
+            for (int i = 0; i < drawers.Length; i++)
+            {
+                var dr = drawers[i];
+                if ((dr.wardrobe && !Open) || !dr.Hit(px))
+                    continue;
+                return i + 1;
+            }
+            return 0;
+        }
+
+        private void DrawFurnitureHighlight(int target)
+        {
+            if (target == 0)
+                return;
+            if (target == -1)
+            {
+                var o = Pixel(doorOrigin);
+                CabinetHoverUI.DrawFace(ui, o.x, o.y + 24, 48 + 2 * Step, 182, -0.5f);
+                return;
+            }
+            if (target == -2)
+            {
+                CabinetHoverUI.DrawFlat(ui, 56, 191, 1068, 1172 - TraySlide * 2);
+                return;
+            }
+            int idx = target - 1;
+            var d = drawers[idx];
+            int travel = ActiveDrawer == idx ? Travel : 0;
+            CabinetHoverUI.DrawFace(ui, d.corner.x + travel, d.corner.y + travel * 0.5f, d.width, d.height, -0.5f);
+        }
+
+        private string FurnitureHint(int target)
+        {
+            if (target == -1)
+                return (Open ? "Đóng   ·   " : "Mở   ·   ") + "Cửa tủ quần áo";
+            if (target == -2)
+                return (TrayOpen ? "Đóng   ·   " : "Mở   ·   ") + "Khay bàn phím";
+            int idx = target - 1;
+            return (ActiveDrawer == idx ? "Đóng   ·   " : "Mở   ·   ") +
+                (drawers[idx].wardrobe ? "Ngăn tủ quần áo" : "Ngăn kéo bàn");
+        }
 
         private void MoveDrawer()
         {

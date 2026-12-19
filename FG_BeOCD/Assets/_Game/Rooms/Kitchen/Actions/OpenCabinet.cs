@@ -36,14 +36,7 @@ namespace BeOCD.KitchenV3
         {
             var p = Handle(n);
             int a = n < 3 ? 35 : n == 3 ? 30 : n == 7 ? 39 : 29, b = n < 4 ? 31 : n == 7 ? 39 : 13;
-            for (int k = -1; k <= 1; k += 2)
-            {
-                ui.Fill(new Rect(p.x + k * a, p.y + k * a / 2 - b, 2, b * 2), Light);
-                for (int x = -a; x < a; x += 2)
-                {
-                    ui.Fill(new Rect(p.x + x, p.y + x / 2 + k * b, 2, 2), Light);
-                }
-            }
+            CabinetHoverUI.DrawCentered(ui, p, a, b, 0.5f);
         }
 
         bool OpenDoor(int n)

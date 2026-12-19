@@ -24,6 +24,9 @@ namespace BeOCD.BathV3
             }
             if (Selected >= 0)
                 hint = labels[Selected] + (View == 0 ? "   ·   Chọn tủ hoặc kéo từ giỏ ra sàn" : "   ·   Bấm lên kệ để đặt   ·   Esc để hủy");
+            if (hotDoor > 0 && hover < 0 && Held < 0 && Selected < 0)
+                hint = hotDoor == 1 ? "Mở   ·   Tủ gương" : hotDoor == 2 ? "Mở   ·   Tủ lavabo" :
+                    (Grid.paperOpen ? "Đóng   ·   " : "Mở   ·   ") + "Tủ giấy";
             if (BasketUI.OverGather(cursor))
                 hint = Bag.Collecting ? "Dừng gom" : "Gom đồ vào giỏ";
             if (Message != null)
