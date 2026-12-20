@@ -29,6 +29,9 @@ namespace BeOCD.LivingRoom
         public LivingLayout Grid { get; private set; }
         public RoomDrag<int, MovePlan> Drag { get; private set; }
         public int Hovered => hover;
+        public Sprite SpriteOf(int i) => props != null && i >= 0 && i < props.Length ? props[i].sprite : null;
+        public bool Flipped(int i) => props != null && i >= 0 && i < props.Length && props[i].flipX;
+        public bool VisibleProp(int i) => props != null && i >= 0 && i < props.Length && props[i].enabled;
         CarryBasket pendingBag;
         public void SetBasket(CarryBasket shared)
         {

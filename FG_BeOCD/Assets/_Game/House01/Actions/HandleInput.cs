@@ -45,6 +45,7 @@ namespace BeOCD.House01
                     choice = id;
                     break;
                 case "start":
+                    ItemGuideUI.ClearGlowCache();
                     for (int i = 0; i < 4; i++)
                     {
                         if (visits[i] != null)
@@ -57,7 +58,9 @@ namespace BeOCD.House01
                     direction = 0;
                     line = 0;
                     Floor = 0;
-                    allDone = 0;
+                    allDone = hintUntil = toastUntil = roomHintUntil = 0;
+                    offered = false;
+                    missing = -1;
                     Player = choice;
                     started = true;
                     route.Clear();
@@ -76,6 +79,24 @@ namespace BeOCD.House01
                 case "back":
                     if (!Current.Busy)
                         LeaveRoom();
+                    break;
+                case "letter":
+                    OpenLetter();
+                    break;
+                case "hint":
+                    RevealClue();
+                    break;
+                case "room_hint":
+                    ToggleRoomHint();
+                    break;
+                case "review":
+                    OpenReview();
+                    break;
+                case "continue":
+                    ClosePanel();
+                    break;
+                case "deliver":
+                    Deliver();
                     break;
                 case "stairs":
                     Go(StairTarget);

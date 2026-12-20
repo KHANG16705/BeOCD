@@ -8,7 +8,7 @@ namespace BeOCD.House01
 {
     public enum Phase
     {
-        Menu, Guide, Order, Choose, Intro, Hall, Stairs, Door, Speech, Release, Clean, Outro, Exit, Done
+        Menu, Guide, Order, Choose, Intro, Hall, Stairs, Door, Speech, Release, Clean, Letter, Review, Outro, Exit, Done
     }
 
     [DefaultExecutionOrder(-500)]
@@ -160,6 +160,10 @@ namespace BeOCD.House01
                         Set(Phase.Clean);
                     }
                     break;
+                case Phase.Letter:
+                case Phase.Review:
+                    if (escape) ClosePanel();
+                    break;
                 case Phase.Clean:
                     if (escape && !Current.Busy && !Current.InDetail)
                         LeaveRoom();
@@ -179,15 +183,16 @@ namespace BeOCD.House01
         {
             if (State == Phase.Clean)
             {
-                Current.Scan();
-                if (Completed == 4 && !held && !Current.Busy)
+                UpdateLetters();
+            }
+            if (!offered && (State == Phase.Clean || State == Phase.Hall))
+            {
+                if (Completed == 4 && !held && !next)
                 {
                     allDone += Mathf.Min(.05f, Time.unscaledDeltaTime);
-                    if (allDone >= 1.35f)
-                        LeaveRoom();
+                    if (allDone >= .65f) OpenReview();
                 }
-                else
-                    allDone = 0;
+                else allDone = 0;
             }
             var cam = ActiveCamera;
             var p = cam.transform.position;

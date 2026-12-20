@@ -31,6 +31,25 @@ namespace BeOCD.WarmOak
         private static readonly Vector3 Rail = new Vector3(2, 1, 0) / PPU;
         public static Vector3 World(int x, int y) => new Vector3(x - 640, 610 - y, 0) / PPU;
         public static Vector2Int Pixel(Vector3 p) => new Vector2Int(Mathf.RoundToInt(p.x * PPU) + 640, 610 - Mathf.RoundToInt(p.y * PPU));
+        public static Rect SpriteRect(Drop d)
+        {
+            if (d == null || !d.item || !d.item.sprite)
+                return default;
+            var tex = d.item.sprite.texture;
+            if (!tex)
+                return default;
+            var pos = Pixel(d.item.transform.position);
+            return new Rect(pos.x - d.pivot.x, pos.y + d.pivot.y - tex.height, tex.width, tex.height);
+        }
+        public static Rect InkRect(Drop d)
+        {
+            if (d == null || !d.item || !d.item.sprite)
+                return default;
+            var pos = Pixel(d.item.transform.position);
+            if (d.ink.width <= 0 || d.ink.height <= 0)
+                return SpriteRect(d);
+            return new Rect(pos.x + d.ink.x, pos.y + d.ink.y, d.ink.width, d.ink.height);
+        }
 
         private RoomDrag<Drop, Placement> drag;
         private Drop held => drag?.Item;
@@ -95,6 +114,7 @@ namespace BeOCD.WarmOak
 
         private void OnDestroy()
         {
+            ItemGuideUI.ClearGlowCache();
             details?.Dispose();
             rack?.Dispose();
         }
@@ -150,6 +170,15 @@ namespace BeOCD.WarmOak
                 tips.Dismiss("bed_gather");
         }
 
+        // Nhà 01 bắt đầu với cửa đóng. Scene thử riêng giữ tủ mở để kiểm tra từng móc.
+        bool startClosed;
+        public void StartWithClosedWardrobe()
+        {
+            startClosed = true;
+            Goal = Closed;
+            SetDoor(Closed);
+        }
+
         private void ResetRoom()
         {
             drag.Cancel();
@@ -159,7 +188,8 @@ namespace BeOCD.WarmOak
             ClearHover();
             doorGrabbed = false;
             preview.enabled = false;
-            Goal = Travel = 0;
+            Goal = startClosed ? Closed : 0;
+            Travel = 0;
             HoverZone = hoverDrawer = -1;
             ActiveDrawer = DrawerGoal = -1;
             drawerProgress = 0;
@@ -167,7 +197,7 @@ namespace BeOCD.WarmOak
             pulling = false;
             until = 0;
             trayGoal = Retracted;
-            SetDoor(0);
+            SetDoor(Goal);
             foreach (var d in Movable)
             {
                 d.inBasket = false;

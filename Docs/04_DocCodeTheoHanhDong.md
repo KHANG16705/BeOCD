@@ -10,7 +10,7 @@ Xem [lịch viết file và bàn giao từng tuần](05_QuyTrinhLamViec4Tuan.md)
 
 | Thành viên | Phạm vi | Việc kiểm tra trước khi ghép |
 | --- | --- | --- |
-| **Khang** · trưởng nhóm | [Shared](../FG_BeOCD/Assets/_Game/Shared), [sảnh và tiến độ](../FG_BeOCD/Assets/_Game/House01/HouseDemo.cs), [phòng tắm](../FG_BeOCD/Assets/_Game/Rooms/Bathroom). Tích hợp prefab và cấu hình chạy game. | Đổi tầng, vào lại phòng, giỏ và hai tủ tắm, tự bàn giao khi đủ 4/4. |
+| **Khang** · trưởng nhóm | [Shared](../FG_BeOCD/Assets/_Game/Shared), [sảnh và tiến độ](../FG_BeOCD/Assets/_Game/House01/HouseDemo.cs), [phòng tắm](../FG_BeOCD/Assets/_Game/Rooms/Bathroom). Tích hợp prefab và cấu hình chạy game. | Đổi tầng, vào lại phòng, giỏ và hai tủ tắm, xác nhận bàn giao khi đủ 4/4. |
 | **Huy** | [Rooms/Kitchen](../FG_BeOCD/Assets/_Game/Rooms/Kitchen). Tủ, ngăn kéo, giá inox, tự xoay, xếp lồng. | Nhấc chiếc trên cùng, chuyển giữa giỏ và rãnh, thả sai rồi lấy lại. |
 | **Đạt** | [Rooms/Bedroom](../FG_BeOCD/Assets/_Game/Rooms/Bedroom). Thanh áo, cửa trượt, ngăn kéo, kệ bàn phím, ghế và va chạm. | Chen áo, đóng mở ngăn khi bị chắn, kéo laptop sát mép bàn. |
 | **Phong** | [Rooms/LivingRoom](../FG_BeOCD/Assets/_Game/Rooms/LivingRoom) và [House01/Dialogue](../FG_BeOCD/Assets/_Game/House01/Dialogue). Phụ trách thoại mở đầu, bốn phòng và kết màn. | Xoay, chen và chồng sách. Thử thoại với cả An lẫn Nhi, vào lại phòng không lặp thoại, nhả chuột sau câu cuối không nhặt nhầm đồ. |
@@ -61,6 +61,8 @@ Cùng tên file có thể xuất hiện ở nhiều phòng. Hãy nhìn thư mụ
 | Vào phòng, quay lại sảnh | [EnterRoom](../FG_BeOCD/Assets/_Game/House01/Actions/EnterRoom.cs) |
 | Qua câu và vẽ thoại | [AdvanceDialogue](../FG_BeOCD/Assets/_Game/House01/Dialogue/AdvanceDialogue.cs), [ShowDialogue](../FG_BeOCD/Assets/_Game/House01/Dialogue/ShowDialogue.cs) |
 | Chọn màn, vẽ sảnh và nhân vật | [DrawMenu](../FG_BeOCD/Assets/_Game/House01/View/DrawMenu.cs), [DrawHall](../FG_BeOCD/Assets/_Game/House01/View/DrawHall.cs), [DrawFamily](../FG_BeOCD/Assets/_Game/House01/View/DrawFamily.cs) |
+| Kiểm tra dấu và gợi ý | [CheckLetters.cs](../FG_BeOCD/Assets/_Game/House01/Actions/CheckLetters.cs) kiểm tra trạng thái đã đặt. [DrawLetters.cs](../FG_BeOCD/Assets/_Game/House01/View/DrawLetters.cs) vẽ thư và bảng xác nhận. |
+| Chọn kết thúc | [HandOver.cs](../FG_BeOCD/Assets/_Game/House01/Actions/HandOver.cs) kiểm tra lại bốn phòng và chọn nhánh thoại. [HouseCheck.cs](../FG_BeOCD/Assets/_Game/House01/Editor/HouseCheck.cs) kiểm thử LN01–LN06 trong Unity. |
 | Đếm đồ còn lại để kết màn | [HouseVisit.Scan](../FG_BeOCD/Assets/_Game/House01/HouseVisit.cs) gọi `CheckLivingRoom`, `CheckKitchen`, `CheckBedroom` hoặc `CheckBathroom`. [HouseDemo.LateUpdate](../FG_BeOCD/Assets/_Game/House01/HouseDemo.cs) kiểm tra tiến độ cả nhà |
 | Áo treo, áo gấp, cửa trượt, ngăn kéo | [WarmOakRail](../FG_BeOCD/Assets/_Game/Rooms/Bedroom/WarmOakRail.cs), [SnapToSurface](../FG_BeOCD/Assets/_Game/Rooms/Bedroom/Rules/SnapToSurface.cs), [OpenFurniture](../FG_BeOCD/Assets/_Game/Rooms/Bedroom/Actions/OpenFurniture.cs), [DrawDrawer](../FG_BeOCD/Assets/_Game/Rooms/Bedroom/View/DrawDrawer.cs) |
 | Kéo kệ bàn phím | [PullKeyboardTray](../FG_BeOCD/Assets/_Game/Rooms/Bedroom/Actions/PullKeyboardTray.cs) |
@@ -84,8 +86,12 @@ Mỗi bộ có hàm `Run` trong thư mục `Editor`. Bấm vào tên để xem c
 
 | Bộ kiểm tra | Tình huống nên đọc trước |
 | --- | --- |
-| [HouseCheck](../FG_BeOCD/Assets/_Game/House01/Editor/HouseCheck.cs) | Di chuyển, cầu thang, chuyển phòng, bàn giao, chơi lại |
+| [HouseCheck](../FG_BeOCD/Assets/_Game/House01/Editor/HouseCheck.cs) | Di chuyển, cầu thang, chuyển phòng, thư của Lan, cả tám tổ hợp dấu khi bàn giao và chơi lại |
 | [WarmOakPlayCheck](../FG_BeOCD/Assets/_Game/Rooms/Bedroom/Editor/WarmOakPlayCheck.cs) | Tủ áo, kệ bàn phím, ghế và va chạm |
 | [BathV3PlayCheck](../FG_BeOCD/Assets/_Game/Rooms/Bathroom/Editor/BathV3PlayCheck.cs) | Giỏ, kệ tủ, vùng ống nước |
 | [KitchenPlayCheck](../FG_BeOCD/Assets/_Game/Rooms/Kitchen/Editor/KitchenPlayCheck.cs) | Rãnh, ngăn kéo, xoay và xếp lồng |
 | [LivingCheck](../FG_BeOCD/Assets/_Game/Rooms/LivingRoom/Editor/LivingCheck.cs) | Sách, ngăn TV và thứ tự lớp che |
+
+Để chạy riêng LN01–LN06 cùng các bước kiểm tra Nhà 01, mở Unity ở chế độ chạy tự động với tham số `-batchmode -projectPath "<đường dẫn đầy đủ tới FG_BeOCD>" -executeMethod BeOCD.House01.HouseCheck.Run -screen-width 1280 -screen-height 720 -logFile "<đường dẫn tới tệp nhật ký>"`. Dùng bản sao dự án nếu cần giữ ảnh duyệt cũ. Bộ kiểm tra ghi ảnh vào `ArtPreviews/House01_Welcome/Unity` rồi tự thoát. Dòng `House01 batch exit 0` xác nhận đã chạy hết.
+
+Bài thử dùng chuột và phím mô phỏng. Để thử đủ các nhánh trong cùng lượt, nó dựng bố cục mẫu phòng khách, thay đổi vị trí sách và muỗng trong dữ liệu thử rồi quay lại sảnh sau mỗi kết thúc. Thứ tự áo được thay bằng thao tác kéo trên thanh treo. Xem [ảnh đối chiếu thư, bàn giao và hai đoạn kết](../FG_BeOCD/ArtPreviews/House01_Welcome/Unity/Letters).

@@ -305,11 +305,11 @@ namespace BeOCD.House01
         {
             MenuModalFrame(new Rect(250, 92, 780, 536), "Cách chơi");
 
-            string[] heads = { "1. Di chuyển trong sảnh", "2. Sắp xếp đồ đạc", "3. Giỏ tạm & Gợi ý" };
+            string[] heads = { "1. Di chuyển trong sảnh", "2. Dọn đủ bốn phòng", "3. Ba lời nhắn của Lan" };
             string[] bodies = {
                 "Bấm sàn, cửa hoặc cầu thang để đi tới — hoặc dùng WASD / mũi tên rồi nhấn E.",
-                "Giữ chuột trái kéo đồ lên bề mặt vừa chỗ, nhấn Esc để hủy kéo. Không cần xếp đúng bộ.",
-                "Bấm G để mở giỏ gom đồ (bấm lại hoặc Esc để đóng). Rê chuột lên món đồ hoặc số món còn lại để xem gợi ý."
+                "Kéo thả bằng chuột trái. Esc để hủy, G để gom vào giỏ. Rê chuột lên số món còn lại để xem gợi ý.",
+                "Chú ý phong thư khi xếp sách, mở tủ áo và khay dụng cụ ăn. Đủ 3 dấu trước khi bàn giao để giữ kín bí mật!"
             };
             for (int i = 0; i < 3; i++)
             {

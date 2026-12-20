@@ -32,6 +32,7 @@ namespace BeOCD.House01
 
         void OnDestroy()
         {
+            ItemGuideUI.ClearGlowCache();
             DisposeMenuArt();
             if (shadow)
                 Destroy(shadow);

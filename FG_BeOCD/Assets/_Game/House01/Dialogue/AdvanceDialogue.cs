@@ -12,7 +12,7 @@ namespace BeOCD.House01
                 Set(Phase.Hall);
             else if (State == Phase.Speech && line >= ((JArray)script["rooms"][roomID[index]]["lines"]).Count)
                 Set(Phase.Release);
-            else if (State == Phase.Outro && line >= ((JArray)script["closing"]).Count)
+            else if (State == Phase.Outro && line >= Closing.Count)
                 Set(Phase.Exit);
             timer = 0;
         }

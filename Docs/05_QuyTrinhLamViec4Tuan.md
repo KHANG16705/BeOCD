@@ -89,10 +89,10 @@ Ví dụ với laptop, Đạt xác định mặt bàn đủ chỗ và vật nào
 | Thứ tự | File chịu trách nhiệm | Hành vi cần có |
 | --- | --- | --- |
 | 1. Menu | Khang · `House01/View/DrawMenu.cs`, `HouseUI.cs`, `Actions/HandleInput.cs` | Tên game và sảnh minh họa. Bấm **Chơi**, **Cách chơi** hoặc **Chơi tiếp** khi có lượt đang dở. |
-| 2. Chọn đơn và nhân viên | Khang · `View/DrawMenu.cs`, `HouseDemo.cs` | Chọn **Đơn hàng bí mật → An hoặc Nhi → Nhận đơn**. Quay lại trước khi nhận đơn vẫn giữ lượt cũ. |
+| 2. Chọn đơn và nhân viên | Khang · `View/DrawMenu.cs`, `HouseDemo.cs` | Chọn **Phi vụ tẩy trắng → An hoặc Nhi → Nhận đơn**. Quay lại trước khi nhận đơn vẫn giữ lượt cũ. |
 | 3. Gặp Lan và vào phòng | Phong · ba file trong `Dialogue`. Khang · `HouseArt.cs`, `View/DrawFamily.cs`, `View/DrawHall.cs` | Lan đón người chơi ở cửa. Thoại ở phía trên. Lần đầu vào mỗi phòng có câu riêng. Nhân viên ẩn đi khi bắt đầu dọn. |
 | 4. Dọn và theo dõi | Khang · `HouseVisit.cs`, `HouseUI.cs`, `HouseDemo.cs` | Hiện số món còn lại, gợi ý và nút **Ra sảnh**. Tính đồ đã cất theo vị trí hợp lệ, cho phép người chơi tự chọn thứ tự phòng. |
-| 5. Kết màn | Phong · `Dialogue`. Khang · `View/DrawFamily.cs`, `View/ShowResult.cs` | Đủ 4/4, giỏ trống và đã nhả đồ thì bàn giao. Lan cảm ơn, Minh về, nhân viên rời đi. Hiện kết quả, **Chơi lại** và **Về menu**. |
+| 5. Kết màn | Phong · `Dialogue`. Khang · `View/DrawFamily.cs`, `View/ShowResult.cs` | Đủ 4/4, giỏ trống và đã nhả đồ thì chọn **Dọn tiếp** hoặc **Bàn giao**. Khi bàn giao, thử cả nhánh đủ ba dấu và nhánh Minh phát hiện. Hiện kết quả, **Chơi lại** và **Về menu**. |
 
 ### Bàn giao theo thứ tự
 
@@ -176,7 +176,7 @@ Ví dụ, với bếp, Khang và Huy thử cửa thứ hai ở tầng trệt. N�
 | Nhả nút cuối | Khang · [HouseDemo](../FG_BeOCD/Assets/_Game/House01/HouseDemo.cs) | Đợi nhả chuột hoặc phím rồi bật script của phòng và chuyển sang `Clean`. |
 | Dọn đồ | Chủ phòng cung cấp dữ liệu, Khang đọc bằng [HouseVisit.Scan](../FG_BeOCD/Assets/_Game/House01/HouseVisit.cs) | Đếm đồ rải rác đã thực sự đặt. Món trong giỏ vẫn còn phải cất. `Busy` cho biết đang thao tác, `InDetail` cho biết đang mở phần cận cảnh hoặc giỏ. |
 | Ra sảnh rồi vào lại | Khang · `LeaveRoom` và `EnterRoom` | Tắt phòng bằng `SetActive(false)`. Khi quay lại, bật chính phòng đó và bỏ qua thoại đã nghe. |
-| Đủ bốn phòng | Khang kiểm tra trong `LateUpdate`, Phong phụ trách thoại kết | Đợi người chơi nhả đồ, phát cảnh kết một lần. Nhận đơn mới khởi tạo lại bốn phòng. |
+| Đủ bốn phòng | Khang kiểm tra trong `LateUpdate`, Phong phụ trách thoại kết | Đợi người chơi nhả đồ, hiện bảng xác nhận một lần. Chỉ phát cảnh kết khi chọn **Bàn giao**. Nhận đơn mới khởi tạo lại bốn phòng. |
 
 <a id="github"></a>
 ## Quy trình làm việc trên GitHub

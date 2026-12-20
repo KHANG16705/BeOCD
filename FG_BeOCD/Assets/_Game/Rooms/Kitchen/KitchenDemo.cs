@@ -40,6 +40,8 @@ namespace BeOCD.KitchenV3
             new[] { Surface.Tray8, Surface.Tray9, Surface.Tray10 }
         };
         bool Focus => View > 0 && View < Zones.Length;
+        public Rect FocusBounds => Focus ? (FittedView ? FitArea : Detail) : default;
+        public Rect FocusCloseButton => Focus ? (FittedView ? CloseFit : Exit) : default;
         int pressedDoor, hotDoor, dwell, lastItem = -1;
         P lastPick;
         float entered, focusTime = -1;

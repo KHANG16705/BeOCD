@@ -1,5 +1,5 @@
 {
-  "name": "Đơn hàng bí mật",
+  "name": "Phi vụ tẩy trắng",
   "characters": [
     "An",
     "Nhi"
@@ -99,37 +99,43 @@
       "Gần xong á chị? Bừa vãi… Thôi, để em làm từng phòng."
     ]
   ],
+  "letters": {
+    "Living": {
+      "title": "Mỗi mùa một ngăn",
+      "body": "Chồng chị xếp sách kỹ lắm. Lần trước chị để nhầm đúng một cuốn mùa hạ sang mùa thu, anh ấy vừa bước vào đã nhận ra. Em giúp chị kiểm tra lại nhé!",
+      "rule": "Mỗi tầng đủ 4 cuốn cùng mùa. Em chọn thứ tự các tầng, dựng sách hay đặt nằm đều được.",
+      "reminder": "Em xem lại kệ sách giúp chị được không? Anh Minh để ý cái kệ ấy lắm.",
+      "caught": "Lan, bộ sách bốn mùa của anh đâu còn đủ bốn cuốn mỗi ngăn. Ai vừa xếp lại kệ thế?"
+    },
+    "Bedroom": {
+      "title": "Dải màu quen thuộc",
+      "body": "Anh Minh lấy áo theo màu, sáng nào cũng lần tay từ đầu thanh treo tới chiếc cần mặc. Em kéo mấy chiếc áo về đúng dải màu giúp chị nhé.",
+      "rule": "Kéo áo theo dải màu từ 1 đến 8 hoặc từ 8 về 1. Rê chuột lên áo để xem số màu.",
+      "reminder": "Em xem lại tủ áo nhé. Chỉ một chiếc lệch màu là anh ấy nhận ra ngay.",
+      "caught": "Sao áo anh lại treo lẫn màu thế này? Em biết anh vẫn treo theo dải màu mà."
+    },
+    "Kitchen": {
+      "title": "Đúng món, đúng ngăn",
+      "body": "Anh ấy có thể lấy đũa mà chẳng cần nhìn. Em nhớ để muỗng, nĩa, đũa với dao vào đúng bốn rãnh nhé.",
+      "rule": "Xếp đủ 21 món vào khay dụng cụ ăn. Tính cả đồ cất sẵn. Vá gỗ có ngăn riêng.",
+      "reminder": "Em mở khay dụng cụ ăn xem còn thiếu món nào không nhé!",
+      "caught": "Anh vừa mở khay ra, muỗng với nĩa xếp lẫn ngăn thế này. Ai dọn bếp đấy em?"
+    }
+  },
   "closing": [
-    [
-      "Lan",
-      "warm",
-      "Gọn hẳn luôn. Cảm ơn em nha. Ơ, anh Minh về kìa.",
-      "thanks"
-    ],
-    [
-      "Minh",
-      "concern",
-      "Anh về rồi. Nhà cửa gọn gàng quá không quen haha. Chào em, em ghé chơi hả?",
-      "arrive"
-    ],
-    [
-      "Lan",
-      "concern",
-      "À, em ấy giao hàng. Thấy em bày quá nên phụ một tay thôi hihi :)",
-      "cover"
-    ],
-    [
-      "Minh",
-      "warm",
-      "Anh còn tưởng tối nay ăn cơm trên thùng kk. Lại đây anh ôm cái nha e gái hehe.",
-      "hug"
-    ],
-    [
-      "$",
-      "neutral",
-      "Dạ, thôi em có việc phải về trước. Hai anh chị cứ ôm tự nhiên, em tự ra được ạ. :') :')",
-      "leave"
-    ]
+    ["Lan", "warm", "Gọn hẳn luôn. Cảm ơn em nha. Ơ, anh Minh về kìa.", "thanks"],
+    ["Minh", "neutral", "Anh về rồi! Nhà cửa gọn gàng quá. Mà… ai đến đấy em?", "arrive"],
+    ["Lan", "warm", "Bạn giao hàng ấy mà. Em vừa dọn xong thì bạn ấy tới.", "cover"],
+    ["Minh", "neutral", "Em còn nhớ xếp riêng cả bộ sách mùa thu à? Cảm ơn em nhé!", "hug"],
+    ["Lan", "warm", "Em cảm ơn nhé! Chuyện hôm nay… mình giữ kín nha.", "wink"]
   ],
-  "final": "Nhiệm vụ hoàn thànhhhhhh!"
+  "caught": [
+    ["Lan", "concern", "Anh Minh về rồi. Nhớ nhé, em chỉ đến giao hàng thôi đấy!", "thanks"],
+    ["Minh", "neutral", "Anh về rồi! Ai vừa đến đấy em?", "arrive"],
+    ["Lan", "concern", "Bạn giao hàng ấy mà. Em vừa dọn xong thì bạn ấy tới.", "cover"],
+    ["Minh", "concern", "$clue", "notice"],
+    ["Lan", "concern", "Thật ra… em nhờ bên BeOCD tới dọn.", "admit"],
+    ["Minh", "concern", "Em bảo anh là em tự dọn xong rồi cơ mà! Sao còn nói người ta là người giao hàng?", "angry"],
+    ["Lan", "concern", "Em xin lỗi. Em sợ anh về thấy nhà vẫn bừa.", "sorry"]
+  ]
 }

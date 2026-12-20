@@ -36,7 +36,7 @@ namespace BeOCD.House01
                 Actor("Lan", 155, 211);
                 return;
             }
-            if (line < 3)
+            if (line < 3 || missing >= 0)
             {
                 float arrive = line == 0 ? Mathf.Clamp01(timer / .6f) : 1;
                 Actor("Lan", 135 + 31 * arrive, 112 + 91 * arrive);
@@ -44,6 +44,11 @@ namespace BeOCD.House01
                 {
                     float enter = line == 1 ? Mathf.Clamp01(timer / .58f) : 1;
                     Actor("Minh", 15 + 72 * enter, 251, Mathf.Min(1, enter * 3));
+                    if (!exit && (string)Closing[line][3] == "angry")
+                    {
+                        V head = Map.ScreenPoint(new V(87, 251));
+                        Anger(head.x - 13, head.y - 148);
+                    }
                 }
             }
             else

@@ -262,14 +262,22 @@ function art(s,x,y){
 }
 let bk=i=>'BK_'+String(i+1).padStart(2,'0');
 // 8px binding, same width standing and flat. Each row uses only its four movable volumes.
+// Keep the two warm sets apart in value, including the side face and the flat cover.
+// The original palette is also used by the game cases, which keep their own colours.
+const bindings=[palette[0],
+ ['ffe99a','c88220','f5c63c','774020','fff4b3'],
+ ['c17b5d','552c2b','824331','381f29','ffcf95'],
+ palette[3]];
 const spines=[['4c6942','587944','638545','708b49'],
- ['c34429','de5226','e87625','e9a42f'],
- ['844134','ad5536','c36a2e','d18a3d'],
+ ['efb528','f6c232','facf46','ffda60'],
+ ['71362d','7f3d31','8b4936','98543c'],
  ['395e85','477294','5e8ba7','8eacae']];
 const bookSize={depth:18,height:28,thickness:8};
 const {height:bh,thickness:bt,depth:bd}=bookSize;
 for(let i=0;i<16;i++){
- const s=i>>2,j=i%4,A=palette[s].slice(),h=bh;
+ const s=i>>2,j=i%4,A=bindings[s].slice(),h=bh;
+ // Rotate the same contrasting binding bands with the book in both poses.
+ const bands=s===1?[0]:s===2?[-2,2]:[],bandInk=s===1?'87441e':iv;
  A[2]=spines[s][j];
  sprite(bk(i),()=>{
  let x=bd/2;
@@ -280,13 +288,15 @@ for(let i=0;i<16;i++){
  L([x,-3,1],[x,-3,h-1],A[1],.55);
  L([x,-2,h-2],[x,2,h-2],A[4],.85);
  for(let t of [4,h-6]){L([x,-1,t],[x,1,t],gold);put(...P(x,0,t+1),iv)}
- L([x,-2,h-10],[x,2,h-10],A[4],.36)
+ L([x,-2,h-10],[x,2,h-10],A[4],.36);
+ for(const offset of bands)side(x,-2,h/2-1+offset,4,1,bandInk);
  },'upright');
  sprite(bk(i),()=>{
  G(-bd/2,-h/2,0,bd,h,bt,A);
  front(1-bd/2,h/2,1,bd-2,bt-2,'f4d8ad',A[1]);
  side(bd/2,1-h/2,1,h-2,bt-2,A[2],A[1]);
  for(let v of [-h/2+4,h/2-5])side(bd/2,v,2,2,3,gold);
+ for(const offset of bands)side(bd/2,offset-1,2,1,bt-4,bandInk);
  top(-7,-h/2+2,14,h-4,bt,A[2],gold);
  top(-4,-5,8,10,bt,A[1],A[4]);top(-1,-2,2,4,bt,'eac079')
  },'flat')

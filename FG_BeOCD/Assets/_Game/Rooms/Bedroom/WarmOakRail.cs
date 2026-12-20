@@ -31,7 +31,13 @@ namespace BeOCD.WarmOak
         public bool Active => drag?.Active == true;
         public int ShirtAt(int slot) => order[slot];
         public Sprite FrontSprite(int shirtId) => frames != null && shirtId >= 0 && shirtId < shirts.Length ? frames[shirtId, shirts.Length] : null;
+        public Sprite SlotSprite(int slot) => frames != null && order != null && slot >= 0 && slot < order.Length ? frames[order[slot], slot] : null;
         public P Hook(int slot) => origin + pitch * slot;
+        public Rect ShirtRect(int slot)
+        {
+            var h = Hook(slot);
+            return new Rect(h.x - PivotX, h.y + PivotY - Height, Width, Height);
+        }
         public static int Order(int slot) => 210 - slot;
         public string Caption => drag?.Caption(Active ? "Kéo dọc thanh để chen áo" : null);
 

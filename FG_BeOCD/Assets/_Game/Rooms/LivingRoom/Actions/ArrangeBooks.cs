@@ -8,7 +8,7 @@ namespace BeOCD.LivingRoom
 {
     public sealed partial class LivingLayout
     {
-        public int Season(int i) => Book(i) ? (int.Parse(ids[i].Substring(3)) - 1) / 4 : -1;
+        public int Season(int i) => Book(i) ? (int.Parse(ids[i].AsSpan(3)) - 1) / 4 : -1;
 
         public int Seasons()
         {

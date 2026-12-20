@@ -10,6 +10,17 @@ namespace BeOCD.DragDrop
         bool Accepted { get; }
     }
 
+    public static class RoomDragInput
+    {
+        static int consumedFrame = -1;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void Reset() => consumedFrame = -1;
+
+        public static void ConsumePress() => consumedFrame = Time.frameCount;
+        public static bool PressConsumed => consumedFrame == Time.frameCount;
+    }
+
     // One session per room. The room owns picking, geometry, presentation and inventory.
     // Resolve only proposes a destination. Commit is the only successful drop path.
     public sealed class RoomDrag<TItem,TPlan> where TPlan : struct, IDropPlan
@@ -88,7 +99,7 @@ namespace BeOCD.DragDrop
             Shift = keyboard?.shiftKey.isPressed == true;
             var screen = mouse == null ? Vector2.zero : mouse.position.ReadValue();
             Inside = mouse != null && camera.pixelRect.Contains(screen);
-            Pressed = Inside && held && !Down && !escape;
+            Pressed = Inside && held && !Down && !escape && !RoomDragInput.PressConsumed;
             if(Pressed || EscapePressed)name=null;
             Down = held;
             if (Inside)

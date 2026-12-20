@@ -328,11 +328,14 @@ namespace BeOCD.House01
             P Grab(int n){var b=d.Bounds(n);return Grip(new Rect(b.position,b.size),q=>d.Pick(q)==n);}
             var start=g.Items[i];
             V end=Project(28,91,14)-new P(0,14);
+            Need(!demo.Current.LetterFound,"no premature book clue");
             At(Grab(i),true);yield return null;
             At(end,true);yield return null;
             At(end,true,Key.Escape);yield return null;
             At(end);yield return null;
             Need(!demo.Current.Busy && g.Items[i].Equals(start),"Esc cancels before leaving");
+            Need(demo.Current.LetterFound,"lifting book reveals letter");
+            foreach(var f in ReadLetter("Living",true))yield return f;
             foreach(var f in Drag(Grab(i),end))yield return f;
             Need(g.Items[i].surface==Surface.Bottom && g.Items[i].pose=="upright","book insertion");
             foreach(var f in Tap(Key.G))yield return f;
@@ -343,6 +346,7 @@ namespace BeOCD.House01
             foreach(var f in Await(Phase.Hall))yield return f;
             foreach(var f in Click(new V(470,230)))yield return f;
             foreach(var f in Await(Phase.Clean))yield return f;
+            Need(demo.Current.LetterRead,"re-entry retains letter");
             Verify(d==demo.Current.driver && g.Bag.Count==1 && before==demo.Current.Remaining && g.Items[i].surface==Surface.Bottom,
                 "re-entry retains layout, bag, dialogue state");
             foreach(var f in Tap(Key.G))yield return f;
@@ -350,6 +354,18 @@ namespace BeOCD.House01
             Arrange(d);
             yield return null;yield return null;
             Need(demo.Current.Done,"living loose "+string.Join(",",demo.Current.left));
+            Need(demo.Stamps==1,"four seasonal shelves");
+            At(Grab(i),true);yield return null;
+            At(end,true,Key.Escape);yield return null;
+            At(end);yield return null;
+            Need(!demo.Current.Busy && demo.Stamps==1,"LN06 cancel preserves stamp");
+            var book=g.Items[i];
+            g.Items[i].surface=Surface.Bag;
+            yield return null;
+            Need(demo.Stamps==0 && demo.Completed==0,"book removed");
+            g.Items[i]=book;
+            yield return null;
+            Verify(demo.Stamps==1 && demo.Completed==1,"LN06 restore book stamp");
             // Undo a completed room. The holder and its children must not count as stored on the floor.
             var state=g.Items[g.tray];
             g.Items[g.tray].surface=Surface.Floor;
@@ -363,6 +379,7 @@ namespace BeOCD.House01
         {
             var d=(KitchenDemo)demo.Current.driver;
             var g=d.Grid;
+            Need(!demo.Current.LetterFound && demo.Current.Progress==17,"17 pre-stored utensils: "+demo.Current.Progress);
             Verify(demo.Current.Remaining==21&&g.initial.Count(p=>KitchenGrid.Owner(p.s)>0)==38,
                 "first kitchen has 21 loose items and 38 pre-stored");
             for(int n=0;n<KitchenGrid.Count;n++)
@@ -373,6 +390,7 @@ namespace BeOCD.House01
             Need(g.current.SequenceEqual(g.initial)&&demo.Current.Remaining==21,"reset keeps introductory kitchen");
             int[] route={33,6,7,34,35,37,8,9,65,80,81,67,71,68,69,72,73,76,77,79,41,43,44,45,46,47,54,55,56,57,58,59,
                 52,53,25,26,5,10,11,14,3,31,19,20,21,23,28,1,2,16,18,24,27,17,30};
+            bool checkedKitchenHint=false;
             foreach(int i in route)
             {
                 var dest=g.example[i];
@@ -386,6 +404,16 @@ namespace BeOCD.House01
                     Need(d.View==owner&&d.Selected==i,"enter storage "+i);
                     var at=dest.rail>=0?d.RailCenter(dest.rail):P.RoundToInt(d.DetailRect(i,dest).center);
                     foreach(var f in Click(at))yield return f;
+                    if(owner==4 && !demo.Current.Stamped && !checkedKitchenHint)
+                    {
+                        checkedKitchenHint=true;
+                        foreach(var f in Click(new V(998,34)))yield return f;
+                        Need(d.View==4 && demo.RoomHintActive,"kitchen hint click keeps drawer open");
+                        foreach(var f in Click(new V(998,34)))yield return f;
+                        Need(d.View==4 && !demo.RoomHintActive,"kitchen hint toggle keeps drawer open");
+                        demo.Current.FindClue(out _,out var clueTarget);
+                        Need(clueTarget.kind==HouseVisit.HintKind.ReturnToRoom && clueTarget.focusRect.width>0f,"kitchen drawer clue highlights close button");
+                    }
                     if(g.ids[i]=="KV_05"){
                         Need(d.close[13] && d.close[48] && d.close[52],"pantry close-ups in house prefab");
                         At(new V(90,80));yield return new UnityEngine.WaitForSecondsRealtime(.2f);
@@ -397,6 +425,29 @@ namespace BeOCD.House01
             }
             Verify(g.current.SequenceEqual(g.example)&&d.Bag.Count==0,"kitchen 82 IDs, mouse-only completion");
             yield return null;Capture("Kitchen_Tidy");
+            Need(demo.Current.Stamped && demo.Stamps==2,"21 utensils, stamp without reading");
+            foreach(var f in ReadLetter("Kitchen",false))yield return f;
+        }
+        static IEnumerable ReadLetter(string room,bool hint)
+        {
+            foreach(var f in Click(new V(780,33)))yield return f;
+            foreach(var f in Await(Phase.Letter))yield return f;
+            Capture("Letter_"+room);
+            foreach(var f in Click(new V(hint?480:655,574)))yield return f;
+            foreach(var f in Await(Phase.Clean))yield return f;
+            if(hint)Capture("Hint_"+room);
+        }
+        static IEnumerable SortShirts(WarmOakDemo d,bool reverse)
+        {
+            for(int i=0;i<8;i++)
+            {
+                int target=reverse?7-i:i;
+                int slot=Enumerable.Range(i,8-i).Single(k=>d.rack.ShirtAt(k)==target);
+                if(slot!=i)
+                    foreach(var f in Drag(d.rack.Hook(slot)+new P(0,20),d.rack.Hook(i)+new P(0,20)))yield return f;
+            }
+            yield return null;
+            Need(demo.Current.Stamped,"sorted shirts reverse="+reverse);
         }
         static IEnumerable Bedroom()
         {
@@ -417,9 +468,16 @@ namespace BeOCD.House01
             foreach(var f in Tap(Key.G))yield return f;
             foreach(var f in Tap(Key.K))yield return f;
             foreach(var f in Wait(()=>d.TrayOpen,"tray"))yield return f;
+            Need(!demo.Current.LetterFound,"wardrobe closed before discovery");
+            foreach(var f in Tap(Key.T))yield return f;
+            foreach(var f in Wait(()=>d.Open,"wardrobe"))yield return f;
+            foreach(var f in ReadLetter("Bedroom",true))yield return f;
             int first=d.rack.ShirtAt(0);
             foreach(var f in Drag(d.rack.Hook(0)+new P(0,20),d.rack.Hook(7)+new P(0,20)))yield return f;
             Verify(d.rack.ShirtAt(7)==first && !d.Interacting,"bedroom hanger insertion");
+            foreach(var f in SortShirts(d,false))yield return f;
+            foreach(var f in SortShirts(d,true))yield return f;
+            Verify(demo.Stamps==3 && demo.Completed<4,"both shirt directions, no early handover");
             var data=JObject.Parse(File.ReadAllText(WarmOakScene.Root+"Layout.json"));
             foreach(var item in d.drops)
             {
@@ -451,6 +509,22 @@ namespace BeOCD.House01
         {
             var d=(BathroomV3)demo.Current.driver;
             var g=d.Grid;
+            Need(demo.Current.hintTargets.Count==demo.Current.left.Count && demo.Current.hintTargets.Count>=4,"bath hint target sync");
+            for(int h=0;h<4;h++)
+            {
+                var ht=demo.Current.hintTargets[h];
+                Need(ht.kind==HouseVisit.HintKind.RoomItem && ht.focusRect.width>0f && ht.focusRect.height>0f && ht.sprite,"bath hint target "+h);
+            }
+            foreach(var f in Click(new V(998,34)))yield return f;
+            Need(demo.RoomHintActive,"bath room hint pins on click");
+            At(new V(30,90));yield return null;
+            Capture("Bath_Hint");
+            foreach(var f in Click(new V(998,34)))yield return f;
+            Need(!demo.RoomHintActive,"bath room hint toggles off");
+            foreach(var f in Tap(Key.M))yield return f;
+            Need(d.View==1 && demo.Current.hintTargets[0].kind==HouseVisit.HintKind.ReturnToRoom && demo.Current.hintTargets[0].focusRect.width>0f,"bath cabinet hint points back to room");
+            foreach(var f in Tap(Key.Escape))yield return f;
+            Need(d.View==0,"bath return to room after hint check");
             P Hit(int i)=>Grip(d.Bounds(i),p=>d.Pick(p)==i);
             var sample=JObject.Parse(d.layout.text)["samples"][2]["assignments"];
             foreach(int i in Enumerable.Range(0,65).Where(j=>d.close[j]))
@@ -497,6 +571,45 @@ namespace BeOCD.House01
             Verify(demo.Current.Done,"bath 28 items, spray, tissues, empty bag. Remaining "+string.Join(",",demo.Current.left));
             Capture("Bath_Tidy");
         }
+        static IEnumerable ReturnToBedroom()
+        {
+            if(demo.Floor==0)
+            {
+                foreach(var f in Click(new V(1160,661)))yield return f;
+                foreach(var f in Await(Phase.Stairs))yield return f;
+                foreach(var f in Await(Phase.Hall))yield return f;
+            }
+            foreach(var f in Click(new V(446,84)))yield return f;
+            foreach(var f in Await(Phase.Clean))yield return f;
+        }
+
+        static IEnumerable Ending(int expected,int count)
+        {
+            foreach(var f in Click(new V(1150,184)))yield return f;
+            foreach(var f in Await(Phase.Review))yield return f;
+            if(count!=2)Capture("Review_"+demo.Stamps);
+            foreach(var f in Click(new V(797,582)))yield return f;
+            foreach(var f in Await(Phase.Outro))yield return f;
+            Verify(demo.MissingRoom==expected && demo.Stamps==count,"ending "+count+"/3 first missing "+expected);
+            for(int i=0;i<3;i++)foreach(var f in Tap(Key.Space))yield return f;
+            Capture(expected<0?"07_Hug":"07_Notice_"+expected);
+            if(expected>=0)
+            {
+                for(int i=0;i<2;i++)foreach(var f in Tap(Key.Enter))yield return f;
+                Capture("07_Angry");
+            }
+            foreach(var f in Tap(Key.Enter))yield return f;
+            if(expected<0)Capture("07_Wink");
+            foreach(var f in Tap(Key.Enter))yield return f;
+            Need(demo.State==Phase.Exit,"worker exit");
+            foreach(var f in Await(Phase.Done))yield return f;
+            Capture(expected<0?"08_Done":"08_Caught_"+count);
+            if(expected<0)yield break;
+            // Editor only. Resume the checkpoint via the menu command between test cases.
+            demo.SendMessage("Command","resume");
+            foreach(var f in Await(Phase.Hall))yield return f;
+        }
+
         static IEnumerator Check()
         {
             yield return null;
@@ -545,9 +658,16 @@ namespace BeOCD.House01
             foreach(var f in Tap(Key.Space))yield return f;
             foreach(var f in Await(Phase.Clean))yield return f;
             Capture("Living_Start");
+            var living=demo.Current;
             foreach(var f in Living())yield return f;
             foreach(var f in Leave(1))yield return f;
+            foreach(var f in Click(new V(82,664)))yield return f;
+            foreach(var f in Await(Phase.Menu))yield return f;
+            foreach(var f in Click(new V(236,418)))yield return f;
+            foreach(var f in Await(Phase.Hall))yield return f;
+            Verify(living.LetterRead && demo.Stamps==1,"resume preserves letter and stamp");
             foreach(var f in Enter(611,69,"Kitchen"))yield return f;
+            var kitchen=demo.Current;
             foreach(var f in Kitchen())yield return f;
             foreach(var f in Leave(2))yield return f;
             foreach(var f in Click(new V(788,344)))yield return f;
@@ -573,21 +693,67 @@ namespace BeOCD.House01
             Verify(true,"upper floor click, W stops at stairwell");
             foreach(var f in Enter(446,84,"Bedroom"))yield return f;
             foreach(var f in Bedroom())yield return f;
+            var bedroom=(WarmOakDemo)demo.Current.driver;
             foreach(var f in Leave(3))yield return f;
             foreach(var f in Enter(635,83,"Bath"))yield return f;
+            Verify(demo.Completed==3 && demo.Stamps==3,"LN01 bathroom still required with three stamps");
             foreach(var f in Bath())yield return f;
-            foreach(var f in Await(Phase.Outro))yield return f;
-            Verify(demo.Completed==4,"4/4 automatic outro");
-            for(int i=0;i<3;i++)foreach(var f in Tap(Key.Space))yield return f;
-            Capture("07_Hug");
-            for(int i=0;i<2;i++)foreach(var f in Tap(Key.Enter))yield return f;
-            Need(demo.State==Phase.Exit,"worker exit");
-            foreach(var f in Await(Phase.Done))yield return f;
-            Capture("08_Done");
+            foreach(var f in Await(Phase.Review))yield return f;
+            Verify(demo.Completed==4 && !demo.Current.LetterFound && demo.Stamps==3,"4/4 confirmation, no bath letter");
+            foreach(var f in Click(new V(480,580)))yield return f;
+            foreach(var f in Await(Phase.Clean))yield return f;
+            yield return new WaitForSecondsRealtime(1);
+            Need(demo.State==Phase.Clean,"one prompt per order");
+            foreach(var f in Leave(4))yield return f;
+            foreach(var f in ReturnToBedroom())yield return f;
+            foreach(var f in Drag(bedroom.rack.Hook(0)+new P(0,20),bedroom.rack.Hook(7)+new P(0,20)))yield return f;
+            yield return null;
+            Need(demo.Stamps==2 && demo.Current.Done,"untidy colors in tidy room");
+            foreach(var f in Leave(4))yield return f;
+            // LN03/04. Vary only the committed records. Reuse the same four cleaned rooms.
+            var layout=((LivingDemo)living.driver).Grid;
+            var grid=((KitchenDemo)kitchen.driver).Grid;
+            int bookId=layout.Index("BK_02");
+            var book=layout.Items[bookId];
+            var spoon=grid.current[41];
+            void Stage(bool misplacedBook,bool missingSpoon)
+            {
+                layout.Items[bookId]=book;
+                if(misplacedBook)layout.Items[bookId].surface=Surface.Table;
+                grid.current[41]=missingSpoon?new KitchenV3.Spot(KitchenV3.Surface.Table,0,0,0):spoon;
+                living.Scan();
+                kitchen.Scan();
+            }
+            Stage(true,true);
+            foreach(var f in Ending(0,0))yield return f;
+            Stage(false,true);
+            foreach(var f in Ending(2,1))yield return f;
+            Stage(true,false);
+            foreach(var f in Ending(0,1))yield return f;
+            Stage(false,false);
+            foreach(var f in Ending(2,2))yield return f;
+            foreach(var f in Click(new V(1150,184)))yield return f;
+            foreach(var f in Await(Phase.Review))yield return f;
+            Capture("Review_2");
+            foreach(var f in Click(new V(480,580)))yield return f;
+            foreach(var f in Await(Phase.Hall))yield return f;
+            foreach(var f in ReturnToBedroom())yield return f;
+            foreach(var f in SortShirts(bedroom,true))yield return f;
+            foreach(var f in Leave(4))yield return f;
+            Verify(demo.Stamps==3,"LN05 repair after continuing");
+            Stage(true,false);
+            foreach(var f in Ending(0,2))yield return f;
+            Stage(false,true);
+            foreach(var f in Ending(1,2))yield return f;
+            Stage(true,true);
+            foreach(var f in Ending(0,1))yield return f;
+            Stage(false,false);
+            Capture("Hall_Delivery");
+            foreach(var f in Ending(-1,3))yield return f;
             foreach(var f in Click(new V(510,638)))yield return f;
             foreach(var f in Click(new V(462,330)))yield return f;
             foreach(var f in Click(new V(781,552)))yield return f;
-            Verify(demo.State==Phase.Intro && demo.Player=="An" && demo.Completed==0,"fresh replay as An");
+            Verify(demo.State==Phase.Intro && demo.Player=="An" && demo.Completed==0 && demo.Stamps==0,"fresh replay as An");
             for(int j=0;j<3;j++)foreach(var f in Tap(Key.Enter))yield return f;
             foreach(var f in Await(Phase.Hall))yield return f;
             // Walk to the wall on the far side of the stair, then along the back edge.

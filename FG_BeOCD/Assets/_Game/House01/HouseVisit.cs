@@ -1,6 +1,7 @@
 // Theo dõi tiến độ một phòng. Scan gọi hàm kiểm tra của phòng đang chơi.
 using System;
 using System.Collections.Generic;
+using BeOCD.Carry;
 using BeOCD.WarmOak;
 using BeOCD.KitchenV3;
 using BeOCD.BathV3;
@@ -13,12 +14,40 @@ using Zone = BeOCD.BathV3.BathGrid.Zone;
 namespace BeOCD.House01
 {
     // One live instance per visited room. Keep each original controller as the only writer.
-    public sealed class HouseVisit
+    public sealed partial class HouseVisit
     {
+        public enum HintKind { None, RoomItem, BasketSlot, ClosedBasket, ReturnToRoom }
+
+        public readonly struct HintTarget
+        {
+            public readonly string label;
+            public readonly HintKind kind;
+            public readonly Rect focusRect;
+            public readonly Rect spriteRect;
+            public readonly Sprite sprite;
+            public readonly bool flipX;
+            public readonly string note;
+
+            public HintTarget(string label, HintKind kind, Rect focusRect, Rect spriteRect = default,
+                Sprite sprite = null, bool flipX = false, string note = null)
+            {
+                this.label = label;
+                this.kind = kind;
+                this.focusRect = focusRect;
+                this.spriteRect = spriteRect;
+                this.sprite = sprite;
+                this.flipX = flipX;
+                this.note = note;
+            }
+        }
+
+        static readonly Rect BathRoomTab = new Rect(424, 12, 136, 36);
+
         public readonly GameObject root;
         public readonly Camera camera;
         public readonly MonoBehaviour driver;
         public readonly List<string> left = new();
+        public readonly List<HintTarget> hintTargets = new();
         public int Remaining => left.Count;
         public bool Done => Remaining == 0 && !Busy;
         readonly LivingDemo living;
@@ -40,7 +69,10 @@ namespace BeOCD.House01
                 living.ShowGroupScore = false;
             }
             else if (bedroom)
+            {
                 driver = bedroom;
+                bedroom.StartWithClosedWardrobe();
+            }
             else if (kitchen)
             {
                 driver = kitchen;
@@ -75,9 +107,12 @@ namespace BeOCD.House01
         // Read only committed records. A trip to a basket or an invalid preview cannot finish a room.
         public void Scan()
         {
+            DiscoverLetter();
             if (Busy)
                 return;
+            ScoreLetter();
             left.Clear();
+            hintTargets.Clear();
             if (living)
             {
                 CheckLivingRoom();
@@ -96,10 +131,53 @@ namespace BeOCD.House01
             }
         }
 
-        void CheckBasket(int count)
+        void AddHint(HintTarget target)
         {
-            if (left.Count == 0 && count > 0)
-                left.Add("Giỏ đồ");
+            left.Add(target.label);
+            hintTargets.Add(target);
+        }
+
+        static int FindBasketSlot(CarryBasket bag, string id)
+        {
+            if (bag == null || string.IsNullOrEmpty(id))
+                return -1;
+            for (int k = 0; k < bag.Capacity; k++)
+            {
+                if (bag[k] == id)
+                    return k;
+            }
+            return -1;
+        }
+
+        static HintTarget BasketTarget(string label, CarryBasket bag, string id)
+        {
+            if (bag != null && bag.Visible)
+            {
+                int slot = FindBasketSlot(bag, id);
+                if (slot >= 0)
+                    return new HintTarget(label, HintKind.BasketSlot, BasketUI.SlotRect(slot));
+            }
+            return new HintTarget(label, HintKind.ClosedBasket, BasketUI.GatherButton,
+                note: "Mở giỏ [G] để lấy món trong giỏ.");
+        }
+
+        void CheckBasket(CarryBasket bag)
+        {
+            if (left.Count != 0 || bag == null || bag.Count <= 0)
+                return;
+            if (bag.Visible)
+            {
+                for (int k = 0; k < bag.Capacity; k++)
+                {
+                    if (!string.IsNullOrEmpty(bag[k]))
+                    {
+                        AddHint(new HintTarget("Giỏ đồ", HintKind.BasketSlot, BasketUI.SlotRect(k)));
+                        return;
+                    }
+                }
+            }
+            AddHint(new HintTarget("Giỏ đồ", HintKind.ClosedBasket, BasketUI.GatherButton,
+                note: "Mở giỏ [G] để lấy món còn lại."));
         }
 
         private void CheckLivingRoom()
@@ -112,22 +190,53 @@ namespace BeOCD.House01
                     s = grid.Items[grid.tray].surface;
                 if (s == LS.Stand)
                     s = grid.Items[grid.stand].surface;
-                if (s == LS.Bag || s == LS.Floor && i != grid.stand && grid.Items[i].surface != LS.Stand)
-                    left.Add(grid.labels[i]);
+                if (s == LS.Bag)
+                    AddHint(BasketTarget(grid.labels[i], grid.Bag, grid.ids[i]));
+                else if (s == LS.Floor && i != grid.stand && grid.Items[i].surface != LS.Stand)
+                {
+                    var b = living.VisibleProp(i) ? living.Bounds(i) : default;
+                    var r = new Rect(b.x, b.y, b.width, b.height);
+                    if (r.width > 0f && r.height > 0f)
+                        AddHint(new HintTarget(grid.labels[i], HintKind.RoomItem, r, r, living.SpriteOf(i), living.Flipped(i)));
+                    else
+                        AddHint(new HintTarget(grid.labels[i], HintKind.None, default));
+                }
             }
-            CheckBasket(grid.Bag.Count);
+            CheckBasket(grid.Bag);
         }
 
         private void CheckKitchen()
         {
             var grid = kitchen.Grid;
+            var focusArea = kitchen.FocusBounds;
+            var focusClose = kitchen.FocusCloseButton;
+            bool focus = focusArea.width > 0f;
             for (int i = 0; i < grid.current.Length; i++)
             {
                 KS s = grid.current[i].s;
-                if (s == KS.Basket || s == KS.BoxA || s == KS.BoxB || s == KS.Floor && grid.ids[i] != "KT_19")
-                    left.Add(grid.labels[i]);
+                if (s == KS.Basket)
+                {
+                    AddHint(BasketTarget(grid.labels[i], kitchen.Bag, grid.ids[i]));
+                    continue;
+                }
+                if (s != KS.BoxA && s != KS.BoxB && !(s == KS.Floor && grid.ids[i] != "KT_19"))
+                    continue;
+                var r = kitchen.Bounds(i);
+                if (r.width > 0f && r.height > 0f)
+                {
+                    if (focus && focusArea.Overlaps(r))
+                        AddHint(new HintTarget(grid.labels[i], HintKind.ReturnToRoom, focusClose,
+                            note: "Đóng tủ để xem món bị che."));
+                    else
+                        AddHint(new HintTarget(grid.labels[i], HintKind.RoomItem, r, r, kitchen.props[i]));
+                }
+                else if (focus)
+                    AddHint(new HintTarget(grid.labels[i], HintKind.ReturnToRoom, focusClose,
+                        note: "Đóng tủ để xem món ngoài phòng."));
+                else
+                    AddHint(new HintTarget(grid.labels[i], HintKind.None, default));
             }
-            CheckBasket(kitchen.Bag.Count);
+            CheckBasket(kitchen.Bag);
         }
 
         private void CheckBedroom()
@@ -136,7 +245,7 @@ namespace BeOCD.House01
             {
                 if (d.inBasket)
                 {
-                    left.Add(d.label);
+                    AddHint(BasketTarget(d.label, bedroom.Bag, d.item.name));
                     continue;
                 }
                 if (d.zone != 0)
@@ -148,9 +257,16 @@ namespace BeOCD.House01
                 // The wide hamper straddles the edge at the foot of the wardrobe.
                 float edge = id == "IT_18" ? 330 : 290;
                 if (!park || d.location == WarmOakDemo.Pixel(d.start) || WarmOakGrid.Foot(d, d.location).yMax > edge)
-                    left.Add(d.label);
+                {
+                    var spriteRect = d.item.enabled ? WarmOakDemo.SpriteRect(d) : default;
+                    var inkRect = d.item.enabled ? WarmOakDemo.InkRect(d) : default;
+                    if (inkRect.width > 0f && inkRect.height > 0f)
+                        AddHint(new HintTarget(d.label, HintKind.RoomItem, inkRect, spriteRect, d.item.sprite));
+                    else
+                        AddHint(new HintTarget(d.label, HintKind.None, default));
+                }
             }
-            CheckBasket(bedroom.Bag.Count);
+            CheckBasket(bedroom.Bag);
         }
 
         private void CheckBathroom()
@@ -162,7 +278,7 @@ namespace BeOCD.House01
                     continue; // Either cabinet is valid, irrespective of group.
                 if (g.row[i] != BathGrid.InRoom)
                 {
-                    left.Add(bath.labels[i]);
+                    AddHint(BasketTarget(bath.labels[i], bath.Bag, bath.ids[i]));
                     continue;
                 }
                 if (g.spots[i].zone != Zone.Floor)
@@ -171,9 +287,19 @@ namespace BeOCD.House01
                 if (bath.ids[i] is "BTH_20" or "BTH_25" or "BTH_26" or "BTH_27" or "BTH_28" or
                     "BTH_29" or "BTH_30" or "BTH_37" or "BTH_38" or "BTH_40")
                     continue;
-                left.Add(bath.labels[i]);
+                if (bath.View != 0)
+                {
+                    AddHint(new HintTarget(bath.labels[i], HintKind.ReturnToRoom, BathRoomTab,
+                        note: "Bấm Phòng để xem món ngoài sàn."));
+                    continue;
+                }
+                var r = bath.Bounds(i);
+                if (r.width > 0f && r.height > 0f)
+                    AddHint(new HintTarget(bath.labels[i], HintKind.RoomItem, r, r, bath.props[i]));
+                else
+                    AddHint(new HintTarget(bath.labels[i], HintKind.None, default));
             }
-            CheckBasket(bath.Bag.Count);
+            CheckBasket(bath.Bag);
         }
     }
 }

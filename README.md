@@ -1,4 +1,4 @@
-# BeOCD · Nhà 01 — Đơn hàng bí mật
+# BeOCD · Nhà 01 — Phi vụ tẩy trắng
 
 Game sắp xếp đồ đạc bằng tiếng Việt trên PC. Chọn An hoặc Nhi, nhận việc từ Lan rồi đi qua hai tầng nhà để dọn bốn phòng trước khi Minh về.
 
@@ -6,11 +6,13 @@ Game sắp xếp đồ đạc bằng tiếng Việt trên PC. Chọn An hoặc N
 
 1. Trong Unity Hub, chọn **Add → Add project from disk** và mở thư mục [FG_BeOCD](FG_BeOCD) có `Assets`, `Packages` và `ProjectSettings`. Dự án dùng [Unity 6000.6.0f1](FG_BeOCD/ProjectSettings/ProjectVersion.txt).
 2. Trong Editor, chọn **Tools → BeOCD → Open House 01** hoặc mở [House01.unity](FG_BeOCD/Assets/_Game/House01/Scenes/House01.unity).
-3. Bấm **Play**, chuyển sang tab **Game**, chọn **Chơi → Đơn hàng bí mật → An hoặc Nhi → Nhận đơn**.
+3. Bấm **Play**, chuyển sang tab **Game**, chọn **Chơi ngay → Phi vụ tẩy trắng → An hoặc Nhi → Nhận đơn**.
 
-Bấm vào cửa để đi tới phòng. Đọc hết thoại rồi dùng chuột trái kéo đồ. Rê vào **Còn … món** để xem gợi ý. Khi cả bốn phòng đã gọn và các giỏ đều trống, cảnh kết tự chạy.
+Bấm vào cửa để đi tới phòng. Đọc hết thoại rồi dùng chuột trái kéo đồ. Rê vào **Còn … món** để xem gợi ý. Khi cả bốn phòng đã gọn và các giỏ đều trống, bạn chọn **Dọn tiếp** hoặc **Bàn giao**.
 
-![Sảnh Nhà 01 trong Unity](FG_BeOCD/ArtPreviews/House01_Welcome/Unity/04_Hall.png)
+**Ba lời nhắn của Lan** xuất hiện khi bạn nhấc sách, mở tủ áo hoặc mở khay dụng cụ ăn. Bấm phong thư để xem quy tắc và xin gợi ý. Đạt **3/3 dấu** để giữ kín bí mật. Nếu thiếu dấu khi bàn giao, Minh sẽ phát hiện và nổi cáu với Lan. [Xem cách nhận từng dấu](Docs/01_ThietKeVaCachChoiNha01.md#ba-lời-nhắn-của-lan).
+
+![Sảnh Nhà 01 trong Unity](FG_BeOCD/ArtPreviews/House01_Welcome/Unity/Letters/04_Hall.png)
 
 ## Các scene đang dùng
 

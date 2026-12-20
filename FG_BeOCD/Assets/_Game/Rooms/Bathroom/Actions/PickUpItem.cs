@@ -154,12 +154,14 @@ namespace BeOCD.BathV3
         private void UpdatePointer()
         {
             bool dirty = tips.Tick();
-            if (Message != null && Time.unscaledTime > until)
+            if ((Message != null || lit >= 0) && Time.unscaledTime > until)
             {
                 Message = null;
                 lit = -1;
                 dirty = true;
             }
+            if (lit >= 0)
+                dirty = true;
             if (!drag.Inside)
             {
                 if (dirty)

@@ -8,6 +8,7 @@ namespace BeOCD.House01
             index = id;
             queued = -1;
             line = 0;
+            roomHintUntil = 0;
             hallCamera.gameObject.SetActive(false);
             bool first = visits[id] == null;
             if (first)
@@ -26,14 +27,8 @@ namespace BeOCD.House01
             direction = index % 2;
             index = -1;
             hallCamera.gameObject.SetActive(true);
-            if (Completed == 4)
-            {
-                Floor = 0;
-                line = 0;
-                Set(Phase.Outro);
-            }
-            else
-                Set(Phase.Hall);
+            hintUntil = toastUntil = roomHintUntil = 0;
+            Set(Phase.Hall);
         }
     }
 }

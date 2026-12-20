@@ -2,16 +2,32 @@
 
 [Trang chủ](../README.md) · [Chuẩn asset](02_QuyChuanAssetIsometric.md) · [Kéo thả](03_KeoThaVaCham.md) · [Đọc code](04_DocCodeTheoHanhDong.md)
 
-**Đơn hàng bí mật** là một màn dọn nhà tự do. Lan đón nhân viên ở cửa khi Minh còn đang đi công tác. Người chơi có thể đi tới bất kỳ phòng nào, dọn một phần rồi quay lại. Không giới hạn thời gian. Đồ cần nằm gọn ở chỗ hợp lệ. Điểm phân loại trong các demo riêng không quyết định kết quả của Nhà 01.
+**Phi vụ tẩy trắng** là một màn dọn nhà tự do. Lan đón nhân viên ở cửa khi Minh còn đang đi công tác. Người chơi có thể đi tới bất kỳ phòng nào, dọn một phần rồi quay lại. Không giới hạn thời gian. Đồ cần nằm gọn ở chỗ hợp lệ. Tiến độ dọn nhà quyết định lúc có thể bàn giao. Ba lời nhắn của Lan quyết định đoạn kết.
 
 ## Một lượt chơi
 
-1. **Nhận đơn.** Mở [House01](../FG_BeOCD/Assets/_Game/House01/Scenes/House01.unity), bấm Play trong Unity, chọn **Chơi → Đơn hàng bí mật → An hoặc Nhi → Nhận đơn**. Hai nhân vật dùng chung cách điều khiển.
+1. **Nhận đơn.** Mở [House01](../FG_BeOCD/Assets/_Game/House01/Scenes/House01.unity), bấm Play trong Unity, chọn **Chơi ngay → Phi vụ tẩy trắng → An hoặc Nhi → Nhận đơn**. Hai nhân vật dùng chung cách điều khiển.
 2. **Đi trong sảnh.** Bấm vào sàn để đi, bấm cửa hoặc cầu thang để đi tới và tương tác. Có thể dùng WASD hoặc phím mũi tên rồi nhấn **E** khi đứng gần. Nhân vật đi vòng qua vật cản và chỉ mở cửa khi đến nơi.
 3. **Vào phòng.** Lần đầu ghé, bấm **Tiếp**, Enter hoặc Space để nghe hai câu của nhân viên và một lời nhắc của Lan. Bấm **Dọn thôi** rồi nhả chuột hoặc phím để bắt đầu. Khi quay lại phòng trong cùng lượt, bạn có thể dọn tiếp ngay.
 4. **Dọn từng khu.** Giữ chuột trái để kéo, nhả để đặt, nhấn **Esc** khi đang kéo để hủy. Rê chuột lên bất kỳ món nào ở cả bốn phòng để làm sáng vật và xem ảnh lớn, tên cùng gợi ý chỗ cất ở mép trái. Bấm **G** (hoặc nút `Gom [G]` ở góc dưới trái) để mở giỏ 6 ô và bật chế độ gom — bấm từng món muốn nhặt; bấm **G** lần nữa (hoặc **Esc**) để dừng và đóng giỏ. Mở tủ ở bếp hoặc tắm sẽ tự hiện giỏ để xếp đồ vào kệ. Mỗi phòng giữ giỏ riêng.
 5. **Đổi phòng.** Bấm **Ra sảnh** khi đã nhả đồ. Esc ưu tiên hủy thao tác hoặc đóng phần đang xem. Trở vào phòng sẽ giữ nguyên bố cục trong lượt chơi và bỏ qua thoại đã nghe. **Chơi tiếp** ở menu dùng lại lượt đang mở. Nhận đơn mới sẽ dọn lại từ đầu.
-6. **Bàn giao.** Khi đủ **4/4** và không cầm đồ, sau khoảng 1,35 giây sảnh trệt hiện lại. Lan cảm ơn, Minh trở về và hai người ôm nhau. Nhân viên bước ra, lúc này mới có cảnh cận mặt hài hước và thông báo hoàn thành.
+6. **Bàn giao.** Sau khi dọn đủ **4/4 phòng** và nhả món cuối, bảng xác nhận hiện một lần. Chọn **Dọn tiếp** để ở lại hoặc **Bàn giao** để Minh về. Nếu đã đóng bảng, bấm **Bàn giao** ở sảnh khi cả bốn phòng đều gọn.
+
+## Ba lời nhắn của Lan
+
+Phong thư hiện cạnh bộ đếm khi bạn thực hiện thao tác trong bảng. Bấm thư để đọc, sau đó chọn **Chỉ món cần sửa**. Bạn vẫn nhận dấu khi tự xếp đúng trước khi đọc thư.
+
+| Phòng | Cách tìm thư | Cách giữ dấu |
+| --- | --- | --- |
+| [Khách](../FG_BeOCD/ArtPreviews/House01_Welcome/Unity/Letters/Letter_Living.png) | Nhấc một cuốn sách | Chia 16 cuốn thành bốn tầng, mỗi tầng đủ bốn cuốn cùng mùa. Có thể dựng hoặc đặt nằm, các mùa theo thứ tự tùy chọn. |
+| [Ngủ](../FG_BeOCD/ArtPreviews/House01_Welcome/Unity/Letters/Letter_Bedroom.png) | Mở hết tủ áo bằng cửa trượt hoặc phím **T** | Kéo áo dọc thanh treo theo dãy 1–8 hoặc 8–1. Rê chuột lên áo để xem tên màu và số. |
+| [Bếp](../FG_BeOCD/ArtPreviews/House01_Welcome/Unity/Letters/Letter_Kitchen.png) | Mở khay dụng cụ ăn | Xếp đúng rãnh 6 muỗng, 6 nĩa, 6 đôi đũa và 3 dao. Tính cả đồ cất sẵn. Vá gỗ có ngăn riêng. |
+| Tắm | Không có thư | Dọn gọn để đủ bốn phòng. |
+
+Mỗi phòng có thư chỉ cấp một dấu. Kéo sai rồi hủy bằng **Esc** vẫn giữ dấu. Nếu đã đặt sai, xếp lại đúng để lấy lại dấu. Đổi phòng hoặc chọn **Chơi tiếp** giữ tiến độ trong lượt hiện tại. Nhận đơn mới hoặc đóng trò chơi sẽ xóa tiến độ.
+
+- **[Đủ ba dấu](../FG_BeOCD/ArtPreviews/House01_Welcome/Unity/Letters/08_Done.png)**. Minh tin Lan, ôm cô và Lan nháy mắt với nhân viên.
+- **[Còn thiếu dấu](../FG_BeOCD/ArtPreviews/House01_Welcome/Unity/Letters/Review_2.png)**. Nếu bàn giao, Minh phát hiện và nổi cáu với Lan. Anh nhắc lỗi đầu tiên theo thứ tự kệ sách, tủ áo, khay dụng cụ ăn. Màn kết quả liệt kê tất cả phòng thiếu dấu.
 
 ## Lời nhắc đầu phòng trong Nhà 01
 
@@ -41,7 +57,7 @@ Rê chuột vào **Còn … món · Gợi ý** ở góc trên bên phải khi đ
 
 | Phòng | Những chỗ hay bỏ sót |
 | --- | --- |
-| Khách | Nhấc khay trà khỏi sàn, kể cả khi đã xếp đủ ấm chén. Giỏ ô được đứng trên sàn và ô được cắm trong giỏ. Mùa sách chỉ là gợi ý. |
+| Khách | Nhấc khay trà khỏi sàn, kể cả khi đã xếp đủ ấm chén. Giỏ ô được đứng trên sàn và ô được cắm trong giỏ. Mùa sách chỉ ảnh hưởng đến dấu của Lan. |
 | Bếp | Dọn cả hai thùng, giỏ và sàn. Thùng rác `KT_19` được đặt trên sàn. |
 | Ngủ | Túi vải, hai bốt, giỏ mây, thảm yoga, tạ, dây và gạch yoga có thể ở sàn chính sau khi rời điểm ban đầu và ra khỏi lối vào. Ghế được ở sàn. |
 | Tắm | Cọ bồn cầu, chậu cây, giỏ giặt, thùng rác, ghế, thảm, dép, chậu nhựa, giỏ tắm và cân được ở sàn. Đồ đã cất vào một trong hai tủ đều tính cho tiến độ Nhà 01. |

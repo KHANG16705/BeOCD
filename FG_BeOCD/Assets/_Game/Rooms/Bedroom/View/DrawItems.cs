@@ -61,7 +61,7 @@ namespace BeOCD.WarmOak
                 else if (hoverShirt >= 0)
                 {
                     int shirtId = rack.ShirtAt(hoverShirt);
-                    ItemGuideUI.Draw(ui, rack.FrontSprite(shirtId), rack.labels[shirtId], "Thanh treo đồ");
+                    ItemGuideUI.Draw(ui, rack.FrontSprite(shirtId), rack.labels[shirtId], "Màu số " + (shirtId + 1) + "  ·  Móc " + (hoverShirt + 1));
                 }
             }
             string hint = null;

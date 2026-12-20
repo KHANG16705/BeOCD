@@ -12,7 +12,7 @@ namespace BeOCD.BathV3
         {
             Message = message;
             lit = highlight;
-            until = Time.unscaledTime + RoomDrag<int, Plan>.CaptionSeconds;
+            until = Time.unscaledTime + (highlight >= 0 ? 4.5f : RoomDrag<int, Plan>.CaptionSeconds);
         }
 
         void Button(Rect r, string title, bool active = false)
@@ -54,6 +54,8 @@ namespace BeOCD.BathV3
         private void DrawStoredItems()
         {
             Sorted = 0;
+            Rect litRect = default;
+            Sprite litSprite = null;
             for (int i = 0; i < N; i++)
             {
                 int row = Grid.row[i];
@@ -73,7 +75,14 @@ namespace BeOCD.BathV3
                     canvas.Card(rect, 0x69483e, Selected == i ? Gold : Red);
                 canvas.Image(rect, s, hover == i && Held < 0 ? ItemGuideUI.HoverTint : Color.white);
                 Register(i, rect);
+                if (lit == i)
+                {
+                    litRect = rect;
+                    litSprite = s;
+                }
             }
+            if (lit >= 0 && litRect.width > 0f)
+                ItemGuideUI.DrawSpotlight(canvas, litRect, litRect, litSprite, false, Time.unscaledTime);
             if (Bag.Visible)
             {
                 int targetSlot = Held >= 0 && moved && pending.row == 0 ? pending.x : -1;

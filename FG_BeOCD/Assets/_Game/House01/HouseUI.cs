@@ -46,6 +46,13 @@ namespace BeOCD.House01
                     if (State != Phase.Exit)
                         Dialogue();
                     break;
+                case Phase.Letter:
+                case Phase.Review:
+                    if (Current == null) DrawHall();
+                    else DrawRoom();
+                    if (State == Phase.Letter) DrawLetter();
+                    else DrawReview();
+                    break;
                 case Phase.Done:
                     Result();
                     break;
@@ -68,29 +75,91 @@ namespace BeOCD.House01
             }
             Button(new Rect(24, 646, 132, 46), "menu", "Menu");
             Button(new Rect(1080, 642, 176, 50), "stairs", Floor == 0 ? "Lên tầng" : "Xuống trệt", Honey);
+            HallLetters();
             hallTips.Draw(ui, y: 644f, height: 48f);
+        }
+
+        void DrawRoomHints(int count)
+        {
+            bool pulsedBasket = false, pulsedReturn = false;
+            float t = Time.unscaledTime;
+            for (int i = 0; i < count && i < Current.hintTargets.Count; i++)
+            {
+                var target = Current.hintTargets[i];
+                switch (target.kind)
+                {
+                    case HouseVisit.HintKind.RoomItem:
+                        ItemGuideUI.DrawSpotlight(ui, target.focusRect, target.spriteRect, target.sprite, target.flipX, t);
+                        break;
+                    case HouseVisit.HintKind.BasketSlot:
+                        ItemGuideUI.DrawFramePulse(ui, target.focusRect, t, Honey);
+                        break;
+                    case HouseVisit.HintKind.ClosedBasket:
+                        if (!pulsedBasket)
+                        {
+                            ItemGuideUI.DrawFramePulse(ui, target.focusRect, t, Honey);
+                            pulsedBasket = true;
+                        }
+                        break;
+                    case HouseVisit.HintKind.ReturnToRoom:
+                        if (!pulsedReturn)
+                        {
+                            ItemGuideUI.DrawFramePulse(ui, target.focusRect, t, Honey);
+                            pulsedReturn = true;
+                        }
+                        break;
+                }
+            }
+        }
+
+        string FirstHintNote(int count)
+        {
+            for (int i = 0; i < count && i < Current.hintTargets.Count; i++)
+            {
+                if (!string.IsNullOrEmpty(Current.hintTargets[i].note))
+                    return Current.hintTargets[i].note;
+            }
+            return null;
         }
 
         void RoomBar()
         {
             bool done = Current.Done;
-            Button(new Rect(222, 14, 157, 40), "back", done ? "Xong  ›  Ra sảnh" : "‹  Ra sảnh", done ? Moss : Dark, 16);
+            if (done)
+                roomHintUntil = 0;
             Rect area = new Rect(892, 14, 213, 40);
-            ui.Card(area, done ? Moss : Dark, Border);
-            string status = done ? (Completed == 4 ? "4/4   ·   Bàn giao nhà" : "Đã dọn xong") :
+            bool hovering = !done && !Current.Busy && area.Contains(mouse);
+            bool pinned = !done && !Current.Busy && Time.unscaledTime < roomHintUntil;
+            if (hovering || pinned)
+                DrawRoomHints(Mathf.Min(4, Current.hintTargets.Count));
+            Button(new Rect(222, 14, 157, 40), "back", done ? "Xong  ›  Ra sảnh" : "‹  Ra sảnh", done ? Moss : Dark, 16);
+            if (!done && !Current.Busy)
+                buttons.Add((area, "room_hint"));
+            if (done && Completed == 4)
+                buttons.Add((area, "review"));
+            int cardFill = done ? Moss : hovering ? 0x453b47 : pinned ? 0x4a3d34 : Dark;
+            int cardBorder = done ? Border : hovering || pinned ? Honey : Border;
+            ui.Card(area, cardFill, cardBorder);
+            string status = done ? (Completed == 4 ? "4/4   ·   Bàn giao" : "Đã dọn xong") :
+                pinned ? "Đang sáng  ·  Còn " + Current.Remaining :
                 "Còn " + Current.Remaining + " món  ·  Gợi ý";
-            ui.Label(area, status, 16, done ? Dark : Paper);
-            if (!done && !Current.Busy && area.Contains(mouse))
+            ui.Label(area, status, 16, done ? Dark : hovering || pinned ? Honey : Paper);
+            RoomLetterButton();
+            if (hovering)
             {
                 int count = Mathf.Min(4, Current.left.Count);
                 var hint = Current.left.GetRange(0, count);
+                string extraNote = FirstHintNote(count);
+                if (!string.IsNullOrEmpty(extraNote))
+                    hint.Add(extraNote);
                 if (index == 2)
                     hint.Add("Đồ để sàn cần ra khỏi lối vào.");
                 if (Current.left.Count > count)
                     hint.Add("… và " + (Current.left.Count - count) + " món");
-                var box = new Rect(862, 60, 272, 28 * hint.Count + 16);
+                hint.Add(pinned ? "Đang giữ sáng  ·  Bấm để tắt" : "Bấm để giữ sáng 5 giây");
+                var box = new Rect(846, 60, 304, 27 * hint.Count + 16);
                 ui.Card(box, Dark, Honey);
-                ui.Label(box, string.Join("\n", hint), 16, Paper);
+                ui.Label(box, string.Join("\n", hint), 15, Paper);
             }
         }
     }

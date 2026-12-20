@@ -89,8 +89,6 @@ namespace BeOCD.BathV3
                 }
                 var p = Position(i);
                 var r = PropRect(i, p);
-                if (lit == i)
-                    canvas.Card(r, 0x8f663b, Gold);
                 if (Projecting && i == Held)
                 {
                     var f = Grid.Foot(i, p);
@@ -128,13 +126,8 @@ namespace BeOCD.BathV3
             // Keep the locator visible even when the tub occludes the entire sprite.
             if (lit >= 0 && hits.TryGetValue(lit, out var mark))
             {
-                foreach (int sign in new[] { -1, 1 })
-                {
-                    float x = sign < 0 ? mark.xMin - 2 : mark.xMax;
-                    canvas.Fill(new Rect(x, mark.yMin, 2, mark.height), Gold);
-                    canvas.Fill(new Rect(sign < 0 ? x : x - 3, mark.yMin - 2, 5, 2), Gold);
-                    canvas.Fill(new Rect(sign < 0 ? x : x - 3, mark.yMax, 5, 2), Gold);
-                }
+                var sprite = BathGrid.Unfolded(lit, Grid.spots[lit]) ? null : props[lit];
+                ItemGuideUI.DrawSpotlight(canvas, mark, mark, sprite, false, Time.unscaledTime);
             }
         }
     }
