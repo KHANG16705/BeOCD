@@ -87,11 +87,13 @@ namespace BeOCD.House01
             overlay = ui.root.GetComponent<Canvas>();
             overlay.sortingOrder = 30000;
             InitArt();
+            InitAudio();
             Set(Phase.Menu);
         }
 
         void Set(Phase phase)
         {
+            AudioPhase(phase);
             State = phase;
             timer = 0;
             walking = false;
@@ -194,6 +196,7 @@ namespace BeOCD.House01
                 }
                 else allDone = 0;
             }
+            UpdateAudio();
             var cam = ActiveCamera;
             var p = cam.transform.position;
             ui.root.position = new Vector3(p.x, p.y, 0);

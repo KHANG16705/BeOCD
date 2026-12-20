@@ -619,6 +619,20 @@ namespace BeOCD.House01
             At(new V(30,90));yield return null;
             Navigation();
             Capture("01_Menu");
+            var sources = demo.GetComponents<AudioSource>();
+            var track = sources.Single(source => source.loop);
+            var fx = sources.Single(source => !source.loop);
+            Verify(track.clip && track.clip.name == "Daylight" && track.clip.length > 79 &&
+                UnityEngine.Object.FindObjectsByType<AudioListener>(FindObjectsSortMode.None).Length == 1,
+                "looping music and one listener");
+            bool oldMusic = track.mute, oldEffects = fx.mute;
+            foreach (var f in Tap(Key.F7)) yield return f;
+            foreach (var f in Tap(Key.F8)) yield return f;
+            bool toggled = track.mute != oldMusic && fx.mute != oldEffects;
+
+            foreach (var f in Click(new V(130, 255))) yield return f;
+            foreach (var f in Click(new V(306, 255))) yield return f;
+            Verify(toggled && track.mute == oldMusic && fx.mute == oldEffects, "F7/F8 and audio menu controls");
             foreach(var f in Click(new V(236,390)))yield return f;
             foreach(var f in Click(new V(428,350)))yield return f;
             foreach(var f in Click(new V(818,330)))yield return f;

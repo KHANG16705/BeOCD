@@ -4,6 +4,12 @@
 
 **Phi vụ tẩy trắng** là một màn dọn nhà tự do. Lan đón nhân viên ở cửa khi Minh còn đang đi công tác. Người chơi có thể đi tới bất kỳ phòng nào, dọn một phần rồi quay lại. Không giới hạn thời gian. Đồ cần nằm gọn ở chỗ hợp lệ. Tiến độ dọn nhà quyết định lúc có thể bàn giao. Ba lời nhắn của Lan quyết định đoạn kết.
 
+## Âm thanh
+
+Bấm **F7** để bật hoặc tắt nhạc nền và **F8** để bật hoặc tắt hiệu ứng. Hai nút tương ứng nằm dưới logo ở menu chính. Trò chơi lưu riêng từng lựa chọn trên máy. Khi nhân vật nói chuyện hoặc đọc thư, nhạc tự giảm âm lượng.
+
+Trong cảnh House01, [HouseAudio.cs](../FG_BeOCD/Assets/_Game/House01/HouseAudio.cs) giữ nhạc xuyên suốt khi đổi phòng. Nhạc Daylight và 16 hiệu ứng được tổng hợp riêng cho game, nằm trong [Resources/HouseAudio](../FG_BeOCD/Assets/_Game/House01/Resources/HouseAudio). Để thay âm thanh, giữ tên file và file .meta tương ứng.
+
 ## Một lượt chơi
 
 1. **Nhận đơn.** Mở [House01](../FG_BeOCD/Assets/_Game/House01/Scenes/House01.unity), bấm Play trong Unity, chọn **Chơi ngay → Phi vụ tẩy trắng → An hoặc Nhi → Nhận đơn**. Hai nhân vật dùng chung cách điều khiển.

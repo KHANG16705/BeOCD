@@ -13,9 +13,18 @@ namespace BeOCD.DragDrop
     public static class RoomDragInput
     {
         static int consumedFrame = -1;
+        public static event Action Picked;
+        public static event Action<bool> Dropped;
+        internal static void NotifyPick() => Picked?.Invoke();
+        internal static void NotifyDrop(bool accepted) => Dropped?.Invoke(accepted);
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void Reset() => consumedFrame = -1;
+        static void Reset()
+        {
+            consumedFrame = -1;
+            Picked = null;
+            Dropped = null;
+        }
 
         public static void ConsumePress() => consumedFrame = Time.frameCount;
         public static bool PressConsumed => consumedFrame == Time.frameCount;
@@ -123,6 +132,7 @@ namespace BeOCD.DragDrop
             Active = true;
             Item = item;
             Offset = anchor - Point;
+            RoomDragInput.NotifyPick();
         }
 
         // SpriteRenderer grips can fall between pixels. Add the world offset before rounding
@@ -169,6 +179,7 @@ namespace BeOCD.DragDrop
 
         void Finish(TItem item, TPlan plan)
         {
+            RoomDragInput.NotifyDrop(plan.Accepted);
             if (plan.Accepted) commit(item, plan);
             else
             {

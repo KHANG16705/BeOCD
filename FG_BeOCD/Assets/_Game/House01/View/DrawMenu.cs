@@ -197,6 +197,10 @@ namespace BeOCD.House01
             Pic("Wordmark", new Rect(58, 86 + bob, 352, 86));
             ui.Label(new Rect(64, 184, 360, 30), "Xếp cho đã tay, dọn cho đã mắt.", 17, SunsetCream, true);
 
+            MenuButton(new Rect(58, 234, 170, 44), "music", music.mute ? "F7  Nhạc tắt" : "F7  Nhạc bật",
+                SunsetMoss, 0x1d3b33, 0x24473e, 0xfff5e6, 0x629688, 16);
+            MenuButton(new Rect(236, 234, 178, 44), "effects", effects.mute ? "F8  Hiệu ứng tắt" : "F8  Hiệu ứng bật",
+                SunsetMoss, 0x1d3b33, 0x24473e, 0xfff5e6, 0x629688, 16);
             Rect dock = started ? new Rect(58, 294, 356, 368) : new Rect(58, 330, 356, 316);
             RoundFill(new Rect(dock.x + 6f, dock.y + 10f, dock.width, dock.height), 20f, Hex(0x1c0f17, .58f));
             RoundBox(dock, 18f, Hex(SunsetCream, .96f), Hex(SunsetWood), 2.5f);

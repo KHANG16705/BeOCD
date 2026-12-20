@@ -7,6 +7,7 @@ namespace BeOCD.House01
     {
         void AdvanceDialogue()
         {
+            PlayCue("Tap", .24f);
             line++;
             if (State == Phase.Intro && line >= ((JArray)script["opening"]).Count)
                 Set(Phase.Hall);

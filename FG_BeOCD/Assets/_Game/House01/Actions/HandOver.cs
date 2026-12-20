@@ -42,6 +42,8 @@ namespace BeOCD.House01
             if (stamp != Current.Stamped || found != Current.LetterFound)
             {
                 hintUntil = 0;
+                if (Current.Stamped || !found)
+                    PlayCue(Current.Stamped ? "Stamp" : "Letter", .44f);
                 toast = Current.Stamped ? "Đã nhận dấu  ·  " + Stamps + "/3" :
                     stamp ? "Cần xếp lại  ·  " + Stamps + "/3" : "Có thư của Lan!";
                 toastUntil = Time.unscaledTime + 2.4f;
