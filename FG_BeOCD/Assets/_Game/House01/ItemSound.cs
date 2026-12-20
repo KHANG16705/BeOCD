@@ -11,17 +11,19 @@ namespace BeOCD.House01
             bool Prefix(string prefix) => id.StartsWith(prefix, StringComparison.Ordinal);
 
             if (Prefix("BK_") || Prefix("IT_16_") || id == "BR_06") return "Book";
-            if (Prefix("DS_") || Prefix("Cup")) return "Ceramic";
+            if (Prefix("Cup")) return "Cup";
             if (Prefix("Pillow") || Prefix("PILLOW_") || Prefix("IT_13_") ||
                 Prefix("Towel") || Prefix("Socks") || Prefix("Briefs") ||
                 Prefix("Belt") || Prefix("Denim") || Prefix("BOOT_")) return "Fabric";
 
             return id switch
             {
-                "Teapot" or "Cookies" or "Plant" or "Pothos" or "KT_07" or "KT_08" or
-                "KT_09" or "KT_10" or "KT_11" or "KT_12" or "KT_20" or "KT_31" or
-                "V3_60" or "V3_61" or "V3_62" or "V3_63" or "V3_64" or "V3_65" or
-                "V3_80" or "V3_81" or "BTH_03" or "BTH_05" or "BT_05" or "BTH_25" => "Ceramic",
+                "KT_11" or "KT_12" or "DS_07" or "DS_08" or "BTH_05" or "BT_05" => "Cup",
+                "Cookies" or "KT_07" or "KT_08" or "KT_20" or "DS_01" or "DS_02" or
+                "DS_03" or "DS_04" or "V3_60" or "V3_61" or "V3_62" or "V3_63" or
+                "V3_80" or "V3_81" or "BTH_03" => "Plate",
+                "Teapot" or "Plant" or "Pothos" or "KT_09" or "KT_10" or "KT_31" or
+                "DS_05" or "DS_06" or "V3_64" or "V3_65" or "BTH_25" => "Ceramic",
 
                 "Flowers" or "KT_13" or "KT_23" or "KT_25" or "KT_26" or "KT_27" or
                 "KT_28" or "KT_32" or "KV_06" or "BT_02" or "BT_13" or "BTH_23" => "Glass",

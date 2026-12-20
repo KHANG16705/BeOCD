@@ -631,7 +631,8 @@ namespace BeOCD.House01
             foreach (var f in Click(new V(1222, 54))) yield return f;
             Verify(!track.mute && !fx.mute && demo.State == Phase.Menu, "speaker unmutes without navigation");
             foreach (var pair in new[] {
-                ("BK_08", "Book"), ("Cup0", "Ceramic"), ("V3_80", "Ceramic"), ("DS_05", "Ceramic"),
+                ("BK_08", "Book"), ("Cup0", "Cup"), ("KT_12", "Cup"), ("DS_07", "Cup"),
+                ("KT_07", "Plate"), ("DS_04", "Plate"), ("V3_80", "Plate"), ("DS_05", "Ceramic"),
                 ("KT_13", "Glass"), ("CT_01", "Metal"), ("CT_05", "Wood"), ("Pillow0", "Fabric"),
                 ("Shirt", "Fabric"), ("BTH_13", "Paper"), ("BT_04", "Bottle"), ("Remote", "")
             })
@@ -640,7 +641,10 @@ namespace BeOCD.House01
                 foreach (var action in new[] { "Lift", "Place", "Set" })
                     Need(Resources.Load<AudioClip>("HouseAudio/" + pair.Item2 + action), pair.Item1 + action);
             }
-            Verify(true, "material cues and both placement variants");
+            foreach (var cue in new[] { "DrawerOpen", "DrawerClose", "CabinetOpen", "CabinetClose",
+                "DoorOpen", "DoorClose", "Slide", "Step0", "Step1", "Tap", "Rustle", "Reject" })
+                Need(Resources.Load<AudioClip>("HouseAudio/" + cue), cue);
+            Verify(true, "material cues, cabinet types and both placement variants");
             foreach(var f in Click(new V(236,390)))yield return f;
             foreach(var f in Click(new V(428,350)))yield return f;
             foreach(var f in Click(new V(818,330)))yield return f;

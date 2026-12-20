@@ -54,7 +54,7 @@ namespace BeOCD.House01
             if (music) music.Pause();
         }
 
-        void OnPicked(string id) => PlayCue(ItemSound.Family(id) + "Lift", .32f);
+        void OnPicked(string id) => PlayCue(ItemSound.Family(id) + "Lift", .245f);
 
         void OnDropped(string id, bool accepted)
         {
@@ -67,7 +67,7 @@ namespace BeOCD.House01
             var family = ItemSound.Family(id);
             bool second = !alternate.Add(family);
             if (second) alternate.Remove(family);
-            PlayCue(family + (second ? "Set" : "Place"), .43f);
+            PlayCue(family + (second ? "Set" : "Place"), .395f);
         }
 
         void PlayCue(string name, float level = .37f)
@@ -134,9 +134,15 @@ namespace BeOCD.House01
             if (audioReady)
             {
                 if (cabinet != lastCabinet)
-                    play(cabinet == 0 ? "DrawerClose" : "DrawerOpen");
+                {
+                    // Ngăn kéo bếp là 4–6. Khi đóng, chọn âm theo ngăn vừa mở.
+                    int view = cabinet == 0 ? lastCabinet : cabinet;
+                    bool hinged = bath || (kitchen && (view < 4 || view == 7));
+                    if (hinged) play(cabinet == 0 ? "CabinetClose" : "CabinetOpen");
+                    else play(cabinet == 0 ? "DrawerClose" : "DrawerOpen");
+                }
                 else if (paper != wasPaper)
-                    play(paper ? "DrawerOpen" : "DrawerClose");
+                    play(paper ? "CabinetOpen" : "CabinetClose");
                 else if (bag.Visible != wasBag)
                     play("Rustle");
                 if (bedroom && (previousStep != bedroom.Step || previousTray != bedroom.TraySlide)

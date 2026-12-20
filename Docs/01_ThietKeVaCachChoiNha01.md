@@ -8,7 +8,7 @@
 
 Bấm **biểu tượng loa ở góc trên bên phải menu chính** để tắt hoặc bật cả nhạc và hiệu ứng. Trò chơi lưu lựa chọn trên máy. Nhạc nhỏ dần khi có hội thoại hoặc khi đọc thư.
 
-[HouseAudio.cs](../FG_BeOCD/Assets/_Game/House01/HouseAudio.cs) giữ nhạc Daylight xuyên suốt khi đổi phòng. [ItemSound.cs](../FG_BeOCD/Assets/_Game/House01/ItemSound.cs) chọn tiếng động theo mã món đồ. Mỗi nhóm có một tiếng nhấc (Lift) và hai tiếng đặt xen kẽ (Place, Set). Đồ chưa phân nhóm dùng bộ âm mặc định. Các bản âm thanh được tổng hợp riêng trong [Resources/HouseAudio](../FG_BeOCD/Assets/_Game/House01/Resources/HouseAudio).
+[HouseAudio.cs](../FG_BeOCD/Assets/_Game/House01/HouseAudio.cs) giữ nhạc Daylight xuyên suốt khi đổi phòng. [ItemSound.cs](../FG_BeOCD/Assets/_Game/House01/ItemSound.cs) chọn tiếng động theo mã món đồ. Mỗi nhóm có một tiếng nhấc (Lift) và hai tiếng đặt xen kẽ (Place, Set). Đồ chưa phân nhóm dùng bộ âm mặc định. Các hiệu ứng vật dụng, bước chân và cửa dùng [bản thu thực tế đã biên tập](AmThanh_Nguon.md). Tài nguyên nằm trong [Resources/HouseAudio](../FG_BeOCD/Assets/_Game/House01/Resources/HouseAudio).
 
 ## Một lượt chơi
 
