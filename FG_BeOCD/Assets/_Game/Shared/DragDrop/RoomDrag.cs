@@ -13,10 +13,10 @@ namespace BeOCD.DragDrop
     public static class RoomDragInput
     {
         static int consumedFrame = -1;
-        public static event Action Picked;
-        public static event Action<bool> Dropped;
-        internal static void NotifyPick() => Picked?.Invoke();
-        internal static void NotifyDrop(bool accepted) => Dropped?.Invoke(accepted);
+        public static event Action<string> Picked;
+        public static event Action<string, bool> Dropped;
+        internal static void NotifyPick(string id) => Picked?.Invoke(id);
+        internal static void NotifyDrop(string id, bool accepted) => Dropped?.Invoke(id, accepted);
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void Reset()
@@ -43,7 +43,7 @@ namespace BeOCD.DragDrop
         P lastPoint;
         Vector3? worldOffset;
 
-        readonly Func<TItem,string> itemName;
+        readonly Func<TItem,string> itemName, itemId;
         string name;
         float showUntil;
         public const float CaptionSeconds=2.1f;
@@ -83,10 +83,11 @@ namespace BeOCD.DragDrop
 
         public RoomDrag(Func<Vector3,P> pixel, Func<TItem,P,TPlan> resolve, Action<TItem,TPlan> commit,
             Action<TItem> click = null, Action<TItem,TPlan> reject = null, Action<TItem> restore = null,
-            int threshold = 3, Func<TItem,string> itemName = null)
+            int threshold = 3, Func<TItem,string> itemName = null, Func<TItem,string> itemId = null)
         {
             if (threshold < 0) throw new ArgumentOutOfRangeException(nameof(threshold));
             this.itemName = itemName;
+            this.itemId = itemId;
             this.pixel = pixel ?? throw new ArgumentNullException(nameof(pixel));
             this.resolve = resolve ?? throw new ArgumentNullException(nameof(resolve));
             this.commit = commit ?? throw new ArgumentNullException(nameof(commit));
@@ -132,7 +133,7 @@ namespace BeOCD.DragDrop
             Active = true;
             Item = item;
             Offset = anchor - Point;
-            RoomDragInput.NotifyPick();
+            RoomDragInput.NotifyPick(itemId?.Invoke(item));
         }
 
         // SpriteRenderer grips can fall between pixels. Add the world offset before rounding
@@ -179,7 +180,7 @@ namespace BeOCD.DragDrop
 
         void Finish(TItem item, TPlan plan)
         {
-            RoomDragInput.NotifyDrop(plan.Accepted);
+            RoomDragInput.NotifyDrop(itemId?.Invoke(item), plan.Accepted);
             if (plan.Accepted) commit(item, plan);
             else
             {

@@ -625,14 +625,22 @@ namespace BeOCD.House01
             Verify(track.clip && track.clip.name == "Daylight" && track.clip.length > 79 &&
                 UnityEngine.Object.FindObjectsByType<AudioListener>(FindObjectsSortMode.None).Length == 1,
                 "looping music and one listener");
-            bool oldMusic = track.mute, oldEffects = fx.mute;
-            foreach (var f in Tap(Key.F7)) yield return f;
-            foreach (var f in Tap(Key.F8)) yield return f;
-            bool toggled = track.mute != oldMusic && fx.mute != oldEffects;
-
-            foreach (var f in Click(new V(130, 255))) yield return f;
-            foreach (var f in Click(new V(306, 255))) yield return f;
-            Verify(toggled && track.mute == oldMusic && fx.mute == oldEffects, "F7/F8 and audio menu controls");
+            foreach (var f in Click(new V(1222, 54))) yield return f;
+            Verify(track.mute && fx.mute, "speaker mutes both channels");
+            Capture("01_Muted");
+            foreach (var f in Click(new V(1222, 54))) yield return f;
+            Verify(!track.mute && !fx.mute && demo.State == Phase.Menu, "speaker unmutes without navigation");
+            foreach (var pair in new[] {
+                ("BK_08", "Book"), ("Cup0", "Ceramic"), ("V3_80", "Ceramic"), ("DS_05", "Ceramic"),
+                ("KT_13", "Glass"), ("CT_01", "Metal"), ("CT_05", "Wood"), ("Pillow0", "Fabric"),
+                ("Shirt", "Fabric"), ("BTH_13", "Paper"), ("BT_04", "Bottle"), ("Remote", "")
+            })
+            {
+                Need(ItemSound.Family(pair.Item1) == pair.Item2, pair.Item1);
+                foreach (var action in new[] { "Lift", "Place", "Set" })
+                    Need(Resources.Load<AudioClip>("HouseAudio/" + pair.Item2 + action), pair.Item1 + action);
+            }
+            Verify(true, "material cues and both placement variants");
             foreach(var f in Click(new V(236,390)))yield return f;
             foreach(var f in Click(new V(428,350)))yield return f;
             foreach(var f in Click(new V(818,330)))yield return f;

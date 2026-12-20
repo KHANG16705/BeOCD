@@ -72,7 +72,7 @@ namespace BeOCD.BathV3
 
         void Initialize()
         {
-            drag = new RoomDrag<int, Plan>(Pixel, Destination, Apply, TapItem, (i, plan) => Notify(plan.error), itemName: i => labels[i]);
+            drag = new RoomDrag<int, Plan>(Pixel, Destination, Apply, TapItem, (i, plan) => Notify(plan.error), itemName: i => labels[i], itemId: i => ids[i]);
             Bag ??= new CarryBasket();
             config = JObject.Parse(setup.text);
             // Keep V2's data unchanged. The contact patch is in room axes, not image pixels.

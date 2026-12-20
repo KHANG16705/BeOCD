@@ -7,11 +7,12 @@ namespace BeOCD.House01
     // Âm thanh 2D đặt trên nhà để không bị ngắt khi camera sảnh tắt.
     public sealed partial class HouseDemo
     {
-        const string MusicKey = "BeOCD.Music", EffectsKey = "BeOCD.Effects";
+        const string AudioKey = "BeOCD.SoundEnabled";
         readonly Dictionary<string, AudioClip> sounds = new();
         AudioSource music, effects;
         float nextFoot;
-        bool leftFoot, musicHeld, effectsHeld;
+        bool leftFoot;
+        readonly HashSet<string> alternate = new();
 
         System.Action<string> roomCue;
 
@@ -25,8 +26,9 @@ namespace BeOCD.House01
             music.playOnAwake = effects.playOnAwake = false;
             music.loop = true;
             music.volume = 0;
-            music.mute = !Application.isBatchMode && PlayerPrefs.GetInt(MusicKey, 1) == 0;
-            effects.mute = !Application.isBatchMode && PlayerPrefs.GetInt(EffectsKey, 1) == 0;
+            // Giữ trạng thái tắt nếu bản cũ đã tắt cả hai kênh.
+            int old = PlayerPrefs.GetInt("BeOCD.Music", 1) | PlayerPrefs.GetInt("BeOCD.Effects", 1);
+            music.mute = effects.mute = !Application.isBatchMode && PlayerPrefs.GetInt(AudioKey, old) == 0;
             foreach (var clip in Resources.LoadAll<AudioClip>("HouseAudio"))
                 sounds[clip.name] = clip;
             if (sounds.TryGetValue("Daylight", out var track))
@@ -52,26 +54,39 @@ namespace BeOCD.House01
             if (music) music.Pause();
         }
 
-        void OnPicked() => PlayCue("Lift", .30f);
-        void OnDropped(bool accepted) => PlayCue(accepted ? "Place" : "Reject", .42f);
+        void OnPicked(string id) => PlayCue(ItemSound.Family(id) + "Lift", .32f);
 
-        void PlayCue(string name, float level = .55f)
+        void OnDropped(string id, bool accepted)
+        {
+            if (!accepted)
+            {
+                PlayCue("Reject", .26f);
+                return;
+            }
+            // Xen kẽ hai lần chạm để một chồng sách hoặc bát không nghe y hệt nhau.
+            var family = ItemSound.Family(id);
+            bool second = !alternate.Add(family);
+            if (second) alternate.Remove(family);
+            PlayCue(family + (second ? "Set" : "Place"), .43f);
+        }
+
+        void PlayCue(string name, float level = .37f)
         {
             if (!effects || effects.mute) return;
             if (sounds.TryGetValue(name, out var clip))
                 effects.PlayOneShot(clip, level);
         }
 
-        void ToggleAudio(bool background)
+        void ToggleAudio()
         {
-            var source = background ? music : effects;
-            source.mute = !source.mute;
+            music.mute = effects.mute = !music.mute;
             if (!Application.isBatchMode)
             {
-                PlayerPrefs.SetInt(background ? MusicKey : EffectsKey, source.mute ? 0 : 1);
+                PlayerPrefs.SetInt(AudioKey, music.mute ? 0 : 1);
                 PlayerPrefs.Save();
             }
-            PlayCue("Tap", .35f);
+            if (music.mute) effects.Stop();
+            else PlayCue("Tap", .28f);
         }
 
         void AudioPhase(Phase phase)
@@ -88,7 +103,7 @@ namespace BeOCD.House01
         void UpdateAudio()
         {
             bool quiet = State is Phase.Intro or Phase.Speech or Phase.Outro or Phase.Letter or Phase.Done;
-            music.volume = Mathf.MoveTowards(music.volume, quiet ? .14f : .28f, Time.unscaledDeltaTime * .42f);
+            music.volume = Mathf.MoveTowards(music.volume, quiet ? .10f : .20f, Time.unscaledDeltaTime * .42f);
             if ((walking || State == Phase.Stairs) && Time.unscaledTime >= nextFoot)
             {
                 leftFoot = !leftFoot;
@@ -103,7 +118,7 @@ namespace BeOCD.House01
 
     public sealed partial class HouseVisit
     {
-        int lastCabinet, lastCount;
+        int lastCabinet;
         bool wasBag, wasPaper, wasDone;
         int previousStep, previousTray;
         float slideUntil;
@@ -122,7 +137,7 @@ namespace BeOCD.House01
                     play(cabinet == 0 ? "DrawerClose" : "DrawerOpen");
                 else if (paper != wasPaper)
                     play(paper ? "DrawerOpen" : "DrawerClose");
-                else if (bag.Visible != wasBag || bag.Count > lastCount)
+                else if (bag.Visible != wasBag)
                     play("Rustle");
                 if (bedroom && (previousStep != bedroom.Step || previousTray != bedroom.TraySlide)
                     && Time.unscaledTime >= slideUntil)
@@ -135,7 +150,6 @@ namespace BeOCD.House01
             if (!Busy) wasDone = Done;
             wasPaper = paper;
             wasBag = bag.Visible;
-            lastCount = bag.Count;
             lastCabinet = cabinet;
             if (bedroom)
             {

@@ -85,7 +85,7 @@ namespace BeOCD.KitchenV3
         public GameObject BuildPreview()
         {
             var data = JObject.Parse(manifest.text);
-            drag = new RoomDrag<int, Plan>(Pixel, Destination, Apply, TapItem, Reject, itemName: i => Grid.labels[i]);
+            drag = new RoomDrag<int, Plan>(Pixel, Destination, Apply, TapItem, Reject, itemName: i => Grid.labels[i], itemId: i => Grid.ids[i]);
             Grid = new KitchenGrid(data);
             Bag ??= new CarryBasket();
             tilesAt = new Rect[tiles.Length];

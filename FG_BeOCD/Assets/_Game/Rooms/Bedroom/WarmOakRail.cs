@@ -56,7 +56,7 @@ namespace BeOCD.WarmOak
             }
             lining.enabled = true;
             drag = new RoomDrag<int, Insertion>(WarmOakDemo.Pixel, Resolve, Commit,
-                restore: _ => Draw(), itemName: slot => labels[order[slot]]);
+                restore: _ => Draw(), itemName: slot => labels[order[slot]], itemId: _ => "Shirt");
         }
 
         internal void Dispose()

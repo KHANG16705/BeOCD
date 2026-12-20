@@ -87,7 +87,7 @@ namespace BeOCD.WarmOak
             if (!Application.IsPlaying(gameObject))
                 return;
             Bag ??= new CarryBasket();
-            drag = new RoomDrag<Drop, Placement>(Pixel, ResolvePlacement, PlaceItem, restore: EndPreview, threshold: 0, itemName: d => d.label);
+            drag = new RoomDrag<Drop, Placement>(Pixel, ResolvePlacement, PlaceItem, restore: EndPreview, threshold: 0, itemName: d => d.label, itemId: d => d.item.name);
             // The front bed frame occludes wheels parked in the aisle beside the desk.
             transform.Find("Room/FF_BED").GetComponent<SpriteRenderer>().sortingOrder = 1400;
             Movable = new Drop[drops.Length + 1];

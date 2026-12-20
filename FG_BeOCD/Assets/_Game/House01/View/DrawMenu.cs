@@ -6,7 +6,7 @@ namespace BeOCD.House01
 {
     public sealed partial class HouseDemo
     {
-        Texture2D menuSky, menuCircle;
+        Texture2D menuSky, menuCircle, soundOn, soundOff;
         static readonly Rect UvTL = new Rect(0f, .5f, .5f, .5f);
         static readonly Rect UvTR = new Rect(.5f, .5f, .5f, .5f);
         static readonly Rect UvBL = new Rect(0f, 0f, .5f, .5f);
@@ -70,12 +70,16 @@ namespace BeOCD.House01
                 }
             }
             menuCircle.Apply();
+            soundOn = SpeakerIcon(false);
+            soundOff = SpeakerIcon(true);
         }
 
         void DisposeMenuArt()
         {
             if (menuSky) Destroy(menuSky);
             if (menuCircle) Destroy(menuCircle);
+            if (soundOn) Destroy(soundOn);
+            if (soundOff) Destroy(soundOff);
         }
 
         static Color Hex(int rgb, float a = 1f) =>
@@ -190,6 +194,41 @@ namespace BeOCD.House01
             DrawChooseModal();
         }
 
+        static Texture2D SpeakerIcon(bool muted)
+        {
+            var icon = new Texture2D(16, 16, TextureFormat.RGBA32, false)
+            {
+                filterMode = FilterMode.Point,
+                wrapMode = TextureWrapMode.Clamp
+            };
+            for (int y = 0; y < 16; y++)
+            for (int x = 0; x < 16; x++)
+            {
+                int h = y < 8 ? 7 - y : y - 8;
+                bool cone = x >= 1 && x <= 7 && h <= Mathf.Max(2, x - 2);
+                bool mark = muted
+                    ? h < 3 && (x == 12 - h || x == 12 + h)
+                    : (h < 3 && x == (h == 2 ? 9 : 10)) ||
+                      (h < 5 && x == (h < 3 ? 14 : 16 - h));
+                icon.SetPixel(x, y, cone || mark ? Color.white : Color.clear);
+            }
+            icon.Apply();
+            return icon;
+        }
+
+        void DrawSoundButton()
+        {
+            var r = new Rect(1192, 24, 60, 60);
+            buttons.Add((r, "audio"));
+            bool hover = r.Contains(mouse);
+            if (hover) r.y -= 2;
+            RoundFill(new Rect(r.x, r.y + 4, 60, 60), 30, Hex(0x23152a, .75f));
+            RoundBox(r, 30, Hex(music.mute ? SunsetSlate : SunsetMoss),
+                Hex(hover ? SunsetCream : 0xe5b979), 2);
+            ui.Tile(new Rect(r.x + 14, r.y + 14, 32, 32),
+                music.mute ? soundOff : soundOn, Full, Hex(SunsetCream));
+        }
+
         void DrawMainMenu()
         {
             float bob = Mathf.Round(Mathf.Sin(Time.unscaledTime * 1.8f) * 2.5f);
@@ -197,10 +236,7 @@ namespace BeOCD.House01
             Pic("Wordmark", new Rect(58, 86 + bob, 352, 86));
             ui.Label(new Rect(64, 184, 360, 30), "Xếp cho đã tay, dọn cho đã mắt.", 17, SunsetCream, true);
 
-            MenuButton(new Rect(58, 234, 170, 44), "music", music.mute ? "F7  Nhạc tắt" : "F7  Nhạc bật",
-                SunsetMoss, 0x1d3b33, 0x24473e, 0xfff5e6, 0x629688, 16);
-            MenuButton(new Rect(236, 234, 178, 44), "effects", effects.mute ? "F8  Hiệu ứng tắt" : "F8  Hiệu ứng bật",
-                SunsetMoss, 0x1d3b33, 0x24473e, 0xfff5e6, 0x629688, 16);
+            DrawSoundButton();
             Rect dock = started ? new Rect(58, 294, 356, 368) : new Rect(58, 330, 356, 316);
             RoundFill(new Rect(dock.x + 6f, dock.y + 10f, dock.width, dock.height), 20f, Hex(0x1c0f17, .58f));
             RoundBox(dock, 18f, Hex(SunsetCream, .96f), Hex(SunsetWood), 2.5f);

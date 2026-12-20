@@ -24,18 +24,13 @@ namespace BeOCD.House01
             wasEscape = esc;
             wasNext = advance;
             wasInteract = use;
-            bool f7 = Press(Key.F7), f8 = Press(Key.F8);
-            if (f7 && !musicHeld) ToggleAudio(true);
-            if (f8 && !effectsHeld) ToggleAudio(false);
-            musicHeld = f7;
-            effectsHeld = f8;
         }
 
         void Command(string id)
         {
-            if (id == "music" || id == "effects")
+            if (id == "audio")
             {
-                ToggleAudio(id == "music");
+                ToggleAudio();
                 return;
             }
             if (State != Phase.Hall) PlayCue("Tap", .32f);

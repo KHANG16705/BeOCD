@@ -43,7 +43,7 @@ namespace BeOCD.House01
             {
                 hintUntil = 0;
                 if (Current.Stamped || !found)
-                    PlayCue(Current.Stamped ? "Stamp" : "Letter", .44f);
+                    PlayCue(Current.Stamped ? "Stamp" : "Letter", .27f);
                 toast = Current.Stamped ? "Đã nhận dấu  ·  " + Stamps + "/3" :
                     stamp ? "Cần xếp lại  ·  " + Stamps + "/3" : "Có thư của Lan!";
                 toastUntil = Time.unscaledTime + 2.4f;

@@ -124,7 +124,10 @@ namespace BeOCD.LivingRoom
             {
                 var plan = Grid.Store(i);
                 if (plan.Accepted)
+                {
                     Commit(i, plan);
+                    BeOCD.DragDrop.RoomDragInput.NotifyPick(Grid.ids[i]);
+                }
                 else
                     Note("Giỏ đầy hoặc cần lấy đồ bên trong ra trước");
                 return;

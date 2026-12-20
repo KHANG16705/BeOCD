@@ -59,7 +59,7 @@ namespace BeOCD.LivingRoom
             if (preview)
                 preview.SetActive(false);
             Drag = new RoomDrag<int, MovePlan>(Pixel, (i, p) => Grid.Resolve(i, p, Drag.Offset, manual), Commit,
-                reject: (i, plan) => Note("Không đủ chỗ · Đã trả về vị trí cũ"), itemName: i => Grid.labels[i]);
+                reject: (i, plan) => Note("Không đủ chỗ · Đã trả về vị trí cũ"), itemName: i => Grid.labels[i], itemId: i => Grid.ids[i]);
             BuildPreview();
             if (pendingBag != null)
                 Grid.SetBasket(pendingBag);

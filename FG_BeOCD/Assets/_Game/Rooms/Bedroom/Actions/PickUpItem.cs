@@ -69,6 +69,7 @@ namespace BeOCD.WarmOak
                 until = Time.unscaledTime + RoomDrag<Drop, Placement>.CaptionSeconds;
                 return;
             }
+            RoomDragInput.NotifyPick(hit.item.name);
             hit.inBasket = true;
             hit.item.color = Color.white;
             hit.item.enabled = false;
